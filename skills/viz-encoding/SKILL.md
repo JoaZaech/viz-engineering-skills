@@ -49,8 +49,27 @@ Render the three sketches side by side in `docs/encoding-sketches.html`: one sel
 
 Recommend one design, with the reason in 2 to 3 sentences that refer to the task (not to taste), and name one thing it shows badly. Every encoding has a weakness, and naming it shows what a second view or the interaction milestone must cover. Ask the user to confirm the choice, as in [interview.md](../viz-domain/references/interview.md).
 
-## 6. Write
+## 6. Colour definition
 
-Fill [encoding-template.md](references/encoding-template.md) into `docs/encoding.md`: one section per primary task with the task sentence, the attribute table (attribute, type, levels or range, rank, channel, reason), the mark, the three alternatives, the real-value sample, the chosen design and its weakness. Record decisions (D1, …) and open questions (O1, …).
+Colour is defined once for the whole project, not per chart: the same value of an attribute gets the same colour in every view, prototype and dashboard, at any time. Write it to `docs/colors.md`; if it already exists, read it and only add what is missing. Never recolour an existing entry without the user, since every view built so far depends on it.
+
+First decide what colour is **for** in each view, because the goal sets the palette ([viz-effectiveness.md](references/viz-effectiveness.md) on pop-out and discriminability):
+- **Identity:** tell categories apart (a line per fuel, a stacked bar). Uses the categorical colours below.
+- **Pop-out:** make one item or group stand out (the record year, the selected region). The focus keeps its own defined hue, everything else turns to the grey context colour; don't invent a new highlight hue for a category that already has one.
+- **Magnitude:** show an amount (heatmap cells, a choropleth). Uses the attribute's sequential or diverging scale, not category hues.
+- **None:** colour adds nothing (one series, position already says it all); use the single neutral mark colour.
+
+Consistency is the default, and the exceptions are deliberate and written down: a view may use colour differently when its goal needs it (a pop-out view greys out the other categories; a heatmap of coal output uses a sequential scale built from coal's hue rather than the categorical swatch). Record every such case as a row in the file's **View overrides** table (`| View | Colour goal | What differs | Why |`), so the next agent sees it was intended and doesn't "fix" it, and keep even then the mapping intact: a value that is coloured always gets its own hue, never another category's.
+
+- **Categorical attributes** that get a colour (every one that could ever be coloured, not only those in this task's design): one row per value with its hex code and the reason. Start from the domain's own convention and the meaning of the thing: coal near-black or dark brown, gas grey-blue, solar yellow, wind light blue, a political party its party colour, a brand its brand colour. Values without a convention get distinct hues from a colourblind-safe categorical palette (Okabe–Ito or Tableau 10). At most about 8 hues; group the rest into an "Other" in neutral grey. Related values get related hues (hard coal and lignite two browns; onshore and offshore wind two blues).
+- **Quantitative and ordinal attributes** that may be coloured: one sequential scale (light to dark in one hue) or, for an attribute with a meaningful midpoint, one diverging scale with its midpoint; name the scale (for example `d3.interpolateBlues`) and the domain.
+- **Fixed roles:** missing data, "Other", grey context for de-emphasised items, the highlight for a selection, reference lines, the background and text colours.
+- **Check:** each pair of hues that can appear in the same view is still distinct for red–green colourblindness (simulate it, or avoid red–green pairs), and every colour is legible against the background. Note in the doc which pairs failed and how you fixed them.
+
+Format: a table per attribute `| Value | Hex | Reason | Source |`, with the source **doc**, **assumed** or **user** as elsewhere, a short "D3 snippet" with the scales as code (`d3.scaleOrdinal().domain([...]).range([...])`) that builds can copy unchanged, the View overrides table, and a Changes section (date, what changed, why).
+
+## 7. Write
+
+Fill [encoding-template.md](references/encoding-template.md) into `docs/encoding.md`: one section per primary task with the task sentence, the attribute table (attribute, type, levels or range, rank, channel, reason), the mark, the three alternatives, the real-value sample, the chosen design and its weakness. Record decisions (D1, …) and open questions (O1, …). The colours themselves live only in `docs/colors.md`; `docs/encoding.md` refers to it.
 
 Finish with each primary task, its chosen design in one line and its weakness. If a step showed that a task or an attribute is wrong, hand off to `viz-iterate` instead of patching it here. Next: `viz-prototype` to build the chosen designs out, then `viz-dashboard` to link them into an overview with drill-downs.

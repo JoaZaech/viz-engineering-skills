@@ -27,7 +27,7 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` | How? | `docs/encoding.md`, `docs/encoding-sketches.html` | `viz-prototype` |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` | How? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md` | `viz-prototype` |
 | [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-dashboard` (interaction, multiple views) | How do the views connect? | `dashboards/<name>/index.html` | |
 | [4. Algorithm](#4-algorithm) | none yet | How to render? | | |
 

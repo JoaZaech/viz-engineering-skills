@@ -29,7 +29,7 @@ Wherever a view shows several series or groups, decide with the rule in [viz-enc
 
 ## 4. Link the views
 
-- **Shared encoding:** one colour per category across all views, the same scale for the same attribute, the same order of categories.
+- **Shared encoding:** every colour from `docs/colors.md` (the selection highlight and grey context too), the same scale for the same attribute, the same order of categories.
 - **Selection drives the rest:** clicking or brushing in the overview (a period, a category) filters or highlights the drill-down views; the selected items stay at full colour, the rest grey out. One selection state for the whole page, shown in a slim line at the top ("July 2014 · Rain") with a reset.
 - **Details on demand:** hover gives a tooltip with exact values; clicking an item opens its records. Don't put on the page what only one click needs.
 - **Default state answers the question:** before any click, the page must already show the overview message and a sensible drill-down (the most notable selection, pre-selected). Interaction refines the answer; it must not be needed to see one.
