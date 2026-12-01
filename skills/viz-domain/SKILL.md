@@ -1,10 +1,8 @@
 ---
 name: viz-domain
 description: >-
-  Domain situation (Munzner's first block): interview the user about the target users, their goal, at least 5 domain questions with the real need behind each, and the data, before any visualization is designed. Use at the start of a visualization project, or when asked who a visualization is for or what it should answer. Load it before looking at the project: this block never opens the data files (no head, cat or profiling), because what the data means must come from the user.
+  Domain situation (Munzner's first block): interview the user about the target users, their goal, at least 5 domain questions with the real need behind each, and the data, before any visualization is designed. Use at the start of a visualization project, or when asked who a visualization is for or what it should answer.
 ---
-
-**Don't open the data files.** No `head`, `cat`, `wc`, sample, profile or script on them, not even to check a header: list their paths, nothing more. This block is about what the data *means to the users*, and only the user can say that; a column name you read replaces their meaning with your guess, and the questions start bending towards what the file happens to contain. Profiling belongs to `viz-data-abstract`. No sub-agents for data either.
 
 Establish the **domain situation**: who the visualization is for, what they need to do, which questions it must answer, and what data exists, in the users' own terms. Abstract types and tasks belong to `viz-data-abstract`.
 
@@ -18,7 +16,7 @@ When the user drifts, return to the domain and record the drift under Deferred i
 
 ## 1. Ground
 
-Read what the user already said, plus README and docs if present. List the project with a plain `ls` (or a file search) and nothing chained to it: no `head`, `wc` or `cat` in the same command, since the usual "list and peek" habit is exactly what this block must not do. Note each data file's path only. Fill the template with what is settled; list the rest as gaps. Every fact about the data (columns, period, units) comes from the user's words or is an O row, never from the file.
+Read what the user already said, plus README and docs if present. List the data files and look at them as far as it helps you ask better questions (the columns, the period, a few rows). What a field *means to the users* still comes from them: turn what you read into questions ("is `weather` something you trust, or do you go by the rain amount?"), not into answers. The full profile belongs to `viz-data-abstract`. Fill the template with what is settled; list the rest as gaps.
 
 Done when every template field is filled or listed as a gap.
 
@@ -26,7 +24,7 @@ Done when every template field is filled or listed as a gap.
 
 Interview the user on the gaps as described in [interview.md](references/interview.md): rounds, numbered questions, a recommended answer for each. Three rules from this block override or sharpen it:
 
-- **Facts about the data are the user's to give**, not yours to look up (see the rule at the top). Everything else in [interview.md](references/interview.md) applies, including looking up facts in README and docs.
+- **Read the facts, ask for the meaning.** Look up what the files, README and docs can answer (columns, period, units); ask the user what the fields mean to them, which ones matter and what they trust.
 - **Recommended answers are claims about the user's domain** that they can confirm or correct. Never recommend a visualization.
 - **Pin vague answers to a concrete case**: "the last time this happened", "what do you do today". Pin vague or overloaded terms too ("renewable" meaning two things): settle one meaning and record it under Domain definitions.
 

@@ -16,7 +16,7 @@ How `viz-domain`, `viz-data-abstract`, `viz-task-abstract` and `viz-encoding` as
 ❓ **Q2** - ...
 ```
 
-**Facts are yours to find, decisions are the user's.** Look up whatever the environment can answer (files, README, codebook, a profile script) before asking; ask only about meaning, intent and priorities. The calling skill may narrow this (in `viz-domain`, facts about the data's meaning come from the user, not from reading the files).
+**Facts are yours to find, decisions are the user's.** Look up whatever the environment can answer (files, README, codebook, a profile script) before asking; ask only about meaning, intent and priorities.
 
 **Decisions and open questions are two kinds of row.** A **D row** (D1, D2, …, in the doc's Decisions table) is an answer the user gave or confirmed, or one a confirmed doc already settles. An **O row** (O1, O2, …, in the doc's Open questions table) is a question still waiting for the user, with the best guess the doc uses meanwhile. Never write a guess as a D row: a reader must be able to trust every D row without asking. When the user answers an O row, move it to Decisions as a new D row and log it in Changes ("O3 → D5").
 
