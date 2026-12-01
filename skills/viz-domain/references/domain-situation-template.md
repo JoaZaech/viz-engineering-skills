@@ -24,6 +24,14 @@ One primary user group as a concrete role; supporting stakeholders (audience, de
 |---|---|---|---|---|
 | S1 | <concrete role, e.g. a transit planner at the city of Heilbronn> | <primary user> | <what they already know about the subject: expertise, terms, charts they read> | <the situation they face the problem in: when, alone or with others> |
 
+**Personas**
+
+One persona per S row: a specific person who stands for that stakeholder, not a job title. If the user knows a real person, use them (first name only); otherwise build one from the interview and mark the source as assumed.
+
+| # | Name, role | Day-to-day work | Moment of use | Goal and decision | Today without it | Source |
+|---|---|---|---|---|---|---|
+| S1 | <e.g. Maria, dispatcher for the Heilbronn bike-share operator, 6 years on the job> | <what they actually do, in their terms: the routine this visualization has to fit into> | <the last or typical occasion: when, where, which device, how much time, alone or with others> | <what they want out of it and which action follows> | <what they do now instead, and what is painful about it> | <real person / stakeholder / assumed> |
+
 ## 3. Tasks
 
 | # | Stakeholder | Task |

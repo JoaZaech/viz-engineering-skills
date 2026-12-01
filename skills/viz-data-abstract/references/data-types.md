@@ -10,7 +10,7 @@ The vocabulary for answering **"What?"** (data abstraction): what the items and 
 4. [Data types](#4-data-types): items, attributes, links, positions, grids
 5. [Dataset types](#5-dataset-types): tables, networks, fields, geometry, and the data types that make up each
 6. [Dataset availability](#6-dataset-availability): static, dynamic
-7. [Attribute descriptors](#7-attribute-descriptors): key, data model, unit / range, source
+7. [Attribute descriptors](#7-attribute-descriptors): key, data model, unit, source
 8. [From raw to visualized data](#8-from-raw-to-visualized-data): transformation, derived, dropped, data issues and their handling
 9. [Temporal and hierarchical semantics](#9-temporal-and-hierarchical-semantics): time as value or key, attribute hierarchies
 
@@ -84,7 +84,7 @@ Recorded per attribute in the data abstraction, alongside its [attribute type](#
 - **Key vs. value**: keys are **independent** attributes that identify an item; values are **dependent** attributes, always looked up by the keys. A name can be a key only if it is unique; a runner ID is better (flat tables often use an implicit row index). In a multidimensional table, each key becomes one axis.
 - **Key**: an attribute (or combination) that uniquely identifies an item. Unambiguous when uniqueness follows from its meaning (e.g. an ID), not just from this snapshot. Simple (one attribute), compound (several attributes together), or implicit (row index). Always check uniqueness on the full data and record the duplicate count.
 - **Data model**: how values are stored (int, float, string, bool, date string). Not the same as attribute type: a ZIP code stored as int is categorical.
-- **Unit / range**: physical unit (km, kW), format (dd.mm.yyyy), or reference system (WGS84); none if unitless. Plus the range, which replaces cardinality: min–max for quantitative attributes, the ordered levels for ordinal ones, the number of levels for categorical ones.
+- **Unit**: physical unit (km, kW), format (dd.mm.yyyy), or reference system (WGS84); `—` if unitless. No exact min/max needed; note ordered levels of an ordinal attribute in Meaning.
 - **Source**: where a fact about an attribute comes from: D (inferred from the data) or M (stated in the metadata/documentation).
 
 ## 8. From raw to visualized data

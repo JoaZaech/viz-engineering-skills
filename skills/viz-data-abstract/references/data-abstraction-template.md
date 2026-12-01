@@ -39,9 +39,9 @@ One row per file (or per item type after transformation).
 
 One row per attribute you keep, raw and derived. Attribute type is exactly one value; put nuance in Meaning. Ordering direction is `—` for categorical.
 
-| [Attribute](data-types.md#1-core-terms) | [Attribute type](data-types.md#2-attribute-types) | [Ordering direction](data-types.md#3-ordering-direction) | [Unit / range](data-types.md#7-attribute-descriptors) | Meaning | [Source](data-types.md#7-attribute-descriptors) | [Data type](data-types.md#4-data-types) | [Data model](data-types.md#7-attribute-descriptors) | Confidence |
+| [Attribute](data-types.md#1-core-terms) | [Attribute type](data-types.md#2-attribute-types) | [Ordering direction](data-types.md#3-ordering-direction) | [Unit](data-types.md#7-attribute-descriptors) | Meaning | [Source](data-types.md#7-attribute-descriptors) | [Data type](data-types.md#4-data-types) | [Data model](data-types.md#7-attribute-descriptors) | Confidence |
 |---|---|---|---|---|---|---|---|---|
-| `<attribute>` | <categorical / ordinal / quantitative> | <— / sequential / diverging / cyclic> | <unit; min–max (quantitative) / ordered levels (ordinal) / n levels (categorical)> | <meaning, nuance, why this type> | <D / M / D+M> | <attribute / attribute (key) / link / position / grid> | <int / float / string / bool / date string> | <clear / confirmed (D1) / open (O1)> |
+| `<attribute>` | <categorical / ordinal / quantitative> | <— / sequential / diverging / cyclic> | <unit, format or reference system / —> | <meaning, nuance, why this type> | <D / M / D+M> | <attribute / attribute (key) / link / position / grid> | <int / float / string / bool / date string> | <clear / confirmed (D1) / open (O1)> |
 
 ## 4. [Derived attributes](data-types.md#8-from-raw-to-visualized-data)
 

@@ -35,7 +35,7 @@ Interview the user on the gaps as described in [interview.md](references/intervi
 The design tree, root first. Each node unblocks the next:
 
 1. **Problem**: what goes wrong today, why now, what changes if solved.
-2. **Target users**: one concrete role ("a transit planner at the city of Heilbronn"), not "everyone interested in X". Settle one primary user group: a different stakeholder per question splits the design into unrelated charts later. Audience, decision makers and data owners can be added as supporting rows. For each: role, what they already know (terms, charts they read), when and where they face the problem.
+2. **Target users**: one concrete role ("a transit planner at the city of Heilbronn"), not "everyone interested in X". Settle one primary user group: a different stakeholder per question splits the design into unrelated charts later. Audience, decision makers and data owners can be added as supporting rows. For each: role, what they already know (terms, charts they read), when and where they face the problem. Then derive a **persona** for each stakeholder (primary and supporting): one specific person per S row (a real one if the user knows them) with their day-to-day work, the concrete moment they use the visualization, the decision that follows and what they do today. "A journalist" or "a data analyst" is not a persona: ask "who is the last person who asked you this, and what were they doing at that moment?" Without a real person, propose one from the answers and label it assumed.
 3. **Tasks**: what each stakeholder wants to accomplish, and which decision or action follows.
 4. **Questions**: at least 5 that the target users would ask, in their words ("which region lost customers last quarter?"), before anyone thinks about charts. Ask for the last real question they tried to answer. For each question:
    - **Real need**: one sentence on what the user will do with the answer. A stated request ("show me a map of stations") often hides a different task ("find out when stations run empty"), and the real need is what the task abstraction checks against.
@@ -55,10 +55,10 @@ Done when the user confirms. Wait for that before writing.
 
 Fill the template into `docs/domain-situation.md`:
 
-- One S row for the primary target users (plus supporting rows if any), one T row per task, one Q row per question with its real need, source and the data needed (or marked missing), in story order.
+- One S row for the primary target users (plus supporting rows if any) each with its persona, one T row per task, one Q row per question with its real need, source and the data needed (or marked missing), in story order.
 - Every decision from the grill is a D row (D1, D2, ...: about, question, answer, consequence).
 - Every defined term goes under Domain definitions; every deferred item under Deferred.
 
-Done when the target users are one concrete role, every question has a real need and a source, and every grill answer is a D row.
+Done when the target users are one concrete role and a specific persona for every stakeholder, every question has a real need and a source, and every grill answer is a D row.
 
-Finish with the target users in one sentence, the questions as the story they tell, and the questions with missing data. Next: `viz-data-abstract`.
+Finish with the primary persona in one sentence, the questions as the story they tell, and the questions with missing data. Next: `viz-data-abstract`.
