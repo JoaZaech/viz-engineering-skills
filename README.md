@@ -60,7 +60,7 @@ The full output of one run lives in [`examples/seattle-rides`](examples/seattle-
   </tr>
 </table>
 
-**5 · Rate, then iterate:** click ★ Closest, Keep or Drop and add issue tags. Your clicks stay in the browser. **Export** saves them as a JSON file for the agent to read, and **Copy** puts them on the clipboard as table rows to paste into the chat. Then say "2 is closest but needs context", and `viz-iterate` traces each tag to the block it belongs to and rebuilds from there.
+**5 · Rate, then iterate:** click ★ Closest, Keep or Drop and add issue tags. Your clicks stay in the browser, and **Save to docs** (Chromium, pick your `docs/` folder once) also writes them to `docs/feedback-<folder>.md` as you click, for the agent to read. **Copy** puts them on the clipboard as table rows to paste into the chat. Then say "2 is closest but needs context", and `viz-iterate` traces each tag to the block it belongs to and rebuilds from there.
 
 To open the example, clone the repo and open the hub file. No server or install is needed:
 
@@ -167,7 +167,7 @@ Or call a skill by name, for example `/viz-prototype` in Claude Code.
 ## Requirements
 
 - **Python 3** with the [`markdown`](https://pypi.org/project/Markdown/) package (`pip install markdown`). The agent uses it to build `viz-prototype`'s overview pages; you never run it yourself.
-- **No server.** Every page is a self-contained HTML file you open from disk. Feedback stays in your browser until you export or copy it.
+- **No server.** Every page is a self-contained HTML file you open from disk. Feedback stays in your browser until you link your `docs/` folder or copy it.
 - Prototype pages and encoding sketches load **D3.js 7.9.0** and a web font from a CDN, so viewing them needs an internet connection. Your data stays inlined in the local page.
 - The other skills need nothing beyond the agent.
 

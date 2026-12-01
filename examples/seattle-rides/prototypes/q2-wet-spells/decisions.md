@@ -64,7 +64,7 @@ Source: **doc** = taken from an existing block doc; **assumed** = Claude decided
 
 ## 7. Feedback
 
-One row per rated design and round, recorded by the agent from the feedback you export, copy or write in chat.
+One row per rated design and round, recorded by the agent from `docs/feedback-<folder>.md`, the feedback you copy or write in chat.
 
 | Round | Design | Rating | Tags |
 |---|---|---|---|
