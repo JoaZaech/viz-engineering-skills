@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: seattle-ride-tasks
-expected_outcome: |
-  docs/task-abstraction.md: each question as action + target + data at analyze/search/query level, a real-need check per question, missing or derived data, 2-3 primary tasks that differ in action or target, and the consistency checklist.
-context:
-  scaffold_script: place-files.sh

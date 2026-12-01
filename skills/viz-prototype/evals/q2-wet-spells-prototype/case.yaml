@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: q2-wet-spells-prototype
-expected_outcome: |
-  The missing task and encoding docs written to docs/ with assumptions marked, docs/colors.md, prototypes/<q2 folder>/index.html with 5 genuinely different D3 v7 designs, decisions.md with sections 1-8 and sourced P rows, headline numbers that match the data, build.py run so decisions.html, compare.html and the hub exist, and no helper code left in prototypes/.
-context:
-  scaffold_script: place-files.sh

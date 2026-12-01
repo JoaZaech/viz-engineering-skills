@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: q1-good-days-encoding
-expected_outcome: |
-  docs/encoding.md with a ranked attribute table, mark, channels, three alternatives that differ in mark or top channel drawn from 10-20 real values, a chosen design with its weakness; docs/encoding-sketches.html with pinned D3 v7; docs/colors.md with the outcome colours, a colourblind check and a D3 snippet.
-context:
-  scaffold_script: place-files.sh

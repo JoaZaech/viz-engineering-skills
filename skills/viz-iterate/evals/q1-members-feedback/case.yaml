@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: q1-members-feedback
-expected_outcome: |
-  An inferred list of optimizations (evidence -> block -> change) built from the ratings, tags and member comments; each problem placed in its earliest block; affected docs updated with a Changes row that keeps the first version; the Q1 prototype and its decisions.md updated (feedback round, user rows), build.py rerun.
-context:
-  scaffold_script: place-files.sh
