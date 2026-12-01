@@ -27,7 +27,8 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` | How? | `docs/encoding.md`, `docs/encoding-sketches.html` | `viz-prototype`, interaction |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` | How? | `docs/encoding.md`, `docs/encoding-sketches.html` | `viz-prototype` |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-dashboard` (interaction, multiple views) | How do the views connect? | `dashboards/<name>/index.html` | |
 | [4. Algorithm](#4-algorithm) | none yet | How to render? | | |
 
 A topic that belongs to an outer block, but was never settled, sends you back to that block's skill. A topic that belongs to an inner block is deferred: record it, don't decide it.
@@ -79,7 +80,7 @@ This block later links tasks → data → design, so the result is useful, trust
 
 **Outcome:** design decisions on visual encoding and interaction.
 
-**Skill:** `viz-encoding` · Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)
+**Skill:** `viz-encoding` for the encoding of each view · Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md). `viz-dashboard` for interaction and for combining views (overview first, then drill-down and details on demand).
 
 **Inside:** [Data/task abstraction](#2-datatask-abstraction) · **Feeds into:** [Algorithm](#4-algorithm)
 

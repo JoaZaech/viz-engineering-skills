@@ -32,6 +32,7 @@ Assign one channel per attribute, in priority order:
 - Keep to about 8 hues and 5 shapes; beyond that, viewers can no longer tell the categories apart.
 - An attribute that doesn't fit is left out, and you say so. A cluttered encoding answers no task well.
 - A cyclic attribute (month, hour, weekday) keeps its order on the axis; say how the wrap is handled (Dec next to Jan: repeat a month, or a radial layout if the wrap matters for the task).
+- Several series or groups (one line per region, one histogram per year): decide explicitly whether to **superimpose** them in one chart (overlay) or **juxtapose** them as small multiples, and say why. Superimpose when there are few groups (up to about 4), they share a scale, and the task compares them at the same x; it puts the comparison on aligned position. Juxtapose when there are more groups, the overlay tangles (lines cross often, areas hide each other), or the task is each group's own shape or outliers; keep the axes shared so the panels stay comparable, and order the panels by the attribute that matters for the task, not alphabetically. A middle way: small multiples with all other groups as grey context lines in each panel.
 - Reference marks (a mean tick, a threshold rule) and layout devices (a small offset to separate ties) are not data attributes; list them separately with their purpose.
 
 Run the effectiveness checklist in [viz-effectiveness.md](references/viz-effectiveness.md#4-effectiveness-checklist) on the result.
@@ -52,4 +53,4 @@ Recommend one design, with the reason in 2 to 3 sentences that refer to the task
 
 Fill [encoding-template.md](references/encoding-template.md) into `docs/encoding.md`: one section per primary task with the task sentence, the attribute table (attribute, type, levels or range, rank, channel, reason), the mark, the three alternatives, the real-value sample, the chosen design and its weakness. Record decisions (D1, …) and open questions (O1, …).
 
-Finish with each primary task, its chosen design in one line and its weakness. If a step showed that a task or an attribute is wrong, hand off to `viz-iterate` instead of patching it here. Next: `viz-prototype` to build the chosen designs out, or the interaction design.
+Finish with each primary task, its chosen design in one line and its weakness. If a step showed that a task or an attribute is wrong, hand off to `viz-iterate` instead of patching it here. Next: `viz-prototype` to build the chosen designs out, then `viz-dashboard` to link them into an overview with drill-downs.

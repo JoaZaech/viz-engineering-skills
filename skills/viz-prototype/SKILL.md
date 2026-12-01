@@ -1,37 +1,41 @@
 ---
 name: viz-prototype
-description: Go through Munzner's design blocks autonomously (domain situation, data abstraction, task abstraction, encoding) and build a visualization prototype with 5 different, near-finished D3.js designs per question, plus a decisions.md that records every choice, so the user can react to real pictures instead of abstract choices. Use when the user wants to see options, try a quick prototype, or is unsure which chart or encoding fits, even if the domain, data or task docs are still incomplete or missing.
+description: Go through Munzner's design blocks autonomously (domain situation, data abstraction, task abstraction, encoding) and build a visualization prototype with 5 different, near-finished D3.js designs per question, plus a decisions.md that records every choice, so the user can react to real pictures instead of abstract choices. Use when the user wants to see options, try a quick prototype, or is unsure which chart or encoding fits, even if the domain, data or task docs are still incomplete or missing: it uses the block docs that exist in docs/ and runs only the missing blocks.
 ---
 
 **The outcome:** a finished-looking, well-designed visualization prototype that answers the questions of the domain situation, serves the task abstraction, and stays consistent with what the block docs say. You get there by running Munzner's nested blocks in [visualization-blocks.md](../viz-domain/references/visualization-blocks.md) yourself, with the viz-skills that already exist (`viz-domain`, `viz-data-abstract`, `viz-task-abstract`, `viz-encoding`), from the domain situation through the data and task abstraction down to **block 3, Visual encoding/interaction idiom**. Settle every open question on your own instead of stopping to ask. The prototype exists to make design choices visible, not to ship: the code is disposable, but the pictures must look finished, because a rough chart gets rejected for its rough look, not for its design.
 
 **The test, at every step:** does this visualization answer the question, does it help the persona (the specific person who will use it, from the domain situation) and does it solve their problem? Ask it when you pick designs, when you build each one and before you show it. A design that looks good but doesn't answer the question, or that its persona couldn't use in their moment of use, is wrong; replace it, don't polish it. Where a block doc exists it sets the frame (question, attribute types, task, encoding): follow it, and record any deviation as a decision. Without a persona in the docs, infer one and mark it **assumed**.
 
-## 1. Run every block yourself
+## 1. Run only the blocks that are missing
 
-Walk through the viz-skills in block order and settle each block on your own, without interviewing the user. Each block builds on the one before: the domain gives the questions, the data abstraction gives the attribute types, the task abstraction turns each question into {action, target}, and the encoding picks marks and channels for those types and that task.
+First look in the project's `docs/` folder and list which block docs exist. Each block builds on the one before: the domain gives the questions, the data abstraction gives the attribute types, the task abstraction turns each question into {action, target}, and the encoding picks marks and channels for those types and that task. Use every doc that is there as it stands; run the skill only for a block whose doc is missing (or empty), in block order, since a later block needs the earlier ones.
 
-| Block | Skill | If its doc exists | If it is missing |
-|---|---|---|---|
-| Domain situation | `viz-domain` | read `docs/domain-situation.md` | infer the stakeholder, the tasks and the questions from the data and the request |
-| Data abstraction | `viz-data-abstract` | read `docs/data-abstraction.md` | type the attributes you will use, and name the derived ones |
-| Task abstraction | `viz-task-abstract` | read `docs/task-abstraction.md`; the 5 designs answer its primary task for this question | rewrite the main question as action + target + data, check it against the real need, and pick the one main task the 5 designs answer |
-| Encoding | `viz-encoding` | read `docs/encoding.md`; its chosen design and its alternatives become designs 1–3, and the attribute ranking holds | apply [marks-channels.md](../viz-encoding/references/marks-channels.md) and the checklist in [perceptual-principles.md](../viz-encoding/references/perceptual-principles.md) to every design |
+| Block | Skill | Doc | If it exists | If it is missing |
+|---|---|---|---|---|
+| Domain situation | `viz-domain` | `docs/domain-situation.md` | read it; don't redo it | run `viz-domain`: the stakeholder, the tasks and the questions, inferred from the data and the request |
+| Data abstraction | `viz-data-abstract` | `docs/data-abstraction.md` | read it | run `viz-data-abstract` on the data file |
+| Task abstraction | `viz-task-abstract` | `docs/task-abstraction.md` | read it; the 5 designs answer its primary task for this question | run `viz-task-abstract`, and pick the one main task the 5 designs answer |
+| Encoding | `viz-encoding` | `docs/encoding.md` (+ `docs/encoding-sketches.html`) | read it; its chosen design and its alternatives become designs 1–3, and the attribute ranking holds | run `viz-encoding` for the main task |
 
-Use each skill's references and principles, but don't write the block docs in `docs/`. Record every decision in the prototype's `decisions.md` (step 3) instead, marked with its source, and keep going:
-- **doc**: settled by a block doc in `docs/`;
+A missing block is run in autonomous mode: follow the skill's steps, references and output template and **write its doc to `docs/`**, but replace its interview with your own answers. Every judgement call you make for the user goes into that doc as an assumption, and every open question into its open-questions section, so the user can correct the doc later and `viz-iterate` can pick it up. A doc you wrote this way is a real block doc afterwards; never write the same content only into `decisions.md`. Never change an existing doc; if the prototype shows it is wrong, say so in `decisions.md` section 6 and leave the fix to `viz-iterate`.
+
+Record every prototype decision in the prototype's `decisions.md` (step 3), marked with its source, and keep going:
+- **doc**: settled by a block doc in `docs/` that the user wrote or confirmed;
 - **data**: read from the data file by your profiling script (a count, a range, which columns are empty);
-- **assumed**: your choice where neither the docs nor the data decide (a definition, a threshold, which measure to plot). These are what the user checks first, so mark every judgement call this way, never as doc or data;
+- **assumed**: your choice where neither the docs nor the data decide (a definition, a threshold, which measure to plot), including everything that comes from an assumption in a doc you wrote this run. These are what the user checks first, so mark every judgement call this way, never as doc or data;
 - **user**: the user said so.
 
-Layout and build rules that come from this skill are not decisions; leave them out. Build one prototype folder per question. If the user names several questions (or "all"), build one folder for each, in parallel where possible. If they name none, take the one the docs mark as the core. Ask the user only if you don't know which dataset to use.
+Layout and build rules that come from this skill are not decisions; leave them out. Build one prototype folder per question. If the user names several questions (or "all"), build one folder for each. If they name none, take the one the docs mark as the core. Ask the user only if you don't know which dataset to use.
+
+**One subagent per question.** You orchestrate; a subagent builds each question's prototype (steps 2 and 3: the 5 designs, `index.html`, `decisions.md`), all launched at once so they run in parallel, even when there is only one question. Before you launch them, finish everything they share: run the missing blocks (the docs in `docs/` must be complete) and fix the cross-question choices (one colour per category, the web font, the data file and its path), so every question looks like part of one project. Brief each subagent as a peer with: its question and folder name, the paths of the block docs and the data, the shared choices, and a pointer to this skill's steps 2 and 3 (`viz-prototype` SKILL.md) to follow. Subagents write only inside their own `prototypes/<short-name>/`; never let them touch `docs/`, the hub or `compare.html`. When all have finished, check each folder against step 3 yourself (screenshots), then run `build.py` and update the hub once. Tell the user which subagent built which question.
 
 ## 2. Pick 5 genuinely different designs
 
 Each design is a different answer to the main task, not a restyle of the same chart. To widen the search, browse [chart-atlas.md](../viz-encoding/references/chart-atlas.md), a catalogue of what is possible, not a list to choose from. Vary at least one of:
 - **mark and chart type**: bars, dots, lines, area, heatmap cells
 - **the attribute on the strongest channel**: whatever sits on the shared position axis is what readers compare best ([marks-channels.md](../viz-encoding/references/marks-channels.md))
-- **arrangement**: one view, small multiples, sorted or grouped
+- **arrangement**: one view, small multiples, sorted or grouped; with several series, overlay versus small multiples is a deliberate choice, made by the rule in [viz-encoding step 3](../viz-encoding/SKILL.md#3-channels)
 - **what is derived**: raw values, differences, ranks, shares
 
 Write down the task each design serves best and the trade-off it makes, and check that its answer to the question is readable at a glance by the persona. If two designs answer the same task the same way, replace one of them.
@@ -77,4 +81,4 @@ Ask the user to rate the designs with the feedback pill (the first time, click *
 
 ## 5. Record the outcome
 
-Fill section 8 of `decisions.md`: the chosen design, what was mixed in from others, and why each rejected design lost. If a correction changes an earlier block (wrong task, wrong attribute type), say so and hand off to `viz-iterate`, which can take the decisions straight from this file into the block docs. Keep the folder: `index.html` plus `decisions.md` is the reusable record.
+Fill section 8 of `decisions.md`: the chosen design, what was mixed in from others, and why each rejected design lost. If a correction changes an earlier block (wrong task, wrong attribute type), say so and hand off to `viz-iterate`, which can take the decisions straight from this file into the block docs. Keep the folder: `index.html` plus `decisions.md` is the reusable record. Once two or more questions have a chosen design, `viz-dashboard` links them into one page: an overview first, then the views that explain it.

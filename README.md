@@ -114,9 +114,10 @@ Every prototype is hand-drawn SVG in **[D3.js v7](https://d3js.org)**: D3 scales
 | [`viz-task-abstract`](skills/viz-task-abstract) | 2 · Task abstraction (*Why?*) | Rewrites each domain question as action + target + data, checks it against the real need, picks 2–3 primary tasks and runs the data/task consistency check; writes `docs/task-abstraction.md`. |
 | [`viz-encoding`](skills/viz-encoding) | 3 · Visual encoding (*How?*) | Per primary task: ranks attributes, picks the mark and channels (expressiveness, effectiveness), sketches three static alternatives from 10–20 real values and chooses one with its weakness; writes `docs/encoding.md`. |
 | [`viz-prototype`](skills/viz-prototype) | All blocks, autonomously | Builds 5 genuinely different, near-finished **D3.js** designs per question, a `decisions.md` recording every choice, and a local feedback loop that writes your ratings into it. |
+| [`viz-dashboard`](skills/viz-dashboard) | 3 · Interaction, multiple views | Links the chosen designs into one D3.js page: overview first, then drill-down views that explain it, then details on demand; decides overlay vs small multiples and what each click filters or highlights. |
 | [`viz-iterate`](skills/viz-iterate) | Any block | Reworks an existing chart: reads the prototypes, decisions and ratings, finds the earliest block a problem touches, and re-runs it and every block after it. |
 
-Typical flow: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-prototype` to build the chosen designs out. Or jump straight to `viz-prototype` to see options first, then `viz-iterate` until it works.
+Typical flow: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-prototype` to build the chosen designs out → `viz-dashboard` to link them into an overview with drill-downs. Or jump straight to `viz-prototype` to see options first, then `viz-iterate` until it works.
 
 ## Install
 
@@ -128,7 +129,7 @@ With the open [skills](https://github.com/vercel-labs/skills) CLI, which install
 npx skills add JoaZaech/viz-engineering-skills
 ```
 
-It asks which agents to install into, and whether to install for the project or globally. **Install all six skills:** they link to each other's reference files (for example, `viz-prototype` reads `viz-domain` and `viz-encoding`), so one skill installed on its own has broken links.
+It asks which agents to install into, and whether to install for the project or globally. **Install all seven skills:** they link to each other's reference files (for example, `viz-prototype` reads `viz-domain` and `viz-encoding`), so one skill installed on its own has broken links.
 
 ### Claude Code plugin
 
@@ -160,6 +161,7 @@ Ask in plain language; the agent picks the skill from its description:
 | "What do the planners actually need to do with this data?" | `viz-task-abstract` |
 | "Which marks and channels fit the primary task?" | `viz-encoding` |
 | "Show me some options for visualizing Q2" | `viz-prototype` |
+| "Combine Q1 and Q2 into a dashboard with an overview" | `viz-dashboard` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
 
 Or call a skill by name, for example `/viz-prototype` in Claude Code.
