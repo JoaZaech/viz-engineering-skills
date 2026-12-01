@@ -86,7 +86,7 @@ def overview(folder, link=False):
         if pre == "4.":
             for d in designs(text):
                 pr = d.get("Principles", "")
-                items.append(f'<li><span class="n">{d["#"]}</span><b>{inline(d.get("Design", ""))}</b>: {inline(d.get("Trade-off", ""))}'
+                items.append(f'<li><span class="n">{d["#"]}</span><b>{inline(d.get("Design", ""))}</b>: {inline(d.get("Best for", ""))}<span class="p">Trade-off: {inline(d.get("Trade-off", ""))}</span>'
                              + (f'<span class="p">{inline(pr)}</span>' if pr else "") + "</li>")
         items += [f'<li class="{s}"><span class="n">{i}</span>{inline(t)}</li>' for i, t, s in decisions(text)]
         if items:
@@ -216,7 +216,7 @@ def main(root=None):
         (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS, body=f'<div class="one">{KEY}{overview(f)}</div>'))
     (ROOT / "compare.html").write_text(PAGE.format(title="Compare prototypes", css=CSS + CMP_CSS, body=compare(folders)))
     for f in folders:
-        assert len(designs(block(sections((f / "decisions.md").read_text()), "4."))) == 5, f"{f.name}: expected 5 designs"
+        assert len(designs(block(sections((f / "decisions.md").read_text()), "4."))) in range(1, 6), f"{f.name}: expected 1-5 designs"
     print("built", ", ".join(f.name for f in folders), "+ compare.html")
 
 

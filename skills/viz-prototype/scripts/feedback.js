@@ -17,6 +17,7 @@
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
   let copied = false;
   let st = load(), tagsOpen = false;
+  for (const k in st) if (st[k].name && st[k].name !== D[+k - 1]?.short) delete st[k]; // designs were removed or renumbered: drop stale ratings
 
   const css = document.createElement("style");
   css.textContent = `

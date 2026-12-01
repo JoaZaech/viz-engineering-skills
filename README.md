@@ -40,7 +40,7 @@ The full output of one run lives in [`examples/seattle-rides`](examples/seattle-
 
 **2 · Data and task:** every column gets a type and the derived data gets a name, such as an `outcome` per day (Good, Wet, Too cold, Too hot) and 204 *wet spells*. Each question becomes an abstract task: Q1 is **{compare, distribution}** of good days across months. → [`docs/data-abstraction.md`](examples/seattle-rides/docs/data-abstraction.md)
 
-**3 · Five designs per question:** they differ in mark, in which attribute gets the strongest channel and in arrangement, not just in styling. Each design gets a headline checked against the data and a caption with its task and trade-off.
+**3 · Five designs per question:** they differ in mark, in which attribute gets the strongest channel and in arrangement, not just in styling. Each design gets a headline checked against the data; its task and trade-off are in `decisions.md`, not on the chart.
 
 <p align="center">
   <img src=".github/assets/all-designs.png" alt="All five designs for Q2 'When rain cancels a ride, how long does the wet spell last?': a histogram of spell lengths, a timeline of every spell, a month-by-year heatmap of wet days, a line of the chance the next day is wet, and a dot plot of rain intensity by spell length" width="100%">
