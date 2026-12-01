@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Q1 · q1-good-days</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
 :root{--ink:#1c1c1a;--muted:#6b6b66;--line:#e6e5e1;--bg:#fafaf9}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column}
 header{padding:18px 32px 14px;border-bottom:1px solid var(--line)}
 .topic{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 h1{font-size:17px;margin:4px 0 10px}
@@ -20,11 +20,11 @@ h2{font-size:24px;margin:0;letter-spacing:-.01em}.sub{color:var(--muted);margin:
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}.card:hover{border-color:var(--ink)}
 .card h3{font-size:14px;margin:0 0 6px}.card .c{height:260px}
 nav{position:fixed;left:32px;bottom:24px;display:flex;gap:2px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.08);z-index:5}
-nav button{font:500 13px Inter,system-ui,sans-serif;border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer}
-.axis text{fill:#6b6b66;font:12px Inter,system-ui,sans-serif}.axis line{stroke:#d8d6d0}.grid line{stroke:#eceae6}
-.atitle{fill:#6b6b66;font:500 12px Inter,system-ui,sans-serif}.lab{font:12px Inter,system-ui,sans-serif;fill:#3a3a36}.lab.b{font-weight:600}
+nav button{font:500 13px 'IBM Plex Sans',system-ui,sans-serif;border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer}
+.axis text{fill:#6b6b66;font:12px 'IBM Plex Sans',system-ui,sans-serif}.axis line{stroke:#d8d6d0}.grid line{stroke:#eceae6}
+.atitle{fill:#6b6b66;font:500 12px 'IBM Plex Sans',system-ui,sans-serif}.lab{font:12px 'IBM Plex Sans',system-ui,sans-serif;fill:#3a3a36}.lab.b{font-weight:600}
 .sm .axis text,.sm .lab{font-size:10px}
-#tip{position:fixed;pointer-events:none;background:#1c1c1a;color:#fff;padding:6px 9px;border-radius:6px;font:12px/1.45 Inter,system-ui,sans-serif;opacity:0;z-index:20}
+#tip{position:fixed;pointer-events:none;background:#1c1c1a;color:#fff;padding:6px 9px;border-radius:6px;font:12px/1.45 'IBM Plex Sans',system-ui,sans-serif;opacity:0;z-index:20}
 nav button i{font-style:normal;opacity:.55;margin-right:5px}nav button.on{background:var(--ink);color:#fff}
 </style></head><body>
 <header><div class="topic">Seattle Weekend Riders · planning the 2027 ride calendar</div>
@@ -1657,7 +1657,7 @@ let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() 
 addEventListener("keydown", e => { if (e.key >= "0" && e.key <= "5") show(e.key === "0" ? -1 : +e.key - 1); });
 const start = () => { const n = +(location.hash.slice(1) || 1); show(n === 0 ? -1 : Math.min(Math.max(n, 1), 5) - 1); };
 addEventListener("hashchange", start);
-document.fonts.load("600 12px Inter").then(() => document.fonts.ready).then(start, start);
+document.fonts.load("600 12px \"IBM Plex Sans\"").then(() => document.fonts.ready).then(start, start);
 </script><script>/* viz-feedback */
 // Feedback pill for viz-prototype pages; build.py inlines this file into every prototype index.html. Needs the page globals D, cur and show(i).
 // No server: feedback lives in localStorage. "Save to docs" (Chromium; File System Access API) links the project's docs/ folder once,

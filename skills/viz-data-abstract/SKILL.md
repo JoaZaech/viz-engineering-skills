@@ -27,10 +27,12 @@ Never read the dataset into context. Write a small Python script (pandas or the 
 - missing values: every encoding (empty, `NA`, `null`, `-99`, `0`, `"unknown"`) and its count per attribute
 - implausible or impossible values: negatives where impossible, end before start, coordinates out of range, outliers
 - inconsistent units or number formats: decimal comma vs point, mixed date formats, mixed units in one attribute
+- labels against measurements: a categorical label that describes a measured attribute (a weather label next to precipitation, a status next to a count) is cross-tabulated with it, so contradictions show (days labelled "rain" with 0 mm)
+- drift over time: counts per category and value ranges per year or period; a sudden jump usually means the recording method changed, not the world, and a label that drifts can't be compared across periods
 - hierarchies, 1:1 code/label pairs, constant attributes
 - links, positions, grids, when the dataset type has them
 
-Read every metadata file (README, codebook, schema) in full. Tag each fact you record with its source: `D` if the script showed it, `M` if the metadata states it.
+Read every metadata file (README, codebook, schema) in full. If the project has none but the data comes from a known public source (a named package, portal or agency), read that source's documentation and the script that produced the file, if public; record its URL under Metadata. It often settles units and the meaning of labels that no profile can. Tag each fact you record with its source: `D` if the script showed it, `M` if the metadata states it.
 
 Fill what the output and metadata settle. Done when each template field is answered or listed as a doubt.
 
@@ -52,8 +54,8 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 
 - **Size** covers raw and kept items × attributes and the size as loaded in the browser, after the transformation and in the shipped format. If it is above ~10 MB, say what aggregation or format change brings it down.
 - The **Attributes** table lists kept attributes only, raw and derived. Attribute type is exactly one of categorical, ordinal or quantitative; nuance goes in Meaning. Ordering direction is `—` for categorical.
-- Every dropped attribute appears in **Dropped attributes** with one reason. Kept plus dropped equals all raw attributes.
-- **Data issues** has a row for each check, even when nothing was found.
-- Write every grill decision into **Decisions** (D1, D2, …) and every unanswered question into **Open questions** (O1, O2, …, with the best guess used). Cite them in the attribute's confidence (`confirmed (D1)`, `open (O1)`).
+- Every dropped attribute appears in **Dropped attributes** with its attribute type and one reason. Kept plus dropped equals all raw attributes, and every raw attribute has a type: dropping is a decision about the questions, and a later question may need it back.
+- **Data issues** has a row for each check, even when nothing was found, plus a row for any other finding.
+- Answers the user gave or confirmed, and settled facts from a confirmed doc, go into **Decisions** (D1, D2, …); every guess still waiting for the user goes into **Open questions** (O1, O2, …, with the best guess used), as defined in [interview.md](../viz-domain/references/interview.md). Cite them in the attribute's confidence (`confirmed (D1)`, `open (O1)`).
 
 Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions. Next: `viz-task-abstract`, the other half of this block.

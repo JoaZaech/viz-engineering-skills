@@ -52,6 +52,7 @@ def rows(text):
 
 
 def inline(s):
+    s = re.sub(r"~~(.+?)~~", r"<del>\1</del>", s)  # python-markdown has no strikethrough; viz-iterate strikes first versions
     return markdown.markdown(s).removeprefix("<p>").removesuffix("</p>")
 
 
@@ -129,7 +130,7 @@ CMP_CSS = """
 
 
 def plain(s, n=110):
-    s = re.sub(r"[*`]", "", s)
+    s = re.sub(r"~~.+?~~\s*(→\s*)?|[*`]", "", s)  # plain text shows the current version only
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "…"
 
 
@@ -148,15 +149,15 @@ def assumed_list(text):
 
 
 def html_attr(s):
-    return re.sub(r"[*`]", "", s).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    return re.sub(r"~~.+?~~\s*(→\s*)?|[*`]", "", s).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
-def feedback_of(secs):
-    out = {}
-    for r in rows(block(secs, "7.")):
-        if r and r[0].isdigit() and r[1][:1].isdigit():
-            out[r[1].split()[0]] = r[2]  # later rounds overwrite earlier ones
-    return out
+def feedback_of(md, secs):
+    fb = [r for r in rows(block(secs, "7.")) if r and r[0].isdigit() and r[1][:1].isdigit()]
+    # only ratings of the page's current round: a revised round reuses design numbers for new designs
+    m = re.search(r"\*\*Status\*\*\s*\|\s*round (\d+)", md)
+    cur = int(m.group(1)) if m else max((int(r[0]) for r in fb), default=0)
+    return {r[1].split()[0]: r[2] for r in fb if int(r[0]) == cur}
 
 
 def compare(folders):
@@ -166,11 +167,11 @@ def compare(folders):
         secs = sections(md)
         q = re.search(r"^# (.+)", md, re.M).group(1).replace("Prototype decisions: ", "")
         qid = re.search(r"Q\d", q)
-        data.append((f, secs, q, qid.group(0).lower() if qid else f.name))
+        data.append((f, secs, q, qid.group(0).lower() if qid else f.name, md))
     n = len(data)
 
     def cells(fn):
-        return f'<div class="grid" style="--n:{n}">' + "".join(f'<div class="cell"><h3>{q}</h3>{fn(secs)}</div>' for f, secs, q, _ in data) + "</div>"
+        return f'<div class="grid" style="--n:{n}">' + "".join(f'<div class="cell"><h3>{q}</h3>{fn(secs)}</div>' for f, secs, q, *_ in data) + "</div>"
 
     def task(secs):
         t = block(secs, "3.")
@@ -185,8 +186,8 @@ def compare(folders):
            cells(lambda s: counts_bar(block(s, "2.")) + assumed_list(block(s, "2."))), "</section>",
            '<section class="blk"><h2>2 · Task abstraction</h2><p class="sub">The main task as {action, target}.</p>', cells(task), "</section>",
            '<section class="blk"><h2>3 · Encoding / interaction idiom</h2><p class="sub">The five designs per question. Chips name the principles applied; click a design to open it.</p>']
-    for f, secs, q, qid in data:
-        fb = feedback_of(secs)
+    for f, secs, q, qid, md in data:
+        fb = feedback_of(md, secs)
         cards = []
         for d in designs(block(secs, "4.")):
             k = d["#"]

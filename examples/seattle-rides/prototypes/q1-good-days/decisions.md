@@ -24,7 +24,7 @@ Source: **doc** = taken from an existing block doc; **assumed** = Claude decided
 | P4 | Good riding day = 0 mm rain and a high of 15–30 °C. | doc (definitions) |
 | P5 | Derived `outcome` per day: Good, Wet (any rain), Too cold (dry, high < 15 °C), Too hot (dry, high > 30 °C). Wet wins over temperature. | assumed |
 | P6 | Months are compared on the average of 2012–2015 (good days ÷ 4); single years only in design 4. | doc (D2) |
-| P7 | Key numbers: May 20.8, Jun 19.0, Jul 22.1, Aug 21.1, Sep 20.5 good days per month; Dec 0, Jan 0.5, Nov 0.5. In July 23 of 124 days are too hot and 11 wet. | assumed |
+| P7 | Key numbers: May 21.25, Jun 18.75, Jul 22.5, Aug 21.5, Sep 20.25 good days per month; Dec 0, Jan 0.5, Nov 0.5. In July 23 of 124 days are too hot and 11 wet. | assumed |
 
 ## 3. Task abstraction (`viz-task-abstract`)
 
@@ -52,7 +52,7 @@ Source: **doc** = taken from an existing block doc; **assumed** = Claude decided
 
 | # | Decision | Source |
 |---|---|---|
-| P12 | D3.js 7.9.0 from jsDelivr, SVG, Inter font, one hand-written draw function per design; real data inlined (1,461 rows). | user (skill) |
+| P12 | D3.js 7.9.0 from jsDelivr, SVG, IBM Plex Sans font, one hand-written draw function per design; real data inlined (1,461 rows). | user (skill) |
 | P13 | Layout and titles from the viz-prototype skill; jitter uses a fixed seed so dots stay put between redraws; charts redraw on resize. | user (skill) |
 
 ## 6. Open: to confirm

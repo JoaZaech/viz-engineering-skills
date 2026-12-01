@@ -1,8 +1,10 @@
 ---
 name: viz-domain
 description: >-
-  Domain situation (Munzner's first block): interview the user about the target users, their goal, at least 5 domain questions with the real need behind each, and the data, before any visualization is designed. Use at the start of a visualization project, or when asked who a visualization is for or what it should answer.
+  Domain situation (Munzner's first block): interview the user about the target users, their goal, at least 5 domain questions with the real need behind each, and the data, before any visualization is designed. Use at the start of a visualization project, or when asked who a visualization is for or what it should answer. Load it before looking at the project: this block never opens the data files (no head, cat or profiling), because what the data means must come from the user.
 ---
+
+**Don't open the data files.** No `head`, `cat`, `wc`, sample, profile or script on them, not even to check a header: list their paths, nothing more. This block is about what the data *means to the users*, and only the user can say that; a column name you read replaces their meaning with your guess, and the questions start bending towards what the file happens to contain. Profiling belongs to `viz-data-abstract`. No sub-agents for data either.
 
 Establish the **domain situation**: who the visualization is for, what they need to do, which questions it must answer, and what data exists, in the users' own terms. Abstract types and tasks belong to `viz-data-abstract`.
 
@@ -14,13 +16,9 @@ Ask only what passes: _could the user answer this without knowing anything about
 
 When the user drifts, return to the domain and record the drift under Deferred in one line. A chart request ("a bar chart of sales by region") gets the question behind it ("what do you want to find out?").
 
-## The data stays closed
-
-The user is the only source of facts about the data. List data file paths and nothing more: contents, samples and profiles come later, in `viz-data-abstract`, and a fact you read yourself replaces the meaning only the user can give. No sub-agents for data.
-
 ## 1. Ground
 
-Read what the user already said, plus README and docs if present. List data file paths (names only). Fill the template with what is settled; list the rest as gaps.
+Read what the user already said, plus README and docs if present. List the project with a plain `ls` (or a file search) and nothing chained to it: no `head`, `wc` or `cat` in the same command, since the usual "list and peek" habit is exactly what this block must not do. Note each data file's path only. Fill the template with what is settled; list the rest as gaps. Every fact about the data (columns, period, units) comes from the user's words or is an O row, never from the file.
 
 Done when every template field is filled or listed as a gap.
 
@@ -28,7 +26,7 @@ Done when every template field is filled or listed as a gap.
 
 Interview the user on the gaps as described in [interview.md](references/interview.md): rounds, numbered questions, a recommended answer for each. Three rules from this block override or sharpen it:
 
-- **Facts about the data are the user's to give**, not yours to look up. Everything else in [interview.md](references/interview.md) applies, including looking up facts in README and docs.
+- **Facts about the data are the user's to give**, not yours to look up (see the rule at the top). Everything else in [interview.md](references/interview.md) applies, including looking up facts in README and docs.
 - **Recommended answers are claims about the user's domain** that they can confirm or correct. Never recommend a visualization.
 - **Pin vague answers to a concrete case**: "the last time this happened", "what do you do today". Pin vague or overloaded terms too ("renewable" meaning two things): settle one meaning and record it under Domain definitions.
 
@@ -49,16 +47,16 @@ Done when every node is covered, there are at least 5 questions with a real need
 
 Summarize the understanding in a few lines (who, tasks, questions, data) and ask the user to confirm it.
 
-Done when the user confirms. Wait for that before writing.
+Done when the user confirms; wait for that before writing. If the user can't answer now, don't wait: follow "If the user can't answer now" in [interview.md](references/interview.md) and write the doc as a draft.
 
 ## 4. Write
 
 Fill the template into `docs/domain-situation.md`:
 
 - One S row for the primary target users (plus supporting rows if any) each with its persona, one T row per task, one Q row per question with its real need, source and the data needed (or marked missing), in story order.
-- Every decision from the grill is a D row (D1, D2, ...: about, question, answer, consequence).
+- Every answer the user gave or confirmed is a D row (D1, D2, ...: about, question, answer, consequence); every guess still waiting for them is an O row under Open questions, as defined in [interview.md](references/interview.md).
 - Every defined term goes under Domain definitions; every deferred item under Deferred.
 
-Done when the target users are one concrete role and a specific persona for every stakeholder, every question has a real need and a source, and every grill answer is a D row.
+Done when the target users are one concrete role and a specific persona for every stakeholder, every question has a real need and a source, and every grill answer is a D row or an O row.
 
 Finish with the primary persona in one sentence, the questions as the story they tell, and the questions with missing data. Next: `viz-data-abstract`.

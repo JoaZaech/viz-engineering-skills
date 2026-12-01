@@ -14,7 +14,7 @@ References:
 - [chart-atlas.md](references/chart-atlas.md): a catalogue of chart types to browse for candidates; no recommendations.
 - [viz-effectiveness.md](references/viz-effectiveness.md): accuracy, discriminability, separability, popout, grouping, and the effectiveness checklist ([example_seperability.png](assets/example_seperability.png)).
 
-Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or for the ones the user names; start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, go ahead, but list the encoding's dependence on them under Open questions.
+Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or, when the user names a question or task, only for that one: list the other primaries under Open questions as not yet encoded. Start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, go ahead, but list the encoding's dependence on them under Open questions.
 
 ## 1. Task and attributes
 
@@ -47,7 +47,7 @@ Render the three sketches side by side in `docs/encoding-sketches.html`: one sel
 
 ## 5. Decide
 
-Recommend one design, with the reason in 2 to 3 sentences that refer to the task (not to taste), and name one thing it shows badly. Every encoding has a weakness, and naming it shows what a second view or the interaction milestone must cover. Ask the user to confirm the choice, as in [interview.md](../viz-domain/references/interview.md).
+Recommend one design, with the reason in 2 to 3 sentences that refer to the task (not to taste), and name one thing it shows badly. Every encoding has a weakness, and naming it shows what a second view or the interaction milestone must cover. Ask the user to confirm the choice, as in [interview.md](../viz-domain/references/interview.md); if they can't answer now, the choice is an O row and the doc a draft, as described there.
 
 ## 6. Colour definition
 
@@ -57,7 +57,9 @@ First decide what colour is **for** in each view, because the goal sets the pale
 - **Identity:** tell categories apart (a line per fuel, a stacked bar). Uses the categorical colours below.
 - **Pop-out:** make one item or group stand out (the record year, the selected region). The focus keeps its own defined hue, everything else turns to the grey context colour; don't invent a new highlight hue for a category that already has one.
 - **Magnitude:** show an amount (heatmap cells, a choropleth). Uses the attribute's sequential or diverging scale, not category hues.
-- **None:** colour adds nothing (one series, position already says it all); use the single neutral mark colour.
+- **None:** colour adds nothing (one series, position already says it all); use the single neutral mark colour. If the one series is a value that has its own colour (good days, which are the `Good` outcome), you may use that hue instead; either way, record the choice in View overrides.
+
+Even when this task's view uses no colour, still write the categorical entries below for the attributes other primary tasks or likely next views will colour, so the next build doesn't invent them; mark them **assumed** until a view uses them.
 
 Consistency is the default, and the exceptions are deliberate and written down: a view may use colour differently when its goal needs it (a pop-out view greys out the other categories; a heatmap of coal output uses a sequential scale built from coal's hue rather than the categorical swatch). Record every such case as a row in the file's **View overrides** table (`| View | Colour goal | What differs | Why |`), so the next agent sees it was intended and doesn't "fix" it, and keep even then the mapping intact: a value that is coloured always gets its own hue, never another category's.
 

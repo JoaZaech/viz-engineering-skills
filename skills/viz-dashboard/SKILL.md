@@ -1,6 +1,7 @@
 ---
 name: viz-dashboard
-description: Combine the chosen designs of several questions into one linked D3.js dashboard that follows "overview first, zoom and filter, then details on demand": a broad overview of what happened, linked views to dig into why, and the single records on demand. Decides how the views are arranged (juxtaposed small multiples or superimposed overlays), how they are linked and what each interaction reveals. Use after viz-prototype has a chosen design for two or more questions, or when the user wants a dashboard, an overview plus drill-down, or several charts that work together instead of one chart.
+description: >-
+  Combine the chosen designs of several questions into one linked D3.js dashboard that follows "overview first, zoom and filter, then details on demand": a broad overview of what happened, linked views to dig into why, and the single records on demand. Decides how the views are arranged (juxtaposed small multiples or superimposed overlays), how they are linked and what each interaction reveals. Use after viz-prototype has a chosen design for two or more questions, or when the user wants a dashboard, an overview plus drill-down, or several charts that work together instead of one chart.
 ---
 
 **The outcome:** one page where the persona from the domain situation sees the big picture at a glance, and then, with one or two clicks, finds what explains it. A prototype answers one question with one chart; a dashboard connects the answers into an **analysis path**: *what happened* → *where and when* → *why* → *which records*. You are in the interaction part of **block 3, Visual encoding/interaction idiom** of [visualization-blocks.md](../viz-domain/references/visualization-blocks.md): the encodings already exist, this skill decides how the views are combined and linked (Munzner, ch. 11 to 13: manipulate, facet, reduce).
@@ -9,7 +10,17 @@ description: Combine the chosen designs of several questions into one linked D3.
 
 ## 1. Gather the views
 
-Read the block docs in `docs/` and every `prototypes/<name>/decisions.md`. Per question, take the design chosen in section 8; if there is none yet, the ★ Closest one, marked **assumed**. A question with no prototype at all: run `viz-prototype` for it first, or build its view from `docs/encoding.md` and mark it **assumed**. Don't re-design a chosen view here; change only what linking needs (a shared scale, a shared colour, a highlight state), and record each change.
+Read the block docs in `docs/` and every `prototypes/<name>/decisions.md`. Per question, take the first of these that exists, and mark everything after the first as **assumed**:
+1. the design chosen in section 8 (Outcome);
+2. the ★ Closest design in the latest feedback round (section 7, or `docs/feedback-<folder>.md`);
+3. with no rating at all, the design whose "Best for" in the section 4 table matches the question's main task (section 3) most directly; break a tie by the persona's moment of use (a newsletter reader needs the simplest one), and name the runner-up in Open;
+4. with no prototype at all, run `viz-prototype` for it first, or build its view from `docs/encoding.md`.
+
+Don't re-design a chosen view here; change only what linking needs (a shared scale, a shared colour, a highlight state), and record each change.
+
+Missing block docs don't stop you; fill them in this order and record each as a decision:
+- **No `docs/task-abstraction.md`:** take each question's main and secondary tasks from section 3 of its `decisions.md`, mark them **assumed**, and don't write the task doc yourself (that is `viz-task-abstract`'s job; list it under Open).
+- **No `docs/colors.md`:** write it with `viz-encoding` step 6, starting from the colours the prototypes already use, so every view keeps its look; mark each entry **assumed**. A colour you have to change for the dashboard (a highlight that clashes) goes into that file's Changes, never only into the page.
 
 ## 2. Order the views into an analysis path
 
@@ -30,7 +41,7 @@ Wherever a view shows several series or groups, decide with the rule in [viz-enc
 ## 4. Link the views
 
 - **Shared encoding:** every colour from `docs/colors.md` (the selection highlight and grey context too), the same scale for the same attribute, the same order of categories.
-- **Selection drives the rest:** clicking or brushing in the overview (a period, a category) filters or highlights the drill-down views; the selected items stay at full colour, the rest grey out. One selection state for the whole page, shown in a slim line at the top ("July 2014 · Rain") with a reset.
+- **Selection drives the rest:** clicking or brushing in the overview (a period, a category) filters or highlights the drill-down views; the selected items stay at full colour, the rest grey out. In the overview itself, greying out would hide the big picture the persona came for, so there unselected items only fade (lower opacity, same hue); record that as a View override in `docs/colors.md`. One selection state for the whole page, shown in a slim line at the top ("July 2014 · Rain") with a reset.
 - **Details on demand:** hover gives a tooltip with exact values; clicking an item opens its records. Don't put on the page what only one click needs.
 - **Default state answers the question:** before any click, the page must already show the overview message and a sensible drill-down (the most notable selection, pre-selected). Interaction refines the answer; it must not be needed to see one.
 
@@ -40,7 +51,10 @@ Check every link against the test above; drop a link that serves no step of the 
 
 Write `dashboards/<short-name>/index.html`: one self-contained page, real data inlined, D3.js v7 from the pinned CDN (`https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js`), no other library, no build step, no server. Layout: the page header holds the persona's overall question; the overview runs full width at the top, the drill-down views below it in reading order of the path, the details panel at the side or bottom. Keep one `state` object and one `update()` that redraws every view from it, so every view stays in sync and resizes with the window. Reuse each view's drawing code and headline from its prototype. Follow the titles, craft and encoding rules of [viz-prototype step 3](../viz-prototype/SKILL.md#3-build-one-file); headlines describe the default state, so recompute them with your data script.
 
-Check before you show it: take screenshots with a headless browser of the default state and of two or three selections along the path, look at each, and fix clipped labels, empty views after a filter, and views that don't react.
+Check before you show it: take screenshots with a headless browser of the default state and of two or three selections along the path, look at each, and fix:
+- **clipped marks:** a bar, dot or line that runs past its axis or out of its panel. Compute every scale domain from the data the view currently shows (`d3.max`, recomputed in `update()`), never a hard-coded number such as 30 for days in a month. Keep one fixed domain across selections only where the persona compares selections by height, and then take it over all of them. Say in your check that the largest value fits;
+- clipped or overlapping labels;
+- empty views after a filter, and views that don't react.
 
 Next to it, write `dashboards/<short-name>/decisions.md`: `# Dashboard decisions: <overall question>`, then decision rows `| D<n> | decision | source |` (source **doc**, **data**, **assumed** or **user**, as in viz-prototype) in sections: 1. Analysis path (each view, its level, its question and the explanation it tests), 2. Arrangement (juxtapose or superimpose per view, partition, layout), 3. Links (what each interaction filters, highlights or reveals), 4. Changes to the chosen designs, 5. Open (every **assumed** decision as a checklist), 6. Feedback, 7. Outcome.
 

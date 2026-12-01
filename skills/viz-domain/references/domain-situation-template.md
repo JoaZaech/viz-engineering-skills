@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | <YYYY-MM-DD> |
-| **Status** | <draft / confirmed by user> |
+| **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
 
 ## 1. Overview
 
@@ -50,13 +50,23 @@ At least 5, in the users' words, in story order: the answer to one leads to the 
 
 ## 5. Decisions
 
+Answers the user gave or confirmed. A guess you made goes under Open questions instead.
+
 | # | About | Question | Answer | Consequence |
 |---|---|---|---|---|
 | D1 | <S1 / T1 / Q1 / data> | <question asked in the interview> | <answer> | <consequence for the design> |
 
 **Deferred to later blocks:** <downstream topics the user raised (encoding, interaction, deliverable, deadline), or none>
 
-## 6. Changes
+## 6. Open questions
+
+Questions still waiting for the user. Each has the best guess this doc uses until then; when answered, it moves to Decisions.
+
+| # | About | Question | Best guess used | Who could answer |
+|---|---|---|---|---|
+| O1 | <S1 / T1 / Q1 / data> | <question> | <guess> | <user / stakeholder / data owner> |
+
+## 7. Changes
 
 The domain situation is a working document: when a later block shows a question or user was wrong, keep the first version and log the change.
 

@@ -5,7 +5,7 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 | | |
 |---|---|
 | **Date** | <YYYY-MM-DD> |
-| **Status** | <draft / choice confirmed by user> |
+| **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
 | **Scope** | Static: one still image per task, no tooltips, filtering, zooming, animation or linked views |
 
 ## T1: <action + target + data, copied from the task abstraction>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: seattle-weather-attributes
+expected_outcome: |
+  docs/data-abstraction.md filled from the template: dataset type, item and key checked for uniqueness, every attribute typed as exactly one of categorical/ordinal/quantitative by meaning, derived and dropped attributes, a data-issues row per check, decisions and open questions.
+context:
+  scaffold_script: place-files.sh

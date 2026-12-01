@@ -53,7 +53,7 @@ Source: **doc** = taken from an existing block doc; **assumed** = Claude decided
 
 | # | Decision | Source |
 |---|---|---|
-| P13 | D3.js 7.9.0 from jsDelivr, SVG, Inter font, one hand-written draw function per design; real data inlined (1,461 rows), spells derived in the page. | user (skill) |
+| P13 | D3.js 7.9.0 from jsDelivr, SVG, IBM Plex Sans font, one hand-written draw function per design; real data inlined (1,461 rows), spells derived in the page. | user (skill) |
 | P14 | Layout and titles from the viz-prototype skill; charts redraw on resize. | user (skill) |
 
 ## 6. Open: to confirm

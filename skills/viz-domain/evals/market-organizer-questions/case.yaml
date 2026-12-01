@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: market-organizer-questions
+expected_outcome: |
+  docs/domain-situation.md for the Ballard market organizer: one concrete primary user with a specific persona, at least 5 questions in the user's words each with a real need and a source, assumptions labelled, the heatmap request recorded as deferred, data contents not inspected.
+context:
+  scaffold_script: place-files.sh

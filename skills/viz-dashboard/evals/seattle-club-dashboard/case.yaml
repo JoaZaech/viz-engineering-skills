@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: seattle-club-dashboard
+expected_outcome: |
+  dashboards/<name>/index.html: one self-contained D3 v7 page with exactly one overview, drill-down views linked through one selection state, a default state that already answers the question, details on demand; dashboards/<name>/decisions.md with sourced D rows in the 7 sections.
+context:
+  scaffold_script: place-files.sh

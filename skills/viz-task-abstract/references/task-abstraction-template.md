@@ -5,11 +5,11 @@ Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions an
 | | |
 |---|---|
 | **Date** | <YYYY-MM-DD> |
-| **Status** | <draft / primaries confirmed by user> |
+| **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
 
 ## 1. Tasks per question
 
-One block per domain question.
+One block per domain question. A task the domain doc implies but no question asks (the overview names a newsletter, so someone must present the answer) gets its own block headed `### Context: <where it comes from>`, and an O row asking whether it should become a question.
 
 ### Q1: <domain question, verbatim>
 
