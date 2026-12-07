@@ -114,10 +114,10 @@ Every prototype is hand-drawn SVG in **[D3.js v7](https://d3js.org)**: D3 scales
 | [`viz-task-abstract`](skills/viz-task-abstract) | 2 · Task abstraction (*Why?*) | Rewrites each domain question as action + target + data, checks it against the real need, picks 2–3 primary tasks and runs the data/task consistency check; writes `docs/task-abstraction.md`. |
 | [`viz-encoding`](skills/viz-encoding) | 3 · Visual encoding (*How?*) | Per primary task: ranks attributes, picks the mark and channels (expressiveness, effectiveness), sketches three static alternatives from 10–20 real values and chooses one with its weakness; writes `docs/encoding.md`, plus `docs/colors.md`: one fixed colour per value, used by every later view. |
 | [`viz-prototype`](skills/viz-prototype) | All blocks, autonomously | Builds 5 genuinely different, near-finished **D3.js** designs per question, a `decisions.md` recording every choice, and a local feedback loop that writes your ratings into it. |
-| [`viz-dashboard`](skills/viz-dashboard) | 3 · Interaction, multiple views | Turns the chosen designs into one production-ready D3.js dashboard of focused views: each answers one question with 1–3 KPIs and at most three linked charts, in a layout fit for that question, with drill-down by zoom, day/week/month/year granularity and category filters. Questions shape it but never appear on it. |
+| [`viz-integrate`](skills/viz-integrate) | 3 · Interaction + Deploy | Pulls the chosen designs into one application and ships it. **Connect:** focused linked views, 1–3 KPIs and up to three linked charts each, with drill-down by period, day/week/month/year granularity and category. **Place:** each view on the right surface across the product's screens (dashboard, detail page, embedded card, in-context panel, report, alert — not everything is a dashboard), connected by navigation and drill-across. **Ship:** build-vs-buy gate, then live data, metrics defined once, components in your own framework and design system, real states and permissions, a wired action, deployed where the persona reaches it and instrumented for adoption. |
 | [`viz-iterate`](skills/viz-iterate) | Any block | Reworks an existing chart: reads the prototypes, decisions and ratings, finds the earliest block a problem touches, and re-runs it and every block after it. |
 
-Typical flow: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-prototype` to build the chosen designs out → `viz-dashboard` to link them into an overview with drill-downs. Or jump straight to `viz-prototype` to see options first, then `viz-iterate` until it works.
+Typical flow: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-prototype` to build the chosen designs out → `viz-integrate` to connect them into linked views and ship them into the application the users already work in. Or jump straight to `viz-prototype` to see options first, then `viz-iterate` until it works.
 
 ## Install
 
@@ -161,7 +161,8 @@ Ask in plain language; the agent picks the skill from its description:
 | "What do the planners actually need to do with this data?" | `viz-task-abstract` |
 | "Which marks and channels fit the primary task?" | `viz-encoding` |
 | "Show me some options for visualizing Q2" | `viz-prototype` |
-| "Combine Q1 and Q2 into a dashboard with an overview" | `viz-dashboard` |
+| "Combine Q1 and Q2 into a dashboard with drill-down" | `viz-integrate` |
+| "How does this chart fit into my app, connect to live data, and ship?" | `viz-integrate` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
 
 Or call a skill by name, for example `/viz-prototype` in Claude Code.

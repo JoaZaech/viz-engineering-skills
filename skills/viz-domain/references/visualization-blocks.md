@@ -28,8 +28,11 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
 | [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` | How? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md` | `viz-prototype` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-dashboard` (interaction, multiple views) | How do the views connect? | `dashboards/<name>/index.html` | |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-integrate` (interaction, multiple views) | How do the views connect? | `app/<name>/` + `decisions.md` | |
 | [4. Algorithm](#4-algorithm) | none yet | How to render? | | |
+| [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/index.html` + `decisions.md` | |
+
+The last row runs **inside-out**: once the idioms exist (block 3), `viz-integrate` carries them back to the block-1 domain situation — the persona's moment of use, the decision that follows, the application they already work in — and places them on real screens in a flow. This is the domain situation's **downstream validation** (does the design fit the workflow and get adopted?), which can only be checked once the inner blocks are built.
 
 A topic that belongs to an outer block, but was never settled, sends you back to that block's skill. A topic that belongs to an inner block is deferred: record it, don't decide it.
 
@@ -80,7 +83,7 @@ This block later links tasks → data → design, so the result is useful, trust
 
 **Outcome:** design decisions on visual encoding and interaction.
 
-**Skill:** `viz-encoding` for the encoding of each view · Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md). `viz-dashboard` for interaction and for combining views (overview first, then drill-down and details on demand).
+**Skill:** `viz-encoding` for the encoding of each view · Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md). `viz-integrate` for interaction and for combining views (overview first, then drill-down and details on demand), and for shipping them into the application.
 
 **Inside:** [Data/task abstraction](#2-datatask-abstraction) · **Feeds into:** [Algorithm](#4-algorithm)
 
