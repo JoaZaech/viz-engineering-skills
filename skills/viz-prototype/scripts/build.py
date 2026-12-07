@@ -21,14 +21,14 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;background:#fafaf9;color:var(--ink);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif}
 main{padding:20px 24px 48px}.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(340px,1fr);gap:24px;overflow-x:auto}
 .one{max-width:760px;margin:0 auto}
-h1{font-size:22px;font-weight:600;margin:0 0 16px;line-height:1.3}h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+h1{font-size:22px;font-weight:600;margin:0 0 16px;line-height:1.3}h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
 ul{list-style:none;margin:0;padding:0}li{padding:3px 0 3px 14px;position:relative}
 li:before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--doc)}
 li.data:before{background:var(--data)}li.assumed:before{background:var(--assumed)}li.user:before{background:var(--user)}li.assumed{background:#fdf6e6}
-.n{color:var(--muted);font-size:11px;margin-right:4px}.p{display:block;color:var(--muted);font-size:12px}
+.n{color:var(--muted);font-size:12px;margin-right:4px}.p{display:block;color:var(--muted);font-size:12px}
 .check li:before{background:var(--assumed)}.key{color:var(--muted);font-size:12px;margin:0 0 12px}
 .key i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 10px}
-code{font-size:11px;background:#f1f0ed;padding:0 3px;border-radius:3px}a{color:inherit}
+code{font-size:12px;background:#f1f0ed;padding:0 3px;border-radius:3px}a{color:inherit}
 """
 KEY = ('<p class="key">Source:<i style="background:var(--assumed)"></i>assumed by Claude, check these'
        '<i style="background:var(--doc)"></i>from your docs<i style="background:var(--data)"></i>read from the data<i style="background:var(--user)"></i>confirmed by you</p>')
@@ -115,8 +115,8 @@ CMP_CSS = """
 .cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .cell h3{font-size:12px;margin:0 0 6px}.cell ul{font-size:12px}.cell li{padding:2px 0 2px 14px}
 .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#eee;margin:2px 0 4px}
-.bar span{display:block}.cnt{font-size:11px;color:var(--muted);margin-bottom:6px}
-.chip{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#f1f0ed;margin:2px 4px 0 0}
+.bar span{display:block}.cnt{font-size:12px;color:var(--muted);margin-bottom:6px}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#f1f0ed;margin:2px 4px 0 0}
 .task{font-weight:600;background:#e8eef7}
 .row{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:10px;align-items:start;margin-bottom:14px}
 .row>b{font-size:12px;padding-top:4px}
@@ -124,7 +124,7 @@ CMP_CSS = """
 .th:hover{border-color:#1c1c1a}.fr{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fafaf9}
 .fr iframe{position:absolute;top:0;left:0;width:1440px;height:810px;border:0;transform-origin:0 0;pointer-events:none}
 .th .meta{padding:6px 8px;font-size:12px}.th .meta b{display:block}
-.r{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px}
+.r{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px}
 .r.closest{background:#1c1c1a;color:#fff}.r.keep{background:#cfe8d6}.r.drop{background:#f3c9d0}
 """
 

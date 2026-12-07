@@ -119,6 +119,17 @@ Every prototype is hand-drawn SVG in **[D3.js v7](https://d3js.org)**: D3 scales
 
 Typical flow: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-prototype` to build the chosen designs out → `viz-integrate` to connect them into linked views and ship them into the application the users already work in. Or jump straight to `viz-prototype` to see options first, then `viz-iterate` until it works.
 
+## Benchmark
+
+The visualizations these skills produce **are** the benchmark. The full run in [`examples/seattle-rides`](examples/seattle-rides) is the fixed visual reference, and a browser-free gate keeps every regeneration honest:
+
+```bash
+python benchmark/check.py                      # checks examples/seattle-rides
+python benchmark/check.py path/to/output_dir   # checks any regenerated output
+```
+
+It reads the generated HTML (it doesn't render it) and fails on the faults the skills themselves forbid: text under **12px**, a chart page that doesn't load the **pinned D3**, a chart that **draws no marks**, or a **domain question printed on a product page**. The committed example passes all of them — **7 files · 3 chart pages · 0 failures**. For the visual judgement the gate can't make — *does the chart answer the question?* — open the HTML in a browser. See [`benchmark/`](benchmark) for what each rule checks and why.
+
 ## Install
 
 ### Any agent (npx)
