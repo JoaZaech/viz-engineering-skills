@@ -124,8 +124,8 @@ CMP_CSS = """
 .th:hover{border-color:#1c1c1a}.fr{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fafaf9}
 .fr iframe{position:absolute;top:0;left:0;width:1440px;height:810px;border:0;transform-origin:0 0;pointer-events:none}
 .th .meta{padding:6px 8px;font-size:12px}.th .meta b{display:block}
-.r{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px}
-.r.closest{background:#1c1c1a;color:#fff}.r.keep{background:#cfe8d6}.r.drop{background:#f3c9d0}
+.r{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px;background:#f1f0ed;color:#1c1c1a}
+.r.dead{background:#f3c9d0}.th.deleted{opacity:.45}
 """
 
 
@@ -153,11 +153,13 @@ def html_attr(s):
 
 
 def feedback_of(md, secs):
+    """Section-7 rows | round | design | closeness | status | issues | -> {design#: (closeness, deleted)}."""
     fb = [r for r in rows(block(secs, "7.")) if r and r[0].isdigit() and r[1][:1].isdigit()]
     # only ratings of the page's current round: a revised round reuses design numbers for new designs
     m = re.search(r"\*\*Status\*\*\s*\|\s*round (\d+)", md)
     cur = int(m.group(1)) if m else max((int(r[0]) for r in fb), default=0)
-    return {r[1].split()[0]: r[2] for r in fb if int(r[0]) == cur}
+    return {r[1].split()[0]: (r[2] if len(r) > 2 else "", len(r) > 3 and r[3].strip().lower() == "deleted")
+            for r in fb if int(r[0]) == cur}
 
 
 def compare(folders):
@@ -192,10 +194,11 @@ def compare(folders):
         for d in designs(block(secs, "4.")):
             k = d["#"]
             chips = sorted({p.split(":")[0].strip().split(" ")[0] for p in d.get("Principles", "").split(";") if p.strip()})
-            r = fb.get(k, "")
-            cards.append(f'<a class="th" target="_top" href="index.html#{qid}/{k}" title="{html_attr(d.get("Trade-off", ""))}">'
+            close, dead = fb.get(k, ("", False))
+            badge = (f' <span class="r">{close}</span>' if close else "") + (' <span class="r dead">deleted</span>' if dead else "")
+            cards.append(f'<a class="th{" deleted" if dead else ""}" target="_top" href="index.html#{qid}/{k}" title="{html_attr(d.get("Trade-off", ""))}">'
                          f'<div class="fr"><iframe loading="lazy" tabindex="-1" src="{f.name}/index.html?thumb#{k}"></iframe></div>'
-                         f'<div class="meta"><b>{k} · {plain(d.get("Design", ""), 40)}{f" <span class=r {r}>{r}</span>" if r else ""}</b>'
+                         f'<div class="meta"><b>{k} · {plain(d.get("Design", ""), 40)}{badge}</b>'
                          + "".join(f'<span class="chip">{c}</span>' for c in chips) + "</div></a>")
         out.append(f'<div class="row"><b><a href="{f.name}/decisions.html">{q}</a>{counts_bar(block(secs, "4."))}</b>{"".join(cards)}</div>')
     out += ["</section>",
