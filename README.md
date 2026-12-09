@@ -36,9 +36,9 @@ The full output of one run lives in [`examples/seattle-rides`](examples/seattle-
 
 > *A volunteer plans the weekend rides of a small Seattle cycling club. Rides keep getting rained off. Before fixing next year's dates, they ask: **"Which months give the most good riding days? And when rain cancels a ride, how long does it last?"***
 
-**1 · Domain:** `viz-domain` turns that into two answerable questions with exact definitions, for example *good riding day = no rain at all and a high of 15–30 °C*. Without a definition like that, every chart would count differently. → [`docs/domain-situation.md`](examples/seattle-rides/docs/domain-situation.md)
+**1 · Domain:** `viz-domain` turns the club's complaint into **five questions in the organizer's own words**, in story order, each with the real need behind it and a persona who'll act on the answer — plus exact definitions, for example *good riding day = no rain at all and a high of 15–30 °C*. Without a definition like that, every chart would count differently. → [`docs/domain-situation.md`](examples/seattle-rides/docs/domain-situation.md)
 
-**2 · Data and task:** every column gets a type and the derived data gets a name, such as an `outcome` per day (Good, Wet, Too cold, Too hot) and 204 *wet spells*. Each question becomes an abstract task: Q1 is **{compare, distribution}** of good days across months. → [`docs/data-abstraction.md`](examples/seattle-rides/docs/data-abstraction.md)
+**2 · Data, task and encoding:** every column gets a type and the derived data gets a name, such as an `outcome` per day (Good, Wet, Too cold, Too hot) and 204 *wet spells*. Each question becomes an abstract task — Q1 is **{compare, distribution}** of good days across months — and the five are ranked down to the **two primary tasks** the prototypes answer. Then each primary task picks its mark and channels against three sketched alternatives, and every colour is fixed once for the whole project. → [`data-abstraction.md`](examples/seattle-rides/docs/data-abstraction.md), [`task-abstraction.md`](examples/seattle-rides/docs/task-abstraction.md), [`encoding.md`](examples/seattle-rides/docs/encoding.md) + [`colors.md`](examples/seattle-rides/docs/colors.md)
 
 **3 · Five designs per question:** they differ in mark, in which attribute gets the strongest channel and in arrangement, not just in styling. Each design gets a headline checked against the data; its task and trade-off are in `decisions.md`, not on the chart.
 
@@ -128,7 +128,7 @@ python benchmark/check.py                      # checks examples/seattle-rides
 python benchmark/check.py path/to/output_dir   # checks any regenerated output
 ```
 
-It reads the generated HTML (it doesn't render it) and fails on the faults the skills themselves forbid: text under **12px**, a chart page that doesn't load the **pinned D3**, a chart that **draws no marks**, or a **domain question printed on a product page**. The committed example passes all of them — **7 files · 3 chart pages · 0 failures**. For the visual judgement the gate can't make — *does the chart answer the question?* — open the HTML in a browser. See [`benchmark/`](benchmark) for what each rule checks and why.
+It reads the generated HTML (it doesn't render it) and fails on the faults the skills themselves forbid: text under **12px**, a chart page that doesn't load the **pinned D3**, a chart that **draws no marks**, or a **domain question printed on a product page**. The committed example passes all of them — **8 files · 4 chart pages · 0 failures**. For the visual judgement the gate can't make — *does the chart answer the question?* — open the HTML in a browser. See [`benchmark/`](benchmark) for what each rule checks and why.
 
 ## Install
 
