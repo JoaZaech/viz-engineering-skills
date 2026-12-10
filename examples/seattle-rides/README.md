@@ -20,6 +20,7 @@ Each skill reads the docs before it and writes the next, so you can read this ru
 | [`viz-data-abstract`](../../skills/viz-data-abstract) | [docs/data-abstraction.md](docs/data-abstraction.md) | every attribute typed (categorical / ordinal / quantitative), keys, derived data |
 | [`viz-task-abstract`](../../skills/viz-task-abstract) | [docs/task-abstraction.md](docs/task-abstraction.md) | each question as action + target + data; the primary tasks |
 | [`viz-encoding`](../../skills/viz-encoding) | [docs/encoding.md](docs/encoding.md), [docs/encoding-sketches.html](docs/encoding-sketches.html), [docs/colors.md](docs/colors.md) | mark and channels per task; the sketched alternatives; one colour per value |
+| [`viz-idiom`](../../skills/viz-idiom) | [docs/idioms.md](docs/idioms.md) | the interaction and multiple-view idioms each primary task needs (select, linked detail, multiform) |
 | [`viz-prototype`](../../skills/viz-prototype) | [prototypes/index.html](prototypes/index.html), [prototypes/compare.html](prototypes/compare.html) | five D3.js designs per question, rated in the page |
 
-> This run predates the [`viz-idiom`](../../skills/viz-idiom) block, so it has no `docs/idioms.md`; a run made today would add one between encoding and prototyping.
+> This run was regenerated end-to-end on 2026-12-10 (a full-pipeline rerun), so every doc — including [docs/idioms.md](docs/idioms.md) — comes from one coherent pass over the current block structure. All figures are recomputed from [`data.csv`](data.csv).

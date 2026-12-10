@@ -1,82 +1,75 @@
-# Domain situation: planning the 2027 ride calendar for Seattle Weekend Riders
+# Domain situation: Seattle Weekend Riders ride calendar
 
 | | |
 |---|---|
-| **Date** | 2026-12-09 |
-| **Status** | confirmed by user |
-| **Note** | Example scenario for the viz-engineering-skills README. The club and its organizer are made up; the data is real. |
+| **Date** | 2026-12-10 |
+| **Status** | confirmed by user (scenario fixed for this example; an autonomous rerun, so interview answers are carried from the example premise and marked accordingly) |
 
 ## 1. Overview
 
 | | |
 |---|---|
-| **Problem** | A volunteer plans the weekend group rides of a small Seattle cycling club. Every year rides are cancelled for rain at short notice, and members ask whether the calendar could avoid that. Before fixing the 2027 dates, the organizer wants to know which months are reliably rideable and what to expect when it does rain. |
-| **Data** | `data.csv`: daily weather for Seattle, 2012-01-01 to 2015-12-31 (1,461 days), from NOAA as shipped in [vega-datasets](https://github.com/vega/vega-datasets): precipitation (mm), daily high and low (°C), wind (m/s) and a weather label. No hourly detail, so a day with any rain counts as wet even if the morning was dry. |
-| **Resources** | The club's past ride log (not used here); members' preferences collected at the annual meeting. |
+| **Problem** | A volunteer who organizes a cycling club's weekend rides sets next year's calendar once, in December, by memory of recent years. Long rides land in months that turn out wet, and when rain cancels a ride on the day there is no plan for how long to wait. They want to put the long rides in the reliably good months and know what to do when it rains. |
+| **Data** | `data.csv` — NOAA daily weather for Seattle, 2012–2015 (1,461 days). Columns: `date`, `precipitation` (mm), `temp_max` (°C), `temp_min` (°C), `wind`, `weather` (a text label: drizzle/rain/sun/snow/fog). The organizer goes by "did it rain and was it mild", not by the `weather` label, which they don't fully trust. Four years only; treated as a typical recent stretch with no climate trend. |
+| **Resources** | The club's shared calendar the organizer already publishes to; ~40 members who read one chart. No analyst, no BI tool. |
 
 **Domain definitions**
-- **Good riding day:** no rain at all (0 mm) and a daily high between 15 °C and 30 °C, the range the club's members said they ride in.
-- **Wet day:** any precipitation above 0 mm.
-- **Wet spell:** a run of consecutive wet days; it ends on the first dry day.
-- **Reliable month:** a month whose good-day count varies little across the four years, so the four-year average is safe to plan on.
+- **Good riding day:** a day dry enough and mild enough to ride — no rain, not too cold, not too hot. (Pinned to the attributes in block 2; see data abstraction.)
+- **Wet spell:** a run of consecutive days with rain, the thing that decides postpone-vs-cancel.
+- **The season:** the stretch of months reliable enough to schedule long rides in.
 
 ## 2. Target users
 
-One primary user group; no separate audience or data owner — the organizer is all three.
-
 | # | Who | Role | Knowledge | Context of use |
 |---|---|---|---|---|
-| S1 | Ride organizer of Seattle Weekend Riders | user, decides the calendar | Rides weekly, knows the local weather by feel, no statistics background. | Plans once a year at a laptop; shares one chart with ~40 members in the club newsletter. |
+| S1 | A volunteer ride organizer for a local cycling club | primary user | Rides most weekends; reads a simple chart; no statistics background; plans the year once and shares one view with members | One December evening at a laptop, alone, blocking out next year's weekend rides |
 
 **Personas**
 
 | # | Name, role | Day-to-day work | Moment of use | Goal and decision | Today without it | Source |
 |---|---|---|---|---|---|---|
-| S1 | Dana, the volunteer who has run the club's ride calendar for three years; rides most weekends, works a day job | Collects members' preferences at the November annual meeting, then blocks out next year's long rides and social rides in a shared calendar, and writes the season preview for the newsletter | One evening in December at the kitchen laptop, an hour or two, alone, with last year's log open in another tab | Decide which months hold the long rides, and whether to pencil in indoor fallbacks — then publish the calendar and a chart members trust | Goes by memory and the last ride that got rained off; over-weights recent bad luck, so the calendar repeats the same wet weekends | assumed |
+| S1 | Dana, volunteer organizer of a ~40-member weekend cycling club | Picks routes, posts the weekend plan, moves rides when the weather turns | This December evening, laptop at the kitchen table, ~30 minutes, setting the 2027 calendar | Put the long rides in the dependable months and pencil indoor fallbacks on the risky weekends; then publish the calendar | Goes by gut memory of recent years; long rides sometimes land in wet months and get rained off with no backup | assumed (stands for the example's organizer) |
 
 ## 3. Tasks
 
 | # | Stakeholder | Task |
 |---|---|---|
-| T1 | S1 | Choose which months carry the long rides, by how many good riding days they give. |
-| T2 | S1 | Judge how much to trust a month, by how steady it is across years. |
-| T3 | S1 | Decide, when a ride is rained off, whether to postpone a few days or cancel and plan indoors. |
+| T1 | S1 | Choose which months to schedule the long weekend rides in. |
+| T2 | S1 | Decide, when a ride is rained off, whether to postpone a day or two or cancel and plan indoors. |
+| T3 | S1 | Pencil indoor fallbacks on the weekends most likely to be wet. |
 
 ## 4. Questions to answer
 
-At least 5, in the organizer's words, in story order: the answer to one leads to the next.
-
 | # | Question | Real need | Source | Data |
 |---|---|---|---|---|
-| Q1 | Which months give the most good riding days? | Put the long rides into the reliable months. | stakeholder | `precipitation`, `temp_max`, `date`: available |
-| Q2 | When rain cancels a ride, how long does the wet spell last? | Decide whether to postpone by a few days or cancel, and when to plan indoor alternatives. | stakeholder | `precipitation`, `date` → wet spells: available |
-| Q3 | How reliable is each month from year to year — can I trust the four-year average? | Know which months are safe to commit a long ride to, versus ones that just had a lucky year. | stakeholder | good days per month **per year**: available |
-| Q4 | Once it has already rained a couple of days, how likely is the next day still wet? | Make the Saturday-morning call to postpone to Sunday or write the ride off. | assumed | wet spells → continuation rate: available |
-| Q5 | Which months most need an indoor backup planned in advance? | Book the hall or set a turbo-trainer session before the wet months, not after. | stakeholder | wet days per month: available |
+| Q1 | Which months give the most good riding days? | Put the long rides into the reliable months. | stakeholder (the organizer's main question) | available (derive `good_days`/month from `precipitation`, `temp_max`) |
+| Q2 | When rain cancels a ride, how long does the wet spell usually last? | Decide whether to postpone a few days or cancel and go indoors. | stakeholder | available (derive wet spells from `precipitation`) |
+| Q3 | How reliable is each month from year to year — can I trust the four-year average? | Commit a long ride only to months that are steady, not ones that had one lucky year. | assumed (follows from Q1) | available (good days per month per year) |
+| Q4 | Once it has already rained a couple of days, how likely is the next day still wet? | Make the Saturday-morning postpone-to-Sunday-or-cancel call. | assumed (follows from Q2) | partial (continuation rate; small samples past ~day 5) |
+| Q5 | Which months most need an indoor backup booked in advance? | Book the hall or a trainer before the wet months, not after. | stakeholder | available (wet days per month) |
 
-**Story:** pick the core season (Q1), learn what to expect when it rains in that season (Q2), check how far the average can be trusted (Q3), handle the day-to-day postpone call (Q4), and plan fallbacks for the months that need them (Q5).
+**Story:** Dana first picks the season (Q1) and checks it is steady enough to trust (Q3); then plans for rain — how long it usually lasts (Q2) and whether to wait it out on the day (Q4); and finally books fallbacks for the months that need them (Q5). Pick the season → trust it → handle the rain → plan the backups.
 
 ## 5. Decisions
 
 | # | About | Question | Answer | Consequence |
 |---|---|---|---|---|
-| D1 | tone | How will members see this? | In the club newsletter; practical and plain, no jargon. | Headlines say what a rider can expect; one chart has to stand alone. |
-| D2 | averaging | Compare months on one year or all four? | Average over 2012–2015; show single years only to judge reliability. | Q1 uses good days ÷ 4; Q3 keeps the years apart. |
-| D3 | Q1 definition | What counts as a good riding day? | No rain at all and a high of 15–30 °C. | Fixes the `outcome` rule for every chart. |
+| D1 | S1 | One primary user, or several stakeholders? | One: the organizer. Members only read the published result. | A single coherent view, not one chart per audience. |
+| D2 | data | Go by the `weather` label or by rain amount and temperature? | By `precipitation` and `temp_max`; `weather` is not trusted. | "Good day" is derived from the numbers, not the label. |
+| D3 | Q1/Q3 | Is "which months" enough, or does steadiness matter too? | Steadiness matters — a month that was good once isn't committable. | Q3 rides alongside Q1. |
+| D4 | data | Is four years (2012–2015) enough, and is there a trend? | Treat it as a typical recent stretch, no trend. | Average over the four years; flag thin samples where they occur. |
 
-**Deferred to later blocks:** which charts to use, colours, whether the newsletter chart is static or interactive — all to `viz-encoding` and `viz-integrate`.
+**Deferred to later blocks:** chart types, colours, the published format, interaction and the app itself — all later blocks.
 
 ## 6. Open questions
 
 | # | About | Question | Best guess used | Who could answer |
 |---|---|---|---|---|
-| O1 | Q1 | Should a day with a trace of rain (< 1 mm) still count as rideable? | No: any rain makes the day wet. | the members |
-| O2 | good day | Is the 15–30 °C range right, or do members ride warmer? | 15–30 °C, as stated at the meeting. | the members |
+| O1 | Good day | Where exactly are the cold/hot cut-offs, and does wind matter? | Mild = `temp_max` 15–30 °C, dry = no rain; wind ignored. Settled in block 2. | user |
+| O2 | Q4 | Is the continuation rate trustworthy enough to act on past day 3? | Use it to ~day 5, flag small samples after. | the data (more years would help) |
 
 ## 7. Changes
 
-The domain situation is a working document: when a later block shows a question or user was wrong, keep the first version and log the change.
-
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-09 | First version. | — |
+| 2026-12-10 | Regenerated from zero (full-pipeline rerun). Same scenario and conclusions as the prior run; rewritten fresh against `data.csv`. | user asked to rerun the whole workflow |

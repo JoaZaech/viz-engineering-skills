@@ -4,7 +4,9 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{display:flex;flex-direction:column;background:#fafaf9;color:#1c1c1a;font:13px 'IBM Plex Sans',system-ui,sans-serif}
-.bar{display:flex;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid #e6e5e1}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid #e6e5e1;position:relative}
+.bar:after{content:"";position:absolute;inset:0;background:rgba(20,20,18,.45);opacity:0;pointer-events:none;transition:opacity .12s}
+body.dim .bar:after{opacity:1}
 .pill{display:flex;gap:2px;padding:4px;background:#fff;border:1px solid #e6e5e1;border-radius:999px}
 .pill a{padding:6px 14px;border-radius:999px;color:#6b6b66;text-decoration:none;font-weight:500}
 .pill a.on{background:#1c1c1a;color:#fff}.pill a.off{opacity:.35;pointer-events:none}
@@ -30,4 +32,5 @@ function route() {
   vw.style.display = cmp ? "none" : "flex";
 }
 addEventListener("hashchange", route); route();
+addEventListener("message", e => { if (e.data && e.data.viz === "dim") document.body.classList.toggle("dim", !!e.data.on); });
 </script></body></html>

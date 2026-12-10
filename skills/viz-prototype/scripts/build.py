@@ -16,6 +16,7 @@ ROOT = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-")
 FEEDBACK = Path(__file__).resolve().parent / "feedback.js"
 MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>", re.S)
 BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "Encoding"), ("5.", "Build")]
+SRCWORD = {"assumed": "assumed", "doc": "from docs", "data": "from data", "user": "confirmed"}
 CSS = """
 :root{--ink:#1c1c1a;--muted:#6b6b66;--line:#e6e5e1;--doc:#c9c7c0;--data:#7a9cc6;--assumed:#e0a526;--user:#3f9a5b}
 *{box-sizing:border-box}body{margin:0;background:#fafaf9;color:var(--ink);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif}
@@ -29,6 +30,15 @@ li.data:before{background:var(--data)}li.assumed:before{background:var(--assumed
 .check li:before{background:var(--assumed)}.key{color:var(--muted);font-size:12px;margin:0 0 12px}
 .key i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 10px}
 code{font-size:12px;background:#f1f0ed;padding:0 3px;border-radius:3px}a{color:inherit}
+p.lead{font-size:12px;color:var(--assumed);font-weight:600;margin:12px 0 2px}
+details{margin:4px 0 2px}summary{cursor:pointer;color:var(--muted);font-size:12px;list-style:none;padding:2px 0}
+summary::-webkit-details-marker{display:none}summary:before{content:"▸ "}details[open] summary:before{content:"▾ "}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.dcard h3{font-size:13px;margin:0 0 8px}
+.dd{margin:6px 0}.dd .k{display:block;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px}
+ul.why{list-style:none;margin:2px 0 0;padding:0}ul.why li{padding:2px 0 2px 13px;position:relative}
+ul.why li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--assumed)}
+ul.why .pw{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 """
 KEY = ('<p class="key">Source:<i style="background:var(--assumed)"></i>assumed by Claude, check these'
        '<i style="background:var(--doc)"></i>from your docs<i style="background:var(--data)"></i>read from the data<i style="background:var(--user)"></i>confirmed by you</p>')
@@ -72,26 +82,95 @@ def designs(text):
     return [dict(zip(head, r)) for r in t if head and re.fullmatch(r"[1-9]", r[0]) and len(r) == len(head)]
 
 
+# Why each principle is a rule, from skills/viz-encoding/references/ (perceptual-principles.md, marks-channels.md, viz-effectiveness.md).
+GLOSSARY = {
+    "effectiveness": "Put the most important attribute on the most accurate channel — position and length are judged most precisely, area/angle/colour much less.",
+    "expressiveness": "Match the channel to the data type: ordered data needs an ordered channel, categories an identity channel (hue/shape), so the chart shows all the data and no order that isn't there.",
+    "weber": "We judge differences relative to size — a gap is easy to see between short bars, hard between long ones. A common baseline keeps every comparison small and precise.",
+    "stevens": "Perceived size follows a power law: area and brightness are underestimated, so magnitudes that must be compared belong on length or position (n≈1), not area.",
+    "pop-out": "An item differing in a single channel (colour, size, tilt) is seen instantly, before any search — use it to point the eye at what the task needs.",
+    "popout": "An item differing in a single channel (colour, size, tilt) is seen instantly, before any search — use it to point the eye at what the task needs.",
+    "separab": "Two channels on one mark can interfere; a separable pair (e.g. position + hue) is read independently, an integral pair isn't.",
+    "gestalt": "The eye groups marks before reading any value; make the groups it sees match the groups in the data.",
+}
+GESTALT = {
+    "proximity": "Marks placed close together read as one group — put items to compare next to each other.",
+    "similarity": "Marks of the same colour or shape read as one group — same hue = same category.",
+    "enclosure": "A shared band, box or shaded region marks a subset as one group.",
+    "closure": "A partial or dashed outline still reads as one shape, so gridlines and axes can stay light.",
+    "continuity": "Marks along a smooth path read as connected — line charts, ordered axes.",
+    "connection": "A line joining marks is the strongest grouping, stronger than colour or proximity.",
+}
+
+
+def principle_why(name):
+    """One-line rationale for a principle name, e.g. 'Gestalt proximity' or 'Pop-out'."""
+    n = name.strip().lower()
+    if n.startswith("gestalt"):
+        return next((t for s, t in GESTALT.items() if s in n), GLOSSARY["gestalt"])
+    return next((t for k, t in GLOSSARY.items() if n.startswith(k)), "")
+
+
+def principle_lines(pr):
+    """Principles 'Name: how; Name: how' -> a list, each 'Name — how (in this design)' then why the rule exists."""
+    out = []
+    for p in pr.split(";"):
+        p = p.strip()
+        if not p:
+            continue
+        name, _, how = p.partition(":")
+        why = principle_why(name)
+        out.append(f'<li><b>{inline(name.strip())}</b>{" — " + inline(how.strip()) if how.strip() else ""}'
+                   + (f'<span class="pw">{why}</span>' if why else "") + "</li>")
+    return f'<ul class="why">{"".join(out)}</ul>' if out else ""
+
+
+# the section-4 columns that explain a design, in reading order (label, column name)
+DETAIL = [("Best for", "Best for"), ("Marks", "Marks"), ("Strongest channel", "Strongest channel"),
+          ("Other channels", "Other channels"), ("Trade-off", "Trade-off")]
+
+
+def design_detail(d):
+    """Full explainability for one design: what it is, what it's best at, its trade-off and the principles behind it."""
+    out = "".join(f'<div class="dd"><span class="k">{label}</span><span>{inline(d.get(col, ""))}</span></div>'
+                  for label, col in DETAIL if d.get(col, "").strip())
+    pr = d.get("Principles", "")
+    if pr.strip():
+        out += f'<div class="dd"><span class="k">Why these choices</span>{principle_lines(pr)}</div>'
+    return out
+
+
 def overview(folder, link=False):
     md = (folder / "decisions.md").read_text()
     secs = sections(md)
     title = re.search(r"^# (.+)", md, re.M).group(1).replace("Prototype decisions: ", "")
     h = f'<a href="{folder.name}/decisions.html">{title}</a>' if link else title
     out = [f"<section><h1>{h}</h1>"]
-    todo = [l[6:] for l in block(secs, "6.").splitlines() if l.startswith("- [ ]")]
+    todo = [re.sub(r"^P\d+\s+", "", l[6:]) for l in block(secs, "6.").splitlines() if l.startswith("- [ ]")]
     if todo:
         out.append('<h2>Check first</h2><ul class="check">' + "".join(f"<li>{inline(t)}</li>" for t in todo) + "</ul>")
     for pre, name in BLOCKS:
         text = block(secs, pre)
-        items = []
+        design_items = ""
         if pre == "4.":
-            for d in designs(text):
-                pr = d.get("Principles", "")
-                items.append(f'<li><span class="n">{d["#"]}</span><b>{inline(d.get("Design", ""))}</b>: {inline(d.get("Best for", ""))}<span class="p">Trade-off: {inline(d.get("Trade-off", ""))}</span>'
-                             + (f'<span class="p">{inline(pr)}</span>' if pr else "") + "</li>")
-        items += [f'<li class="{s}"><span class="n">{i}</span>{inline(t)}</li>' for i, t, s in decisions(text)]
-        if items:
-            out.append(f"<h2>{name}</h2><ul>{''.join(items)}</ul>")
+            design_items = "".join(f'<div class="dcard" id="d{d["#"]}"><h3>{d["#"]} · {inline(d.get("Design", ""))}</h3>{design_detail(d)}</div>'
+                                   for d in designs(text))
+        decs = decisions(text)
+        assumed = [t for _, t, s in decs if s == "assumed"]
+        settled = [(t, s) for _, t, s in decs if s != "assumed"]
+        if not (design_items or assumed or settled):
+            continue
+        out.append(f"<h2>{name}</h2>{design_items}")
+        if assumed:
+            out.append('<p class="lead">⚠ Check these — assumed by Claude</p><ul>'
+                       + "".join(f'<li class="assumed">{inline(t)}</li>' for t in assumed) + "</ul>")
+        if settled:
+            c = {}
+            for _, s in settled:
+                c[s] = c.get(s, 0) + 1
+            summ = ", ".join(f"{v} {SRCWORD[k]}" for k, v in c.items())
+            out.append(f'<details><summary>Settled — {summ}</summary><ul>'
+                       + "".join(f'<li class="{s}">{inline(t)}</li>' for t, s in settled) + "</ul></details>")
     fb = [r for r in rows(block(secs, "7.")) if r and r[0].isdigit()]
     if fb:
         out.append("<h2>Your feedback</h2><ul>" + "".join(
@@ -126,6 +205,15 @@ CMP_CSS = """
 .th .meta{padding:6px 8px;font-size:12px}.th .meta b{display:block}
 .r{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px;background:#f1f0ed;color:#1c1c1a}
 .r.dead{background:#f3c9d0}.th.deleted{opacity:.45}
+.card{display:flex;flex-direction:column;gap:6px}
+.whybtn{cursor:pointer;font:inherit;color:var(--muted);text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.whybtn:hover{border-color:#1c1c1a;color:var(--ink)}
+dialog.whyd{max-width:620px;width:calc(100% - 32px);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:22px 26px 26px;box-shadow:0 24px 64px rgba(0,0,0,.28);color:var(--ink)}
+dialog.whyd::backdrop{background:rgba(20,20,18,.45)}
+.whyhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.whyhead h3{font-size:16px;margin:0}
+dialog.whyd .x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--muted);padding:0 2px}
+dialog.whyd .dd{margin:12px 0}dialog.whyd ul.why li{padding:3px 0 3px 15px}
 """
 
 
@@ -140,12 +228,12 @@ def counts_bar(text):
         c[src] += 1
     tot = sum(c.values()) or 1
     bar = "".join(f'<span style="width:{100 * v / tot:.0f}%;background:var(--{k})"></span>' for k, v in c.items() if v)
-    return f'<div class="bar">{bar}</div><div class="cnt">' + " · ".join(f"{v} {k}" for k, v in c.items() if v) + "</div>"
+    return f'<div class="bar">{bar}</div><div class="cnt">' + " · ".join(f"{v} {SRCWORD[k]}" for k, v in c.items() if v) + "</div>"
 
 
-def assumed_list(text):
-    a = [(i, t) for i, t, src in decisions(text) if src == "assumed"]
-    return "<ul>" + "".join(f'<li class="assumed" title="{html_attr(t)}"><span class="n">{i}</span>{plain(t)}</li>' for i, t in a) + "</ul>" if a else ""
+def decision_list(text):
+    items = decisions(text)
+    return "<ul>" + "".join(f'<li class="{s}" title="{html_attr(t)}">{plain(t)}</li>' for _, t, s in items) + "</ul>" if items else ""
 
 
 def html_attr(s):
@@ -179,13 +267,13 @@ def compare(folders):
         t = block(secs, "3.")
         main_rows = [d for d in decisions(t) if "main task" in d[1].lower()] or decisions(t)[:1]
         chips = re.findall(r"\{([^}]+)\}", main_rows[0][1]) if main_rows else []
-        return "".join(f'<span class="chip task">{{{c}}}</span>' for c in chips) + counts_bar(t) + assumed_list(t)
+        return "".join(f'<span class="chip task">{{{c}}}</span>' for c in chips) + counts_bar(t) + decision_list(t)
 
     out = [KEY,
            '<section class="blk"><h2>1 · Domain situation</h2><p class="sub">Who it is for and which question each prototype answers.</p>',
-           cells(lambda s: counts_bar(block(s, "1.")) + assumed_list(block(s, "1."))), "</section>",
-           '<section class="blk"><h2>2 · Data abstraction</h2><p class="sub">Windows, groupings, derived attributes. Orange lines are Claude\'s assumptions.</p>',
-           cells(lambda s: counts_bar(block(s, "2.")) + assumed_list(block(s, "2."))), "</section>",
+           cells(lambda s: counts_bar(block(s, "1.")) + decision_list(block(s, "1."))), "</section>",
+           '<section class="blk"><h2>2 · Data abstraction</h2><p class="sub">Windows, groupings, derived attributes. Highlighted rows are Claude\'s assumptions to check.</p>',
+           cells(lambda s: counts_bar(block(s, "2.")) + decision_list(block(s, "2."))), "</section>",
            '<section class="blk"><h2>2 · Task abstraction</h2><p class="sub">The main task as {action, target}.</p>', cells(task), "</section>",
            '<section class="blk"><h2>3 · Encoding / interaction idiom</h2><p class="sub">The five designs per question. Chips name the principles applied; click a design to open it.</p>']
     for f, secs, q, qid, md in data:
@@ -196,17 +284,27 @@ def compare(folders):
             chips = sorted({p.split(":")[0].strip().split(" ")[0] for p in d.get("Principles", "").split(";") if p.strip()})
             close, dead = fb.get(k, ("", False))
             badge = (f' <span class="r">{close}</span>' if close else "") + (' <span class="r dead">deleted</span>' if dead else "")
-            cards.append(f'<a class="th{" deleted" if dead else ""}" target="_top" href="index.html#{qid}/{k}" title="{html_attr(d.get("Trade-off", ""))}">'
+            cards.append(f'<div class="card">'
+                         f'<a class="th{" deleted" if dead else ""}" target="_top" href="index.html#{qid}/{k}" title="{html_attr(d.get("Trade-off", ""))}">'
                          f'<div class="fr"><iframe loading="lazy" tabindex="-1" src="{f.name}/index.html?thumb#{k}"></iframe></div>'
                          f'<div class="meta"><b>{k} · {plain(d.get("Design", ""), 40)}{badge}</b>'
-                         + "".join(f'<span class="chip">{c}</span>' for c in chips) + "</div></a>")
+                         + "".join(f'<span class="chip" title="{html_attr(principle_why(c))}">{c}</span>' for c in chips) + "</div></a>"
+                         f'<button class="whybtn" type="button" onclick="why(this)">Why this design →</button>'
+                         f'<dialog class="whyd"><div class="whyhead"><h3>{k} · {inline(d.get("Design", ""))}</h3>'
+                         f'<button class="x" type="button" onclick="this.closest(\'dialog\').close()" aria-label="Close">×</button></div>'
+                         f'{design_detail(d)}</dialog>'
+                         "</div>")
         out.append(f'<div class="row"><b><a href="{f.name}/decisions.html">{q}</a>{counts_bar(block(secs, "4."))}</b>{"".join(cards)}</div>')
     out += ["</section>",
             '<section class="blk"><h2>4 · Algorithm / build</h2><p class="sub">Library, layout and rendering choices.</p>',
-            cells(lambda s: counts_bar(block(s, "5.")) + assumed_list(block(s, "5."))), "</section>",
+            cells(lambda s: counts_bar(block(s, "5.")) + decision_list(block(s, "5."))), "</section>",
             # scale each thumbnail iframe to its card width
-            '<script>function fit(){document.querySelectorAll(".fr").forEach(d=>d.firstChild.style.transform=`scale(${d.clientWidth/1440})`)}'
-            'addEventListener("resize",fit);fit();</script>']
+            '<script>function why(b){var d=b.nextElementSibling;d.showModal();parent.postMessage({viz:"dim",on:1},"*");'
+            'd.addEventListener("close",function(){parent.postMessage({viz:"dim",on:0},"*")},{once:true})}'
+            'function fit(){document.querySelectorAll(".fr").forEach(d=>d.firstChild.style.transform=`scale(${d.clientWidth/1440})`)}'
+            'addEventListener("resize",fit);fit();'
+            'addEventListener("click",e=>{if(e.target.tagName==="DIALOG"){const r=e.target.getBoundingClientRect();'
+            'if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});</script>']
     return "".join(out)
 
 

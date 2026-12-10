@@ -9,40 +9,43 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
-  :root{ --bg:#faf9f7; --text:#1c1c1a; }
+  :root{ --bg:#faf9f7; --card:#ffffff; --text:#1c1c1a; --muted:#6b6b66;
+         --grid:#e7e4dd; --ref:#9aa0a6; --ctx:#c9cccf; }
   *{ box-sizing:border-box; }
   html,body{ margin:0; height:100%; }
   body{ background:var(--bg); color:var(--text);
-        font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:14px; }
-  header{ position:fixed; top:0; left:0; right:0; height:46px;
-          padding:13px 22px 0; z-index:5; }
+        font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:14px;
+        -webkit-font-smoothing:antialiased; }
+  header{ position:fixed; top:0; left:0; right:0; height:48px; padding:14px 24px 0; z-index:5; }
   h1{ margin:0; font-size:19px; font-weight:600; letter-spacing:-0.01em; }
-  main{ position:fixed; top:46px; left:0; right:0; bottom:0; padding:2px 22px 68px; }
+  main{ position:fixed; top:48px; left:0; right:0; bottom:0; padding:4px 24px 70px; }
   .design{ height:100%; display:flex; flex-direction:column; }
-  .title{ font-size:16px; font-weight:600; margin:2px 2px 4px; }
+  .title{ font-size:16px; font-weight:600; margin:2px 2px 6px; letter-spacing:-0.005em; }
   .chart{ flex:1; min-height:0; }
   .grid{ display:grid; grid-template-columns:repeat(2,1fr);
-         grid-auto-rows:minmax(255px,1fr); gap:14px 18px; height:100%; overflow:auto; padding-bottom:6px; }
-  .card{ display:flex; flex-direction:column; cursor:pointer; border-radius:8px;
-         padding:6px 4px 2px; transition:background .12s; }
-  .card:hover{ background:#f1efe9; }
-  .ctitle{ font-size:13px; font-weight:600; margin:0 2px 2px; line-height:1.25; }
-  .card .chart{ flex:1; min-height:205px; }
+         grid-auto-rows:minmax(248px,1fr); gap:16px 20px; height:100%; overflow:auto; padding-bottom:8px; }
+  .card{ display:flex; flex-direction:column; cursor:pointer; border-radius:10px;
+         padding:8px 8px 4px; background:var(--card); border:1px solid #ecebe5;
+         transition:border-color .12s, box-shadow .12s; }
+  .card:hover{ border-color:#d8d4c8; box-shadow:0 3px 14px rgba(0,0,0,.06); }
+  .ctitle{ font-size:13px; font-weight:600; margin:0 2px 3px; line-height:1.28; }
+  .card .chart{ flex:1; min-height:198px; }
   svg text{ font-family:'IBM Plex Sans',sans-serif; fill:var(--text); }
-  nav{ position:fixed; left:14px; bottom:14px; z-index:6;
+  .axlab{ fill:var(--muted); font-size:12px; }
+  nav{ position:fixed; left:16px; bottom:16px; z-index:6;
        display:flex; align-items:center; gap:1px; background:#fff;
-       border:1px solid #ece9e2; border-radius:22px; padding:4px 7px;
-       box-shadow:0 2px 10px rgba(0,0,0,.09); font-size:13px; }
+       border:1px solid #ece9e2; border-radius:22px; padding:4px 8px;
+       box-shadow:0 2px 12px rgba(0,0,0,.10); font-size:13px; }
   nav button{ border:none; background:none; font:inherit; color:#5a5a55;
-              padding:5px 9px; border-radius:15px; cursor:pointer; white-space:nowrap; }
+              padding:5px 10px; border-radius:15px; cursor:pointer; white-space:nowrap; }
   nav button:hover{ color:#1c1c1a; }
   nav button.active{ background:#1c1c1a; color:#fff; }
   nav .sep{ color:#cfccc4; padding:0 1px; user-select:none; }
   .tip{ position:fixed; pointer-events:none; z-index:30; background:#1c1c1a; color:#fff;
         padding:6px 9px; border-radius:6px; font-size:12px; line-height:1.4; opacity:0;
-        transition:opacity .08s; box-shadow:0 2px 8px rgba(0,0,0,.25); max-width:220px; }
+        transition:opacity .08s; box-shadow:0 2px 8px rgba(0,0,0,.25); max-width:240px; }
   body.thumb header, body.thumb nav{ display:none !important; }
-  body.thumb main{ top:0; padding:14px 18px; }
+  body.thumb main{ top:0; padding:16px 20px; }
   body.thumb .title{ font-size:15px; }
 </style>
 </head>
@@ -1512,64 +1515,54 @@ const RAW = [
 ["2015-12-28",1.5,5],
 ["2015-12-29",0,7.2],
 ["2015-12-30",0,5.6],
-["2015-12-31",0,5.6]
+["2015-12-31",0,5.6],
 ];
+/* ---------- derive rows once (RAW -> day objects) ---------- */
+const ROWS = RAW.map(r=>{
+  const date=r[0], precip=+r[1], tmax=+r[2];
+  const outcome = precip>0 ? "Wet" : (tmax<15 ? "Too cold" : (tmax>30 ? "Too hot" : "Good"));
+  const year=+date.slice(0,4), month=+date.slice(5,7)-1, dd=+date.slice(8,10);
+  const doy = Math.round((Date.UTC(year,month,dd)-Date.UTC(year,0,1))/864e5)+1;
+  return {date, precip, tmax, outcome, year, month, dd, doy};
+});
+const YEARS=[...new Set(ROWS.map(d=>d.year))].sort((a,b)=>a-b);
+const NY=YEARS.length;
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
-/* ---- palette (copied from docs/colors.md) ---- */
+/* ---------- palette (from docs/colors.md; never pick a colour on the page) ---------- */
 const outcomeColor = d3.scaleOrdinal()
   .domain(["Good","Wet","Too cold","Too hot"])
   .range(["#3f9a5b","#3b6ea5","#8aa7bd","#e08a2e"]);
-const GOOD="#3f9a5b", CONTEXT="#c9cccf", REF="#9aa0a6", BAND="#eaf3ec", TEXT="#1c1c1a";
-const GRID="#e7e4de";
-const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const lengthGroup = d3.scaleOrdinal()
+  .domain(["1","2–3","4–6","7+"]).range(["#c6d9ec","#8fb4d6","#4f86bd","#1f4e79"]);
+const GOOD="#3f9a5b", WET="#3b6ea5", REF="#9aa0a6", CTX="#c9cccf", TEXT="#1c1c1a",
+      MUTED="#6b6b66", GRID="#e7e4dd", BAND_RIDE="#eaf3ec", BAND_DRY="#f3efe6";
 
-/* ---- derive per-day outcome ---- */
-const D = RAW.map(r=>{
-  const date=r[0], precip=r[1], tmax=r[2];
-  const outcome = precip>0 ? "Wet" : (tmax<15 ? "Too cold" : (tmax>30 ? "Too hot" : "Good"));
-  const year=+date.slice(0,4), month=+date.slice(5,7)-1, dd=+date.slice(8,10);
-  const doy = Math.round((Date.UTC(year,month,dd) - Date.UTC(year,0,1))/864e5) + 1;
-  return {date, precip, tmax, outcome, year, month, doy};
-});
-const YEARS=[...new Set(D.map(d=>d.year))].sort();
-const NY=YEARS.length;
-
-/* ---- aggregates ---- */
-const goodByMonth = Array(12).fill(0);
-const byMonthOutcome = Array.from({length:12},()=>({Good:0,Wet:0,"Too cold":0,"Too hot":0}));
-const goodByMY = {}; YEARS.forEach(y=>goodByMY[y]=Array(12).fill(0));
-D.forEach(d=>{
-  byMonthOutcome[d.month][d.outcome]++;
-  if(d.outcome==="Good"){ goodByMonth[d.month]++; goodByMY[d.year][d.month]++; }
-});
-
-/* ---- shared helpers ---- */
+/* ---------- shared helpers ---------- */
 const tip = d3.select("body").append("div").attr("class","tip");
 function showTip(html, ev){ tip.html(html).style("opacity",1)
-  .style("left",(ev.clientX+13)+"px").style("top",(ev.clientY+13)+"px"); }
+  .style("left",(ev.clientX+14)+"px").style("top",(ev.clientY+14)+"px"); }
 function hideTip(){ tip.style("opacity",0); }
-
 function setup(el, m){
   el.innerHTML="";
   const W=Math.max(10, el.clientWidth), H=Math.max(10, el.clientHeight);
   const svg=d3.select(el).append("svg").attr("width",W).attr("height",H)
     .style("display","block").style("overflow","visible");
-  return { svg, W, H, iw:W-m.l-m.r, ih:H-m.t-m.b,
-           g:svg.append("g").attr("transform","translate("+m.l+","+m.t+")") };
+  return { svg, W, H, iw:Math.max(10,W-m.l-m.r), ih:Math.max(10,H-m.t-m.b),
+           g:svg.append("g").attr("transform",`translate(${m.l},${m.t})`) };
 }
 function cleanAxis(sel){
   sel.selectAll(".domain").remove();
   sel.selectAll(".tick line").attr("stroke",GRID);
-  sel.selectAll("text").attr("font-size",12).attr("fill",TEXT);
+  sel.selectAll("text").attr("font-size",12).attr("fill",MUTED);
 }
 function legend(g, items, x, y){
-  const lg=g.append("g").attr("transform","translate("+x+","+y+")");
-  let ox=0;
+  const lg=g.append("g").attr("transform",`translate(${x},${y})`); let ox=0;
   items.forEach(it=>{
-    const e=lg.append("g").attr("transform","translate("+ox+",0)");
+    const e=lg.append("g").attr("transform",`translate(${ox},0)`);
     e.append("rect").attr("width",11).attr("height",11).attr("y",-10).attr("rx",2).attr("fill",it.c);
     e.append("text").attr("x",15).attr("y",0).attr("font-size",12).attr("fill",TEXT).text(it.l);
-    ox += 15 + it.l.length*6.6 + 16;
+    ox += 15 + it.l.length*6.7 + 18;
   });
   return lg;
 }
@@ -1578,240 +1571,169 @@ function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0;
   let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t;
   return ((t^t>>>14)>>>0)/4294967296; }; }
 
-/* ======================= DESIGN 1 — Months ======================= */
-function d1(el, small){
-  const m={t:22,r:18,b:30,l:46};
-  const {g,iw,ih}=setup(el,m);
-  const data=MONTHS.map((nm,i)=>({m:i,name:nm,v:goodByMonth[i]/NY}));
-  const x=d3.scaleBand().domain(d3.range(12)).range([0,iw]).padding(0.2);
-  const y=d3.scaleLinear().domain([0,d3.max(data,d=>d.v)]).nice().range([ih,0]);
+/* ===== Q1 aggregates (derived once) ===== */
+const goodByMonth=Array(12).fill(0);
+const moOut=Array.from({length:12},()=>({Good:0,Wet:0,"Too cold":0,"Too hot":0}));
+const goodByMY={}; YEARS.forEach(y=>goodByMY[y]=Array(12).fill(0));
+ROWS.forEach(d=>{ moOut[d.month][d.outcome]++; if(d.outcome==="Good"){ goodByMonth[d.month]++; goodByMY[d.year][d.month]++; } });
+const goodMean=goodByMonth.map(v=>v/NY);
+
+/* ===== 1 · Months ===== */
+function d1(el,small){
+  const m={t:18,r:16,b:28,l:44}; const {g,iw,ih}=setup(el,m);
+  const data=MONTHS.map((nm,i)=>({i,nm,v:goodMean[i]}));
+  const x=d3.scaleBand().domain(d3.range(12)).range([0,iw]).padding(0.22);
+  const y=d3.scaleLinear().domain([0,d3.max(goodMean)]).nice().range([ih,0]);
   g.append("g").call(d3.axisLeft(y).ticks(5).tickSize(-iw)).call(cleanAxis);
-  g.selectAll("rect.bar").data(data).join("rect").attr("class","bar")
-    .attr("x",d=>x(d.m)).attr("width",x.bandwidth())
-    .attr("y",d=>y(d.v)).attr("height",d=>ih-y(d.v)).attr("fill",GOOD).attr("rx",2)
-    .on("mousemove",(ev,d)=>showTip("<b>"+d.name+"</b><br>"+fmt(d.v)+" good days (avg)",ev))
-    .on("mouseleave",hideTip);
-  g.selectAll("text.val").data(data).join("text").attr("class","val")
-    .attr("x",d=>x(d.m)+x.bandwidth()/2).attr("y",d=>y(d.v)-5)
-    .attr("text-anchor","middle").attr("font-size",12).attr("font-weight",500).attr("fill",TEXT)
-    .text(d=>fmt(d.v));
-  // reference rule at 20
-  if(y.domain()[1]>=20){
-    g.append("line").attr("x1",0).attr("x2",iw).attr("y1",y(20)).attr("y2",y(20))
-      .attr("stroke",REF).attr("stroke-width",1.3).attr("stroke-dasharray","5 4");
-    g.append("text").attr("x",iw).attr("y",y(20)-6).attr("text-anchor","end")
-      .attr("font-size",12).attr("fill",REF).text("a reliable month (20 days)");
-  }
-  g.append("g").attr("transform","translate(0,"+ih+")")
-    .call(d3.axisBottom(x).tickFormat(i=>MONTHS[i])).call(cleanAxis);
-  g.append("text").attr("transform","rotate(-90)").attr("x",-ih/2).attr("y",-36)
-    .attr("text-anchor","middle").attr("font-size",12).attr("fill","#6b6b64")
-    .text("avg good days per month");
+  g.append("g").attr("transform",`translate(0,${ih})`).call(d3.axisBottom(x).tickFormat(i=>MONTHS[i]).tickSize(0).tickPadding(7)).call(cleanAxis);
+  g.append("line").attr("x1",0).attr("x2",iw).attr("y1",y(20)).attr("y2",y(20)).attr("stroke",REF).attr("stroke-width",1.4).attr("stroke-dasharray","5 3");
+  g.append("text").attr("x",iw).attr("y",y(20)-6).attr("text-anchor","end").attr("font-size",12).attr("fill",REF).text("20 good days ≈ a rideable month");
+  g.selectAll("rect.bar").data(data).join("rect").attr("x",d=>x(d.i)).attr("y",d=>y(d.v)).attr("width",x.bandwidth()).attr("height",d=>ih-y(d.v)).attr("rx",2).attr("fill",GOOD)
+    .on("mousemove",(e,d)=>showTip(`<b>${d.nm}</b><br>${fmt(d.v)} good days / month`,e)).on("mouseleave",hideTip);
+  if(!small) g.selectAll("text.lab").data(data).join("text").attr("class","lab").attr("x",d=>x(d.i)+x.bandwidth()/2).attr("y",d=>y(d.v)-6).attr("text-anchor","middle").attr("font-size",12).attr("fill",MUTED).text(d=>d.v>=0.5?fmt(d.v):"");
+  if(!small) g.append("text").attr("class","axlab").attr("transform","rotate(-90)").attr("x",-ih/2).attr("y",-34).attr("text-anchor","middle").text("good days / month");
 }
 
-/* ======================= DESIGN 2 — Why not ======================= */
-function d2(el, small){
-  const m={t:28,r:14,b:30,l:44};
-  const {g,iw,ih}=setup(el,m);
+/* ===== 2 · Why not (normalized stacked, by outcome) ===== */
+function d2(el,small){
+  const m={t:30,r:16,b:28,l:44}; const {g,iw,ih}=setup(el,m);
   const keys=["Good","Wet","Too cold","Too hot"];
-  const data=MONTHS.map((nm,i)=>{
-    const o=byMonthOutcome[i]; const tot=o.Good+o.Wet+o["Too cold"]+o["Too hot"];
-    const row={m:i,name:nm,tot}; keys.forEach(k=>row[k]=tot?o[k]/tot:0); row._c=o; return row;
-  });
-  const x=d3.scaleBand().domain(d3.range(12)).range([0,iw]).padding(0.2);
+  const data=MONTHS.map((nm,i)=>{ const o=moOut[i]; const tot=keys.reduce((s,k)=>s+o[k],0); const row={i,nm,tot}; keys.forEach(k=>row[k]=o[k]/tot); return row; });
+  const x=d3.scaleBand().domain(d3.range(12)).range([0,iw]).padding(0.22);
   const y=d3.scaleLinear().domain([0,1]).range([ih,0]);
+  const stacked=d3.stack().keys(keys)(data);
   g.append("g").call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".0%")).tickSize(-iw)).call(cleanAxis);
-  const stack=d3.stack().keys(keys)(data);
-  const layer=g.selectAll("g.layer").data(stack).join("g").attr("class","layer")
-    .attr("fill",d=>outcomeColor(d.key));
-  layer.selectAll("rect").data(d=>d.map(p=>({p,key:d.key}))).join("rect")
-    .attr("x",d=>x(d.p.data.m)).attr("width",x.bandwidth())
-    .attr("y",d=>y(d.p[1])).attr("height",d=>Math.max(0,y(d.p[0])-y(d.p[1])))
-    .on("mousemove",(ev,d)=>showTip("<b>"+d.p.data.name+" — "+d.key+"</b><br>"+
-        d.p.data._c[d.key]+" days ("+Math.round((d.p.data[d.key])*100)+"%)",ev))
-    .on("mouseleave",hideTip);
-  // % labels in large segments
-  layer.selectAll("text").data(d=>d.map(p=>({p,key:d.key}))).join("text")
-    .attr("x",d=>x(d.p.data.m)+x.bandwidth()/2)
-    .attr("y",d=>(y(d.p[0])+y(d.p[1]))/2+4)
-    .attr("text-anchor","middle").attr("font-size",12).attr("font-weight",500)
-    .attr("fill",d=>(d.key==="Good"||d.key==="Wet")?"#fff":TEXT)
-    .text(d=>{ const h=y(d.p[0])-y(d.p[1]); const share=d.p[1]-d.p[0];
-      return (h>18 && x.bandwidth()>26 && share>0.08) ? Math.round(share*100)+"%" : ""; });
-  g.append("g").attr("transform","translate(0,"+ih+")")
-    .call(d3.axisBottom(x).tickFormat(i=>MONTHS[i])).call(cleanAxis);
-  legend(g, keys.map(k=>({l:k,c:outcomeColor(k)})), 0, -10);
+  g.append("g").attr("transform",`translate(0,${ih})`).call(d3.axisBottom(x).tickFormat(i=>MONTHS[i]).tickSize(0).tickPadding(7)).call(cleanAxis);
+  g.selectAll("g.layer").data(stacked).join("g").attr("fill",s=>outcomeColor(s.key))
+   .selectAll("rect").data(s=>s.map(p=>({p,key:s.key}))).join("rect")
+   .attr("x",d=>x(d.p.data.i)).attr("y",d=>y(d.p[1])).attr("height",d=>Math.max(0,y(d.p[0])-y(d.p[1]))).attr("width",x.bandwidth())
+   .on("mousemove",(e,d)=>showTip(`<b>${d.p.data.nm}</b> · ${d.key}<br>${Math.round((d.p[1]-d.p[0])*100)}% of days`,e)).on("mouseleave",hideTip);
+  legend(g,keys.map(k=>({l:k,c:outcomeColor(k)})),0,-13);
 }
 
-/* ======================= DESIGN 3 — Calendar ======================= */
-function d3cal(el, small){
-  const m={t:28,r:12,b:24,l:42};
-  const {g,iw,ih}=setup(el,m);
-  const x=d3.scaleLinear().domain([1,367]).range([0,iw]);
-  const y=d3.scaleBand().domain(YEARS).range([0,ih]).padding(0.14);
-  const cw=iw/366;
-  g.selectAll("rect.day").data(D).join("rect").attr("class","day")
-    .attr("x",d=>x(d.doy)).attr("width",cw+0.6)
-    .attr("y",d=>y(d.year)).attr("height",y.bandwidth())
+/* ===== 3 · Calendar (one rect per day) ===== */
+function d3cal(el,small){
+  const m={t:28,r:14,b:24,l:44}; const {g,iw,ih}=setup(el,m);
+  const x=d3.scaleLinear().domain([1,366]).range([0,iw]);
+  const y=d3.scaleBand().domain(YEARS).range([0,ih]).padding(0.16);
+  const w=iw/366;
+  g.selectAll("rect.day").data(ROWS).join("rect").attr("class","day")
+    .attr("x",d=>x(d.doy)).attr("y",d=>y(d.year)).attr("width",Math.max(1,w+0.6)).attr("height",y.bandwidth())
     .attr("fill",d=>outcomeColor(d.outcome))
-    .on("mousemove",(ev,d)=>showTip("<b>"+d.date+"</b><br>"+d.outcome+
-        "<br>"+d.precip+" mm · "+d.tmax+"°C",ev))
-    .on("mouseleave",hideTip);
-  // month ticks
-  const starts=[1,32,60,91,121,152,182,213,244,274,305,335,366];
-  g.append("g").attr("transform","translate(0,"+ih+")")
-    .call(d3.axisBottom(x).tickValues(starts).tickFormat(()=>"")).call(cleanAxis);
-  g.selectAll("text.mon").data(d3.range(12)).join("text").attr("class","mon")
-    .attr("x",i=>x((starts[i]+starts[i+1])/2)).attr("y",ih+15)
-    .attr("text-anchor","middle").attr("font-size",12).attr("fill",TEXT).text(i=>MONTHS[i]);
-  g.selectAll("text.yr").data(YEARS).join("text").attr("class","yr")
-    .attr("x",-8).attr("y",d=>y(d)+y.bandwidth()/2+4).attr("text-anchor","end")
-    .attr("font-size",12).attr("fill",TEXT).text(d=>d);
-  legend(g, outcomeColor.domain().map(k=>({l:k,c:outcomeColor(k)})), 0, -10);
+    .on("mousemove",(e,d)=>showTip(`<b>${d.date}</b><br>${d.outcome} · ${fmt(d.precip)} mm, ${fmt(d.tmax)}°C`,e)).on("mouseleave",hideTip);
+  const monthStart=[1,32,60,91,121,152,182,213,244,274,305,335];
+  g.append("g").attr("transform",`translate(0,${ih})`).call(d3.axisBottom(x).tickValues(monthStart).tickFormat((d,i)=>MONTHS[i]).tickSize(0).tickPadding(6)).call(cleanAxis);
+  g.append("g").call(d3.axisLeft(y).tickFormat(d3.format("d")).tickSize(0).tickPadding(6)).call(cleanAxis);
+  legend(g,outcomeColor.domain().map(k=>({l:k,c:outcomeColor(k)})),0,-11);
 }
 
-/* ======================= DESIGN 4 — Years ======================= */
-function d4(el, small){
-  const m={t:24,r:40,b:30,l:46};
-  const {g,iw,ih}=setup(el,m);
-  const yearRamp=d3.scaleOrdinal().domain(YEARS).range(["#c6d9ec","#8fb4d6","#4f86bd","#1f4e79"]);
-  const x=d3.scalePoint().domain(d3.range(12)).range([0,iw]).padding(0.5);
-  const maxv=d3.max(YEARS,y=>d3.max(goodByMY[y]));
-  const y=d3.scaleLinear().domain([0,maxv]).nice().range([ih,0]);
-  const step=x(1)-x(0);
-  // swing-month band Sep-Oct (index 8,9)
-  g.append("rect").attr("x",x(8)-step/2).attr("y",0)
-    .attr("width",x(9)+step/2-(x(8)-step/2)).attr("height",ih)
-    .attr("fill",CONTEXT).attr("opacity",0.16);
-  g.append("text").attr("x",(x(8)+x(9))/2).attr("y",12).attr("text-anchor","middle")
-    .attr("font-size",12).attr("fill","#7a7a72").text("swing months");
+/* ===== 4 · Years (per-year good days, lightness ramp) ===== */
+function d4(el,small){
+  const m={t:28,r:20,b:28,l:44}; const {g,iw,ih}=setup(el,m);
+  const yc=d3.scaleOrdinal().domain(YEARS).range(["#c9cccf","#9aa0a6","#6b6b66","#1c1c1a"]);
+  const x=d3.scalePoint().domain(d3.range(12)).range([0,iw]).padding(0.3);
+  const ymax=d3.max(YEARS,y=>d3.max(goodByMY[y]));
+  const y=d3.scaleLinear().domain([0,ymax]).nice().range([ih,0]);
   g.append("g").call(d3.axisLeft(y).ticks(5).tickSize(-iw)).call(cleanAxis);
-  g.append("g").attr("transform","translate(0,"+ih+")")
-    .call(d3.axisBottom(x).tickFormat(i=>MONTHS[i])).call(cleanAxis);
-  const line=d3.line().x((d,i)=>x(i)).y(d=>y(d));
+  g.append("g").attr("transform",`translate(0,${ih})`).call(d3.axisBottom(x).tickFormat(i=>MONTHS[i]).tickSize(0).tickPadding(7)).call(cleanAxis);
+  const line=d3.line().x((d,i)=>x(i)).y(d=>y(d)).curve(d3.curveMonotoneX);
   YEARS.forEach(yr=>{
-    const arr=goodByMY[yr];
-    g.append("path").datum(arr).attr("fill","none").attr("stroke",yearRamp(yr))
-      .attr("stroke-width",2.2).attr("d",line);
-    g.selectAll(null).data(arr.map((v,i)=>({v,i,yr}))).join("circle")
-      .attr("cx",d=>x(d.i)).attr("cy",d=>y(d.v)).attr("r",small?2.4:3.2)
-      .attr("fill",yearRamp(yr))
-      .on("mousemove",(ev,d)=>showTip("<b>"+d.yr+" · "+MONTHS[d.i]+"</b><br>"+d.v+" good days",ev))
-      .on("mouseleave",hideTip);
+    g.append("path").datum(goodByMY[yr]).attr("fill","none").attr("stroke",yc(yr)).attr("stroke-width",2).attr("stroke-linejoin","round").attr("d",line)
+      .on("mousemove",e=>showTip(`<b>${yr}</b>`,e)).on("mouseleave",hideTip);
   });
-  g.append("g").attr("transform","translate(0,"+ih+")");
-  legend(g, YEARS.map(yr=>({l:""+yr,c:yearRamp(yr)})), 0, -9);
-  g.append("text").attr("transform","rotate(-90)").attr("x",-ih/2).attr("y",-36)
-    .attr("text-anchor","middle").attr("font-size",12).attr("fill","#6b6b64")
-    .text("good days in the month");
+  legend(g,YEARS.map(yr=>({l:""+yr,c:yc(yr)})),0,-11);
+  if(!small) g.append("text").attr("class","axlab").attr("transform","rotate(-90)").attr("x",-ih/2).attr("y",-34).attr("text-anchor","middle").text("good days / month");
 }
 
-/* ======================= DESIGN 5 — Temperature ======================= */
-function d5(el, small){
-  const m={t:26,r:14,b:30,l:44};
-  const {g,iw,ih}=setup(el,m);
-  const x=d3.scaleBand().domain(d3.range(12)).range([0,iw]).padding(0.12);
-  const y=d3.scaleLinear().domain(d3.extent(D,d=>d.tmax)).nice().range([ih,0]);
-  // riding band 15-30
-  g.append("rect").attr("x",0).attr("y",y(30)).attr("width",iw).attr("height",y(15)-y(30))
-    .attr("fill",BAND);
-  g.append("text").attr("x",4).attr("y",y(30)+14).attr("font-size",12).attr("fill","#4f7d61")
-    .text("15–30 °C riding range");
-  g.append("g").call(d3.axisLeft(y).ticks(6).tickFormat(d=>d+"°").tickSize(-iw)).call(cleanAxis);
-  g.append("g").attr("transform","translate(0,"+ih+")")
-    .call(d3.axisBottom(x).tickFormat(i=>MONTHS[i])).call(cleanAxis);
-  const rng=mulberry32(987654321);
-  const bw=x.bandwidth();
-  g.selectAll("circle.dot").data(D).join("circle").attr("class","dot")
-    .attr("cx",d=>x(d.month)+bw/2+(rng()-0.5)*bw*0.86)
-    .attr("cy",d=>y(d.tmax)).attr("r",small?1.5:2.1)
-    .attr("fill",d=>outcomeColor(d.outcome)).attr("opacity",0.62)
-    .on("mousemove",(ev,d)=>showTip("<b>"+d.date+"</b><br>"+d.tmax+"°C · "+d.outcome+
-        "<br>"+d.precip+" mm rain",ev))
-    .on("mouseleave",hideTip);
-  legend(g, outcomeColor.domain().map(k=>({l:k,c:outcomeColor(k)})), 0, -9);
+/* ===== 5 · Spread (min-max range per month) ===== */
+function d5(el,small){
+  const m={t:20,r:16,b:28,l:44}; const {g,iw,ih}=setup(el,m);
+  const data=MONTHS.map((nm,i)=>{ const vals=YEARS.map(y=>goodByMY[y][i]); return {i,nm,min:d3.min(vals),max:d3.max(vals),mean:d3.mean(vals),vals}; });
+  const x=d3.scalePoint().domain(d3.range(12)).range([0,iw]).padding(0.5);
+  const y=d3.scaleLinear().domain([0,d3.max(data,d=>d.max)]).nice().range([ih,0]);
+  g.append("g").call(d3.axisLeft(y).ticks(5).tickSize(-iw)).call(cleanAxis);
+  g.append("g").attr("transform",`translate(0,${ih})`).call(d3.axisBottom(x).tickFormat(i=>MONTHS[i]).tickSize(0).tickPadding(7)).call(cleanAxis);
+  const gm=g.selectAll("g.mo").data(data).join("g")
+    .on("mousemove",(e,d)=>showTip(`<b>${d.nm}</b><br>${d.min}–${d.max} good days over ${NY} yrs<br>mean ${fmt(d.mean)} · (${d.vals.join(", ")})`,e)).on("mouseleave",hideTip);
+  gm.append("line").attr("x1",d=>x(d.i)).attr("x2",d=>x(d.i)).attr("y1",d=>y(d.min)).attr("y2",d=>y(d.max)).attr("stroke",CTX).attr("stroke-width",7).attr("stroke-linecap","round");
+  gm.append("circle").attr("cx",d=>x(d.i)).attr("cy",d=>y(d.mean)).attr("r",4).attr("fill",GOOD);
+  if(!small) g.append("text").attr("class","axlab").attr("transform","rotate(-90)").attr("x",-ih/2).attr("y",-34).attr("text-anchor","middle").text("good days / month, 4-year range");
 }
 
-/* ======================= wiring ======================= */
-const DESIGNS=[
-  {nav:"Months",      title:"May to September is the season — about 19 to 23 good days a month", draw:d1},
-  {nav:"Why not",     title:"July loses more days to heat than to rain", draw:d2},
-  {nav:"Calendar",    title:"The good season is one solid green block, May to September, every year", draw:d3cal},
-  {nav:"Years",       title:"Summer holds every year; September and October are the gamble", draw:d4},
-  {nav:"Temperature", title:"Rain, not heat, knocks out most riding days", draw:d5},
+const D=[
+ {short:"Months",   title:"May to September is the season — about 19 to 23 good days a month", draw:d1},
+ {short:"Why not",  title:"Rain fails most months; only July loses more days to heat", draw:d2},
+ {short:"Calendar", title:"The good season is one solid green block, May to September, every year", draw:d3cal},
+ {short:"Years",    title:"Summer holds every year; September and October swing the most", draw:d4},
+ {short:"Spread",   title:"Steady in summer, a gamble in September and October", draw:d5},
 ];
 
-let cur = 1;
 
+/* ======================= navigation / routing ======================= */
+let cur = 0;                 /* 0-based design index; -1 = All grid */
 function buildNav(){
   const nav=document.getElementById("nav"); nav.innerHTML="";
-  DESIGNS.forEach((ds,idx)=>{
+  D.forEach((ds,i)=>{
     const b=document.createElement("button");
-    b.textContent=(idx+1)+" "+ds.nav; b.dataset.design=idx+1;
-    b.onclick=()=>show(idx+1); nav.appendChild(b);
+    b.textContent=(i+1)+" "+ds.short; b.dataset.design=i+1;
+    b.onclick=()=>show(i); nav.appendChild(b);
     const s=document.createElement("span"); s.className="sep"; s.textContent="·"; nav.appendChild(s);
   });
-  const all=document.createElement("button"); all.textContent="All"; all.onclick=()=>show(0);
-  all.id="navAll"; nav.appendChild(all);
+  const all=document.createElement("button"); all.textContent="All"; all.id="navAll"; all.onclick=()=>show(-1);
+  nav.appendChild(all);
 }
 function updateNav(){
   document.querySelectorAll("#nav button").forEach(b=>{
     const dn=b.dataset.design;
-    b.classList.toggle("active", (dn && +dn===cur) || (b.id==="navAll" && cur===0));
+    b.classList.toggle("active",(dn&&+dn-1===cur)||(b.id==="navAll"&&cur<0));
   });
 }
 function render(){
   const stage=document.getElementById("stage"); stage.innerHTML="";
-  if(cur===0){
+  if(cur<0){
     const grid=document.createElement("div"); grid.className="grid";
-    DESIGNS.forEach((ds,idx)=>{
-      const card=document.createElement("div"); card.className="card"; card.dataset.design=idx+1;
+    D.forEach((ds,i)=>{
+      const card=document.createElement("div"); card.className="card"; card.dataset.design=i+1;
       const t=document.createElement("div"); t.className="ctitle";
-      t.textContent=(idx+1)+" "+ds.nav+" — "+ds.title; card.appendChild(t);
+      t.textContent=(i+1)+" "+ds.short+" — "+ds.title; card.appendChild(t);
       const ch=document.createElement("div"); ch.className="chart"; card.appendChild(ch);
-      card.onclick=()=>show(idx+1); grid.appendChild(card);
+      card.onclick=()=>show(i); grid.appendChild(card);
     });
     stage.appendChild(grid);
-    [...grid.querySelectorAll(".card")].forEach((card,idx)=>
-      DESIGNS[idx].draw(card.querySelector(".chart"), true));
+    [...grid.querySelectorAll(".card")].forEach((card,i)=>D[i].draw(card.querySelector(".chart"),true));
   } else {
-    const ds=DESIGNS[cur-1];
+    const ds=D[cur];
     const wrap=document.createElement("div"); wrap.className="design";
-    const t=document.createElement("div"); t.className="title"; t.textContent=ds.title;
-    wrap.appendChild(t);
+    const t=document.createElement("div"); t.className="title"; t.textContent=ds.title; wrap.appendChild(t);
     const ch=document.createElement("div"); ch.className="chart"; wrap.appendChild(ch);
     stage.appendChild(wrap);
-    ds.draw(ch, false);
+    ds.draw(ch,false);
   }
   updateNav();
 }
 function show(i){
-  cur=i;
-  const want="#"+i;
+  cur = (i>=0 && i<D.length) ? i : -1;
+  const want = "#" + (cur<0 ? 0 : cur+1);
   if(location.hash!==want) history.replaceState(null,"",want);
   render();
 }
-
-/* thumb mode */
-const THUMB = location.search.indexOf("thumb")>=0;
+const THUMB = new URLSearchParams(location.search).has("thumb");
 if(THUMB) document.body.classList.add("thumb");
-
-buildNav();
-
 function initFromHash(){
   const h=parseInt((location.hash||"").replace("#",""));
-  cur = (h>=0 && h<=5) ? h : 1;
+  if(h>=1 && h<=D.length) cur=h-1;
+  else if(h===0) cur=-1;
+  else cur=0;
 }
+buildNav();
 initFromHash();
 render();
-
 window.addEventListener("hashchange",()=>{ initFromHash(); render(); });
 window.addEventListener("keydown",e=>{
-  if(e.key>="1"&&e.key<="5") show(+e.key);
-  else if(e.key==="0") show(0);
+  if(e.key>="1"&&e.key<=String(D.length)) show(+e.key-1);
+  else if(e.key==="0") show(-1);
 });
-let rt;
-window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(render,120); });
+let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(render,120); });
 </script>
 <script>/* viz-feedback */
 // Feedback pill for viz-prototype pages; build.py inlines this file into every prototype index.html. Needs the page globals D, cur and show(i).

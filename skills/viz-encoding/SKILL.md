@@ -52,7 +52,7 @@ Recommend one design, with the reason in 2 to 3 sentences that refer to the task
 
 ## 6. Colour definition
 
-Colour is defined once for the whole project, not per chart: the same value of an attribute gets the same colour in every view, prototype and dashboard, at any time. Write it to `docs/colors.md`; if it already exists, read it and only add what is missing. Never recolour an existing entry without the user, since every view built so far depends on it.
+Colour is defined once for the whole project, not per chart: the same value of an attribute gets the same colour in every view, prototype and dashboard, at any time. Write it to `docs/colors.md`; if it already exists, read it and only add what is missing. You may recolour an existing entry, but it is a project-wide change, not a per-chart one: every view built so far depends on it. So don't do it silently or on a whim — change the entry in the file (mark it **assumed**, not **user**), record the old and new hue and the reason in the Changes section, surface the change to the user so they can confirm or revert it, and rebuild every view from the file rather than patching one chart. Keep an entry the user has confirmed (**user**) unless you have a real reason to change it and you say what it is.
 
 First decide what colour is **for** in each view, because the goal sets the palette ([viz-effectiveness.md](references/viz-effectiveness.md) on pop-out and discriminability):
 - **Identity:** tell categories apart (a line per fuel, a stacked bar). Uses the categorical colours below.

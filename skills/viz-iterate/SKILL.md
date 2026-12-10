@@ -4,7 +4,7 @@ description: Rework an existing visualization. Use when the user has a finished 
 ---
 
 1. Gather everything that already exists:
-   - the current viz, and the block docs (`docs/domain-situation.md`, `docs/data-abstraction.md`, `docs/task-abstraction.md`, `docs/encoding.md` with `docs/encoding-sketches.html`, `docs/colors.md`);
+   - the current viz, and the block docs (`docs/domain-situation.md`, `docs/data-abstraction.md`, `docs/task-abstraction.md`, `docs/encoding.md` with `docs/encoding-sketches.html`, `docs/colors.md`, `docs/idioms.md`);
    - every `prototypes/<name>/` folder for the question: look at `index.html` (take screenshots of each design with a headless browser if you can't tell from the code) and read `decisions.md`, especially the decisions P1, P2, … and their source, section 6 (open items), section 7 (feedback: rating and issue tags per design and round) and section 8 (outcome). The pill also writes the current ratings and tags to `docs/feedback-<folder>.md`; read that file too, since it can be newer than section 7.
    Feedback that arrives in chat or second-hand (the user reports what an audience said at a meeting) is evidence too. Before anything else, write it into `docs/feedback-<folder>.md` and section 7 of the prototype's `decisions.md` as rows of the round whose designs it is about (the members saw round 1, so it is round 1), with the tag closest to it and the words themselves (`| 1 | 4 Years | drop | Hard to read: "unreadable" (club meeting) |`), so later rounds find every verdict in one place. When you rebuild the designs, raise the round in the decisions.md **Status** line (`round 2. …`): `build.py` shows only the ratings of that round, so old verdicts don't land on new designs that reuse their numbers.
 2. Infer what to optimize before asking. Read the prototypes as evidence:
@@ -20,9 +20,12 @@ description: Rework an existing visualization. Use when the user has a finished 
    - attribute typed wrong, missing or needs deriving → `viz-data-abstract`
    - the viz doesn't support what users need to do → `viz-task-abstract`
    - wrong chart, channel or color → `viz-encoding`; a colour problem is fixed in `docs/colors.md` and every view is rebuilt from it, never patched in one chart
+   - the static encoding is right but the task needs filtering, linked views, drill-down, small multiples vs. overlay, zoom or focus+context → `viz-idiom` (updates `docs/idioms.md`; `viz-integrate` rebuilds from it)
    - unsure which design is better → `viz-prototype` (5 alternatives to compare), seeded with what step 2 found: keep the patterns that worked, drop the ones that didn't
    - only rendering bugs → fix the code directly, no skill needed
 4. Run that skill, updating its doc rather than starting over. The docs are working documents: keep the first version of what you change (struck through, or quoted in the log) and add a row to the doc's Changes section with the date, what changed and the evidence that drove it, so the user can explain later why the design moved. Carry the prototype decisions into the block docs: **user** decisions go in as confirmed, **assumed** ones only if the feedback supports them, otherwise flag them as open.
 5. Re-run each later block in order. Keep what still holds and change only what the upstream change breaks.
 6. If a prototype folder exists, revise its `index.html` yourself (the one-subagent-per-question rule in `viz-prototype` is for building new questions, not for revising one) and update its `decisions.md` in the same pass (change the affected rows, mark the user's answers as **user**, tick confirmed items in section 6, note the round in section 8) and rerun the `viz-prototype` skill's `scripts/build.py prototypes`.
 7. Show what changed in each doc, which feedback or decision drove each change, and the new viz.
+
+Finish with the changed docs, the evidence behind each change, and the new viz, then tell the user what to do next: re-rate the revised designs in `viz-prototype`, or redeploy through `viz-integrate` — and iterate again if the feedback still isn't resolved.

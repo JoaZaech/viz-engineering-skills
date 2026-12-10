@@ -77,3 +77,4 @@ Deliberate departures from the default, so the next agent doesn't "fix" them.
 | Date | What changed | Why (evidence) |
 |---|---|---|
 | 2026-12-09 | First version. | — |
+| 2026-12-10 | Full-pipeline rerun: palette left unchanged (confirmed by user; recolouring needs the user and every view depends on it). | user asked to rerun the whole workflow |

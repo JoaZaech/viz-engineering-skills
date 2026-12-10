@@ -2,100 +2,75 @@
 
 | | |
 |---|---|
-| **Folder** | `prototypes/q2-wet-spells/` |
-| **Question** | Q2 — When rain cancels a ride, how long does the wet spell last? |
-| **Primary task** | T2 — summarize the distribution of wet-spell `length`, short bulk vs long tail |
-| **Persona** | Dana, the volunteer ride organizer (domain doc S1) |
-| **Data** | `data.csv`, Seattle daily weather 2012-01-01…2015-12-31 (1,461 days), inlined |
-| **Date** | 2026-12-09 |
+| **Date** | 2026-12-10 |
+| **Status** | round 1. 5 designs built autonomously from the block docs; awaiting Dana's ratings. |
 
-Status: round 1. Five D3 designs built from the complete block docs; awaiting the user's feedback-pill ratings before a direction is chosen.
+The five designs answer the primary task **T2** (summarize the distribution of wet-spell `length`, bulk vs tail) and the secondary same-day call **T4** (how likely the next day is still wet). Design 1 is the encoding doc's chosen design and the lead; designs 2–5 carry *when* spells fall, the per-month wet load, the tomorrow call, and rain intensity.
 
-Inputs read: `docs/domain-situation.md`, `docs/data-abstraction.md`, `docs/task-abstraction.md`, `docs/encoding.md` and `docs/colors.md` ALL exist and were read — so the tasks, attribute types, encoding and colours here are **doc**-sourced, not assumed. Only the choices the docs leave open (spell/wet definitions used, group thresholds, the two extra views, jitter seed) are **assumed**; the headline numbers are **data** (computed from `data.csv`).
+## 1. Domain situation
 
-Source legend: **doc** = settled by a block doc · **data** = read from `data.csv` by the profiling script · **assumed** = my judgement call where neither docs nor data decide · **user** = the user said so.
-
-## 1. Domain situation (stakeholder, question, tone)
-
-| | decision | source |
+| P# | Decision | Source |
 |---|---|---|
-| P1 | Stakeholder is Dana, the volunteer ride organizer, deciding the 2027 calendar at a kitchen laptop, alone, in December | doc |
-| P2 | Chosen question Q2 "how long does the wet spell last", so Dana can decide whether to postpone a few days or cancel and plan indoors | doc |
-| P3 | Tone: practical, plain, newsletter-ready; headlines say what a rider can expect, no jargon | doc |
+| P1 | Persona is Dana, deciding — when a ride is rained off — whether to postpone a day or two or cancel and plan indoors; and on the morning, whether to wait for tomorrow. | doc |
+| P2 | The one question the prototype answers is Q2 "how long does the wet spell last?", with the morning follow-up Q4 as the secondary task. | doc |
+| P3 | Tone is neutral and quantitative: headlines state the share and the odds, not a postpone-or-cancel instruction. | assumed |
 
-## 2. Data abstraction (windows, unit, groupings, derived, key numbers)
+## 2. Data abstraction
 
-| | decision | source |
+| P# | Decision | Source |
 |---|---|---|
-| P4 | Full four-year archive 2012–2015, no filtering; all 1,461 days inlined as `[date, precipitation]` | doc |
-| P5 | Wet day = `precipitation` > 0 mm (any rain; a day with a dry morning still counts wet — no hourly data) | assumed |
-| P6 | Wet spell = a run of consecutive wet days, ending on the first dry (0 mm) day; keyed by start date | doc |
-| P7 | Per spell derive `length` (days), `total` (mm), `rain_per_day = total/length` | doc |
-| P8 | Length groups for colour/x: 1 / 2–3 / 4–6 / 7+ days | assumed |
-| P9 | **204** wet spells over the period | data |
-| P10 | Spell-length counts 1d:70, 2d:52, 3d:27, 4d:17, 5d:14, 6d:7, 7d:3, 8d:2, 9d:1, 10d:4, 12d:2, 13d:1, 14d:2, 18d:1, 19d:1; longest = 19 days (from 2012-12-09) | data |
-| P11 | 1–3 day spells = **149 of 204 = 73 %**; the x-domain max (19) is taken from the data with `d3.max`, never hard-coded | data |
-| P12 | Of the 17 spells lasting 7+ days, **16 start between October and March**; the one exception is 2013-09-27 (7 days) | data |
-| P13 | Wet-days-per-month four-year averages Jan 16, Feb 18, Mar 18, Apr 15, May 8, Jun 9, Jul 3, Aug 6, Sep 9, Oct 15, Nov 18, Dec 20 | data |
-| P14 | Continuation rate (next day wet given day k) day1 66 %, day2 61 %, day3 67 %, day4 69 %, day5 63 %, day6 71 %, day7 82 % | data |
-| P15 | Mean `rain_per_day` by group 1d 3.7, 2–3d 5.5, 4–6d 7.6, 7+d 9.1 mm; correlation length vs mm/day ≈ 0.30 | data |
+| P4 | A **wet spell** is a maximal run of consecutive days with `precipitation` > 0, walked in date order; its `length` is the run length in days. 204 spells over 2012–2015. | doc |
+| P5 | Spell length distribution (count by length): 1→70, 2→52, 3→27, 4→17, 5→14, 6→7, 7→3, 8→2, 9→1, 10→4, 12→2, 13→1, 14→2, 18→1, 19→1; median 2, max 19, share ≤3 days = 73%. | data |
+| P6 | **Continuation rate** at day k = (spells reaching day k+1) ÷ (spells reaching day k): day1→2 … day5→6 = 0.66, 0.61, 0.67, 0.69, 0.63; samples thin past day 5 and the rate gets noisy. | data |
+| P7 | `rain_per_day` = total spell `precipitation` ÷ `length`; group medians rise with length (1 day ≈ 1.6 mm/day → 7+ days ≈ 9.2 mm/day), so long spells also rain harder. All 17 spells of ≥7 days start Sep–Mar; the longest spell starting Apr–Aug is 6 days. | data |
 
-## 3. Task abstraction (main task, secondary, derived)
+## 3. Task abstraction
 
-| | decision | source |
+| P# | Decision | Source |
 |---|---|---|
-| P16 | Main task T2: **summarize** the **distribution** of wet-spell `length`, separating the short bulk from the long tail (analyze: discover; search: lookup; query: summarize) | doc |
-| P17 | Secondary T4: identify the dependency of "next day wet" on day-in-spell (continuation rate) — design 4 | doc |
-| P18 | Secondary read: do longer spells rain harder (`rain_per_day` vs group) — design 5, the prototype's extra intensity view | assumed |
-| P19 | Secondary: when in the year the long spells fall, and wet days per month — designs 2 and 3, encoding's alternatives B and C | doc |
-| P20 | Derived attributes needed: spell `length`, continuation rate, `rain_per_day`, wet days per month per year | doc |
+| P8 | Main task **T2**: {summarize, the distribution of wet-spell `length`, separating the short bulk from the long tail}. The five designs are judged against this. | doc |
+| P9 | Secondary task **T4** (morning call): {identify, the dependency of "next day wet" on how many days it has already rained}. Carried by design 4, per the idiom doc. | doc |
+| P10 | The timeline (when) and wet-days heatmap (which months) answer the T2 weakness "a histogram hides when the long spells fall" and the backup-planning mirror; carried as designs 2 and 3. | doc |
 
-## 4. Encoding (one row per design, then cross-design choices)
+## 4. Encoding
 
 | # | Design | Marks | Strongest channel | Other channels | Best for | Trade-off | Principles |
 |---|---|---|---|---|---|---|---|
-| 1 | Lengths | bars (one per spell length) | count on aligned length (bar height) | x position = length bin; hue darkens the 1–3-day bulk | T2 — the typical case against the tail; "73 %" obvious | hides *when* in the year spells fall | Effectiveness: count on aligned length; Stevens: length judged accurately; Pop-out: dark short bulk; Gestalt proximity: sparse long tail reads as one region |
-| 2 | Timeline | rects (one per spell) | spell start day-of-year on horizontal position | width = length; lightness = length group; row = year; enclosure = dry-season band | *when* long spells happen (Oct–March) | short spells become slivers | Expressiveness: time on position; Gestalt enclosure: dry-season band; Gestalt similarity: colour groups; Weber: thin slivers are hard to compare |
-| 3 | Wet days | heatmap cells | month × year on two position axes | colour = wet-day count (interpolateBlues); cell labels; enclosure = outlined avg column | per-month wetness, planning fallbacks | colour is less precise than length; counts days not spells | Effectiveness: identity on position, magnitude on colour; Gestalt enclosure: avg column; Pop-out: dark Dec vs pale Jul–Aug |
-| 4 | Tomorrow | line + points | continuation rate on aligned position (y) | x = day-in-spell; dashed 50 % reference; enclosure = small-sample band | T4 — the Saturday-morning postpone call | small samples beyond day 5 | Effectiveness: probability on aligned position; Gestalt connection: the line; Gestalt enclosure: small-sample band; Pop-out: reference line |
-| 5 | Intensity | dots (seeded jitter) | `rain_per_day` on aligned position (y) | x = length group; lightness = group; mean tick per group | does a longer spell also rain harder | overplotting; correlation only ≈ 0.30 | Effectiveness: magnitude on aligned position; Weber: mean tick anchors each group; Gestalt similarity: colour groups; Pop-out: mean ticks |
+| 1 | Lengths | histogram bars (1-day bins, grouped 7+ tail) | count of spells on aligned length | x = spell length; dark = short (≤3 days); bracket label | Reading the typical case against the tail — "3 in 4 spells last ≤3 days" (T2, the chosen design). | Hides when in the year the long spells fall, and the day-by-day postpone call. | Effectiveness: counts on aligned length; Pop-out: the short bulk dominates by height; Gestalt proximity: the grouped tail reads as one sparse region. |
+| 2 | Timeline | one rect per spell | start day-of-year (horizontal position) | width = length; lightness = length group; shaded Apr–Aug band | Showing when spells fall — every long one lands Sep–Mar, none in the riding window (T2 weakness). | Short spells become thin slivers; overlap within a year is possible. | Expressiveness: time on position, length on an ordered lightness ramp; Gestalt enclosure: the Apr–Aug band frames the riding window; Pop-out: dark long bars against the band gap. |
+| 3 | Wet days | heatmap cells (month × year) | month and year as two position axes | sequential blue = wet-day count; value label per cell | Reading the per-month wet load and planning backups (which months, which years). | Colour is less precise than length; it counts wet days, not spells. | Expressiveness: a sequential blue ramp for an amount; Effectiveness: two position axes for the month×year keys; Stevens: lightness for magnitude, with printed values as a backstop. |
+| 4 | Tomorrow | line + dots, by day-in-spell | continuation rate on aligned position | x = days already wet; hollow dashed past day 5 (thin samples) | The morning call — after each wet day, ~2-in-3 chance of another (T4). | A derived rate on small samples past day 5; needs the caveat shown. | Effectiveness: probability on position; Expressiveness: uncertainty shown by de-emphasis (hollow/dashed) past day 5; Gestalt connection: the line reads as one trend. |
+| 5 | Intensity | scatter (one dot per spell) + group-median line | `rain_per_day` on aligned position | x = spell length; hue = length group; dashed median trend | Showing that long spells rain harder per day, not just longer. | Discrete lengths need jitter; dots overplot at short lengths. | Effectiveness: both magnitudes on position; Expressiveness: length group by hue; Gestalt continuity: the median line carries the rising trend through the cloud. |
 
-Cross-design choices:
-| | decision | source |
+Decisions across designs:
+
+| P# | Decision | Source |
 |---|---|---|
-| P21 | One colour system from `docs/colors.md`: grouped length legend 1 `#c6d9ec` / 2–3 `#8fb4d6` / 4–6 `#4f86bd` / 7+ `#1f4e79`; heatmap uses `d3.interpolateBlues`; reference lines `#9aa0a6` dashed; dry-season band `#f3efe6`; text `#1c1c1a`; background `#faf9f7` | doc |
-| P22 | Design 1 deliberately inverts the ramp (dark = short 1–3 days) to pop the bulk the headline is about — a recorded view override, per encoding alt A ("dark = short") | doc |
-| P23 | Every scale domain is computed from the data (`d3.max`): length to 19, rain_per_day, wet-day counts — nothing hard-coded | data |
-| P24 | IBM Plex Sans web font; all text ≥ 12px; quiet `#faf9f7` surface, light gridlines, no chart borders; tooltips on every mark; direct labels on marks where they fit | doc |
-| P25 | Jitter in design 5 uses a fixed seed (mulberry32, 20120101) so dots are stable across redraws | assumed |
+| P11 | Colours come only from `docs/colors.md`: the categorical `outcome` is not used here; spells and amounts use the blue length ramp — grouped swatch (1 `#c6d9ec`, 2–3 `#8fb4d6`, 4–6 `#4f86bd`, 7+ `#1f4e79`) for the timeline/intensity, and `interpolateBlues` sequential for the heatmap. | doc |
+| P12 | The histogram bins one-per-day up to 6 then a grouped **7+** tail, so the short bulk stays legible and the 19-day tail never clips; the bracket over bins 1–3 labels the 73% share. | doc |
+| P13 | The Apr–Aug riding window is a shaded band (`#f3efe6`) behind the timeline; it is context, not a mark. | doc |
+| P14 | Every scale domain is computed from the data (`d3.max`), never hard-coded (e.g. the 19-day tail, the 35 mm/day intensity top). | assumed |
 
 ## 5. Build
 
-| | decision | source |
+| P# | Decision | Source |
 |---|---|---|
-| P26 | D3 v7.9.0, pinned from jsDelivr; no other library, no build step; single self-contained `index.html` with all 1,461 rows inlined | doc |
-| P27 | One `draw(el, small)` per design renders the full view, the All-grid card and the `?thumb` thumbnail; redraws on resize | doc |
-| P28 | Page globals `D` (designs array, each with `.short`), `cur` (current index) and `show(i)`, as the feedback pill requires | doc |
-| P29 | Layout: `<header>` h1 question; one title per design above the chart; `<nav>` pill bottom-left (`1 Lengths · 2 Timeline · 3 Wet days · 4 Tomorrow · 5 Intensity · All`), keys 1–5 and 0, `#n` opens design n; bottom-right left free for the feedback pill | doc |
-| P30 | `?thumb` hides header/nav and, with `#n`, shows only design n in the compact layout filling the frame | doc |
-| P31 | All view = a 3×2 grid of cards (each `data-design="<n>"`); clicking a card opens that design | doc |
-| P32 | Charts lifted ~74px off the bottom so the floating nav pill never covers an axis label | assumed |
+| P15 | One self-contained HTML, D3 v7.9.0 pinned, IBM Plex Sans; RAW inlined (1,461 rows), spells + metrics derived once and reused by every `draw(el, small)`. | assumed |
+| P16 | Layout: fixed header with the question, one title per design, floating pill nav (keys 1–5, 0 for All, `#n` deep-links), an "All" grid of cards; `?thumb` mode for compare.html. | assumed |
+| P17 | Tooltips on every mark; light gridlines, no chart borders; axis labels and annotations dropped in the small grid cards to avoid clipping. | assumed |
 
-## 6. Open: to confirm
+## 6. Open
 
-- [ ] P5 — a day with any precipitation (> 0 mm, incl. a < 1 mm trace) counts as wet, even if the morning was dry (no hourly data). Matches domain O1 / data O1.
-- [ ] P8 — the length groups 1 / 2–3 / 4–6 / 7+ are the right buckets for colour and the intensity x-axis.
-- [ ] P18 — the intensity view (do longer spells rain harder?) is worth keeping as a prototype extra, or drop it.
-- [ ] P14/P17 — trust the continuation rate only to day 5 and flag small samples after (task O1); designs show days 1–7 with a shaded small-sample zone.
-- [ ] P22 — design 1's dark-is-short colouring (opposite of the darker-is-longer ramp) reads correctly rather than confusingly.
-- [ ] Histogram bins are one-bar-per-day out to 19 (showing the real tail) rather than a single grouped "7+" bar — confirm that reads better than the grouped tail.
-- [ ] Dry-season shaded band is Apr–Aug ("roughly"); confirm the boundary.
+- [ ] P3 Keep the headlines neutral (state the share/odds), rather than making the postpone-or-cancel call for Dana?
+- [ ] P6 How far to trust the continuation rate — the idiom doc says to ~day 5; is the dashed "thin sample" cut-off at day 5 right?
+- [ ] Design 1 vs 2 as the lead: the histogram answers "how long", the timeline answers "when" — does Dana need both up front?
+- [ ] Is the intensity view (design 5) a useful fifth read, or a tangent to the postpone-vs-cancel decision?
 
 ## 7. Feedback
 
-| Round | Design | Rating | Tags |
-|---|---|---|---|
+| Round | Design | Closeness | Status | Issues |
+|---|---|---|---|---|
 
 ## 8. Outcome
 
-_Not chosen yet._ Fill after the user rates the designs with the feedback pill (or answers in chat): the chosen design, what was mixed in from the others, and why each rejected design lost.
+_Pending Dana's ratings._
