@@ -1,6 +1,6 @@
 # Connected Views and Linking
 
-How to pull the chosen charts together into focused, linked views with KPIs and drill-down — the *connect* craft of [viz-integrate](../SKILL.md). A view answers one domain question deeply: the 1–3 KPIs that give the answer, at most three charts that explain it, laid out the way that question needs, and linked so a click in one refines the others. This is Munzner ch. 11–13 (manipulate, facet, reduce): the encodings already exist; here you combine and link them.
+How to pull the chosen charts together into focused, linked views with KPIs and drill-down — the *connect* craft of [viz-integrate](../SKILL.md). A view answers one domain question deeply: the 1–3 KPIs that give the answer, at most three charts that explain it, laid out the way that question needs, and linked so a click in one refines the others. This is **block-3 idiom work** — Munzner ch. 11–13 (manipulate, facet, reduce), the interaction half of the visual-encoding/interaction block, not a production concern. It is executed here, in the integrate stage, only because it needs the finished charts: the encodings already exist; here you combine and link them.
 
 ## Contents
 
@@ -16,7 +16,7 @@ How to pull the chosen charts together into focused, linked views with KPIs and 
 
 ## 1. Principles
 
-**Simple beats complete.** People can follow two or three linked charts; a wall of six panels makes them read none. Every chart in a view must earn its place by answering a part of the question the others can't. If a question seems to need four charts, it is two questions (two views), or one chart is redundant: cut it. The same holds for KPIs: one to three per view, each a number the question asks for.
+**Simple beats complete, and read it as the persona.** The persona should grasp a view in about five seconds: the main number first, the shape of it next, with the fewest words on the page. People can follow two or three linked charts; a wall of six panels makes them read none. Every chart in a view must earn its place by answering a part of the question the others can't. If a question seems to need four charts, it is two questions (two views), or one chart is redundant: cut it. The same holds for KPIs: one to three per view, each a number the question asks for.
 
 **Questions are design input, never page content.** The domain questions decide which views, KPIs and charts exist, but the page never shows them: no question as title, no `Q1`/`Q2` labels, no headline sentences with findings. Tabs and panels get short topic names ("Renewables", "Day-ahead price"). Why each chart is there, and how it connects, is written in `decisions.md` and told to the user in the walkthrough, not printed on the page. Findings change with every filter, so the page shows the data and lets the persona read it.
 
