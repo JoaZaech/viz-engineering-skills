@@ -1,8 +1,8 @@
 # Handling Complexity
 
-The full space of idioms for answering **"How?"** — Munzner's design-space diagram (below). [marks-channels.md](marks-channels.md) covers the first family, **Encode** (which marks, which channels); this file maps the other four, the strategies you reach for when one still image can't carry a task. They are not alternatives to a good encoding but additions to it, and a single design often uses several at once.
+The full space of idioms for answering **"How?"** — Munzner's design-space diagram (below). The first family, **Encode** (which marks, which channels), is the job of the sibling skill `viz-encoding` ([marks-channels.md](../../viz-encoding/references/marks-channels.md)); this file — the reference for [viz-idiom](../SKILL.md) — maps the other four, the interaction and multiple-view idioms you reach for when one still image can't carry a task. They are not alternatives to a good encoding but additions to it, and a single design often uses several at once.
 
-All of these belong to the **same block 3** as visual encoding: Munzner's "How?" pairs *visual encoding* with *interaction idiom*, so faceting into multiple views and linking them are encoding decisions, not production concerns. [viz-encoding](../SKILL.md) does the static half first on purpose — one still image per task, so the encoding itself has to work before interaction can paper over it. The interaction and multiple-view idioms here are no less part of the encoding block; this suite just **builds them out later**, once several finished charts exist, in [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md). Read this file when a task won't fit one chart and you need to know which lever to pull.
+All of these belong to the **same block 3** as visual encoding: Munzner's "How?" pairs *visual encoding* with *interaction idiom*, so faceting into multiple views and linking them are block-3 idiom decisions, not production concerns. The suite splits the block into two skills: `viz-encoding` designs the static image first (one still image per task, so the encoding itself has to work before interaction can paper over it), then `viz-idiom` decides which of the idioms below each task needs and writes them to `docs/idioms.md`. The decision is made here; the suite **builds it out later**, once finished charts exist, in [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md). Read this file when a task won't fit one chart and you need to know which lever to pull.
 
 > **Read the three PNGs below with your Read tool as you use this file.** The text transcribes each idiom family, but open the figures too: the small sketches of each idiom are easy to misread from words alone.
 
@@ -57,14 +57,14 @@ Coordinated views can also **share navigation** (zoom/pan one, the others follow
 
 ![Facet idioms: juxtapose and coordinate side-by-side views (sharing encoding, data or navigation), partition into views, and superimpose layers](../assets/facet.png)
 
-Juxtapose vs. superimpose is a decision this skill already makes per chart in [SKILL.md step 3](../SKILL.md#3-channels); the linked, coordinated version across a whole page is [views-and-linking §4](../../viz-integrate/references/views-and-linking.md#4-juxtapose-or-superimpose). Linking the facets (a brush in one highlighting the same items in the others) is [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
+Juxtapose vs. superimpose is the per-chart facet decision this skill makes in [its facet step](../SKILL.md#3-facet); the linked, coordinated version across a whole page is [views-and-linking §4](../../viz-integrate/references/views-and-linking.md#4-juxtapose-or-superimpose). Linking the facets (a brush in one highlighting the same items in the others) is [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
 
 ## 4. Reduce
 
 Show **fewer items or attributes** so what remains is readable.
 
 - **Filter** — remove items outside a range or category; the staple of drill-down.
-- **Aggregate** — replace many items with a summary mark (a mean per month, a bin in a histogram). Then the mark *is* the aggregate, as noted in [SKILL.md step 2](../SKILL.md#2-mark); aggregate correctly across granularities (sum quantities, average rates, recompute shares) per [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
+- **Aggregate** — replace many items with a summary mark (a mean per month, a bin in a histogram). Then the mark *is* the aggregate, as noted in [viz-encoding step 2](../../viz-encoding/SKILL.md#2-mark); aggregate correctly across granularities (sum quantities, average rates, recompute shares) per [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
 - **Embed** focus and context — keep a detailed focus and a compressed overview in the same view, so the detail doesn't lose its place. The context strip under a zoomed time chart ([views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking)) is an embed.
 
 ## 5. Navigate spatial data

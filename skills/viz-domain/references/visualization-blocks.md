@@ -29,8 +29,8 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` | How? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md` | `viz-prototype` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-integrate` (interaction, multiple views) | How do the views connect? | `app/<name>/` + `decisions.md` | |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (visual encoding) | How is each view drawn? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md` | `viz-idiom` |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-idiom` (interaction idiom, multiple views) | How do you interact, and how do views connect? | `docs/idioms.md` | `viz-prototype` |
 | [4. Algorithm](#4-algorithm) | none yet | How to render? | | |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/index.html` + `decisions.md` | |
 
@@ -85,7 +85,7 @@ This block later links tasks → data → design, so the result is useful, trust
 
 **Outcome:** design decisions on visual encoding and interaction.
 
-**Skill:** `viz-encoding` for the encoding of each view · Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md). `viz-integrate` for interaction and for combining views (overview first, then drill-down and details on demand), and for shipping them into the application.
+**Skill:** `viz-encoding` for the visual encoding of each view (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)); `viz-idiom` for the interaction idiom — manipulate, facet, reduce (Reference: [handling-complexity.md](../../viz-idiom/references/handling-complexity.md)), written to `docs/idioms.md`; `viz-integrate` then builds those idioms, combines the views (overview first, then drill-down and details on demand) and ships them into the application.
 
 **Inside:** [Data/task abstraction](#2-datatask-abstraction) · **Feeds into:** [Algorithm](#4-algorithm)
 

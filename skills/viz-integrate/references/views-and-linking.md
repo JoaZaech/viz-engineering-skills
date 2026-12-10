@@ -55,7 +55,7 @@ Combine or adapt patterns when a question needs it, and record the chosen layout
 
 ## 4. Juxtapose or superimpose
 
-Wherever a chart shows several series or groups, decide with the rule in [viz-encoding step 3](../../viz-encoding/SKILL.md#3-channels): **superimpose** (one chart, one line per group) when there are few groups and the task compares them at the same x; **juxtapose** (small multiples) when there are many groups, lines tangle, or the task is each group's own shape. Small multiples share their axes unless only the shape matters (then say so on the chart). Which attribute splits the multiples, and in which order, follows the attribute ranking of the task. Small multiples count as one chart toward the limit of three.
+Wherever a chart shows several series or groups, decide with the rule in [viz-idiom's facet step](../../viz-idiom/SKILL.md#3-facet): **superimpose** (one chart, one line per group) when there are few groups and the task compares them at the same x; **juxtapose** (small multiples) when there are many groups, lines tangle, or the task is each group's own shape. Small multiples share their axes unless only the shape matters (then say so on the chart). Which attribute splits the multiples, and in which order, follows the attribute ranking of the task. Small multiples count as one chart toward the limit of three.
 
 ## 5. Drill-down and linking
 

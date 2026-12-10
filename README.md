@@ -43,7 +43,7 @@ npx skills add JoaZaech/viz-engineering-skills
 /plugin install viz-engineering-skills@viz-engineering-skills
 ```
 
-Install **all seven skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
+Install **all eight skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
 
 ## Use
 
@@ -55,11 +55,12 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 | "What kind of data is `data.csv`?" | `viz-data-abstract` |
 | "What do the planners actually need to do with this data?" | `viz-task-abstract` |
 | "Which marks and channels fit the task?" | `viz-encoding` |
+| "Does this chart need filtering, linked views or drill-down?" | `viz-idiom` |
 | "Show me some options for visualizing Q2" | `viz-prototype` |
 | "Combine Q1 and Q2 into a dashboard and ship it" | `viz-integrate` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
 
-**The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
+**The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-idiom` → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
 
 ## The skills
 
@@ -71,6 +72,7 @@ Each skill runs one block of Munzner's model, interviews you in short rounds (nu
 | [`viz-data-abstract`](skills/viz-data-abstract) | Types every attribute (categorical / ordinal / quantitative), plus keys and derived data. |
 | [`viz-task-abstract`](skills/viz-task-abstract) | Rewrites each question as action + target + data and picks the 2–3 primary tasks. |
 | [`viz-encoding`](skills/viz-encoding) | Picks the mark and channels per task against three sketched alternatives; fixes one colour per value. |
+| [`viz-idiom`](skills/viz-idiom) | Decides the interaction idioms per task — manipulate, facet (overlay vs small multiples, linking), reduce — and writes `docs/idioms.md`. |
 | [`viz-prototype`](skills/viz-prototype) | Runs all four blocks on its own and builds **5 different D3.js designs per question** + a `decisions.md`. |
 | [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one app — linked views, live data, your framework — and ships it. |
 | [`viz-iterate`](skills/viz-iterate) | Reworks a chart: finds the earliest block a problem touches and re-runs from there. |

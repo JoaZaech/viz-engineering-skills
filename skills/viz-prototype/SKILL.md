@@ -36,7 +36,7 @@ Layout and build rules that come from this skill are not decisions; leave them o
 Each design is a different answer to the main task, not a restyle of the same chart. To widen the search, browse [chart-atlas.md](../viz-encoding/references/chart-atlas.md), a catalogue of what is possible, not a list to choose from. Vary at least one of:
 - **mark and chart type**: bars, dots, lines, area, heatmap cells
 - **the attribute on the strongest channel**: whatever sits on the shared position axis is what readers compare best ([marks-channels.md](../viz-encoding/references/marks-channels.md))
-- **arrangement**: one view, small multiples, sorted or grouped; with several series, overlay versus small multiples is a deliberate choice, made by the rule in [viz-encoding step 3](../viz-encoding/SKILL.md#3-channels)
+- **arrangement**: one view, small multiples, sorted or grouped; with several series, overlay versus small multiples is a deliberate choice, made by the rule in [viz-idiom's facet step](../viz-idiom/SKILL.md#3-facet)
 - **what is derived**: raw values, differences, ranks, shares
 
 Write down the task each design serves best and the trade-off it makes, and check that its answer to the question is readable at a glance by the persona. If two designs answer the same task the same way, replace one of them.
