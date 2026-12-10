@@ -10,6 +10,8 @@ The vocabulary for answering **"How?"** (visual encoding): which marks represent
 4. [Channel effectiveness ranking](#4-channel-effectiveness-ranking): most to least effective per channel type
 5. [Expressiveness and effectiveness principles](#5-expressiveness-and-effectiveness-principles): the two rules every encoding must follow
 
+> **Read these PNGs with your Read tool as you use this file.** The tables and text below transcribe their content, but open the figures too: the layout, grouping and worked examples they show are easy to misread from words alone.
+
 Visual summaries (the tables below transcribe their content):
 - [marks.png](../assets/marks.png): marks as items/nodes and marks as links
 - [channels.png](../assets/channels.png): the main channels that control a mark's appearance

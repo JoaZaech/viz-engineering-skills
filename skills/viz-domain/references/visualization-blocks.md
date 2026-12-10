@@ -16,6 +16,8 @@ Four nested blocks. Each inner block is a subset of the block immediately surrou
       1. [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom)
          1. [Algorithm](#4-algorithm)
 
+> **Read this PNG with your Read tool as you use this file.** The hierarchy and table here transcribe its content, but open the figure too: the nesting it shows is easier to grasp from the picture.
+
 ![Nested levels of visualization design: domain situation, data/task abstraction, visual encoding/interaction idiom, algorithm](../assets/levels-of-viz-design.png)
 
 ## Where am I?

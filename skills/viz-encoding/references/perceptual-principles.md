@@ -10,6 +10,8 @@ Why some encodings work and others mislead. Use this file to justify the channel
 4. [How Stevens and Weber connect](#4-how-stevens-and-weber-connect)
 5. [Design checklist](#5-design-checklist): rules to apply when encoding
 
+> **Read these PNGs with your Read tool as you use this file.** The tables and text below transcribe their content, but open the figures too: the layout, grouping and worked examples they show are easy to misread from words alone.
+
 Visual summaries:
 - [gestalt-principles.png](../assets/gestalt-principles.png): proximity, similarity, enclosure, closure, continuity, connection
 - [stephens-law.png](../assets/stephens-law.png): perceived vs. physical intensity per channel

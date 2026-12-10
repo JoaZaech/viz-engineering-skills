@@ -12,6 +12,7 @@ References:
 - [marks-channels.md](references/marks-channels.md): marks, channels, the channel ranking, expressiveness and effectiveness ([marks.png](assets/marks.png), [channels.png](assets/channels.png), [channel-effectiveness.png](assets/channel-effectiveness.png)).
 - [perceptual-principles.md](references/perceptual-principles.md): why the ranking holds (Gestalt, Stevens, Weber) and a design checklist.
 - [chart-atlas.md](references/chart-atlas.md): a catalogue of chart types to browse for candidates; no recommendations.
+- [handling-complexity.md](references/handling-complexity.md): the rest of the "How?" idiom space (derive, manipulate, facet, reduce, navigate) for when one static encoding can't carry a task ([handling-complexity.png](assets/handling-complexity.png)); mostly interaction decisions deferred to `viz-prototype` and `viz-integrate`.
 - [viz-effectiveness.md](references/viz-effectiveness.md): accuracy, discriminability, separability, popout, grouping, and the effectiveness checklist ([example_seperability.png](assets/example_seperability.png)).
 
 Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or, when the user names a question or task, only for that one: list the other primaries under Open questions as not yet encoded. Start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, go ahead, but list the encoding's dependence on them under Open questions.

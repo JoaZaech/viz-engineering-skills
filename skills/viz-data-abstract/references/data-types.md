@@ -14,6 +14,8 @@ The vocabulary for answering **"What?"** (data abstraction): what the items and 
 8. [From raw to visualized data](#8-from-raw-to-visualized-data): transformation, derived, dropped, data issues and their handling
 9. [Temporal and hierarchical semantics](#9-temporal-and-hierarchical-semantics): time as value or key, attribute hierarchies
 
+> **Read these PNGs with your Read tool as you use this file.** The tables and text below transcribe their content, but open the figures too: the layout and worked examples they show are easy to misread from words alone.
+
 Visual summaries (the tables below transcribe their content):
 - [summary_data_types.png](../assets/summary_data_types.png): data types, dataset types, attribute types, ordering direction, dataset availability
 - [summary_dataset_types.png](../assets/summary_dataset_types.png): dataset types and the data types each one is built from

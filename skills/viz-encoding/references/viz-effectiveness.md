@@ -21,6 +21,8 @@ Underneath all five: perception is **relative**, not absolute ([Weber's law](per
 3. [Preattentive processing and popout](#3-preattentive-processing-and-popout): what is seen before it is understood
 4. [Effectiveness checklist](#4-effectiveness-checklist): apply to every encoding
 
+> **Read this PNG with your Read tool as you use this file.** The tables and text below transcribe its content, but open the figure too: the separability continuum it shows is easy to misread from words alone.
+
 Visual summary:
 - [example_seperability.png](../assets/example_seperability.png): channel pairs from fully separable to major interference
 
