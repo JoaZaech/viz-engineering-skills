@@ -2,7 +2,7 @@
 
 The full space of idioms for answering **"How?"** — Munzner's design-space diagram (below). [marks-channels.md](marks-channels.md) covers the first family, **Encode** (which marks, which channels); this file maps the other four, the strategies you reach for when one still image can't carry a task. They are not alternatives to a good encoding but additions to it, and a single design often uses several at once.
 
-Most of these idioms are **interaction and multiple-view** decisions, which [viz-encoding](../SKILL.md) defers: the encoding block designs one static image per task on purpose, so the encoding itself has to work before interaction papers over it. This file is here to name the options and point to where each one actually gets decided downstream, in [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md). Read it when a task won't fit one chart and you need to know which lever to pull.
+All of these belong to the **same block 3** as visual encoding: Munzner's "How?" pairs *visual encoding* with *interaction idiom*, so faceting into multiple views and linking them are encoding decisions, not production concerns. [viz-encoding](../SKILL.md) does the static half first on purpose — one still image per task, so the encoding itself has to work before interaction can paper over it. The interaction and multiple-view idioms here are no less part of the encoding block; this suite just **builds them out later**, once several finished charts exist, in [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md). Read this file when a task won't fit one chart and you need to know which lever to pull.
 
 > **Read the three PNGs below with your Read tool as you use this file.** The text transcribes each idiom family, but open the figures too: the small sketches of each idiom are easy to misread from words alone.
 
@@ -36,7 +36,7 @@ Keep one view and **change it over time** in response to the user.
 
 ![Manipulate idioms: change over time, select, and navigate by item reduction (zoom, pan, constrain) or attribute reduction (slice, cut, project)](../assets/manipulate.png)
 
-These are the core of an **analytical** tool. In this suite they are decided after the static encoding: the drill-down, granularity switch and reset in [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
+These are the core of an **analytical** tool. The suite builds them once the static encoding is settled: the drill-down, granularity switch and reset in [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
 
 ## 3. Facet
 

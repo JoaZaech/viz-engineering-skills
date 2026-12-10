@@ -4,7 +4,7 @@ description: >-
   Visual encoding (Munzner's "How?"): for each primary task, rank its attributes, choose the mark, assign channels by expressiveness and effectiveness, compare three static alternatives drawn from 10-20 real values, and pick one with its reason and its weakness. Use after the data and task abstraction, or when asked which chart, mark, colour or channel fits an attribute or a task, or why one encoding beats another.
 ---
 
-Design a **static** visual encoding for each primary task: one still image that answers the task without tooltips, filtering, zooming, animation or linked views. Interaction is a separate decision, deferred to after this block; a static image forces the encoding itself to carry the answer.
+Design a **static** visual encoding for each primary task: one still image that answers the task without tooltips, filtering, zooming, animation or linked views. Interaction is a separate step, built in a later stage of the suite; a static image forces the encoding itself to carry the answer.
 
 You are in **block 3, Visual encoding/interaction idiom** of [visualization-blocks.md](../viz-domain/references/visualization-blocks.md). It needs block 1 (`docs/domain-situation.md`, from `viz-domain`) and block 2 (`docs/data-abstraction.md` from `viz-data-abstract`, `docs/task-abstraction.md` from `viz-task-abstract`); if one is missing, run that skill first.
 
@@ -12,7 +12,7 @@ References:
 - [marks-channels.md](references/marks-channels.md): marks, channels, the channel ranking, expressiveness and effectiveness ([marks.png](assets/marks.png), [channels.png](assets/channels.png), [channel-effectiveness.png](assets/channel-effectiveness.png)).
 - [perceptual-principles.md](references/perceptual-principles.md): why the ranking holds (Gestalt, Stevens, Weber) and a design checklist.
 - [chart-atlas.md](references/chart-atlas.md): a catalogue of chart types to browse for candidates; no recommendations.
-- [handling-complexity.md](references/handling-complexity.md): the rest of the "How?" idiom space (derive, manipulate, facet, reduce, navigate) for when one static encoding can't carry a task ([handling-complexity.png](assets/handling-complexity.png)); mostly interaction decisions deferred to `viz-prototype` and `viz-integrate`.
+- [handling-complexity.md](references/handling-complexity.md): the rest of the "How?" idiom space (derive, manipulate, facet, reduce, navigate) — the same block 3 as this skill — for when one static encoding can't carry a task ([handling-complexity.png](assets/handling-complexity.png)). These interaction and multiple-view idioms are encoding decisions too; the suite just builds them out later, in `viz-prototype` and `viz-integrate`.
 - [viz-effectiveness.md](references/viz-effectiveness.md): accuracy, discriminability, separability, popout, grouping, and the effectiveness checklist ([example_seperability.png](assets/example_seperability.png)).
 
 Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or, when the user names a question or task, only for that one: list the other primaries under Open questions as not yet encoded. Start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, go ahead, but list the encoding's dependence on them under Open questions.
