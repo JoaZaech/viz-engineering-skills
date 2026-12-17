@@ -46,9 +46,9 @@ One row per attribute you keep, raw and derived. Attribute type is exactly one v
 
 ## 4. Derived attributes
 
-| Attribute | Formula / procedure | Uses (raw) | Why (question it serves) |
-|---|---|---|---|
-| `<duration>` | <`end_time - start_time`, in minutes; then aggregated per hour of day (mean)> | `<end_time>`, `<start_time>` | <question> |
+| Attribute | Formula / procedure | Uses (raw) | Base | Aggregate check | Why (question it serves) |
+|---|---|---|---|---|---|
+| `<duration>` | <`end_time - start_time`, in minutes; then aggregated per hour of day (mean)> | `<end_time>`, `<start_time>` | <raw / per <base attribute> / share of <whole> / — (not a count or sum): why, from the question> | <n per group (min); spread within groups vs between; ranking at <other bin>: same / changes> / — (not an aggregate)> | <question> |
 
 ## 5. Dropped attributes
 

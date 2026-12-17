@@ -55,6 +55,8 @@ When juxtaposed views are **coordinated**, what they share decides what the pair
 
 Coordinated views can also **share navigation** (zoom/pan one, the others follow) and **share highlighting** (select in one, the same items light up in the others — linked highlighting / brushing). That linking is built in [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
 
+**Overview+detail navigation** is the common pairing for time: a slim **context strip** showing the whole range, and a large detail view of the window brushed in it. The two views share a subset of the data and share navigation in one direction (the strip drives the detail). It is a facet idiom (two juxtaposed views), not an embed, which keeps focus and context in **one** view ([§4](#4-reduce)).
+
 ![Facet idioms: juxtapose and coordinate side-by-side views (sharing encoding, data or navigation), partition into views, and superimpose layers](../assets/facet.png)
 
 Juxtapose vs. superimpose is the per-chart facet decision this skill makes in [its facet step](../SKILL.md#3-facet); the linked, coordinated version across a whole page is [views-and-linking §4](../../viz-integrate/references/views-and-linking.md#4-juxtapose-or-superimpose). Linking the facets (a brush in one highlighting the same items in the others) is [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
@@ -65,7 +67,10 @@ Show **fewer items or attributes** so what remains is readable.
 
 - **Filter** — remove items outside a range or category; the staple of drill-down.
 - **Aggregate** — replace many items with a summary mark (a mean per month, a bin in a histogram). Then the mark *is* the aggregate, as noted in [viz-encoding step 2](../../viz-encoding/SKILL.md#2-mark); aggregate correctly across granularities (sum quantities, average rates, recompute shares) per [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
-- **Embed** focus and context — keep a detailed focus and a compressed overview in the same view, so the detail doesn't lose its place. The context strip under a zoomed time chart ([views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking)) is an embed.
+- **Embed** focus and context **within one view**, so the detail keeps its place in the whole. Its rivals are navigation inside a view, where zoom and pan lose the context, and two views, where overview+detail ([§3](#3-facet)) separates focus from context. Embed has three choices:
+  - **Elide**: show the focus items in full, and filter or aggregate the rest by their distance from the focus (degree of interest). Examples: a tree that collapses distant branches into counts, or a table that folds rows far from the selected one into summary rows.
+  - **Superimpose a layer**: draw the focus as a layer over the context in one frame. Examples: the selected series saturated over the others in grey, or the zoomed period over the full range greyed in the background.
+  - **Distort geometry**: give the focus more space than the context, as in a fisheye lens or a stretched time axis around the selection. The design choices are the region's shape (radial or rectilinear), how many foci, whether the distortion is local or global, and how the user moves it (a draggable lens). The cost: **length and position comparisons break** inside the distorted area, while connection and containment survive. The effect is unclear when the user doesn't know the undistorted structure, and moving marks are hard to track. Distort only when the task reads topology or order, not magnitude.
 
 ## 5. Navigate spatial data
 

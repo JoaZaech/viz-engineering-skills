@@ -43,7 +43,7 @@ Interview the user on the doubts as described in [interview.md](../viz-domain/re
 - **Dataset type**: every dataset type the data can be read as (a table of trips is also a network of stations), which one to visualize, and the transformation to get there.
 - **Item and key**: what one item (row, node, cell) is in each file, how files link, whether the key is unambiguous (unique by meaning).
 - **Attributes**: meaning, unit or order the script and metadata could not settle.
-- **Keep, derive, drop**: which attributes the questions need, which derived attributes they need (formula and raw inputs), and one reason for each dropped attribute.
+- **Keep, derive, drop**: which attributes the questions need, which derived attributes they need (formula and raw inputs), and one reason for each dropped attribute. Every derived count or sum gets its **base** (raw, per base or share), and every aggregate a question reads gets its **aggregate check** against the item-level rows, run with the profile script ([data-types.md §8](references/data-types.md#8-from-raw-to-visualized-data)). A base the question leaves ambiguous ("busiest station": most trips, or most trips per dock?) is asked, with a recommendation.
 - **Data issues**: for each finding, the handling: filter, impute, flag, or keep and show.
 
 Done when every attribute and issue is **clear**, **confirmed** by the user, or recorded **open** with a best guess. No doubts: skip this step.
@@ -54,8 +54,9 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 
 - **Size** covers raw and kept items × attributes and the size as loaded in the browser, after the transformation and in the shipped format. If it is above ~10 MB, say what aggregation or format change brings it down.
 - The **Attributes** table lists kept attributes only, raw and derived. Attribute type is exactly one of categorical, ordinal or quantitative; nuance goes in Meaning. Ordering direction is `—` for categorical.
+- Every derived attribute in **Derived attributes** has its Base and its Aggregate check filled (`—` where it is not a count, sum or aggregate).
 - Every dropped attribute appears in **Dropped attributes** with its attribute type and one reason. Kept plus dropped equals all raw attributes, and every raw attribute has a type: dropping is a decision about the questions, and a later question may need it back.
 - **Data issues** has a row for each check, even when nothing was found, plus a row for any other finding.
 - Answers the user gave or confirmed, and settled facts from a confirmed doc, go into **Decisions** (D1, D2, …); every guess still waiting for the user goes into **Open questions** (O1, O2, …, with the best guess used), as defined in [interview.md](../viz-domain/references/interview.md). Cite them in the attribute's confidence (`confirmed (D1)`, `open (O1)`).
 
-Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions. Then regenerate `docs/progress.md` (the progress tracker in [visualization-blocks.md](../viz-domain/references/visualization-blocks.md)). Next: `viz-task-abstract`, the other half of this block.
+Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions. Next: `viz-task-abstract`, the other half of this block.

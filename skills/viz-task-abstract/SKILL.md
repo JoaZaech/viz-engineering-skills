@@ -25,7 +25,7 @@ Keep one block per question. For each:
 3. **Write** the abstraction as one or more sentences of the form *action + target + data*, with an action at all three levels: **analyze** (why at all: discover, either generating or verifying a hypothesis; present; enjoy; or produce: annotate, record, derive), **search** (what the user already knows: lookup, locate, browse, explore) and **query** (how much: identify, compare, summarize). Name the data with the card's attribute names. A complex goal is a **chain** ("derive net flow, then discover its daily pattern"): write each link as its own task, in order.
    Then test it: could you say what a viewer has to read off a chart to complete this task? If not, it is too vague to judge a design against; sharpen the target or the data.
 4. **Check against the real need.** Read the real-need sentence again. If it changes the action, the target or the data, the stated question hid a different task: revise. Keep the first version (struck through) and note what changed and why; the change is often the most useful finding of this block.
-5. **List missing data.** For every attribute the task needs that is not on the card: say how to derive it (formula and raw attributes), or say that this part of the question cannot be answered with this data.
+5. **List missing data.** For every attribute the task needs that is not on the card: say how to derive it (formula, raw attributes and, for a count or sum, its base: raw, per base or share), or say that this part of the question cannot be answered with this data.
 
 Fill what the docs settle. Ambiguous words in a question ("good", "busy", "unusual") are doubts, not choices to make silently. Abstract the task of the target users from the domain doc; if the same view is also used to present the answer to someone else, that is a separate task (analyze: present), not a second reading of this one.
 
@@ -47,6 +47,7 @@ Data and task abstraction must fit each other. Go through this list and fix the 
 - Every derived attribute is needed by at least one task.
 - Every attribute kept on the card is used by at least one task, or the card says why it is kept.
 - Every data issue that affects a primary task has a stated handling (e.g. missing values in an attribute you compare).
+- Every count or sum a primary task compares has the base the task means: when the task compares groups of different size or exposure, it reads a per-base value or a share, not the raw total. Every aggregate it reads has passed the aggregate check ([data-types.md §8](../viz-data-abstract/references/data-types.md#8-from-raw-to-visualized-data)). A wide spread or a sensitive bin is named in the task's data, so `viz-encoding` shows it.
 - No task contains an output verb ("show", "display", "visualize") or a chart type.
 - Each primary task can be answered with the data; if only partly, say which part cannot.
 - The visualized dataset type fits the primary tasks (a task about paths or neighbours needs a network, even if the file is a table).
@@ -59,4 +60,4 @@ Done when every item is ticked or carries a stated exception.
 
 Fill [task-abstraction-template.md](references/task-abstraction-template.md) into `docs/task-abstraction.md`: one block per question, the summary table, the ranking with primaries, the consistency checklist, decisions (D1, D2, …) and open questions (O1, O2, …).
 
-Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer. Then regenerate `docs/progress.md` (the progress tracker in [visualization-blocks.md](../viz-domain/references/visualization-blocks.md)). Next: `viz-encoding`, for each primary task.
+Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer. Next: `viz-encoding`, for each primary task.

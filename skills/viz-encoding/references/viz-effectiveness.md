@@ -20,6 +20,7 @@ Underneath all five: perception is **relative**, not absolute ([Weber's law](per
 2. [Separability](#2-separability): separable vs. integral channel pairs
 3. [Preattentive processing and popout](#3-preattentive-processing-and-popout): what is seen before it is understood
 4. [Effectiveness checklist](#4-effectiveness-checklist): apply to every encoding
+5. [Rules of thumb](#5-rules-of-thumb): Munzner's ch. 6 defaults, each broken only with a written justification
 
 > **Read this PNG with your Read tool as you use this file.** The tables and text below transcribe its content, but open the figure too: the separability continuum it shows is easy to misread from words alone.
 
@@ -40,8 +41,8 @@ Typical questions per channel:
 |---|---|---|
 | **Position** | Can viewers see small positional differences? | Very many steps; best channel for fine differences |
 | **Length** | Can viewers see a small difference between two bars? | Many steps if aligned to a common baseline |
-| **Color hue** | Can viewers tell red from orange? | About 6–12 categories |
-| **Color luminance / saturation** | Can viewers tell neighbouring shades apart? | Only a few steps (about 3–5), and they depend on the background |
+| **Color hue** | Can viewers tell red from orange? | On small separated marks (points, lines, bars), 6–12 hues **counting the background, the greys and the highlight**, so about 6–8 are left for categories. Contiguous regions (map regions, stacked areas, heatmap cells) carry more, since neighbours are compared directly |
+| **Color luminance / saturation** | Can viewers tell neighbouring shades apart? | Depends on mark size. Small separated marks: 2 steps safe, 3–4 at most. Contiguous regions: many, about 7 classes on a map and about 10 levels in a heatmap. Use **one** of the two channels: they are not separable from each other, or from transparency |
 | **Size (area)** | Can viewers see differences in circle size? | Few steps; differences are also underestimated ([Stevens](perceptual-principles.md#2-stevens-power-law)) |
 | **Shape** | Can viewers tell the symbols apart? | A handful of clearly different symbols |
 | **Line width** | Can viewers tell line thicknesses apart? | Only a few steps |
@@ -61,7 +62,7 @@ Typical questions per channel:
 | Channel pair | Position on continuum | What the viewer actually sees |
 |---|---|---|
 | **Position + hue** | Fully separable | Where it is and what colour it is, independently |
-| **Size + hue** | Some interference | Mostly separable, but hue is harder to judge on small marks |
+| **Size + hue** | Some interference | Mostly separable, but hue is harder to judge on small marks: small marks need high saturation, large areas low saturation |
 | **Width + height** | Some / significant interference | One combined property: the **area** or **aspect ratio** of the shape, not two values |
 | **Red + green** (two colour components) | Major interference | One combined property: a single **hue**, not two values |
 
@@ -101,5 +102,18 @@ Apply after the [expressiveness check](marks-channels.md#expressiveness-principl
 4. **Separability:** are any two attributes on the same mark encoded with an integral pair? If so, change one to a separable channel. ([§2](#2-separability))
 5. **Popout:** does the item the task needs to find differ from the rest in exactly one channel? ([§3](#3-preattentive-processing-and-popout))
 6. **Grouping:** do the visual groups match the groups in the data, with no accidental or conflicting grouping? ([Gestalt](perceptual-principles.md#1-gestalt-principles))
+7. **Rules of thumb:** does the design hold the defaults in [§5](#5-rules-of-thumb): planar 2D, a layout only where structure matters, time shown with space? A design that breaks one keeps a written justification in its rationale, or is dropped.
 
 Record which criterion drove each channel choice in the design rationale. To test whether the encoding actually reads as intended, continue with the `viz-prototype` and `viz-iterate` skills.
+
+## 5. Rules of thumb
+
+Munzner's ch. 6 defaults. Each one is a default, not a ban: a design that breaks it states why in its rationale, in terms of the task.
+
+- **No unjustified 3D.** The strongest channels are positions in the image plane. Depth ranks low. Occlusion hides marks. Perspective distorts every size channel, and text tilted out of the plane is illegible. 3D earns its place only when the task is the **shape of genuinely 3D spatial data** (a volume, a terrain, an anatomy). For abstract data, facet into 2D instead: a 3D bar chart becomes small multiples, and a 3D scatter becomes a SPLOM or a scatter with hue.
+- **No unjustified 2D layout.** A network or document set whose task is reading names or text is better served by a sorted **list or table** than by a node-link layout, which has lower information density and makes labels hard to find. Use the layout when the task is about topology: paths, clusters, hubs.
+- **Eyes beat memory.** Comparing things side by side by moving the eyes is easy; comparing what is visible with the memory of an earlier frame is hard. Show time with space (**small multiples**, a line per series) rather than time with time (animation, a bar-chart race). Animation is right for a transition between two states and for choreographed storytelling. It is the wrong tool for many states that change everywhere at once.
+- **Resolution over immersion.** Pixels are the scarcest resource: spend them on data density, not on VR, stereo or decorative perspective.
+- **Overview first, zoom and filter, details on demand.** The overview is itself a design problem: it summarises the whole dataset, and `viz-idiom` adds the zoom, filter and details.
+- **Responsiveness is required.** Feedback on hover within 0.1 s, a response to a click within 1 s, and a progress indicator for anything near 10 s. `viz-idiom` and `viz-integrate` hold builds to this.
+- **Function first, form next.** Settle the encoding for the task before styling it; good styling cannot rescue a wrong encoding. Then apply the design basics: proximity for what belongs together, one strong alignment line, repetition for consistency, and contrast that is either none or clear (two near-identical colours or sizes read as a mistake).

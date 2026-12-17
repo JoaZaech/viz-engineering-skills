@@ -18,10 +18,10 @@ Terms are defined in the `viz-idiom` skill's [handling-complexity.md](handling-c
 |---|---|---|---|
 | **Manipulate** | change / select / navigate | <what, or not needed> | <the user action it serves> |
 | **Facet** | superimpose or juxtapose | <overlay / small multiples / one view> | <few groups & shared x → overlay; many groups or per-group shape → small multiples> |
-| **Facet** | coordinate | <shared selection / linked highlighting / shared navigation / single view> | <which views link, and on what> |
+| **Facet** | coordinate | <shared selection / linked highlighting / shared navigation / overview+detail (context strip) / single view> | <which views link, and on what> |
 | **Reduce** | filter | <which attributes, or not needed> | <…> |
 | **Reduce** | aggregate on demand | <granularity switch, or fixed> | <…> |
-| **Reduce** | embed focus+context | <context strip, or not needed> | <…> |
+| **Reduce** | embed focus+context (one view) | <elide / superimpose layer / distort, or not needed> | <…> |
 | **Navigate** | slice / cut / project | <not needed unless spatial> | <…> |
 
 ## Decisions

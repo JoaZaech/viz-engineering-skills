@@ -10,14 +10,24 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 
 ## T1: <action + target + data, copied from the task abstraction>
 
+**Dataset type for this task:** <table / network / tree / geometry / set / …>; derivation: <group by …, sum … / none, used as it is>
+
+**Counts after derivation:** <n marks drawn; levels per key; n attributes shown; network: n nodes, n links; tree: n leaves, depth n>
+
 ### Attributes and channels
 
-| Rank | Attribute | Type | Levels / range | Channel | Reason |
-|---|---|---|---|---|---|
-| 1 | `<attribute>` | <categorical / ordinal / quantitative> | <n levels / min–max unit> | <position on common scale / …> | <expressiveness and effectiveness, tied to the task> |
-| – | `<attribute>` | <…> | <…> | left out | <why it doesn't fit> |
+| Rank | Attribute | Type | Role | Levels / range | Channel | Reason |
+|---|---|---|---|---|---|---|
+| 1 | `<attribute>` | <categorical / ordinal / quantitative> | <key / value> | <n levels / min–max unit> | <position on common scale / …> | <expressiveness and effectiveness, tied to the task> |
+| – | `<attribute>` | <…> | <…> | <…> | left out | <why it doesn't fit> |
 
-**Mark(s):** one mark = <one item / one aggregate (which) / one link>; type <point / line / area>. <Further mark types, if the design combines them.>
+**Mark(s):** one mark = <one item / one aggregate (which) / one link>; type <point / line / area / connection / containment>. <Further mark types, if the design combines them.>
+
+**Arrangement:** <keys → regions: which key separates, ordered by what, aligned on what; number of keys → list / matrix / small multiples / nested> · **orientation:** <rectilinear / radial because <cyclic attribute> / parallel>
+
+**Encoding:** <mark; top attribute→channel; attribute→channel; …>
+
+**Atlas match:** <match: chart (family) / near match: chart (family), differs in <channel>, kept or adopted because … / combination: chart + chart on <shared axis> / own design, nearest rows: …>. Scale and Breaks when, checked against the counts: <the entry's limit vs our count → holds or not>.
 
 **Reference marks and layout:** <mean tick, threshold rule, offset to separate ties, …: purpose of each / none>
 
@@ -25,11 +35,17 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 
 ### Alternatives
 
-| # | Design | Mark | Channel of the top attribute | Other channels | Shows well | Shows badly |
-|---|---|---|---|---|---|---|
-| A | <name> | <…> | <…> | <…> | <…> | <…> |
-| B | <name> | <…> | <…> | <…> | <…> | <…> |
-| C | <name> | <…> | <…> | <…> | <…> | <…> |
+Widening: target <…> → <families>; data <…> → <families>; by encoding: rows with this data on <other channels>.
+
+| Chart considered | Family | Kept? | Reason (Data, Breaks when, Instead against this task and these counts) |
+|---|---|---|---|
+| <chart> | <family> | <kept / dropped> | <…> |
+
+| # | Design | Atlas family | Mark | Channel of the top attribute | Other channels | Shows well | Shows badly |
+|---|---|---|---|---|---|---|---|
+| A | <the step-3 encoding> | <family / own> | <…> | <…> | <…> | <…> | <…> |
+| B | <name> | <family / own> | <…> | <…> | <…> | <…> | <…> |
+| C | <name> | <family / own> | <…> | <…> | <…> | <…> | <…> |
 
 **Real-value sample** (<n> values, how selected):
 

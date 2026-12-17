@@ -61,7 +61,6 @@ project/
     idioms.md                  # block 3, idiom      (viz-idiom)
     colors.md                  # project-wide colour source (viz-encoding step 6)
     shared-encoding.md         # cross-question contract, multi-question only
-    progress.md                # generated tracker — do not edit by hand
   prototypes/                # disposable pictures to react to (viz-prototype)
     <question>/
       index.html               # the 5 static designs
@@ -78,59 +77,7 @@ project/
       decisions.md
 ```
 
-**Authored vs generated.** `progress.md`, `decisions.html`, `compare.html`, `prototypes/index.html` and each `feedback.md` are rebuilt by the skills or the feedback pill — never hand-edit them. Everything else is authored. A question's feedback lives beside its prototype in `prototypes/<question>/feedback.md`, not in `docs/`, so one question's whole record (designs, decisions, ratings) sits in one folder.
-
-## The progress tracker (`docs/progress.md`)
-
-`docs/progress.md` is the live, per-project answer to "where am I?": which blocks are done, which are stale, and what runs next. It serves both the agent (self-location, so it never re-runs a settled block or skips a prerequisite) and the user (one overview of every block and its headline decision). **Every skill that writes a block doc regenerates it as its final step** — `viz-domain`, `viz-data-abstract`, `viz-task-abstract`, `viz-encoding`, `viz-idiom`, and `viz-prototype`, `viz-integrate`, `viz-iterate` when they touch block docs.
-
-**Regenerate, never patch.** Rebuild the whole file from the filesystem each time, so a skipped block, a hand edit or a `viz-iterate` re-run self-corrects on the next write. The file is derived state — mark it do-not-edit-by-hand.
-
-**How to build it:**
-
-1. **Scan** `docs/` for each block's doc, in block order:
-
-   | # | Block | Skill | Doc (ground truth) |
-   |---|---|---|---|
-   | 1 | Domain situation | `viz-domain` | `docs/domain-situation.md` |
-   | 2 | Data abstraction | `viz-data-abstract` | `docs/data-abstraction.md` |
-   | 3 | Task abstraction | `viz-task-abstract` | `docs/task-abstraction.md` |
-   | 4 | Encoding | `viz-encoding` | `docs/encoding.md` |
-   | 5 | Idiom | `viz-idiom` | `docs/idioms.md` |
-   | 6 | Prototype | `viz-prototype` | any `prototypes/<name>/index.html` |
-   | 7 | Integrate | `viz-integrate` | any `app/<name>/index.html` |
-
-2. **Status per block:**
-   - **not started** (⬜) — doc missing or empty.
-   - **done** (✅) — doc exists and no upstream doc is newer than it.
-   - **stale** (⚠️) — doc exists but some **upstream** block's doc has a newer mtime (an earlier block was redone after this one). `ls -l --time-style=+%s docs/*.md` or `stat` gives the mtimes; compare each block's mtime against the newest mtime among all blocks before it.
-   - **next** (▶️) — the first **not started** block whose prerequisites are all done.
-
-3. **Headline per done/stale block:** one line — the block's key decision, the same summary the skill reports when it finishes (e.g. "Encoding: grouped bars over scatter"); when regenerating from an existing doc you didn't just write, take the doc's lead/summary line.
-
-4. **Write `docs/progress.md`** in this shape:
-
-   ````markdown
-   # Progress
-
-   <!-- Regenerated from docs/ by the viz block skills. Do not edit by hand. -->
-
-   <!-- stale callout here, only when a block is stale (see below) -->
-
-   ```mermaid
-   flowchart TD
-     B1[1 Domain ✅] --> B2[2 Data ✅] --> B3[2 Task ⚠️] --> B4[3 Encoding ⬜] --> B5[3 Idiom ⬜] --> B6[Prototype ⬜] --> B7[Integrate ⬜]
-   ```
-
-   | Block | Skill | Status | Headline | Doc |
-   |---|---|---|---|---|
-   | 1 Domain | `viz-domain` | ✅ done | <headline> | [domain-situation.md](domain-situation.md) |
-   | … | | | | |
-   ````
-
-5. **Stale callout** — when any block is stale, put this at the top, worded as a directive the agent carries out on its own (and that reads as a prompt to the user):
-
-   > ⚠️ **Stale: `encoding`.** `task-abstraction.md` changed after it. Re-run `viz-encoding` and every block after it. An agent running autonomously should do this now via `viz-iterate`, not ask.
+**Authored vs generated.** `decisions.html`, `compare.html`, `prototypes/index.html` and each `feedback.md` are rebuilt by the skills or the feedback pill — never hand-edit them. Everything else is authored. A question's feedback lives beside its prototype in `prototypes/<question>/feedback.md`, not in `docs/`, so one question's whole record (designs, decisions, ratings) sits in one folder.
 
 ## Validating a block
 

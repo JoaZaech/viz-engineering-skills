@@ -8,7 +8,7 @@ description: >-
 
 You are the **conductor**: you run the suite's skills in order, each in **autonomous** mode, and decide in the user's place wherever a skill waits for them. The work itself is in the skills; a stage here is done when the skill it names reaches its own final "Done when", so open that skill's `SKILL.md` and follow it in full rather than working from this summary. The mode's contract — your recommended answer becomes an **O row**, the questions go to `docs/questions-for-user.md`, the doc gets draft status — is "If the user can't answer now" in [interview.md](../viz-domain/references/interview.md); it replaces every ask, confirm and wait step in every skill you run.
 
-**What already exists stands.** A block doc, a prototype folder, a rating in `feedback.md` or an outcome the user chose is the user's word: use it as it is and run only what is missing. `docs/progress.md`, when present, says where to resume.
+**What already exists stands.** A block doc, a prototype folder, a rating in `feedback.md` or an outcome the user chose is the user's word: use it as it is and run only what is missing. Scan `docs/`, `prototypes/` and `app/` to see which blocks already have their output and resume from the first one that doesn't.
 
 The one question you may ask: which dataset, when the working directory doesn't settle it.
 
@@ -36,7 +36,7 @@ Run `viz-integrate` steps 1–7 on the chosen designs. Its app interview is answ
 
 **Ship to the local machine.** The application runs from the repo against the real data, with its states and its linked views working. Deploying it anywhere else, and the action's write to a live operational system, stay the user's go: build the action up to that write, and record in the app's `decisions.md` under Open the exact command or change that would take each one live.
 
-Done when the app opens and runs locally (checked in a headless browser, every view and one drill-down), `app/<name>/decisions.md` has every section filled, and `docs/progress.md` is regenerated with every block done.
+Done when the app opens and runs locally (checked in a headless browser, every view and one drill-down), and `app/<name>/decisions.md` has every section filled.
 
 ## 5. Hand back
 

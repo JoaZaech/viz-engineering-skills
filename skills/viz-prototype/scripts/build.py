@@ -2,6 +2,8 @@
 
     python <this skill folder>/scripts/build.py [prototypes-dir]
 
+- inlines the pinned D3 libraries from ../vendor in place of their jsDelivr <script src> tags, so the pages work offline
+  (`build.py --vendor page.html ...` does only this, for any page);
 - inlines feedback.js (next to this script) into every prototype page (<folder>/index.html, <folder>/interactive.html, link.html), so the pages stay self-contained;
 - writes <folder>/decisions.html (one prototype) and compare.html (all side by side) from each decisions.md;
 - writes the hub index.html (the navigator that switches between the prototype folders, their decisions, interactive/linked views and compare.html) from the folders that exist, so the hub is always present and in sync — never hand-write it.
@@ -15,6 +17,8 @@ import markdown
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "prototypes").resolve()
 FEEDBACK = Path(__file__).resolve().parent / "feedback.js"
+VENDOR = Path(__file__).resolve().parent.parent / "vendor"  # mirrors cdn.jsdelivr.net/npm/<package>@<version>/<path>
+CDN_TAG = re.compile(r'<script\s+src="(https://cdn\.jsdelivr\.net/npm/([^"]+))"\s*>\s*</script>')
 MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>", re.S)
 BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "Encoding"), ("5.", "Build"),
           ("9.", "Interaction (idioms)"), ("10.", "Linked views")]
@@ -180,6 +184,29 @@ def overview(folder, link=False):
     return "".join(out) + "</section>"
 
 
+def inline_vendor(page):
+    """Replace each pinned jsDelivr <script src> that has a copy in ../vendor with that copy, inline.
+
+    The page then opens offline and no longer depends on the CDN; the URL stays in data-src as the record of
+    which package and version was inlined. A URL with no vendored copy is left as it is and reported.
+    """
+    s = page.read_text()
+    missing = []
+
+    def swap(m):
+        f = VENDOR / m.group(2)
+        if not f.is_file():
+            missing.append(m.group(1))
+            return m.group(0)
+        return f'<script data-src="{m.group(1)}">' + f.read_text().replace("</script", "<\\/script") + "</script>"
+
+    out = CDN_TAG.sub(swap, s)
+    if out != s:
+        page.write_text(out)
+    for url in missing:
+        print(f"not vendored, still loads from the network: {url} ({page})")
+
+
 def inline_feedback(page):
     """Replace the old <script src> or a previous inline copy with the current feedback.js, before </body>."""
     s = page.read_text()
@@ -317,6 +344,7 @@ def main(root=None):
     if (ROOT / "link.html").exists():
         pages.append(ROOT / "link.html")
     for page in pages:
+        inline_vendor(page)
         inline_feedback(page)
     folders = sorted(p.parent for p in ROOT.glob("*/decisions.md"))
     for f in folders:
@@ -328,4 +356,8 @@ def main(root=None):
 
 
 if __name__ == "__main__":
-    main()
+    if "--vendor" in sys.argv:  # build.py --vendor page.html ...: only inline the vendored libraries into these pages
+        for f in sys.argv[sys.argv.index("--vendor") + 1:]:
+            inline_vendor(Path(f))
+    else:
+        main()

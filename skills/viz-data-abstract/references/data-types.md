@@ -92,7 +92,19 @@ Recorded per attribute in the data abstraction, alongside its [attribute type](#
 ## 8. From raw to visualized data
 
 - **Transformation**: changing the dataset type, e.g. aggregating a table of trips into a network of station-to-station links.
-- **Derived attribute**: an attribute computed from raw ones, recorded with its formula or procedure and the raw attributes it uses (e.g. `duration = end_time - start_time`, aggregated per hour of day).
+- **Derived attribute**: an attribute computed from raw ones, recorded with its formula or procedure and the raw attributes it uses (e.g. `duration = end_time - start_time`, aggregated per hour of day). A derived count or sum also records its **base**, and an aggregate also records its **aggregate check**:
+  - **Base**: what the count or sum is relative to. It is one of three things:
+    - **raw**: the total itself;
+    - **per base**: per day in the period, per capita, per trip, per station-day;
+    - **share** of a whole.
+    
+    The question decides which. Keep it raw only when the question is about the total itself (load, capacity, how many to staff for). When the groups being compared differ in size or exposure (months of 28 to 31 days, stations with different traffic, regions with different populations), a raw count mostly shows the size of the base, not the effect asked about. Then divide by the base, and record the base attribute and where it comes from. A base the data lacks (population, opening hours) is missing data: it is either added from another source or recorded open.
+  - **Aggregate check**: run once with the profile script against the item-level rows, for every aggregate a question reads (a mean, sum, count or share per group). Print per group:
+    - the number of items, and the groups with very few (an average of 3 days is not a typical month);
+    - the spread (min, max, or quartiles). When the spread within groups is as large as the differences between them, the summary alone hides the answer;
+    - the result at one other reasonable bin size or grouping boundary (week instead of day, district instead of neighbourhood). When that changes the ranking or the pattern, the bin is a decision for the user, not a default.
+    
+    Record what the check found. A wide spread or a sensitive bin is passed on to `viz-encoding`, so the design shows the spread or the item level next to the summary.
 - **Dropped attribute**: a raw attribute that is not used, recorded with one reason (constant, redundant, not needed for any question, mostly missing).
 - **Data issue**: a key duplicate, implausible or impossible value, missing value (with its encoding: empty, `NA`, `-99` …), or inconsistent unit or number format. Each issue is handled in one of four ways:
   - **Filter**: remove the affected items.
