@@ -1,79 +1,89 @@
 # Colours: Seattle Weekend Riders
 
-Defined once for the whole project. The same value gets the same colour in every sketch, prototype and in the app. Builds copy the D3 snippet below; they never pick a colour on the page. Source is **doc**, **assumed** or **user**, as elsewhere.
+The single colour source for every view, prototype and the application. Copy the D3 snippet; never pick a colour on a page. Source is **doc**, **assumed** or **user**.
 
 | | |
 |---|---|
 | **Date** | 2026-12-17 |
-| **Status** | confirmed by user |
+| **Status** | draft: every entry assumed, see docs/questions-for-user.md |
 
-## `outcome` (categorical, identity)
+## Day class (`good`, `wet`; categorical)
 
-The spine of the project: four day types, one hue each. Green reads as "go", the two failure modes split cool (cold) from warm (hot), and wet gets the strongest, most saturated blue because it is the one the organizer cares about most.
+The three kinds of day a ride planner sees. Sun and rain have a convention (warm yellow-orange for sun, blue for rain); the pair is Okabe–Ito orange and blue, the safest pair for red–green colourblindness.
 
 | Value | Hex | Reason | Source |
 |---|---|---|---|
-| Good | `#3f9a5b` | green = rideable / "go"; the one positive outcome | doc (D3) |
-| Wet | `#3b6ea5` | rain = blue; the most saturated hue, the outcome that drives the project | doc |
-| Too cold | `#8aa7bd` | a desaturated cool grey-blue, related to Wet but clearly weaker | assumed |
-| Too hot | `#e08a2e` | warm orange, the opposite pole from the cool failures; distinct from green for red–green colourblindness | assumed |
+| Good riding day (dry, ≥ 10 °C) | `#E69F00` | sun convention; Okabe–Ito orange | assumed |
+| Dry but cold (dry, < 10 °C) | `#C9CED6` | neither good nor wet: a cool light grey-blue that recedes | assumed |
+| Wet day (> 0 mm) | `#0072B2` | rain convention; Okabe–Ito blue | assumed |
 
-```js
-const outcomeColor = d3.scaleOrdinal()
-  .domain(["Good", "Wet", "Too cold", "Too hot"])
-  .range(["#3f9a5b", "#3b6ea5", "#8aa7bd", "#e08a2e"]);
-```
+## Spell length class (`spell_length` binned; ordinal, sequential)
 
-## Spell `length` (quantitative, sequential)
+Longer spells are worse; one blue hue from light to dark, so the classes read as an order and as "rain".
 
-One blue ramp, darker = longer, used wherever a spell or a wet count is shaded (Q2 timeline and intensity designs, the wet-days heatmap). Built from the Wet hue so the project reads as one.
+| Value | Hex | Reason | Source |
+|---|---|---|---|
+| 1 day | `#C6DBEF` | lightest: over by the next day | assumed |
+| 2–3 days | `#6BAED6` | | assumed |
+| 4–6 days | `#2171B5` | | assumed |
+| 7+ days | `#08306B` | darkest: postpone a week | assumed |
 
-- Scale: `d3.scaleSequential(d3.interpolateBlues)` on domain `[0, maxLength]` (compute `maxLength` from the data with `d3.max`, currently 19).
-- Grouped legend where groups are clearer than a continuous ramp: `1`, `2–3`, `4–6`, `7+` days.
+## Quantitative scales
 
-```js
-const lengthColor = d3.scaleSequential(d3.interpolateBlues).domain([0, d3.max(spells, d => d.length)]);
-// grouped:
-const lengthGroup = d3.scaleOrdinal()
-  .domain(["1", "2–3", "4–6", "7+"])
-  .range(["#c6d9ec", "#8fb4d6", "#4f86bd", "#1f4e79"]);
-```
-
-## `temp_max` (quantitative, diverging — available, not yet used as a continuous scale)
-
-Read as diverging around the 15–30 °C riding band: cold below, hot above. The temperature design colours dots by `outcome` instead, so this continuous scale is recorded for a future view, not used now.
-
-- Scale: `d3.scaleDiverging(d3.interpolateRdBu)` reversed-feel with midpoint 22.5 °C (centre of the band); blue cold, red hot.
+| Attribute | Scale | Domain | Source |
+|---|---|---|---|
+| `good_days` (heatmap cells) | sequential, built from the good-day orange: `d3.interpolateRgb("#FFF4DD", "#B36F00")` | 0 – max of the data (31) | assumed |
+| spell count (heatmap cells) | sequential blues: `d3.interpolateBlues` | 0 – max of the data | assumed |
 
 ## Fixed roles
 
-| Role | Hex | Use |
+| Role | Hex | Source |
 |---|---|---|
-| Context / de-emphasis | `#c9cccf` | greyed-out marks, non-focus items in a pop-out view |
-| Reference line | `#9aa0a6` | threshold rules, mean ticks (dashed) |
-| Riding-band fill | `#eaf3ec` | the 15–30 °C shaded band behind the temperature design |
-| Dry-season band fill | `#f3efe6` | the Apr–Aug shaded band behind the Q2 timeline |
-| Background | `#ffffff` / `#faf9f7` | page / chart surface |
-| Text | `#1c1c1a` | all labels and titles |
+| Background | `#FAFAF9` | assumed |
+| Text | `#1C1C1A` | assumed |
+| Muted text, axis labels | `#6B6B66` | assumed |
+| Gridlines | `#E6E5E1` | assumed |
+| Neutral mark (one series, no category) | `#5B6770` | assumed |
+| Grey context (de-emphasised items) | `#D3D3CE` | assumed |
+| Selection highlight (outline / focus) | `#1C1C1A` | assumed: the selection darkens and outlines; no new hue, so orange and blue keep their meaning |
+| Reference line (mean, threshold) | `#6B6B66` | assumed |
+| Missing data | `#EFEFEC` with no fill pattern (the series has no missing values) | assumed |
+
+## D3 snippet
+
+```js
+const COLORS = {
+  bg: "#FAFAF9", text: "#1C1C1A", muted: "#6B6B66", grid: "#E6E5E1",
+  neutral: "#5B6770", context: "#D3D3CE", select: "#1C1C1A", ref: "#6B6B66", missing: "#EFEFEC",
+  good: "#E69F00", cold: "#C9CED6", wet: "#0072B2"
+};
+const dayClass = d3.scaleOrdinal()
+  .domain(["Good riding day", "Dry but cold", "Wet day"])
+  .range([COLORS.good, COLORS.cold, COLORS.wet]);
+const spellClass = d3.scaleOrdinal()
+  .domain(["1 day", "2–3 days", "4–6 days", "7+ days"])
+  .range(["#C6DBEF", "#6BAED6", "#2171B5", "#08306B"]);
+const goodDaysScale = max => d3.scaleSequential(d3.interpolateRgb("#FFF4DD", "#B36F00")).domain([0, max]);
+const spellCountScale = max => d3.scaleSequential(d3.interpolateBlues).domain([0, max]);
+```
+
+## Colourblind check
+
+- Orange `#E69F00` vs blue `#0072B2`: distinct under deuteranopia, protanopia and tritanopia (Okabe–Ito pair). Pass.
+- Orange vs grey-blue `#C9CED6`: distinct in lightness and hue. Pass.
+- Blue `#0072B2` vs grey-blue `#C9CED6`: distinct in lightness. Pass.
+- The four spell blues differ in lightness by at least ~20 L* each; readable without hue. Pass.
+- Light cells (`#C6DBEF`, `#FFF4DD`) on the `#FAFAF9` background are faint: draw cells with a 1px background-coloured gap and put the value as text where it fits. Fixed in the build rules.
 
 ## View overrides
 
-Deliberate departures from the default, so the next agent doesn't "fix" them.
-
 | View | Colour goal | What differs | Why |
 |---|---|---|---|
-| Q1 design 1 (Months bars) | none | single neutral green (`Good` hue), not four hues | one series (good-day count); position already carries it, but the bars are "good days", so they take the Good hue |
-| Q1 design 4 (Years lines) | identity by year | lightness ramp of one neutral, not `outcome` hues | the attribute split is year, not outcome; keep `outcome` hues free of meaning here |
-| Q2 heatmap / intensity | magnitude | sequential blue ramp, not the categorical swatch | the cells and dots show an amount (wet days, mm/day), so a sequential scale, built from the Wet hue |
-
-## Check
-
-- Good `#3f9a5b` vs Too hot `#e08a2e`: green/orange, safe for red–green colourblindness (differ in lightness and are not a red–green pair).
-- Wet `#3b6ea5` vs Too cold `#8aa7bd`: same hue family, separated by saturation and lightness; distinct in greyscale.
-- All four legible on the white/`#faf9f7` background. No red–green pair appears in any single view.
+| Q1 good-day views with one series | none → value hue | good-day counts use the good-day orange instead of the neutral mark | the one series *is* the "good riding day" value |
+| Q2 spell-length views with one series | none → value hue | spell marks use the wet blue | the one series *is* wet days |
 
 ## Changes
 
-| Date | What changed | Why (evidence) |
+| Date | What changed | Why |
 |---|---|---|
-| 2026-12-17 | Regenerated with the full-pipeline rerun: palette kept unchanged from the prior run (recolouring needs the user and every view depends on it), re-verified against the colourblind checks above. | user asked to rerun the whole workflow with the new skills |
+| 2026-12-17 | First version, autonomous run (viz-auto) | — |

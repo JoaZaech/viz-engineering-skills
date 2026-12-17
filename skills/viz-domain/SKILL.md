@@ -57,4 +57,6 @@ Fill the template into `docs/domain-situation.md`:
 
 Done when the target users are one concrete role and a specific persona for every stakeholder, every question has a real need and a source, and every grill answer is a D row or an O row.
 
-Finish with the primary persona in one sentence, the questions as the story they tell, and the questions with missing data. Next: `viz-data-abstract`.
+Finish with the primary persona in one sentence, the questions as the story they tell, and the questions with missing data.
+
+**You are here → what to do next.** The domain situation is written to `docs/domain-situation.md`. Next: run **`viz-data-abstract`** to type the data, or say "keep going" to continue the workflow. (In full-auto mode the conductor continues on its own — don't print this.)

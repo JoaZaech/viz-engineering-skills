@@ -8,6 +8,8 @@ How `viz-domain`, `viz-data-abstract`, `viz-task-abstract` and `viz-encoding` as
 
 Default to **attended** when the user is reachable and **unattended** when they are not, or whenever a calling skill runs you autonomously. The grill itself (rounds, numbered questions, recommended answers) is identical in both; in unattended mode you simply take your own recommended answer each time.
 
+**Which mode is in force comes from the suite's one pause-dial** ([visualization-blocks.md](visualization-blocks.md#how-much-the-suite-pauses-one-dial-three-positions)). A block skill called directly runs **attended**. `viz-auto` runs every block **unattended**. The default position for a mode-less request is mixed: the two outer blocks (domain, task) run **attended** — one short confirm of the target user and the primary tasks — and everything from encoding inward runs **unattended**. A position set for the workflow carries through every block; don't silently switch modes block to block.
+
 **Work the design tree in rounds.** Each decision unblocks the ones that hang off it. The *frontier* is every question whose prerequisites are already settled. Ask the whole frontier in one round, then wait for the answers. A question that depends on an answer still open this round belongs to a later round. Recompute the frontier after every round.
 
 **Number each question and recommend an answer**, worded so that "yes" accepts it. The user then only corrects what is wrong instead of composing every answer from scratch:

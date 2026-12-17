@@ -29,22 +29,23 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (visual encoding) | How is each view drawn? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md` | `viz-idiom` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-idiom` (interaction idiom, multiple views) | How do you interact, and how do views connect? | `docs/idioms.md` | `viz-prototype` |
-| [4. Algorithm](#4-algorithm) | none yet | How to render? | | |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves, in two phases: visual encoding first, then interaction idiom) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md`, `docs/idioms.md` | `viz-prototype` |
+| [4. Algorithm](#4-algorithm) | **deferred** — not yet handled | How to render? | | |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/index.html` + `decisions.md` | |
 
 The last row runs **inside-out**: once the idioms exist (block 3), `viz-integrate` carries them back to the block-1 domain situation — the persona's moment of use, the decision that follows, the application they already work in — and places them on real screens in a flow. This is the domain situation's **downstream validation** (does the design fit the workflow and get adopted?), which can only be checked once the inner blocks are built.
 
 A topic that belongs to an outer block, but was never settled, sends you back to that block's skill. A topic that belongs to an inner block is deferred: record it, don't decide it.
 
-## Attended or autonomous
+## How much the suite pauses: one dial, three positions
 
-The suite runs either way, and the user chooses once for the whole workflow:
-- **Guided (attended)** — the user wants to be walked through it: each skill grills them, waits for answers, and confirms the summary before writing its doc.
-- **Autonomous** — the user says "go autonomously": each skill answers its own questions from the data and its judgement, marks every such call **assumed**, and writes its doc without stopping, so the whole chain runs block to block end to end. `viz-auto` is the autonomous entry for the whole chain, from the data to the running application; `viz-prototype` alone runs blocks 1–3 in one go and stops at designs to choose from.
+The suite is **one pipeline** with **one dial** — how often it stops to ask the user. It is not three separate workflows; the entry points below are just preset positions of the same dial. The positions, from most to least human-in-the-loop:
 
-The mechanics of both — rounds, recommended answers, **D rows** vs **O rows**, the draft fallback — are one shared contract in [interview.md](interview.md). Carry the chosen mode through every block; in autonomous mode the user reviews the O rows afterwards instead of answering up front.
+- **Pause every block (guided / "walk me through it")** — each block skill grills the user, waits, and confirms its summary before writing its doc. Reached by calling a block skill directly, or by asking to be walked through it. This is the full engineering mode: you drive block by block and the skill tells you what to run next at every stop.
+- **Pause once at the abstraction boundary (the default)** — for a request that names no mode (e.g. "here's `data.csv`, show me options"), the suite confirms the two outer, cheapest-to-correct levels **once** — the target user and the primary tasks — then runs autonomously through encoding, idiom and the designs. This is the default for `viz-prototype`: one short gate, not a full interview, so the human still owns *what matters* before any tokens go on 5×N designs.
+- **Never pause (full auto)** — `viz-auto` runs the whole chain from data to a running application without asking anything; each judgement call is marked **assumed** for review afterwards, collected in `docs/questions-for-user.md`. The one question it may still ask is which dataset.
+
+The mechanics are one shared contract in [interview.md](interview.md): rounds, recommended answers, **D rows** vs **O rows**, and the draft fallback that any autonomous stretch uses. Whichever position is in force, carry it through every block; where the suite runs autonomously the user reviews the O rows afterwards instead of answering up front.
 
 ## Files on disk
 
@@ -58,7 +59,7 @@ project/
     task-abstraction.md        # block 2, task       (viz-task-abstract)
     encoding.md                # block 3, encoding   (viz-encoding)
     encoding-sketches.html     #   its rendered alternatives
-    idioms.md                  # block 3, idiom      (viz-idiom)
+    idioms.md                  # block 3, idiom      (viz-encoding, idiom phase)
     colors.md                  # project-wide colour source (viz-encoding step 6)
     shared-encoding.md         # cross-question contract, multi-question only
   prototypes/                # disposable pictures to react to (viz-prototype)
@@ -126,15 +127,17 @@ This block later links tasks → data → design, so the result is useful, trust
 
 **Outcome:** design decisions on visual encoding and interaction.
 
-**Skill:** `viz-encoding` for the visual encoding of each view (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)); `viz-idiom` for the interaction idiom — manipulate, facet, reduce (Reference: [handling-complexity.md](../../viz-idiom/references/handling-complexity.md)), written to `docs/idioms.md`; `viz-integrate` then builds those idioms, combines the views (overview first, then drill-down and details on demand) and ships them into the application.
+**One skill, two phases.** Munzner pairs visual encoding and interaction idiom as one level, so one skill runs the whole block: `viz-encoding` first designs the static visual encoding of each view (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)), then — once that design is confirmed — decides the interaction idiom for each task (manipulate, facet, reduce; Reference: [handling-complexity.md](../../viz-encoding/references/handling-complexity.md)) and writes it to `docs/idioms.md`. `viz-integrate` later builds those idioms, combines the views (overview first, then drill-down and details on demand) and ships them into the application. Running only the encoding phase is **half** of block 3, not a finished block.
 
 **Inside:** [Data/task abstraction](#2-datatask-abstraction) · **Feeds into:** [Algorithm](#4-algorithm)
 
 ## 4. Algorithm
 
-**Decides:** how to render the visualization. Each block represents one rendering design decision.
+**Decides:** how to render the visualization — rendering, aggregation and scalability at large N. Each block represents one rendering design decision.
 
 - Keep idiom design separate from implementation.
 - Some idioms may not be feasible at the algorithm level; if so, revisit [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom).
+
+**Deferred, not yet handled.** This is a real Munzner level and it genuinely applies here — a view with hundreds of thousands of marks needs an aggregation or rendering strategy (server-side aggregation, canvas/WebGL instead of SVG), not just a good encoding. The suite does **not** cover it yet: at the data sizes the other blocks assume, D3/SVG renders without a bespoke algorithm block, so rendering is handled inline in `viz-prototype` and `viz-integrate`. When a project outgrows that, this is the known gap to fill.
 
 **Inside:** [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom)

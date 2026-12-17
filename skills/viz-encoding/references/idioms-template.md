@@ -1,6 +1,6 @@
 # Interaction idioms: <project name>
 
-Terms are defined in the `viz-idiom` skill's [handling-complexity.md](handling-complexity.md). Tasks come from `docs/task-abstraction.md`; the static design each idiom is added to comes from `docs/encoding.md`. `viz-integrate` builds what this doc decides.
+Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom phase's reference. Tasks come from `docs/task-abstraction.md`; the static design each idiom is added to comes from `docs/encoding.md`. `viz-integrate` builds what this doc decides.
 
 | | |
 |---|---|

@@ -1,141 +1,155 @@
-# Task abstraction: 2027 ride calendar for Seattle Weekend Riders
+# Task abstraction: Seattle Weekend Riders — season planning
 
 Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions and real needs come from `docs/domain-situation.md`; attributes from `docs/data-abstraction.md`.
 
 | | |
 |---|---|
 | **Date** | 2026-12-17 |
-| **Status** | confirmed by user (autonomous rerun) |
+| **Status** | draft: 4 open questions, see docs/questions-for-user.md |
 
 ## 1. Tasks per question
 
 ### Q1: Which months give the most good riding days?
 
-**Real need:** put the long rides into the reliable months.
+**Real need:** Put the season's long rides in the months where a weekend is most likely to be rideable.
 
-**Marked:** which _months_ **give** the most _good riding days_?
+**Marked:** Which _months_ **give the most** _good riding days_? — **Put** the season's _long rides_ in the _months_ where a _weekend_ is **most likely** to be _rideable_.
 
-**Sorted:** task verbs: compare (most) · delivery verbs: none · data: `outcome`, `month` · targets: the distribution of `good_days` across months, and its peak
+**Sorted:** task verbs: give the most (find the top), most likely (compare likelihood) · delivery verbs (dropped): none · data: `month`, `good_days` (from `good`), `year` · targets: the months with the highest typical count, and how sure that count is
 
-- T1: **compare** the **distribution** of `good_days` across the twelve `months`, and identify the peak months. Analyze: discover (verify the riding season). Search: lookup (the months are known). Query: compare.
+**Abstract task(s):**
+- T1: compare + extremes (the top months) and their spread across years + `good_days` per `month`, over `year`. Analyze: discover (verify: "summer is best"). Search: browse (the months are known, which ones lead is not). Query: compare.
 
-**Testable as:** the ranked list of months by average good days, and where the usable season starts and ends.
+**Testable as:** the months whose typical good-day count is highest, read in order (July 28.2, August 25.5, May 22.5 …), and for each whether its worst year still beats the next month's typical year.
+
+**Real-need check:** changed: ~~compare + extremes + mean `good_days` per `month`~~ → also the spread across the four years, because "most likely to be rideable" is a planning bet, and a month that is good only on average (September: 27 good days in 2012, 16 in 2013) is a worse bet than its mean says.
+
+**Missing data:** `good_days`: derived as count of `good` (dry and `temp_max ≥ 10`) per (`year`, `month`) — on the card.
+
+### Q2: When rain cancels a ride, how long does it last?
+
+**Real need:** Decide whether a cancelled ride moves a day or a week, and how many spare dates to hold per month.
+
+**Marked:** When _rain_ **cancels** a _ride_, how **long** does it **last**? — **Decide** whether a _cancelled ride_ moves a _day_ or a _week_, and how many _spare dates_ to hold per _month_.
+
+**Sorted:** task verbs: how long it lasts (summarize a duration), decide day vs week (compare against two thresholds) · delivery verbs (dropped): none · data: `spell_length`, `spell_start` → `month` · targets: the distribution of spell lengths, its tail beyond a week, and how it shifts by month
+
+**Abstract task(s):**
+- T2: summarize + distribution (share of spells over in 1 day, over 2, longer than 7) + `spell_length`, by `month` of `spell_start`. Analyze: discover (generate a postponement rule). Search: explore. Query: summarize.
+
+**Testable as:** in a given month, the share of wet spells that are over the next day (e.g. July: most spells last 1 day) versus the share that last a week or more (e.g. November: a long tail to 14 days).
+
+**Real-need check:** changed: ~~summarize + distribution + `spell_length` over all spells~~ → by start month, because the rule is set for the months chosen in Q1, and spells are much shorter in summer (median 1 day in July and August) than in late autumn (November mean 4.8 days).
+
+**Missing data:** `spell_length`, `spell_start`: derived by run-length encoding `wet` over the ordered days — on the card.
+
+### Q3: Can I count on the good months every year, or did one lucky year make them look good?
+
+**Real need:** Avoid building the calendar on a month that is only good on average.
+
+**Marked:** **Can I count on** the _good months_ every _year_, or did one _lucky year_ **make them look good**?
+
+**Sorted:** task verbs: count on (judge consistency), one lucky year (find an outlier) · delivery verbs (dropped): none · data: `good_days`, `year`, `month` · targets: spread and outlier years per month
+
+**Abstract task(s):**
+- T3: identify + outliers (a year far from the others) + `good_days` per (`year`, `month`). Analyze: discover (verify). Search: locate. Query: identify.
+
+**Testable as:** for each month, whether one year sits far from the other three (December 2014: 9 good days, the other years 0).
+
+**Real-need check:** unchanged. Its comparison part is already folded into T1 (spread across years); the outlier lookup remains.
+
+**Missing data:** none.
+
+### Q4: When it does rain on a ride day, is it a drizzle we can ride through or a downpour?
+
+**Real need:** Decide whether light-rain days are "ride anyway" days, which would change Q1's count.
+
+**Abstract task(s):**
+- T4: summarize + distribution + `precipitation` on `wet` days, by `month`. Analyze: discover. Search: explore. Query: summarize.
+
+**Testable as:** per month, the share of wet days under 1 mm (117 of 623 wet days overall).
+
+**Real-need check:** unchanged; its answer feeds O3 (the wet threshold), which would change T1 and T2.
+
+**Missing data:** none (`weather` is not used, see data abstraction I6).
+
+### Q5: How cold are the mornings in the shoulder months?
+
+**Real need:** Recommend start times and winter kit for March–April and October.
+
+**Abstract task(s):**
+- T5: compare + distribution + `temp_min` per `month`. Analyze: discover. Search: lookup. Query: compare.
+
+**Testable as:** the typical overnight low in March, April and October, and how often it is below 5 °C.
 
 **Real-need check:** unchanged.
 
-**Missing data:** derive `outcome` per day and `good_days` per month (data card).
+**Missing data:** none.
 
-### Q2: When rain cancels a ride, how long does the wet spell last?
+### Q6: Which months are too windy for the exposed routes?
 
-**Real need:** decide whether to postpone a few days or cancel and plan indoors.
+**Real need:** Keep the coastal routes out of windy months.
 
-**Marked:** how _long_ does the _wet spell_ **last**?
+**Abstract task(s):**
+- T6: compare + extremes + `wind` per `month`. Analyze: discover. Search: browse. Query: compare.
 
-**Sorted:** task verbs: summarize (how long, typically) · delivery verbs: none · data: spell `length` · targets: the distribution of spell lengths, its bulk and its tail
-
-- T2: **summarize** the **distribution** of wet-spell `length`, separating the short bulk from the long tail. Analyze: discover. Search: lookup. Query: summarize.
-
-**Testable as:** the share of spells that are 1–3 days versus the few long ones, and how long the longest run.
-
-**Real-need check:** unchanged. (The follow-up "how likely is tomorrow wet" is a separate task, T4.)
-
-**Missing data:** derive wet spells and their `length` (data card).
-
-### Q3: How reliable is each month from year to year — can I trust the four-year average?
-
-**Real need:** commit a long ride only to months that are steady, not ones that had one lucky year.
-
-**Marked:** how _reliable_ is each _month_ **from year to year**?
-
-**Sorted:** task verbs: compare, identify (outlier years) · delivery verbs: none · data: `good_days` per month **per year** · targets: the spread of each month across the four years
-
-- T3: **compare** the per-year `good_days` within each month and **identify** the months with a wide spread. Analyze: discover (verify reliability). Search: lookup. Query: compare + identify (outliers).
-
-**Testable as:** which months hold roughly the same good-day count every year (May–Aug) versus which swing (Sep, Oct).
+**Testable as:** the months with the highest typical wind.
 
 **Real-need check:** unchanged.
 
-**Missing data:** `good_days` per month per year (derived for Q1, kept per year here).
-
-### Q4: Once it has rained a couple of days, how likely is the next day still wet?
-
-**Real need:** make the Saturday-morning call to postpone to Sunday or write the ride off.
-
-**Marked:** how _likely_ is the _next day_ still **wet**, given it has rained a couple of days?
-
-**Sorted:** task verbs: identify (the chance) · delivery verbs: none · data: spell `length` → continuation rate · targets: the continuation probability by day-in-spell
-
-- T4: **identify** the **dependency** of "next day wet" on how many days it has already rained (continuation rate = spells reaching day k+1 ÷ spells reaching day k). Analyze: discover. Search: lookup. Query: identify.
-
-**Testable as:** the probability the rain continues after day 1, 2, 3 … of a spell.
-
-**Real-need check:** unchanged. A derived rate; small samples beyond day 5.
-
-**Missing data:** continuation rate, derived from the spell `length` distribution.
-
-### Q5: Which months most need an indoor backup planned in advance?
-
-**Real need:** book the hall or a trainer session before the wet months, not after.
-
-**Marked:** which _months_ most **need** an _indoor backup_?
-
-**Sorted:** task verbs: compare · delivery verbs: none · data: wet days per month · targets: the months with the most wet days
-
-- T5: **compare** the count of `wet_days` across `months` and identify the wettest. Analyze: discover. Search: lookup. Query: compare.
-
-**Testable as:** the ranked list of months by average wet days.
-
-**Real-need check:** unchanged. Q5 is the mirror of Q1 (wet instead of good); the same per-month view serves both, which is why it is secondary.
-
-**Missing data:** none beyond `outcome`.
+**Missing data:** "too windy" cannot be answered yet: the unit of `wind` is unclear (data abstraction O2), so no threshold can be set. The relative comparison between months is answerable.
 
 ## 2. Summary
 
 | Domain question | Real need | Abstract task (action + target + data) | Attributes used | Derived or missing |
 |---|---|---|---|---|
-| Q1 | Pick the season | T1: compare distribution of `good_days` across months | `outcome`, `month` | derived `outcome`, `good_days`/month |
-| Q2 | Postpone vs cancel | T2: summarize distribution of spell `length` | `precipitation`, `date` | derived spell `length` |
-| Q3 | Trust the average | T3: compare + identify per-year `good_days` spread per month | `outcome`, `month`, `year` | `good_days`/month/year |
-| Q4 | Morning call | T4: identify dependency of next-day-wet on day-in-spell | spell `length` | derived continuation rate |
-| Q5 | Plan fallbacks | T5: compare `wet_days` across months | `outcome`, `month` | none extra |
+| Q1 | months where a weekend is most likely rideable | T1: compare + extremes and spread across years + `good_days` per `month` | `good_days`, `month`, `year` | derived `good`, `good_days` |
+| Q2 | postpone a day or a week | T2: summarize + distribution + `spell_length` by start `month` | `spell_length`, `spell_start`, `month` | derived `wet`, `spell_length`, `spell_start` |
+| Q3 | avoid a month good only on average | T3: identify + outliers + `good_days` per (`year`, `month`) | `good_days`, `year`, `month` | derived `good_days` |
+| Q4 | are light-rain days rideable | T4: summarize + distribution + `precipitation` on wet days by `month` | `precipitation`, `wet`, `month` | derived `wet` |
+| Q5 | kit and start times | T5: compare + distribution + `temp_min` per `month` | `temp_min`, `month` | none |
+| Q6 | routes out of windy months | T6: compare + extremes + `wind` per `month` | `wind`, `month` | missing: a threshold (unit unclear) |
 
 ## 3. Ranking
 
 | Rank | Task | Primary? | Why |
 |---|---|---|---|
-| 1 | T1 | yes | The season choice is the whole point of the calendar; every other decision sits inside it. Compare + distribution. |
-| 2 | T2 | yes | The rained-off ride is the recurring pain that started the project; differs from T1 in action (summarize) and target (spell length, not month counts). |
-| 3 | T3 | no | Reliability refines T1 rather than standing alone; answered by a per-year view beside Q1. |
-| 4 | T4 | no | A same-day operational call, narrower than T2; answered by a "tomorrow" view beside Q2. |
-| 5 | T5 | no | Mirror of T1 on the same per-month view; no new encoding. |
-
-**Primary tasks: T1 and T2.** They differ in action (compare vs summarize) and target (per-month good-day distribution vs wet-spell-length distribution), so the encodings are judged against two genuinely different reads.
+| 1 | T1 | yes | The season calendar is built on it; compare + extremes over months |
+| 2 | T2 | yes | The postponement rule decides every rained-out ride; summarize + distribution of durations — a different action and target from T1 |
+| 3 | T3 | no | Its comparison is folded into T1 (spread across years); the remaining outlier lookup is a detail of T1's view |
+| 4 | T4 | no | Refines the definition of a wet day (O3) rather than a planning decision of its own |
+| 5 | T5 | no | Kit advice within months already chosen |
+| 6 | T6 | no | Only partly answerable (wind unit) |
 
 ## 4. Consistency check
 
-- [x] Every attribute in a primary task appears on the data card (raw or derived).
-- [x] Every derived attribute is needed by at least one task (`outcome` → T1/T5, spell `length` → T2/T4, `good_days`/year → T3, continuation rate → T4).
-- [x] Every kept attribute is used (`date`→keys & spells, `month`→T1/T3/T5, `year`→T3, `precipitation`→T2, `temp_max`→`outcome`).
-- [x] Every data issue affecting a primary task has a handling (I6: `weather` dropped, wet/dry from `precipitation`).
+- [x] Every attribute in a primary task appears on the data card, as raw or derived attribute.
+- [x] Every derived attribute is needed by at least one task.
+- [x] Every attribute kept on the card is used by at least one task, or the card says why it is kept.
+- [x] Every data issue that affects a primary task has a stated handling. (I6 → `weather` dropped; I7 → spell belongs to its start month; I8 → trace rain counted as wet, open as O3.)
 - [x] No task contains an output verb or a chart type.
-- [x] Each primary task can be answered with the data. Partly: T4 only approximately past day 5 (small samples), but T4 is secondary.
-- [x] The visualized dataset type (table) fits the primary tasks (per-month and per-spell reads are table operations).
+- [x] Each primary task can be answered with the data. Partly answerable: T6's "too windy" (not primary).
+- [x] The visualized dataset type fits the primary tasks. (Tables: month × year for T1, spells for T2.)
 
 ## 5. Decisions
 
+No answers from the user yet (autonomous run): every judgement call is an open question below.
+
 | # | About | Question | Answer | Consequence |
 |---|---|---|---|---|
-| D1 | primaries | Ranking months or the postpone call — which is the main job? | Both: T1 picks the season, T2 handles the rain. | Two primary tasks, one prototype each. |
-| D2 | Q5 | Is "which months need a backup" a new task? | No, it is T1 read for wet days. | Kept secondary; no separate prototype. |
+| — | — | — | — | — |
 
 ## 6. Open questions
 
 | # | About | Question | Best guess used | Who could answer |
 |---|---|---|---|---|
-| O1 | T4 | Is the continuation rate trustworthy past day 3? | Use to day 5, flag small samples after. | the data (more years) |
+| O1 | T1, T2 | Are the primary tasks "compare months by good riding days, with their spread across years" (T1) and "see how long wet spells last, by month" (T2)? | yes | user |
+| O2 | T1 | Should Q3 (can I count on it every year) stay folded into Q1's view rather than get its own? | yes: T1 carries the year spread | user |
+| O3 | T2 | Is the postponement decision really "next day vs next week"? | yes: the view must show the share of spells over within 1 day and the share lasting 7 days or more | user |
+| O4 | T4 | Should light-rain days (< 1 mm) be ridden? Answering yes changes `wet`, T1 and T2 | no: any measurable rain cancels (data abstraction O3) | user |
 
 ## 7. Changes
 
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-17 | Regenerated from zero; same tasks and primaries as the prior run, re-derived from the data. | user asked to rerun the whole workflow with the new skills |
+| 2026-12-17 | First version, autonomous run (viz-auto) | — |

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1c1c1a"></a>
-  <a href=".claude-plugin/plugin.json"><img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-4a7fb5"></a>
+  <a href=".claude-plugin/plugin.json"><img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-4a7fb5"></a>
   <a href="https://d3js.org"><img alt="Built with D3.js v7" src="https://img.shields.io/badge/built%20with-D3.js%20v7-f9a03c?logo=d3dotjs&logoColor=white"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-3f9a5b"></a>
   <a href="https://www.cs.ubc.ca/~tmm/vadbook/"><img alt="Method: Munzner's nested model" src="https://img.shields.io/badge/method-Munzner%20nested%20model-e0a526"></a>
@@ -43,7 +43,7 @@ npx skills add JoaZaech/viz-engineering-skills
 /plugin install viz-engineering-skills@viz-engineering-skills
 ```
 
-Install **all nine skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
+Install **all eight skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
 
 ## Use
 
@@ -56,14 +56,14 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 | "What kind of data is `data.csv`?" | `viz-data-abstract` |
 | "What do the planners actually need to do with this data?" | `viz-task-abstract` |
 | "Which marks and channels fit the task?" | `viz-encoding` |
-| "Does this chart need filtering, linked views or drill-down?" | `viz-idiom` |
+| "Does this chart need filtering, linked views or drill-down?" | `viz-encoding` (idiom phase) |
 | "Show me some options for visualizing Q2" | `viz-prototype` |
 | "Combine Q1 and Q2 into a dashboard and ship it" | `viz-integrate` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
 
 **Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check.
 
-**The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-idiom` → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
+**The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` (encoding then idiom) → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
 
 ## The skills
 
@@ -75,8 +75,7 @@ Each skill runs one block of Munzner's model, interviews you in short rounds (nu
 | [`viz-domain`](skills/viz-domain) | Finds the target user and at least 5 questions in their words, with the real need behind each. |
 | [`viz-data-abstract`](skills/viz-data-abstract) | Types every attribute (categorical / ordinal / quantitative), plus keys and derived data. |
 | [`viz-task-abstract`](skills/viz-task-abstract) | Rewrites each question as action + target + data and picks the 2–3 primary tasks. |
-| [`viz-encoding`](skills/viz-encoding) | Picks the mark and channels per task against three sketched alternatives; fixes one colour per value. |
-| [`viz-idiom`](skills/viz-idiom) | Decides the interaction idioms per task — manipulate, facet (overlay vs small multiples, linking), reduce — and writes `docs/idioms.md`. |
+| [`viz-encoding`](skills/viz-encoding) | Runs all of Munzner's block 3 in two phases: first picks the mark and channels per task against three sketched alternatives and fixes one colour per value, then decides the interaction idioms — manipulate, facet (overlay vs small multiples, linking), reduce — and writes `docs/idioms.md`. |
 | [`viz-prototype`](skills/viz-prototype) | Runs the blocks on its own in rounds: **5 static D3.js designs per question** to pick from, then an interactive prototype of the chosen design (drill-down, filter), then a linked prototype across questions — plus a `decisions.md`. |
 | [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one app — linked views, live data, your framework — and ships it. |
 | [`viz-iterate`](skills/viz-iterate) | Reworks a chart: finds the earliest block a problem touches and re-runs from there. |

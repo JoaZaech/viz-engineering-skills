@@ -44,8 +44,13 @@
     try { root = await showDirectoryPicker({ id: "viz-prototypes", mode: "readwrite" }); idb("readwrite", s => s.put(root, "root")); write(); } catch {}
   }
   let copied = false, showDeleted = false, tagsOpen = false;
+  // A multi-design index.html defines the globals D (the design list) and cur (the active index); a single-design
+  // interactive.html or link.html doesn't, so fall back to one design and index 0. typeof reads the lexical global without redeclaring it.
+  const D2 = (typeof D !== "undefined" && Array.isArray(D)) ? D
+    : [{ short: (document.querySelector("header")?.textContent || document.title || "Design").trim() }];
+  const curNow = () => (typeof cur !== "undefined" ? cur : 0);
   let st = load();
-  for (const k in st) if (st[k].name && st[k].name !== D[+k - 1]?.short) delete st[k]; // designs were removed or renumbered: drop stale ratings
+  for (const k in st) if (st[k].name && st[k].name !== D2[+k - 1]?.short) delete st[k]; // designs were removed or renumbered: drop stale ratings
 
   const css = document.createElement("style");
   css.textContent = `
@@ -70,7 +75,7 @@
     const b = document.createElement("button"); b.textContent = label; b.className = cls || "";
     b.setAttribute("aria-pressed", pressed); b.onclick = e => { e.stopPropagation(); onclick(); }; return b;
   }
-  function set(i, f) { const k = String(i + 1); st[k] = { name: D[i].short, ...st[k] }; f(st[k]); st[k].t = new Date().toISOString(); save(st); applyHide(); render(); }
+  function set(i, f) { const k = String(i + 1); st[k] = { name: D2[i].short, ...st[k] }; f(st[k]); st[k].t = new Date().toISOString(); save(st); applyHide(); render(); }
   const deleted = i => !!(st[String(i + 1)] || {}).deleted;
   function applyHide() { // hide each deleted design's nav entry and grid card (the page tags them data-design="<n>")
     const dead = Object.keys(st).filter(k => st[k].deleted).map(Number);
@@ -78,7 +83,7 @@
   }
   function skipDeleted(i) { // never land the active view on a hidden design; roll to the next one, or the All grid if none remain
     if (i < 0 || showDeleted || !deleted(i)) return i;
-    for (let d = 1; d <= D.length; d++) { const j = (i + d) % D.length; if (!deleted(j)) return j; }
+    for (let d = 1; d <= D2.length; d++) { const j = (i + d) % D2.length; if (!deleted(j)) return j; }
     return -1;
   }
   function stars(i, val) {
@@ -93,7 +98,7 @@
   }
   function render() {
     box.innerHTML = "";
-    const i = cur;
+    const i = curNow();
     if (i >= 0) {
       const d = st[String(i + 1)] || {}, tags = new Set(d.tags || []);
       const r = document.createElement("div"); r.className = "row";
@@ -121,8 +126,8 @@
     navigator.clipboard.writeText(text).then(() => { copied = true; render(); setTimeout(() => { copied = false; render(); }, 1500); },
       () => prompt("Copy this feedback:", text));
   }
-  const orig = window.show;
+  const orig = window.show || function () {};
   window.show = function (i) { orig(skipDeleted(i)); applyHide(); render(); };
   applyHide();
-  if (cur >= 0 && deleted(cur) && !showDeleted) window.show(cur); else render();
+  if (curNow() >= 0 && deleted(curNow()) && !showDeleted) window.show(curNow()); else render();
 })();

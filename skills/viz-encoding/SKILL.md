@@ -1,19 +1,19 @@
 ---
 name: viz-encoding
 description: >-
-  Visual encoding (Munzner's "How?"): for each primary task, rank its attributes, choose the mark, assign channels by expressiveness and effectiveness, compare three static alternatives drawn from 10-20 real values, and pick one with its reason and its weakness. Use after the data and task abstraction, or when asked which chart, mark, colour or channel fits an attribute or a task, or why one encoding beats another.
+  Visual encoding and interaction idiom (Munzner's "How?", the whole of block 3, in two phases). Encoding phase: for each primary task, rank its attributes, choose the mark, assign channels by expressiveness and effectiveness, compare three static alternatives drawn from 10-20 real values, and pick one with its reason and its weakness. Idiom phase, once the static design is confirmed: decide the interaction and multiple-view idioms each task needs — manipulate, facet (superimpose vs small multiples, how views link), reduce (filter, aggregate, focus+context) — and write docs/idioms.md. Use after the data and task abstraction, or when asked which chart, mark, colour or channel fits an attribute or a task, why one encoding beats another, or whether a chart needs filtering, linked views, drill-down, small multiples versus overlay, zoom or focus+context.
 ---
 
-Design a **static** visual encoding for each primary task: one still image that answers the task without tooltips, filtering, zooming, animation or linked views. Interaction is a separate step: the sibling skill `viz-idiom` decides the interaction idioms, which `viz-integrate` builds later. A static image forces the encoding itself to carry the answer.
+This skill runs the **whole of block 3** in two phases. The **encoding phase** (steps 1–7) designs a **static** visual encoding for each primary task: one still image that answers the task without tooltips, filtering, zooming, animation or linked views, so the encoding itself has to carry the answer. Only once that design is confirmed does the **idiom phase** (steps 8–13) decide the interaction and multiple-view idioms each task needs — so interaction is layered onto a design that already works as a still image, never used to paper over a weak one. `viz-integrate` builds the idioms later.
 
-You are in **block 3, Visual encoding/interaction idiom** of [visualization-blocks.md](../viz-domain/references/visualization-blocks.md), the **visual-encoding half**; the interaction half is the sibling skill `viz-idiom`, which runs after this one. It needs block 1 (`docs/domain-situation.md`, from `viz-domain`) and block 2 (`docs/data-abstraction.md` from `viz-data-abstract`, `docs/task-abstraction.md` from `viz-task-abstract`); if one is missing, run that skill first.
+You are in **block 3, Visual encoding/interaction idiom** of [visualization-blocks.md](../viz-domain/references/visualization-blocks.md), and this skill covers **both halves** — visual encoding first, interaction idiom second. It needs block 1 (`docs/domain-situation.md`, from `viz-domain`) and block 2 (`docs/data-abstraction.md` from `viz-data-abstract`, `docs/task-abstraction.md` from `viz-task-abstract`); if one is missing, run that skill first.
 
 References:
 - [marks-channels.md](references/marks-channels.md): marks, channels, the channel ranking, expressiveness and effectiveness ([marks.png](assets/marks.png), [channels.png](assets/channels.png), [channel-effectiveness.png](assets/channel-effectiveness.png)).
 - [perceptual-principles.md](references/perceptual-principles.md): why the ranking holds (Gestalt, Stevens, Weber) and a design checklist.
 - [chart-atlas.md](references/chart-atlas.md): the charts that exist, reached by encoding, task target, data shape or name; each family file under [references/atlas/](references/atlas/) gives, per chart, its data, task, marks and channels, what it shows well, when it breaks and how to build it in D3. Step 3 matches the derived encoding against it; step 4 widens from it.
-- The rest of the "How?" idiom space — manipulate, facet, reduce, navigate — is the **interaction half** of block 3 and lives in the sibling skill [`viz-idiom`](../viz-idiom/SKILL.md) (run it after this one); it decides which idioms each task needs and writes `docs/idioms.md`.
 - [viz-effectiveness.md](references/viz-effectiveness.md): accuracy, discriminability, separability, popout, grouping, and the effectiveness checklist ([example_seperability.png](assets/example_seperability.png)).
+- [handling-complexity.md](references/handling-complexity.md): the full interaction-idiom space — derive, manipulate, facet, reduce, navigate ([handling-complexity.png](assets/handling-complexity.png), [manipulate.png](assets/manipulate.png), [facet.png](assets/facet.png)) — read by the idiom phase (steps 8–13); [idioms-template.md](references/idioms-template.md) is that phase's output template.
 
 Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or, when the user names a question or task, only for that one: list the other primaries under Open questions as not yet encoded. Start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, go ahead, but list the encoding's dependence on them under Open questions.
 
@@ -40,7 +40,7 @@ Done when every attribute the task uses is listed with its type, role, levels or
 
 ## 2. Mark
 
-Derive the mark from the dataset type and the level the task reads at: a table gives item or aggregate marks, links and a network give connection marks between node marks, a tree gives connection or containment, geometry gives the regions' own areas. State what one mark represents (one item, one aggregate, or one link) and its type (point, line or area for an item; connection or containment for a link). If the task's data is an aggregate (a mean per month), the mark is the aggregate, not the raw item — and an aggregate mark can state the opposite of the rows under it, so run the aggregate-integrity check in [handling-complexity.md §4](../viz-idiom/references/handling-complexity.md#4-reduce) (Simpson's paradox, Anscombe, MAUP) before building on it.
+Derive the mark from the dataset type and the level the task reads at: a table gives item or aggregate marks, links and a network give connection marks between node marks, a tree gives connection or containment, geometry gives the regions' own areas. State what one mark represents (one item, one aggregate, or one link) and its type (point, line or area for an item; connection or containment for a link). If the task's data is an aggregate (a mean per month), the mark is the aggregate, not the raw item — and an aggregate mark can state the opposite of the rows under it, so run the aggregate-integrity check in [handling-complexity.md §4](references/handling-complexity.md#4-reduce) (Simpson's paradox, Anscombe, MAUP) before building on it.
 
 Done when the mark, its type and what one mark represents are named, and any aggregate mark has passed the integrity check: the attribute it pools over is named, its direction survives its subgroups, and its unit (bin width, boundary, granularity) is stated.
 
@@ -58,7 +58,7 @@ Assign one channel per attribute, in priority order:
 - A cyclic attribute (month, hour, weekday) keeps its order on the axis; say how the wrap is handled (repeat a month so Dec sits next to Jan, or a radial layout by the rule above).
 - **Bins**: each attribute's levels fit its channel's bins ([viz-effectiveness.md §1](references/viz-effectiveness.md#1-discriminability)). For colour, the bins depend on mark size, and the categorical budget counts the background, the greys and the highlight too. Keep to about 5 clearly different shapes.
 - An attribute that doesn't fit is left out, and you say so. A cluttered encoding answers no task well.
-- Several series or groups (one line per region, one histogram per year): whether to **superimpose** them (overlay) or **juxtapose** them (small multiples) is a facet idiom, decided in [`viz-idiom`](../viz-idiom/SKILL.md#3-facet), not here. For the static sketches in step 4, draw the arrangement the task's main comparison needs, and record the choice as a `viz-idiom` question so it's settled there.
+- Several series or groups (one line per region, one histogram per year): whether to **superimpose** them (overlay) or **juxtapose** them (small multiples) is a facet idiom, decided in the idiom phase ([step 10](#10-facet)), not here. For the static sketches in step 4, draw the arrangement the task's main comparison needs, and record the choice as an idiom-phase question so it's settled there.
 - An attribute named in `docs/shared-encoding.md` keeps the contract's channel, axis orientation and scale domain, so this view reads the same way as the others; deviate only with a reason, recorded as a View override in the contract.
 - Reference marks (a mean tick, a threshold rule) and layout devices (a small offset to separate ties) are not data attributes; list them separately with their purpose.
 
@@ -124,4 +124,56 @@ Done when `docs/colors.md` covers every attribute any primary task could colour,
 
 Fill [encoding-template.md](references/encoding-template.md) into `docs/encoding.md`: one section per primary task with the task sentence, the attribute table (attribute, type, role, levels or range, rank, channel, reason), the dataset type and the counts after derivation, the mark, the arrangement and orientation, the encoding line and its atlas match, the charts considered when widening, the three alternatives, the real-value sample, the chosen design and its weakness. Record decisions (D1, …) and open questions (O1, …). The colours themselves live only in `docs/colors.md`; `docs/encoding.md` refers to it.
 
-Finish with each primary task, its chosen design in one line and its weakness. If a step showed that a task or an attribute is wrong, hand off to `viz-iterate` instead of patching it here. Next: `viz-idiom` to decide the interaction idioms for each task, then `viz-prototype` to build the chosen designs out, then `viz-integrate` to connect them into linked views and ship them in the application.
+State each primary task, its chosen design in one line and its weakness. If a step showed that a task or an attribute is wrong, hand off to `viz-iterate` instead of patching it here. The static encoding is now settled, which is the one prerequisite the idiom phase needs — **continue in this skill with step 8**, the interaction idiom for each task.
+
+---
+
+# Phase B — interaction idiom (steps 8–13)
+
+Now decide the **interaction idioms** for each primary task: what the user manipulates, how the data is split across views, and what is filtered or aggregated. This is the interaction half of block 3, and it runs only now, on the confirmed static design from the encoding phase, because an idiom is a behaviour added to a design that already works as a still image. You decide which idioms each task needs and write them down; `viz-prototype`'s idiom round builds a runnable prototype of them to react to, and `viz-integrate` ships them.
+
+Read [handling-complexity.md](references/handling-complexity.md) before deciding — the full idiom space (derive, manipulate, facet, reduce, navigate) with its figures; the steps below are the decision, it is the catalogue. Output goes to `docs/idioms.md` via [idioms-template.md](references/idioms-template.md). Work through steps 8–13 for each primary task (or, when the user named one task, only that one). Most tasks need few idioms, or none: an idiom earns its place only when the static image can't answer the task on its own, so the default for each step is "not needed", and you say why when you add one.
+
+## 8. Does the task need an idiom?
+
+Take the task's chosen design from step 5 and its named weakness (every design named one). Ask: can the static image answer this task for the real data size? If yes, the task's idioms are **none** — record that and move on. If the weakness is something interaction must cover (too many items to show at once, several groups that tangle, a detail the overview hides), steps 9–12 name the lever. Derived data is the first lever to try: if the task really wants a *change*, a *share* or a *deviation*, that is a new attribute for `docs/data-abstraction.md` (see Derive in [handling-complexity.md](references/handling-complexity.md#1-derive)), not an interaction — adding it may remove the need for any idiom.
+
+## 9. Manipulate
+
+Decide whether the user changes one view over time ([handling-complexity.md §2](references/handling-complexity.md#2-manipulate)):
+- **Change** — re-sort, re-scale (linear/log), re-align on demand.
+- **Select** — pick items to highlight, or to drive other views (this is also what links facets in step 10).
+- **Navigate** — zoom (geometric or semantic), pan, constrain; the time drill-down and granularity switch are the common case, built in [views-and-linking §5](../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
+
+Name only the manipulations this task needs, each tied to what the user is trying to do. A strategic overview often needs none; an analytical task usually needs select and navigate. Two rules of thumb ([viz-effectiveness.md §5](references/viz-effectiveness.md#5-rules-of-thumb)) hold here. **Eyes beat memory**: change over time by animation suits a transition between two states, while comparing many states is a facet (small multiples, step 10). **Responsiveness**: name the feedback time each manipulation must meet (hover 0.1 s, click 1 s, a progress indicator near 10 s).
+
+## 10. Facet
+
+Decide whether the task stays in **one view** or splits across **several** ([handling-complexity.md §3](references/handling-complexity.md#3-facet)). The core decision, wherever a chart shows several series or groups (one line per region, one histogram per year):
+
+**Superimpose or juxtapose.** Decide explicitly whether to **superimpose** them in one chart (overlay) or **juxtapose** them as small multiples, and say why. Superimpose when there are few groups (up to about 4), they share a scale, and the task compares them at the same x; it puts the comparison on aligned position. Juxtapose when there are more groups, the overlay tangles (lines cross often, areas hide each other), or the task is each group's own shape or outliers; keep the axes shared so the panels stay comparable, and order the panels by the attribute that matters for the task, not alphabetically. A middle way: small multiples with all other groups as grey context lines in each panel. Which attribute splits the multiples follows the attribute ranking of the task in the encoding phase.
+
+**Coordinate.** When a task spans more than one view, decide how they link: a shared selection (brush or click one, the others filter), linked highlighting (the same items light up everywhere), shared navigation (zoom one, the others follow), or overview+detail navigation (a context strip that drives a zoomed detail view). The coordination matrix (share encoding × share data → redundant / overview-detail / small multiples / multiform) is in [handling-complexity.md §3](references/handling-complexity.md#3-facet); the built form is [views-and-linking §4–5](../viz-integrate/references/views-and-linking.md#4-juxtapose-or-superimpose).
+
+## 11. Reduce
+
+Decide what is shown versus hidden ([handling-complexity.md §4](references/handling-complexity.md#4-reduce)):
+- **Filter** — by range or category; the staple of drill-down. Say which attributes filter.
+- **Aggregate** — if the mark is already an aggregate (a mean per month), that was fixed in the encoding phase; here decide only whether the user re-aggregates on demand (a granularity switch). Aggregate correctly across granularities (sum quantities, average rates, recompute shares), per [views-and-linking §5](../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking).
+- **Embed** focus and context in **one** view, when navigating loses the user's place: **elide** (the focus in full, the rest filtered or aggregated by distance from it), **superimpose** a focus layer over the context, or **distort** (fisheye, stretched axis), which only suits tasks that read order or topology, not magnitude ([handling-complexity.md §4](references/handling-complexity.md#4-reduce)). A context strip beside a zoomed chart is overview+detail, decided in step 10, not an embed.
+
+## 12. Navigate spatial data
+
+Only for genuinely spatial or 3D data (volumes, maps, scans), from `docs/data-abstraction.md`: decide whether the task needs **slice**, **cut** or **project** ([handling-complexity.md §5](references/handling-complexity.md#5-navigate-spatial-data)). For the tabular, time-and-category data this suite usually handles, this step is **not needed** — say so and move on.
+
+## 13. Write the idioms
+
+Fill [idioms-template.md](references/idioms-template.md) into `docs/idioms.md`: one section per primary task, each naming its idioms (manipulate, facet, reduce, navigate), or **none** with the reason. Record decisions (D1, …) and open questions (O1, …), with sources (**doc**, **data**, **assumed**, **user**) as elsewhere in the suite. For each idiom, write one line on *why the task needs it* — the same test `viz-integrate` applies to every chart it builds.
+
+If deciding idioms shows the task or the encoding is wrong (every option tangles, the data can't support the drill-down), hand off to `viz-iterate` instead of patching here.
+
+Done when `docs/idioms.md` names each primary task's idioms (or **none**, with a reason), every idiom has a one-line why, and every judgement call is a D row or an O row.
+
+---
+
+**You are here → what to do next.** Block 3 is complete: `docs/encoding.md`, `docs/colors.md` and `docs/idioms.md` are written (plus `docs/shared-encoding.md` for a multi-question project). Next: run **`viz-prototype`** to build the chosen designs out and react to them (it builds the static designs in round 1, these idioms in round 2, and links questions in round 3), then **`viz-integrate`** to connect them into linked views and ship. (In full-auto mode the conductor proceeds to `viz-prototype` on its own — don't print this.)

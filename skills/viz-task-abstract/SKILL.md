@@ -60,4 +60,6 @@ Done when every item is ticked or carries a stated exception.
 
 Fill [task-abstraction-template.md](references/task-abstraction-template.md) into `docs/task-abstraction.md`: one block per question, the summary table, the ranking with primaries, the consistency checklist, decisions (D1, D2, …) and open questions (O1, O2, …).
 
-Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer. Next: `viz-encoding`, for each primary task.
+Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer.
+
+**You are here → what to do next.** The task abstraction is written to `docs/task-abstraction.md`. Next: run **`viz-encoding`** to design block 3 for each primary task — its encoding phase first, then its idiom phase — or say "keep going" to continue the workflow. (In full-auto mode the conductor continues on its own — don't print this.)
