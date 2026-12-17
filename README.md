@@ -19,13 +19,13 @@
 
 ---
 
-Most AI-made charts start with "which chart type?". **viz-engineering-skills** starts where a visualization researcher starts: **who is the chart for, what do they need to find out, and what kind of data is this?** Only then does it choose marks, channels and colours — and then it builds **five genuinely different, near-finished D3.js designs** for you to react to, instead of one guess. Once you pick one, it keeps going down Munzner's "How?" block: it makes the chosen design interactive (drill-down, filter, details-on-demand) and links several questions into one coordinated view — real behaviour to react to, not just a static picture, before any of it is shipped.
+Most AI-made charts start with "which chart type?". **viz-engineering-skills** starts where a visualization researcher starts: **who is the chart for, what do they need to find out, and what kind of data is this?** Only then does it choose marks, channels and colours — and then it builds **a handful of genuinely different, near-finished D3.js designs** (up to five, each a real contender a reader like yours can take in at a glance — never filler to hit a number) for you to react to, instead of one guess. Once you pick one, it keeps going down Munzner's "How?" block: it makes the chosen design interactive (drill-down, filter, details-on-demand) and links several questions into one coordinated view — real behaviour to react to, not just a static picture, before any of it is shipped.
 
 The skills are plain [`SKILL.md`](https://agentskills.io) folders, so they work in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and any agent that reads Agent Skills. The method is Tamara Munzner's nested model from *Visualization Analysis and Design*.
 
 <p align="center">
   <img src=".github/assets/hero.png" alt="A viz-prototype page: design 2 of 5, a stacked bar chart headed 'July loses more days to heat than to rain', with a feedback pill recording a rating" width="100%">
-  <br><sub>One of five D3.js designs for one question. You rate each design in the page — it's a plain HTML file, no server.</sub>
+  <br><sub>One of several D3.js designs for one question. You rate each design in the page — it's a plain HTML file, no server.</sub>
 </p>
 
 ## Install
@@ -63,7 +63,7 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 
 **Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check.
 
-**The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` (encoding then idiom) → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
+**The usual path:** jump straight to `viz-prototype` to see several options per question (up to five), rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` (encoding then idiom) → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
 
 ## The skills
 
@@ -76,7 +76,7 @@ Each skill runs one block of Munzner's model, interviews you in short rounds (nu
 | [`viz-data-abstract`](skills/viz-data-abstract) | Types every attribute (categorical / ordinal / quantitative), plus keys and derived data. |
 | [`viz-task-abstract`](skills/viz-task-abstract) | Rewrites each question as action + target + data and picks the 2–3 primary tasks. |
 | [`viz-encoding`](skills/viz-encoding) | Runs all of Munzner's block 3 in two phases: first picks the mark and channels per task against three sketched alternatives and fixes one colour per value, then decides the interaction idioms — manipulate, facet (overlay vs small multiples, linking), reduce — and writes `docs/idioms.md`. |
-| [`viz-prototype`](skills/viz-prototype) | Runs the blocks on its own in rounds: **5 static D3.js designs per question** to pick from, then an interactive prototype of the chosen design (drill-down, filter), then a linked prototype across questions — plus a `decisions.md`. |
+| [`viz-prototype`](skills/viz-prototype) | Runs the blocks on its own in rounds: **a few static D3.js designs per question** (up to five, each a real contender) to pick from, then an interactive prototype of the chosen design (drill-down, filter), then a linked prototype across questions — plus a `decisions.md`. |
 | [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one app — linked views, live data, your framework — and ships it. |
 | [`viz-iterate`](skills/viz-iterate) | Reworks a chart: finds the earliest block a problem touches and re-runs from there. |
 
@@ -84,7 +84,7 @@ Why it iterates by block: a mistake at an outer level (wrong task, mistyped attr
 
 ## Example
 
-A full run lives in [`examples/seattle-rides`](examples/seattle-rides), on real data (NOAA daily weather for Seattle, 2012–2015). The scenario: a volunteer planning a cycling club's weekend rides asks *"which months give the most good riding days, and when rain cancels a ride, how long does it last?"* — and the skills take it from the question to ten rated D3.js designs. No server or install needed to open it:
+A full run lives in [`examples/seattle-rides`](examples/seattle-rides), on real data (NOAA daily weather for Seattle, 2012–2015). The scenario: a volunteer planning a cycling club's weekend rides asks *"which months give the most good riding days, and when rain cancels a ride, how long does it last?"* — and the skills take it from the question to a set of rated D3.js designs. No server or install needed to open it:
 
 ```bash
 git clone https://github.com/JoaZaech/viz-engineering-skills

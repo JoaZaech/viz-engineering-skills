@@ -46,9 +46,11 @@ Done when every missing block's doc is in `docs/`, the shared cross-question cho
 
 ## 2. Pick the designs — different, not restyled
 
-**How many is the user's or your call: five by default** — enough variety to give a real choice without filler. Take fewer when the task has only two or three honest options (don't pad to five with weak designs), more when the user asks for a wider spread. Whatever the count, the rules below hold.
+**Each design must be a contender** — a defensible answer to the main task that you would not argue against in its own decisions row. Build as many contenders as the task honestly supports, up to five; fewer is the normal result of keeping only contenders, not a shortfall. The self-rejection test: if a design's trade-off would make its §8 row read *redundant with design X* or *weaker than X at everything the task needs*, it is not a contender — drop it before you build it, never build it and then reject your own work in §8. When you run autonomously (full-auto, no user rates the set), there is no one to react to a weak option, so build only the contenders: a task with two honest answers gets two designs. When the user will rate the set, up to five gives them a real spread to react to — still never padded. Whatever the count, the rules below hold.
 
-Each design is a different answer to the main task, not a restyle of the same chart. Start from the Candidates table of this task in `docs/encoding.md`: its kept charts beyond the three sketched are the first source of further designs, each built from its entry in the [chart atlas](../viz-encoding/references/chart-atlas.md) family file. When the kept candidates come from two or more atlas families, the designs span at least two. Vary at least one of:
+**The persona gate governs every design, including ones you widen into.** A chart the persona can't read at a glance is not a contender, however distinct — apply the persona-literacy gate from [viz-encoding step 1](../viz-encoding/SKILL.md#1-task-attributes-and-candidate-charts) (drop box plot, ECDF, violin, radial/nightingale, cycle plot and the like for a lay persona unless the task needs exactly what only that chart gives). Variety never overrides it: don't reach into a fancier chart family for difference's sake when a plainer family the persona reads already answers the task.
+
+Each design is a different answer to the main task, not a restyle of the same chart. Start from the Candidates table of this task in `docs/encoding.md`: its kept charts beyond the three sketched are the first source of further designs, each built from its entry in the [chart atlas](../viz-encoding/references/chart-atlas.md) family file. When the kept candidates that clear the persona gate come from two or more atlas families, the designs span at least two. Vary at least one of:
 - **chart family and mark**: a different atlas family reads the data as a different shape (a table as flows, as a tree, as a distribution), with its own mark
 - **the attribute on the strongest channel**: whatever sits on the shared position axis is what readers compare best ([marks-channels.md](../viz-encoding/references/marks-channels.md))
 - **arrangement**: one view, small multiples, sorted or grouped; with several series, overlay versus small multiples is a deliberate choice, made by the rule in [viz-encoding's facet step](../viz-encoding/SKILL.md#10-facet)
@@ -56,7 +58,7 @@ Each design is a different answer to the main task, not a restyle of the same ch
 
 Write down the task each design serves best and the trade-off it makes, and check that its answer to the question is readable at a glance by the persona. If two designs answer the same task the same way, replace one of them.
 
-Done when the designs are chosen (five by default), spanning at least two atlas families wherever the kept candidates do, each a different answer to the main task — varying the chart family or mark, the attribute on the strongest channel, the arrangement or what is derived — and each readable at a glance by the persona.
+Done when every design chosen is a contender (none you would reject in its own §8), the set spans at least two atlas families wherever the kept candidates do, each a different answer to the main task — varying the chart family or mark, the attribute on the strongest channel, the arrangement or what is derived — and each readable at a glance by the persona.
 
 ## 3. Build one file
 
