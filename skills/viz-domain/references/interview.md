@@ -2,6 +2,12 @@
 
 How `viz-domain`, `viz-data-abstract`, `viz-task-abstract` and `viz-encoding` ask their questions. The goal is a shared understanding with nothing silently assumed, at the lowest cost to the user.
 
+**Two modes, one procedure.** Every skill runs the same steps whether or not a human is answering; only who supplies the answers changes.
+- **Attended** — a human is in the loop: ask the frontier, wait, record each answer as a **D row**, and confirm the summary before writing the doc.
+- **Unattended (autonomous)** — nobody is answering: the user said go ahead, or a calling skill runs you headless (e.g. `viz-prototype` settling its own blocks). You answer every question yourself from the files, the metadata and your judgement; each answer is an **O row** marked **assumed**, and the "If the user can't answer now" rule below replaces every ask/confirm/wait step. The doc you write is still a real doc — the O rows are exactly what the user reviews later.
+
+Default to **attended** when the user is reachable and **unattended** when they are not, or whenever a calling skill runs you autonomously. The grill itself (rounds, numbered questions, recommended answers) is identical in both; in unattended mode you simply take your own recommended answer each time.
+
 **Work the design tree in rounds.** Each decision unblocks the ones that hang off it. The *frontier* is every question whose prerequisites are already settled. Ask the whole frontier in one round, then wait for the answers. A question that depends on an answer still open this round belongs to a later round. Recompute the frontier after every round.
 
 **Number each question and recommend an answer**, worded so that "yes" accepts it. The user then only corrects what is wrong instead of composing every answer from scratch:

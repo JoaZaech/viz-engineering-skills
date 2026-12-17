@@ -276,7 +276,7 @@ def compare(folders):
            '<section class="blk"><h2>2 · Data abstraction</h2><p class="sub">Windows, groupings, derived attributes. Highlighted rows are Claude\'s assumptions to check.</p>',
            cells(lambda s: counts_bar(block(s, "2.")) + decision_list(block(s, "2."))), "</section>",
            '<section class="blk"><h2>2 · Task abstraction</h2><p class="sub">The main task as {action, target}.</p>', cells(task), "</section>",
-           '<section class="blk"><h2>3 · Encoding / interaction idiom</h2><p class="sub">The five designs per question. Chips name the principles applied; click a design to open it.</p>']
+           '<section class="blk"><h2>3 · Encoding / interaction idiom</h2><p class="sub">The designs per question. Chips name the principles applied; click a design to open it.</p>']
     for f, secs, q, qid, md in data:
         fb = feedback_of(md, secs)
         cards = []
@@ -322,7 +322,7 @@ def main(root=None):
         (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS, body=f'<div class="one">{KEY}{overview(f)}</div>'))
     (ROOT / "compare.html").write_text(PAGE.format(title="Compare prototypes", css=CSS + CMP_CSS, body=compare(folders)))
     for f in folders:
-        assert len(designs(block(sections((f / "decisions.md").read_text()), "4."))) in range(1, 6), f"{f.name}: expected 1-5 designs"
+        assert len(designs(block(sections((f / "decisions.md").read_text()), "4."))) in range(1, 10), f"{f.name}: expected 1-9 designs"
     print("built", ", ".join(f.name for f in folders), "+ compare.html")
 
 

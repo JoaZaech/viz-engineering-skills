@@ -58,4 +58,4 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 - **Data issues** has a row for each check, even when nothing was found, plus a row for any other finding.
 - Answers the user gave or confirmed, and settled facts from a confirmed doc, go into **Decisions** (D1, D2, …); every guess still waiting for the user goes into **Open questions** (O1, O2, …, with the best guess used), as defined in [interview.md](../viz-domain/references/interview.md). Cite them in the attribute's confidence (`confirmed (D1)`, `open (O1)`).
 
-Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions. Next: `viz-task-abstract`, the other half of this block.
+Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions. Then regenerate `docs/progress.md` (the progress tracker in [visualization-blocks.md](../viz-domain/references/visualization-blocks.md)). Next: `viz-task-abstract`, the other half of this block.

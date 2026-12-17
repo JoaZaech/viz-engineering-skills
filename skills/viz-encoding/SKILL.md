@@ -32,9 +32,13 @@ A single-question project has nothing to share: say so in one line and skip to s
 
 Copy the task from `docs/task-abstraction.md` (action + target + data). List the attributes it uses with their type from the data card and their number of levels (categorical, ordinal) or range (quantitative), and rank them by importance **for this task**: the attribute the target is about comes first.
 
+Done when every attribute the task uses is listed with its type, its levels or range, and its rank.
+
 ## 2. Mark
 
 State what one mark represents (one item, one aggregate, or one link) and its type (point, line, area). If the task's data is an aggregate (a mean per month), the mark is the aggregate, not the raw item.
+
+Done when the mark, its type and what one mark represents are named.
 
 ## 3. Channels
 
@@ -50,6 +54,8 @@ Assign one channel per attribute, in priority order:
 
 Run the effectiveness checklist in [viz-effectiveness.md](references/viz-effectiveness.md#4-effectiveness-checklist) on the result.
 
+Done when every attribute has one channel or is explicitly left out with a reason, and the effectiveness checklist passes.
+
 ## 4. Three alternatives
 
 Sketch three designs that differ in the **mark** or in the **channel of a top-priority attribute**, not only in colour. Three restyles of one chart give the user no real choice. Each alternative should be one you could defend for the task; don't add a deliberately weak design as filler, and if two candidates turn out nearly equal in effectiveness, say so: that's a finding too. For ideas, look through [chart-atlas.md](references/chart-atlas.md), a plain catalogue of chart types with the data each takes and how they derive from each other; it shows what is possible, not what to pick, and a good design may be in none of its rows. Other sources: From Data to Viz (by data type), the FT Visual Vocabulary (by what the chart should show), the D3 gallery. Describe each candidate in marks and channels and check it against step 3 before keeping it.
@@ -58,9 +64,13 @@ Draw them from **10 to 20 real values** taken from the data with a short script;
 
 Render the three sketches side by side in `docs/encoding-sketches.html`: one self-contained page, D3.js v7 from a pinned CDN URL (`https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js`), the sample inlined, no tooltips or other interaction. Under each, one line: mark, the channel of the top attribute, and what it shows well. Take a screenshot with a headless browser if one is available, look at it, and fix overlapping or clipped labels.
 
+Done when three designs that differ in mark or in a top-attribute's channel are drawn from 10–20 real values and render side by side in `docs/encoding-sketches.html` with no clipped or overlapping labels.
+
 ## 5. Decide
 
 Recommend one design, with the reason in 2 to 3 sentences that refer to the task (not to taste), and name one thing it shows badly. Every encoding has a weakness, and naming it shows what a second view or the interaction milestone must cover. Ask the user to confirm the choice, as in [interview.md](../viz-domain/references/interview.md); if they can't answer now, the choice is an O row and the doc a draft, as described there.
+
+Done when one design is recommended with a task-based reason and its one named weakness, and the choice is confirmed (D row) or recorded open (O row).
 
 ## 6. Colour definition
 
@@ -83,8 +93,10 @@ Consistency is the default, and the exceptions are deliberate and written down: 
 
 Format: a table per attribute `| Value | Hex | Reason | Source |`, with the source **doc**, **assumed** or **user** as elsewhere, a short "D3 snippet" with the scales as code (`d3.scaleOrdinal().domain([...]).range([...])`) that builds can copy unchanged, the View overrides table, and a Changes section (date, what changed, why).
 
+Done when `docs/colors.md` covers every attribute any primary task could colour, the fixed roles and the colourblind check, with a D3 snippet a build can copy unchanged.
+
 ## 7. Write
 
 Fill [encoding-template.md](references/encoding-template.md) into `docs/encoding.md`: one section per primary task with the task sentence, the attribute table (attribute, type, levels or range, rank, channel, reason), the mark, the three alternatives, the real-value sample, the chosen design and its weakness. Record decisions (D1, …) and open questions (O1, …). The colours themselves live only in `docs/colors.md`; `docs/encoding.md` refers to it.
 
-Finish with each primary task, its chosen design in one line and its weakness. If a step showed that a task or an attribute is wrong, hand off to `viz-iterate` instead of patching it here. Next: `viz-idiom` to decide the interaction idioms for each task, then `viz-prototype` to build the chosen designs out, then `viz-integrate` to connect them into linked views and ship them in the application.
+Finish with each primary task, its chosen design in one line and its weakness. If a step showed that a task or an attribute is wrong, hand off to `viz-iterate` instead of patching it here. Then regenerate `docs/progress.md` (the progress tracker in [visualization-blocks.md](../viz-domain/references/visualization-blocks.md)). Next: `viz-idiom` to decide the interaction idioms for each task, then `viz-prototype` to build the chosen designs out, then `viz-integrate` to connect them into linked views and ship them in the application.

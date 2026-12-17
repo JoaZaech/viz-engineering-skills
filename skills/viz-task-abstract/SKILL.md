@@ -59,4 +59,4 @@ Done when every item is ticked or carries a stated exception.
 
 Fill [task-abstraction-template.md](references/task-abstraction-template.md) into `docs/task-abstraction.md`: one block per question, the summary table, the ranking with primaries, the consistency checklist, decisions (D1, D2, …) and open questions (O1, O2, …).
 
-Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer. Next: `viz-encoding`, for each primary task.
+Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer. Then regenerate `docs/progress.md` (the progress tracker in [visualization-blocks.md](../viz-domain/references/visualization-blocks.md)). Next: `viz-encoding`, for each primary task.

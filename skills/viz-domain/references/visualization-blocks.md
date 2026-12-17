@@ -38,6 +38,48 @@ The last row runs **inside-out**: once the idioms exist (block 3), `viz-integrat
 
 A topic that belongs to an outer block, but was never settled, sends you back to that block's skill. A topic that belongs to an inner block is deferred: record it, don't decide it.
 
+## Attended or autonomous
+
+The suite runs either way, and the user chooses once for the whole workflow:
+- **Guided (attended)** — the user wants to be walked through it: each skill grills them, waits for answers, and confirms the summary before writing its doc.
+- **Autonomous** — the user says "go autonomously": each skill answers its own questions from the data and its judgement, marks every such call **assumed**, and writes its doc without stopping, so the whole chain runs block to block end to end. `viz-prototype` is the autonomous entry that runs blocks 1–3 in one go.
+
+The mechanics of both — rounds, recommended answers, **D rows** vs **O rows**, the draft fallback — are one shared contract in [interview.md](interview.md). Carry the chosen mode through every block; in autonomous mode the user reviews the O rows afterwards instead of answering up front.
+
+## Files on disk
+
+One project, one tree. Every skill writes into this layout; none invents its own paths.
+
+```
+project/
+  docs/                      # the specs: one per block, plus the shared contracts
+    domain-situation.md        # block 1             (viz-domain)
+    data-abstraction.md        # block 2, data       (viz-data-abstract)
+    task-abstraction.md        # block 2, task       (viz-task-abstract)
+    encoding.md                # block 3, encoding   (viz-encoding)
+    encoding-sketches.html     #   its rendered alternatives
+    idioms.md                  # block 3, idiom      (viz-idiom)
+    colors.md                  # project-wide colour source (viz-encoding step 6)
+    shared-encoding.md         # cross-question contract, multi-question only
+    progress.md                # generated tracker — do not edit by hand
+  prototypes/                # disposable pictures to react to (viz-prototype)
+    <question>/
+      index.html               # the 5 static designs
+      interactive.html         # round 2: the chosen design's idioms
+      decisions.md             # the record for this question
+      decisions.html           # generated from decisions.md
+      feedback.md              # the user's ratings, written by the feedback pill
+    compare.html               # generated cross-question overview
+    index.html                 # generated hub
+    link.html                  # round 3: linked across questions
+  app/                       # the shipped application (viz-integrate)
+    <name>/
+      index.html
+      decisions.md
+```
+
+**Authored vs generated.** `progress.md`, `decisions.html`, `compare.html`, `prototypes/index.html` and each `feedback.md` are rebuilt by the skills or the feedback pill — never hand-edit them. Everything else is authored. A question's feedback lives beside its prototype in `prototypes/<question>/feedback.md`, not in `docs/`, so one question's whole record (designs, decisions, ratings) sits in one folder.
+
 ## The progress tracker (`docs/progress.md`)
 
 `docs/progress.md` is the live, per-project answer to "where am I?": which blocks are done, which are stale, and what runs next. It serves both the agent (self-location, so it never re-runs a settled block or skips a prerequisite) and the user (one overview of every block and its headline decision). **Every skill that writes a block doc regenerates it as its final step** — `viz-domain`, `viz-data-abstract`, `viz-task-abstract`, `viz-encoding`, `viz-idiom`, and `viz-prototype`, `viz-integrate`, `viz-iterate` when they touch block docs.
@@ -68,7 +110,7 @@ A topic that belongs to an outer block, but was never settled, sends you back to
 
 4. **Write `docs/progress.md`** in this shape:
 
-   ```markdown
+   ````markdown
    # Progress
 
    <!-- Regenerated from docs/ by the viz block skills. Do not edit by hand. -->
@@ -84,7 +126,7 @@ A topic that belongs to an outer block, but was never settled, sends you back to
    |---|---|---|---|---|
    | 1 Domain | `viz-domain` | ✅ done | <headline> | [domain-situation.md](domain-situation.md) |
    | … | | | | |
-   ```
+   ````
 
 5. **Stale callout** — when any block is stale, put this at the top, worded as a directive the agent carries out on its own (and that reads as a prompt to the user):
 

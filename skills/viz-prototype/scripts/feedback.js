@@ -1,8 +1,8 @@
 // Feedback pill for viz-prototype pages; build.py inlines this file into every prototype index.html. Needs the page globals D, cur and show(i).
 // Each design gets a 1–5 star closeness rating (how close it is to what the user imagined) and issue tags. Delete hides a design from the page —
 // its nav entry and All-grid card (both carry data-design="<n>", 1-based) and the active view — while keeping it in the record; "Show deleted" brings them back.
-// No server: feedback lives in localStorage. "Save to docs" (Chromium; File System Access API) links the project's docs/ folder once,
-// after which every click rewrites docs/feedback-<folder>.md, which viz-iterate reads. "Copy" puts the table on the clipboard as the fallback. Works from file://.
+// No server: feedback lives in localStorage. "Save feedback" (Chromium; File System Access API) links the project's prototypes/ folder once,
+// after which every click rewrites prototypes/<folder>/feedback.md, which viz-iterate reads. "Copy" puts the table on the clipboard as the fallback. Works from file://.
 (() => {
   // ?thumb = thumbnail mode for compare.html: chart only, no header, captions, nav or feedback
   if (new URLSearchParams(location.search).has("thumb")) {
@@ -21,26 +21,27 @@
     r.onsuccess = () => { const q = f(r.result.transaction("h", mode).objectStore("h")); q.onsuccess = () => res(q.result); q.onerror = () => res(); };
     r.onerror = () => res();
   });
-  let docs, failed = false;
-  if (window.showDirectoryPicker) idb("readonly", s => s.get("docs")).then(h => { docs = h; render(); });
+  let root, failed = false; // the picked prototypes/ folder; feedback is written to <dir>/feedback.md inside it
+  if (window.showDirectoryPicker) idb("readonly", s => s.get("root")).then(h => { root = h; render(); });
   function table() {
     const rows = Object.keys(st).sort((a, b) => a - b).filter(k => st[k].stars || st[k].deleted || (st[k].tags || []).length)
       .map(k => `| ${k} ${st[k].name} | ${st[k].stars ? st[k].stars + "/5" : ""} | ${st[k].deleted ? "deleted" : ""} | ${(st[k].tags || []).join(", ")} |`);
     return `| Design | Closeness | Status | Issues |\n|---|---|---|---|\n${rows.join("\n")}`;
   }
   async function write() {
-    if (!docs) return;
+    if (!root) return;
     try {
       const o = { mode: "readwrite" }; // after a reload the permission must be re-granted, which the rating click allows
-      if (await docs.queryPermission(o) !== "granted" && await docs.requestPermission(o) !== "granted") throw 0;
-      const w = await (await docs.getFileHandle(`feedback-${dir}.md`, { create: true })).createWritable();
+      if (await root.queryPermission(o) !== "granted" && await root.requestPermission(o) !== "granted") throw 0;
+      let d = root; try { d = await root.getDirectoryHandle(dir); } catch {} // picked prototypes/ → write <dir>/feedback.md; picked the folder itself → write feedback.md in it
+      const w = await (await d.getFileHandle("feedback.md", { create: true })).createWritable();
       await w.write(`# Feedback: ${dir}\n\n${document.querySelector("h1")?.textContent || ""}\n\nWritten by the feedback pill, updated ${new Date().toISOString()}. Closeness is the user's 1–5 star rating of how close each design is to what they want; a "deleted" status means the user hid it as a wrong direction. The agent copies these into section 7 of decisions.md with the round number.\n\n${table()}\n`);
       await w.close(); failed = false;
     } catch { failed = true; }
     render();
   }
   async function link() {
-    try { docs = await showDirectoryPicker({ id: "viz-docs", mode: "readwrite" }); idb("readwrite", s => s.put(docs, "docs")); write(); } catch {}
+    try { root = await showDirectoryPicker({ id: "viz-prototypes", mode: "readwrite" }); idb("readwrite", s => s.put(root, "root")); write(); } catch {}
   }
   let copied = false, showDeleted = false, tagsOpen = false;
   let st = load();
@@ -111,7 +112,7 @@
     const n = Object.values(st).filter(x => x.stars || x.deleted || (x.tags || []).length).length;
     const e = document.createElement("div"); e.className = "row";
     if (nDead) e.append(btn(showDeleted ? `Hide deleted (${nDead})` : `Show deleted (${nDead})`, showDeleted, () => { showDeleted = !showDeleted; applyHide(); render(); }));
-    if (window.showDirectoryPicker) e.append(btn(failed ? "Docs ⚠ retry" : docs ? `Docs ✓ (${n})` : "Save to docs", false, docs && !failed ? write : link));
+    if (window.showDirectoryPicker) e.append(btn(failed ? "Feedback ⚠ retry" : root ? `Feedback ✓ (${n})` : "Save feedback", false, root && !failed ? write : link));
     e.append(btn(copied ? "Copied ✓" : "Copy", false, copyRows));
     if (i < 0) box.append(e); else box.lastChild.append(...e.childNodes);
   }
