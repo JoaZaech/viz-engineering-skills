@@ -100,30 +100,9 @@ for (const l of links) matrix[index.get(l.source)][index.get(l.target)] += l.val
 | State machine (state transition diagram) | states and labelled transitions, cycles expected | Directed node-link graph with cycles expected; laid out as a layered graph (`dagre`, `d3-dag`) or with a force layout. A UML diagram |
 | PERT chart / network schedule | tasks with durations and predecessor lists | Layered DAG of tasks; node holds duration and slack, critical path highlighted. Gantt shows the same tasks on a time axis |
 | Process map (directly-follows graph) | event log: case, activity, timestamp | Flowchart derived from data (shape 3) with link width or label = transition count; between a flowchart and a Sankey |
-| Sankey with cycles | weighted directed network with loops | `d3-sankey` rejects cycles; `d3-sankey-circular` routes back-links around the diagram (see Sources for its state with D3 v7) |
+| Sankey with cycles | weighted directed network with loops | `d3-sankey` rejects cycles; `d3-sankey-circular` routes back-links around the diagram (see SOURCES.md for its state with D3 v7) |
 | Transition matrix (origin-destination matrix) | square matrix of flows | Heatmap of the chord's input; the fallback named under Chord, Alluvial and Flow map |
 | Sequence sunburst / icicle | ordered paths with counts | Paths from a common start drawn as a hierarchy ([hierarchy.md](hierarchy.md)): each ring is a step; keeps whole paths that an alluvial diagram re-bundles |
 | Funnel chart | ordered stages with one count each | A Sankey with a single path and only the drop-off shown; see the composition family |
 | Waterfall chart | ordered additions and subtractions to a total | Flow of one quantity through steps as floating bars; the FT vocabulary files it under Flow; see the deviation family |
 | Arc diagram, network diagram | nodes and links | Unweighted or weakly weighted relations: see [networks.md](networks.md) |
-
-## Sources
-
-- https://raw.githubusercontent.com/d3/d3-sankey/master/README.md — node/link input format, `nodeId`, `nodeAlign`, `nodeSort`, written properties, `sankeyLinkHorizontal`, "acyclic network"
-- https://d3js.org/d3-chord/chord — matrix input, chord and group objects, `chordDirected`, sorting
-- https://d3js.org/d3-chord/ribbon — `d3.ribbon`, `d3.ribbonArrow`
-- https://d3js.org/d3-array/group — `d3.group`, `d3.rollup`, `d3.flatRollup` signatures and return types
-- https://raw.githubusercontent.com/erikbrinkman/d3-dag/main/README.md — Sugiyama, Zherebko and grid layouts, `graphStratify`, written coordinates
-- https://raw.githubusercontent.com/dagrejs/dagre/master/README.md — purpose and maintained package name
-- https://raw.githubusercontent.com/tomshanley/d3-sankey-circular/master/README.md — circular-link Sankey; README targets older D3, and its 0.34.0 build threw `nodeById.get is not a function` when run against the D3 v7 bundle alone
-- https://www.data-to-viz.com/graph/sankey.html — Sankey definition, alluvial as a sub-type, node order and weak-link caveats
-- https://www.data-to-viz.com/graph/chord.html — chord data (adjacency matrix), group order, clutter, "not straightforward to understand", bipartite case
-- https://datavizcatalogue.com/methods/sankey_diagram.html — Sankey description
-- https://datavizcatalogue.com/methods/parallel_sets.html — parallel sets description
-- https://datavizcatalogue.com/methods/flow_map.html — flow map description, bundling to reduce clutter
-- https://datavizcatalogue.com/blog/sankey-diagrams-parallel-sets-alluvial-diagrams-whats-the-difference/ — the distinction between Sankey, parallel sets and alluvial
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT Flow category: Sankey, waterfall, chord, network
-- https://tableau.com/sites/default/files/2023-01/Kosara_TVCG_2006.pdf — Kosara, Bendix, Hauser 2006, Parallel Sets: frequency-based boxes and ribbons, parallel coordinates carry about 10–15 axes
-- https://web.engr.oregonstate.edu/~zhange/images/FlowMapPaper.pdf — Jenny et al., Design principles for origin-destination flow maps: user-study findings and layout principles
-- https://ar5iv.arxiv.org/html/0812.1242 (via search summary) — Rosvall and Bergstrom 2010: alluvial diagram as clusters per state with stream fields between them
-- Run locally against `d3@7.9.0`, `d3-sankey@0.12.3`, `d3-dag@1.1.0`, `@dagrejs/dagre@1.1.4`: the three derivations, the error messages, written properties and globals quoted in the D3 lines (`d3-dag` 1.1.0 laid out a two-node cycle without an error)

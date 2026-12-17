@@ -139,25 +139,3 @@ A designer comes here with one quantitative attribute that sums to a meaningful 
 | ThemeRiver | as streamgraph | The earlier streamgraph form with a baseline symmetric about the centre line (Havre et al.); `d3.stackOffsetSilhouette` |
 | Sankey / alluvial | stages + categorical + quantitative | Shows where a funnel's drop-off goes or how a composition regroups between stages; flow family |
 | Voronoi treemap | hierarchy + 1 quantitative | Treemap with polygonal cells; hierarchy family |
-
-## Sources
-
-- https://www.cs.ubc.ca/~tmm/talks/vad/VAD-tables.pdf — Munzner's VAD slides: stacked bar, streamgraph, pie/coxcomb and normalised stacked bar idiom boxes, scalability numbers, pie best practices
-- https://www.data-to-viz.com/caveat/pie.html — pie caveats: close values, several pies, alternatives
-- https://www.data-to-viz.com/graph/stackedarea.html — stacked area: good for the total, poor for single groups, order matters
-- https://www.data-to-viz.com/caveat/stacking.html — stacking caveat: unflat baselines, mental subtraction, line chart and small multiples as workarounds
-- https://www.data-to-viz.com/graph/streamgraph.html — streamgraph: needs a clear pattern, poor for single groups
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT Visual Vocabulary part-to-whole entries (stacked column, proportional stacked bar, pie, donut, gridplot, arc, waterfall)
-- https://datavizcatalogue.com/methods/stacked_bar_graph.html — stacked bar: two types, no common baseline for segments
-- https://datavizcatalogue.com/methods/marimekko_chart.html — Marimekko: both axes percentage scales, overview only
-- https://datavizproject.com/data-type/funnel-chart/ — funnel: progressively decreasing stages
-- https://datavizproject.com/data-type/waterfall-chart/ — waterfall: cumulative effect of signed sequential values, aliases
-- https://leebyron.com/streamgraph/ and https://leebyron.com/streamgraph/stackedgraphs_byron_wattenberg.pdf — Byron & Wattenberg 2008: legibility issues of stacked graphs, baselines, inside-out ordering
-- https://graphicsinterface.org/wp-content/uploads/gi2016-21.pdf — Thudt et al. 2016: readability of stacked area, ThemeRiver and streamgraph
-- https://tableau.com/sites/default/files/2023-01/Skau-EuroVis-2016.pdf — Skau & Kosara 2016: angle the least important cue, donut as accurate as pie
-- https://datavis.cs.columbia.edu/files/papers/talbot%20-%204%20experiments.pdf — Talbot, Setlur & Anand 2014: confirms Cleveland & McGill's aligned over stacked bar ranking
-- https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf — Heer & Bostock 2010: replication of position over length over angle and area; rectangular area judgements
-- https://d3js.org/d3-shape/stack — `d3.stack`, orders, offsets, output format, tidy input via `d3.index`
-- https://d3js.org/d3-shape/pie — `d3.pie` defaults (descending sort), angles, use with `d3.arc`
-- https://d3js.org/d3-hierarchy/treemap — `d3.treemapSliceDice` for the Marimekko alternative
-- https://github.com/dkaoster/d3-parliament-chart — parliament chart module API

@@ -75,26 +75,6 @@ All charts in this family are built from the core bundle, `https://cdn.jsdelivr.
 - **D3:** core. One `d3.area` path per series, reused with `<use>` once per band, each copy translated down by one row height inside a `clipPath` and filled from a sequential scheme (`d3.schemeBlues[n]`); the y-range spans `bands ×` the row height. Mirroring is by hand: a second area on the negated values with a second colour ramp.
 - **Instead:** small-multiple lines when each row can have about 24 px or more (no decoding, less dense); a time × series heatmap when only colour is affordable (loses the position reading entirely).
 
-## Slope chart (slopegraph)
-
-- **Data:** one categorical key + a quantitative value at two time points (FT: two or three). Munzner: dozens of items, hundreds of value levels. From a time series: filter to the two dates, or aggregate two periods.
-- **Task:** derive change, then compare + the direction and size of change across items; identify + outliers (the line with unusual slope); read the rank at either end.
-- **Mark and channels:** a connection mark per item between two vertical axes; vertical position at each end = value, tilt = change; labels at the line ends replace a legend.
-- **Shows well:** who rose and who fell, rank order at both dates, and lines that run against the general direction (Tufte: lines of unusual slope stand out).
-- **Breaks when:** the path between the two dates matters (it is hidden, so the choice of endpoints decides the story); many items end at similar values, so labels collide; values span orders of magnitude, where Tufte suggests a log scale so slope shows the rate of change.
-- **D3:** core. `d3.scalePoint` for the two columns, `d3.scaleLinear` for y, `d3.line`. Label de-overlap is by hand: sort each column's labels by y and push neighbours apart until each pair is at least a line height apart (the Observable slope chart's iterative "dodge").
-- **Instead:** dumbbell (the same two values on one aligned axis, sortable by change; loses rank crossings); a sorted bar chart of the derived change (loses start and end levels); line chart when intermediate times matter.
-
-## Bump chart (rank chart, bumps chart)
-
-- **Data:** time key (a handful to a few dozen ordinal steps) + categorical key + a derived ordinal rank per step. From a table of values: rank within each time step (`d3.rank`, or sort and take the index).
-- **Task:** compare + rank trajectories; locate when one item overtook another; identify who led at each step.
-- **Mark and channels:** point marks joined by connection marks; horizontal position = time step, vertical position = rank (1 at the top), colour hue = item; crossings are the events.
-- **Shows well:** order and changes of order, with evenly spaced lines that stay legible where the underlying values bunch together.
-- **Breaks when:** the size of the gap matters: a lead of 1 and a lead of 1000 look the same. Ties need an explicit rule. Crossings multiply with items and steps; rule of thumb: about 10 to 15 coloured lines before paths can no longer be followed. Items entering or leaving the ranking leave broken lines.
-- **D3:** core. `d3.scalePoint` for steps and for ranks, `d3.line().curve(d3.curveBumpX)` (horizontal tangents at each point keep crossings between steps); `.defined` for steps where an item is unranked. Label both ends; Tufte asks for the reordered names at the right.
-- **Instead:** line chart of the raw values (keeps magnitude, lines overlap where values bunch); slope chart for two steps only; highlight a few lines and grey the rest when there are many items.
-
 ## Calendar heatmap (calendar view, GitHub-style contribution grid)
 
 - **Data:** one quantitative (or ordinal) value per day, over months to several years. From an event table: floor timestamps with `d3.utcDay`, then `d3.rollup` to count or sum; days with no events must be filled with zero or shown as missing.
@@ -170,6 +150,8 @@ All charts in this family are built from the core bundle, `https://cdn.jsdelivr.
 | Stacked area, 100% stacked area, streamgraph | time + cat + 1 quant | Area chart with one layer per category (`d3.stack`, `d3.stackOffsetWiggle`); see the composition family |
 | Fan chart, confidence band | time + a central value and intervals | Line chart with widening `d3.area` bands for projection uncertainty; see the uncertainty family |
 | Surplus/deficit line | time + 1 diverging quant, or 2 series | Line with the area to a reference line or between two series filled by sign; see the deviation family |
+| Slope chart (slopegraph) | cat + 2 time points | Value at two dates on two aligned axes, one connecting line per item; tilt = change, crossings = rank swaps. See ranking |
+| Bump chart (rank chart) | time + cat + derived rank | The slope chart's idea over many steps: rank (not value) on y, line crossings are overtakes. See ranking |
 | Dumbbell | 2 time points × cat | Slope chart laid on one aligned axis, one row per item |
 | Event / spike plot (raster, barcode, rug) | event times (+ cat lanes) | Timeline without labels: a tick per event; density of ticks shows rate |
 | Circle timeline | events with a size, in cat lanes | Timeline with area = magnitude (FT: discrete values of varying size across categories); FT's seismogram draws the same values as spikes |
@@ -177,38 +159,3 @@ All charts in this family are built from the core bundle, `https://cdn.jsdelivr.
 | Swimlane timeline | intervals × lane (resource, team) | Gantt chart with several bars per row |
 | PERT chart | tasks + dependency links | The Gantt chart's dependencies as a node-link diagram, without a time axis; see flow and process |
 | OHLC bar chart | open, high, low, close per period | Candlestick with ticks in place of the body |
-
-## Sources
-
-- https://www.cs.ubc.ca/~tmm/talks/vad/vadallslides-2021.pdf — Munzner's VAD slides: idiom boxes for dot/line chart, indexed line, Gantt, slopegraph, dual-axis, connected scatterplot; aspect-ratio banking; y-axis cropping; radial layouts for cyclic data
-- https://hci.stanford.edu/courses/cs448b/w09/Heer-Horizon.pdf — Heer, Kong and Agrawala 2009: horizon chart band counts, mirroring, chart-height thresholds
-- https://cs.au.dk/~elm/pdf/multilinevis.pdf — Javed, McDonnel and Elmqvist 2010: overlaid versus separate-panel time series, up to 8 series
-- https://tableau.com/sites/default/files/2023-01/Haroz-TVCG-2016.pdf — Haroz, Kosara and Franconeri 2016: connected scatterplot comprehension and the need for direction cues
-- https://www.data-to-viz.com/graph/line.html — line chart definition and caveats
-- https://www.data-to-viz.com/caveat/spaghetti.html — the roughly-5-series limit, highlighting and small multiples
-- https://www.data-to-viz.com/graph/area.html — area chart definition and caveats
-- https://www.data-to-viz.com/graph/connectedscatter.html — connected scatterplot variants and the time-direction caveat
-- https://www.data-to-viz.com/caveat/cut_y_axis.html — zero baseline: consensus for bars, none for lines (Tufte quote)
-- https://github.com/Financial-Times/chart-doctor/blob/main/visual-vocabulary/README.md — FT Visual Vocabulary "Change over time" entries
-- https://datavizcatalogue.com/methods/candlestick_chart.html — candlestick anatomy, colour convention, limits
-- https://datavizcatalogue.com/methods/OHLC_chart.html — OHLC bar anatomy
-- https://datavizcatalogue.com/methods/gantt_chart.html — Gantt encodings: completion, dependencies, milestones, today line
-- https://datavizcatalogue.com/methods/timeline.html — scaled versus unscaled timelines
-- https://datavizcatalogue.com/methods/calendar.html — calendar forms
-- https://datavizcatalogue.com/methods/spiral_plot.html — spiral plot construction
-- https://datavizcatalogue.com/methods/stream_graph.html — streamgraph limits
-- https://itl.nist.gov/div898/handbook/pmc/section4/pmc4431.htm — NIST handbook: seasonal subseries plot, known-period requirement, box plot alternative
-- https://www.edwardtufte.com/notebook/slopegraphs-for-comparing-gradients-slopegraph-theory-and-practice/ — Tufte on slopegraphs and bumps charts, label collisions, log scale
-- https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/ — Tufte on sparklines: word-sized, end-point marks, normal-range band
-- https://datavizproject.com/data-type/bump-chart/ — resolved to the slope chart page: two points versus the line chart's three or more
-- https://d3js.org/d3-shape/line — `line.defined`, default curve, single-point segments
-- https://d3js.org/d3-shape/area — `area.y0` default and the hanging-area warning
-- https://d3js.org/d3-shape/curve — step, monotone, bump, basis and Catmull–Rom curve properties
-- https://d3js.org/d3-shape/radial-line — `lineRadial` angle convention, monotone-curve warning
-- https://d3js.org/d3-time — `interval.count`, `floor`, `range`, `offset`; UTC versus local intervals and daylight saving
-- https://d3js.org/d3-scale/time — `scaleUtc` preferred over `scaleTime`
-- https://observablehq.com/@d3/horizon-chart — horizon construction with `d3.area`, `<use>` and `clipPath`
-- https://observablehq.com/@d3/calendar — calendar cell positions and month outline path
-- https://observablehq.com/@d3/candlestick-chart — band scale over trading days, two lines per period
-- https://observablehq.com/@d3/slope-chart — `scalePoint`, label dodge
-- https://observablehq.com/@d3/radial-area-chart — `lineRadial`/`areaRadial`, `pointRadial`, time scale ranged to 2π

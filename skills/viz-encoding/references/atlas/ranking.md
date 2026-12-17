@@ -84,20 +84,3 @@ A list: items whose position in an order is the thing of interest, usually deriv
 | Line chart with end labels | values over time | Keeps magnitudes; rank is read from the vertical order at any x. See change over time |
 | Lorenz curve | cumulative share of items vs cumulative share of total | The Pareto chart's cumulative line on its own, with both axes as shares |
 | Rank–size plot (Zipf plot) | rank vs value, usually both on log scales | Ordered dot plot with rank as a quantitative axis; shows the shape of the fall-off, not the items |
-
-## Sources
-
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT Visual Vocabulary, Ranking section
-- https://www.cs.ubc.ca/~tmm/talks/vad/VAD-tables.pdf — Munzner: bar chart and slopegraph idiom boxes with scalability
-- https://www.edwardtufte.com/notebook/slopegraphs-for-comparing-gradients-slopegraph-theory-and-practice/ — Tufte on what a slopegraph shows; log scales; bumps charts
-- https://datavizproject.com/data-type/bump-chart-2/ — bump chart purpose
-- https://www.domo.com/learn/charts/bump-charts — bump chart limits: magnitude hidden, category count (via search summary)
-- https://docs.holistics.io/docs/charts/custom-charts/library/bump-chart — bump chart category count (via search summary)
-- https://en.wikipedia.org/wiki/Pareto_chart — Pareto chart construction and axes
-- https://jku-vds-lab.at/tools/lineup/ — LineUp: bars, attribute combination, slope graphs between rankings
-- https://jku-vds-lab.at/publications/2013_infovis_lineup/ — Gratzl et al. 2013 abstract
-- https://www.data-to-viz.com/graph/lollipop.html — sorted lollipops; unsorted case
-- https://www.data-to-viz.com/caveat/order_data.html — when not to sort
-- https://d3js.org/d3-shape/curve — `curveBumpX`
-- https://observablehq.com/@d3/slope-chart — slope chart construction (notebook source read)
-- https://observablehq.com/@d3/bar-chart-race-explained — bar chart race keyframes and ranking (notebook source read)

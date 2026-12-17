@@ -112,31 +112,13 @@ A designer comes here with one quantitative attribute, alone or split by a categ
 - **D3:** Core: two `scaleLinear` with mirrored ranges that share one domain maximum, and a `scaleBand` for the bins; `d3.bin` or `d3.rollup` for the counts. Label both halves' axes with positive numbers.
 - **Instead:** Overlaid outlines (frequency polygons) or grouped bars on one baseline for exact group-to-group comparison (loses the silhouette).
 
-## Hexbin and 2D histogram (binned scatterplot)
-
-- **Data:** 2 quantitative attributes; item counts too high for a scatterplot (the page says "useful only if sample size is huge", data-to-viz). Derived: a 2D bin key per item, count per bin.
-- **Task:** Summarize the joint distribution of two attributes: where items concentrate, clusters, correlation under overplotting.
-- **Mark and channels:** One area mark per bin (hexagon or square); position in both directions = bin; colour luminance (sequential) = count. A variant sizes the hexagon by count.
-- **Shows well:** Dense regions and multiple clusters that overplotting hides in the scatterplot.
-- **Breaks when:** The bin size is wrong (as for the histogram, in two dimensions). Count rides on luminance, a low-ranked magnitude channel, so only coarse levels are read; single outliers vanish into the palest bins; skewed counts need a log or quantile colour scale.
-- **D3:** Hexbin needs `d3-hexbin`, not in the bundle: `https://cdn.jsdelivr.net/npm/d3-hexbin@0.2.2/build/d3-hexbin.min.js` (HTTP 200), `d3.hexbin().x().y().radius().extent()`, bins carry `x`, `y` and `length`. It bins in pixel space, so pass scaled coordinates. Square bins: core, `d3.rollup` on `Math.floor(x / w), Math.floor(y / h)`.
-- **Instead:** Scatterplot with small, translucent points while overplotting is moderate (keeps items). Density contours for a smooth read of the same structure.
-
-## 2D density and contour plot
-
-- **Data:** 2 quantitative attributes, many items. Derived: a 2D kernel density estimate on a grid, then contour polygons at chosen density thresholds.
-- **Task:** Summarize the joint distribution; locate modes and the outline of clusters; compare the joint distributions of two or three groups as overlaid contour lines.
-- **Mark and channels:** One area mark per threshold, nested (containment); position = the two attributes; colour luminance = density level, or unfilled line marks so groups can overlap.
-- **Shows well:** Location, number and extent of modes; smooth structure that reads faster than a field of bins.
-- **Breaks when:** Bandwidth is wrong (oversmoothing merges clusters, undersmoothing draws islands around single points). Contours suggest a continuous surface over regions with no data, and density values have no intuitive unit. With few items a scatterplot is more honest (data-to-viz).
-- **D3:** Core: `d3.contourDensity().x().y().size([w, h]).bandwidth().thresholds()` returns GeoJSON MultiPolygons with `.value`; draw with `d3.geoPath()` and no projection. Inputs, bandwidth (default ≈ 20.5) and `size` (default 960 × 500) are in pixels; `value` is points per square pixel.
-- **Instead:** Hexbin when counts must be readable per region (no smoothing assumption). Scatterplot plus marginal histograms when items are few.
-
 ## Also in this family
 
 | Chart | Data | Relation to the charts above |
 |---|---|---|
 | Rug plot | 1 quant | A strip plot with tick marks and no jitter, drawn on the margin of a density plot or scatterplot to show where the items are. |
+| Hexbin / 2D histogram | 2 quant, many items | Bin the plane and colour each cell by count; shows the joint density that overplotting hides. See relationship. |
+| 2D density / contour plot | 2 quant, many items | A kernel density drawn as nested iso-contours: smooth modes and cluster outlines. See relationship. |
 | Barcode plot | 1 quant across 1 cat | A strip plot with thin vertical line marks; overlaps darken, and single highlighted items stand out (FT). |
 | Wilkinson dot plot | 1 quant, small to moderate n | A histogram of stacked point marks, one per item; bins are placed by the data ("dotdensity") or fixed ("histodot"), and dot diameter acts as the bandwidth. Basis of the quantile dot plot (see uncertainty.md). |
 | Stem-and-leaf plot | 1 quant, small n | A text histogram: the leading digits label the bin and each item's next digit is its mark, so the raw values stay readable. |
@@ -148,31 +130,3 @@ A designer comes here with one quantitative attribute, alone or split by a categ
 | Lorenz curve | 1 quant (a share-able amount) | A cumulative curve of the share of the total held by the bottom x% of items; shows inequality (FT "cumulative curve"). |
 | Joint / marginal plot | 2 quant | A scatterplot, hexbin or contour plot with a histogram or density of each attribute on its margins; restores the univariate distributions that overplotting hides. |
 | Surface plot | 2 quant, many items | The 2D density drawn as height in 3D; occlusion and perspective distort it, and a contour plot shows the same grid flat. |
-
-## Sources
-
-- https://www.data-to-viz.com/caveat/boxplot.html — what box plots hide; jitter, violin and raincloud as remedies
-- https://www.data-to-viz.com/caveat/bin_size.html — effect of histogram bin width
-- https://www.data-to-viz.com/graph/histogram.html — histogram uses, the 3–4 group limit, mirror histogram
-- https://www.data-to-viz.com/graph/density.html — bandwidth caveat, limit on overlaid groups
-- https://www.data-to-viz.com/graph/violin.html — violin uses, sample-size and ordering advice
-- https://www.data-to-viz.com/graph/ridgeline.html — group counts, overlap and ordering for ridgelines
-- https://www.data-to-viz.com/graph/density2d.html — hexbin, 2D histogram, contour and surface variants and caveats
-- https://www.data-to-viz.com/caveat/overplotting.html — remedies for overplotting, marginal distributions
-- https://github.com/Financial-Times/chart-doctor/blob/main/visual-vocabulary/README.md — FT Visual Vocabulary distribution category (dot strip, barcode, cumulative curve, pyramid)
-- https://datavizcatalogue.com/methods/histogram.html — what a histogram shows
-- https://datavizcatalogue.com/methods/box_plot.html — box plot anatomy and readings
-- https://datavizcatalogue.com/methods/violin_plot.html — violin anatomy
-- https://datavizcatalogue.com/methods/population_pyramid.html — pyramid structure and shape readings
-- https://vita.had.co.nz/papers/letter-value-plot.pdf — Hofmann, Kafadar & Wickham: box plot outlier rate, letter values, stopping rule
-- https://robjhyndman.com/papers/sturges.pdf — Hyndman: Sturges' rule oversmooths
-- https://en.wikipedia.org/wiki/Empirical_distribution_function — ECDF definition
-- https://en.wikipedia.org/wiki/Dot_plot_(statistics) — distribution dot plot versus Cleveland dot plot; dot size as bandwidth
-- https://ggplot2.tidyverse.org/reference/geom_dotplot.html — Wilkinson's dotdensity and histodot binning
-- https://d3js.org/d3-array/bin — `d3.bin`, threshold rules, bin bounds
-- https://d3js.org/d3-array/summarize — `d3.quantile` (R-7), `d3.median`, `d3.cumsum`
-- https://d3js.org/d3-contour/density — `d3.contourDensity` API, defaults and units
-- https://d3js.org/d3-force/collide — `d3.forceCollide` for beeswarm layouts
-- https://d3js.org/d3-shape/area — `d3.area` accessors for violins and ridgelines
-- https://github.com/d3/d3-hexbin — `d3-hexbin` API
-- https://cdn.jsdelivr.net/npm/d3-beeswarm@0.0.5/README.md — `d3-beeswarm` supports d3 v3/v4 only

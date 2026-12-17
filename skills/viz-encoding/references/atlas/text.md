@@ -121,21 +121,3 @@ All derivations below assume stop words are removed and word forms are merged (l
 | Sentence tree and double-sided word tree | token sequences | Word tree generalised to both sides of the root or to frequent sequential patterns without a root |
 | Word-scale graphic (sparkline in text) | a value series attached to a word | A small chart set inline beside the term it describes; annotated text with a chart as the annotation |
 | Transcript or dialogue timeline | utterances with speaker and time | Gantt-like bars per speaker; who spoke when, without the words |
-
-## Sources
-
-- https://www.data-to-viz.com/graph/wordcloud.html — word cloud definition; area and word-length caveats; bar and lollipop as alternatives
-- https://datavizcatalogue.com/methods/wordcloud.html — word cloud limitations (long words, ascenders and descenders)
-- https://en.wikipedia.org/wiki/Tag_cloud — summaries of Lohmann et al. 2009 and Felix et al. 2018 findings; frequency versus significance weighting; linear and logarithmic size scaling
-- https://dataskeptic.com/blog/data-vis/2018/word-clouds-revisited — summary of Felix, Franconeri & Bertini 2018: tasks, design dimensions, ordered lists for search, extra marks for magnitude
-- https://www.ischool.berkeley.edu/news/2019/word-clouds-we-cant-make-them-go-away-so-lets-improve-them — Hearst et al. 2019: grouped layouts, criticisms of standard word clouds
-- https://www.cg.tuwien.ac.at/courses/InfoVis/HallOfFame/2011/Gruppe05/Homepage/Paper/wordtree-paper-wattenberg.pdf — Wattenberg & Viégas 2008, the word tree paper: suffix tree, square-root font size, branch order, scale and limits
-- https://www.cg.tuwien.ac.at/courses/InfoVis/HallOfFame/2011/Gruppe08/Homepage/index.html — phrase net encoding as implemented after van Ham et al.: node size, in/out colour, arrow width, filtering
-- https://www.cg.tuwien.ac.at/courses/InfoVis/HallOfFame/2004/05_ThemeRiver/papers/themeriver99.pdf — Havre, Hetzler & Nowell 1999, "ThemeRiver: In Search of Trends, Patterns, and Relationships": metaphor, encoding, formative evaluation against a histogram, interpolation concern
-- https://vcg.seas.harvard.edu/publications/20160101-guidelines-for-effective-usage-of-text-highlighting-techniques — Strobelt et al. 2016 abstract: font size best single highlight, interference between pairs
-- https://people.ischool.berkeley.edu/~hearst/research/tilebars.html — Hearst, TileBars construction: rectangle, rows, columns, darkness
-- https://ar5iv.arxiv.org/html/1703.00565 — Kessler 2017, Scattertext: rank axes, colouring, label heuristic, critique of word clouds, no user evaluation
-- https://github.com/jasondavies/d3-cloud — d3-cloud 2.x README: ESM-only, new API, migration from 1.x (1.2.7 README read from the pinned npm package for the 1.x behaviour)
-- https://d3js.org/d3-shape/stack — stack orders and offsets for the stream layout
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — checked: the FT Visual Vocabulary has no text charts
-- Known through search-result abstracts only, full text not read: van Ham, Wattenberg & Viégas 2009 (phrase nets, IEEE TVCG 15(6)); Felix, Franconeri & Bertini 2018 (IEEE TVCG) beyond the two summaries above

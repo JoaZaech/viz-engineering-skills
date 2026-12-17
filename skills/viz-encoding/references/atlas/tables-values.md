@@ -87,19 +87,3 @@ Two situations lead here. The task is lookup or identify on exact values (the re
 | Pivot table (crosstab) | 2 or more keys + aggregated value | Table of a multidimensional table; the base grid of the heat table |
 | Donut with centre value | one share | Progress ring with the number in the middle. See composition |
 | Thermometer chart | one value vs goal | Vertical progress bar with a scale |
-
-## Sources
-
-- https://www.cambridge.org/core/journals/journal-of-benefit-cost-analysis/article/ten-guidelines-for-better-tables/74C6FD9FEB12038A52A95B9FBCA05A12 — Schwabish 2020, abstract: tables for finding specific numbers, patterns and outliers
-- https://www.r-bloggers.com/2020/09/10-guidelines-to-better-table-design/ — the ten guideline headings from Schwabish's article
-- https://www.edwardtufte.com/notebook/slopegraphs-for-comparing-gradients-slopegraph-theory-and-practice/ — Tufte: table for detailed lookup, graphic for comparison
-- https://datavizcatalogue.com/methods/heatmap.html — colour gives a generalised view; printing values in cells
-- https://www.data-to-viz.com/graph/heatmap.html — heatmap normalisation, ordering, palette
-- https://www.cs.ubc.ca/~tmm/talks/vad/VAD-tables.pdf — Munzner: heatmap idiom and scalability
-- https://jku-vds-lab.at/tools/lineup/ — LineUp: bars in a ranked table
-- https://en.wikipedia.org/wiki/Sparkline — sparkline definition and Tufte's description
-- https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf — Few: bullet graph as replacement for gauges, footprint and reading efficiency
-- https://www.perceptualedge.com/blog/?p=102 — Few on dashboard gauges
-- https://datavizproject.com/data-type/angular-gauge/ — angular gauge definition
-- https://en.wikipedia.org/wiki/Bullet_graph — bullet graph components
-- https://d3js.org/d3-scale/linear — `clamp`, linear scales

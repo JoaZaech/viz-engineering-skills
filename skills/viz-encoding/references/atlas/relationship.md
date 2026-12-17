@@ -107,27 +107,3 @@ All D3 lines assume the core bundle `https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/
 | XY heatmap (heat table) | 2 categorical keys + 1 quantitative value | Relationship between two categorical attributes; full entry in multivariate.md (Heatmap). |
 | Generalised pairs plot | n attributes of mixed type | SPLOM whose cells switch chart by attribute types (scatter, box plots per category, mosaic). |
 | Parallel coordinates | n quantitative attributes | Shows correlation between adjacent axes only (parallel segments positive, crossing negative); full entry in multivariate.md. |
-
-## Sources
-
-- https://www.cs.ubc.ca/~tmm/talks/minicourse14/minicourse14-session2.pdf — Munzner, VAD tutorial slides: idiom boxes for scatterplot and SPLOM (data, marks, tasks, scalability), how correlation appears in SPLOM versus parallel coordinates
-- https://www.data-to-viz.com/graph/scatter.html — scatter: purpose, overplotting and hidden subgroups (Simpson's paradox)
-- https://www.data-to-viz.com/caveat/overplotting.html — the remedies for overplotting (size, opacity, binning, sampling, faceting, marginals)
-- https://www.data-to-viz.com/graph/bubble.html — bubble: area not diameter, area is hard to read, overplotting
-- https://www.data-to-viz.com/graph/connectedscatter.html — connected scatter: time direction, dual-axis alternative
-- https://www.data-to-viz.com/graph/density2d.html — 2D density variants, bin size and bandwidth sensitivity, large samples only
-- https://www.data-to-viz.com/graph/correlogram.html — correlogram: exploratory use, limit near 10 variables
-- https://datavizcatalogue.com/methods/scatterplot.html — scatter: correlation forms, trend line
-- https://datavizcatalogue.com/methods/bubble_chart.html — bubble: area scaling, limited capacity
-- https://github.com/Financial-Times/chart-doctor/blob/main/visual-vocabulary/README.md — FT Visual Vocabulary, correlation category (scatter, line + column, connected scatter, bubble, XY heatmap)
-- https://visualcognition.psych.northwestern.edu/publications/Harrison-weberlaw-infovis2014.pdf — Harrison et al. 2014, ranking of charts for correlation judgement (read via search summary)
-- https://idl.uw.edu/papers/beyond-webers-law — Kay & Heer 2016 reanalysis: scatter plots precise for both signs with low between-person variance
-- https://www.tableau.com/research/publications/connected-scatterplot-presenting-paired-time-series — Haroz, Kosara & Franconeri 2016, connected scatter comprehension and engagement (abstract via search; the page itself refused the fetch)
-- https://faculty.cc.gatech.edu/~stasko/papers/infovis08-anim.pdf — Robertson et al. 2008, animation versus traces versus small multiples for trend bubbles
-- https://en.wikipedia.org/wiki/Ternary_plot — ternary: reading methods, corner coordinates, uses
-- https://d3js.org/d3-contour/density — `d3.contourDensity` API, defaults and units
-- https://github.com/d3/d3-hexbin — `d3-hexbin` API and output shape
-- https://github.com/HarryStevens/d3-regression — `d3-regression` generators and return values
-- https://d3js.org/d3-array/bin — `d3.bin` API for square 2D binning
-- https://d3js.org/d3-brush — `d3.brush` for the brushable scatter plot matrix
-- https://d3js.org/d3-scale-chromatic/diverging — diverging interpolators for the correlation matrix

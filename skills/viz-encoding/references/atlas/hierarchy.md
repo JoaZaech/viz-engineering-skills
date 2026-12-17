@@ -134,26 +134,3 @@ root.sum(d => d.value).sort((a, b) => b.value - a.value);
 | Zoomable treemap, sunburst or icicle | deep tree + quantitative size | Shows two or three levels at a time and re-roots on click; the usual answer to deep hierarchies, at the cost of the overview |
 | Hierarchical bar chart | two-level tree + quantitative size | Bars grouped by parent; the aligned-length baseline Kong et al. compared treemaps against |
 | Hierarchical edge bundling | tree plus links between its leaves | A radial dendrogram used as scaffolding for a network: see [networks.md](networks.md) |
-
-## Sources
-
-- https://d3js.org/d3-hierarchy/hierarchy — `d3.hierarchy`, Map input from `group`/`rollup`, `sum`, `count`, `sort`, `links`, `path`, node properties
-- https://d3js.org/d3-hierarchy/stratify — id/parentId and path accessors, single-root and no-cycle requirements
-- https://d3js.org/d3-array/group — `d3.group` and `d3.rollup` return nested InternMaps
-- https://d3js.org/d3-hierarchy/tree — tidy algorithm, `size` versus `nodeSize`, separation, radial use
-- https://d3js.org/d3-hierarchy/cluster — dendrogram layout, leaves at the same depth
-- https://d3js.org/d3-hierarchy/treemap — tiling methods, golden-ratio default, padding, `treemapResquarify`
-- https://d3js.org/d3-hierarchy/partition — adjacency diagram, written properties
-- https://d3js.org/d3-hierarchy/pack — enclosure diagram, "only the leaf nodes can be compared accurately", `packSiblings`
-- https://d3js.org/d3-shape/link and https://d3js.org/d3-shape/radial-link — `d3.link`, `linkHorizontal`, `linkRadial` accessors
-- https://raw.githubusercontent.com/Kcnarf/d3-voronoi-treemap/master/README.md — dependencies, `clip`, `prng`, convergence, supported D3 versions
-- https://cs.ubc.ca/~tmm/talks/vad/VAD-networks.pdf — Munzner's slides: radial node-link tree (1K–10K nodes), treemap (containment marks, 1M leaf nodes), connection versus containment versus position, which idioms show inner nodes
-- https://homes.cs.washington.edu/~jheer/files/treemaps.pdf — Kong, Heer, Agrawala 2010: aspect ratio and luminance effects, treemap versus bar chart by data density, guidelines
-- https://arxiv.org/pdf/1908.01277 — Woodburn, Yang, Marriott: treemap versus icicle versus sundown, and its summary of the 2001 four-way comparison
-- https://faculty.cc.gatech.edu/~john.stasko/papers/ijhcs00.pdf — Stasko et al. 2000: treemap versus sunburst (abstract)
-- https://www.data-to-viz.com/graph/treemap.html — treemap caveats: three levels, interactivity
-- https://www.data-to-viz.com/graph/sunburst.html — sunburst caveats: labels, angles, outer rings exaggerated
-- https://www.data-to-viz.com/graph/circularpacking.html — circle packing caveats: area reading, space efficiency
-- https://www.data-to-viz.com/graph/dendrogram.html — the two dendrogram inputs, circular variant, state the distance metric
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT on treemaps: hard to read with many small segments
-- Run locally against `d3@7.9.0`: the `stratify` error messages, `d3.hierarchy` on `group`/`rollup` output with `sum`, zero-value leaves, `node.path`

@@ -92,16 +92,6 @@ A table with one or two categorical keys and one or more quantitative values, wh
 - **D3:** core: `d3.lineRadial().curve(d3.curveLinearClosed)`, `scalePoint`/`scaleBand` over `[0, 2π]` for the axes, one `scaleLinear` per axis for the radius. Angle 0 is at 12 o'clock and runs clockwise.
 - **Instead:** parallel coordinates for many items or differing scales (gives up the closed shape); small multiples of bars or lollipops, one panel per item, for accurate reading.
 
-## Marimekko (mosaic plot, variable-width bar, Mekko)
-
-- **Data:** 2 categorical keys + 1 quantitative value (a count or sum for each combination). From a table: group by both keys and sum.
-- **Task:** summarise how the parts of one key split within each level of the other, with each level's share of the total; dependency between two categorical attributes.
-- **Mark and channels:** one area mark per key combination; column width carries the first key's share of the total, segment height the second key's share within the column, so area carries the cell value; hue carries the second key.
-- **Shows well:** the large cells and the overall imbalance; whether the split inside columns changes from column to column.
-- **Breaks when:** segments must be compared: only the bottom (and top) row shares a baseline, the rest are unaligned and differ in both width and height; thin columns or many segments leave no room for labels.
-- **D3:** core: `d3.treemap().tile(d3.treemapSliceDice)` on `d3.hierarchy(d3.group(data, a, b))`, as in the Observable example; or two cumulative sums by hand. Axis labels for widths are added by hand.
-- **Instead:** 100% stacked bar when column totals are not needed (gives up width); heatmap of the two keys when exact shares matter less than the pattern; grouped bar for accurate cell comparison.
-
 ## Pictogram (isotype chart, pictorial unit chart)
 
 - **Data:** counts for a few categories; small whole numbers of units, where each icon stands for one unit or a fixed multiple.
@@ -145,42 +135,8 @@ A table with one or two categorical keys and one or more quantitative values, wh
 | Wind rose | direction (binned, cyclic) + quant | Radial stacked bar over compass directions |
 | Parallel coordinates | several quant attributes, many items | Radar with the axes laid out in parallel. See multivariate |
 | Heatmap | 2 cat + 1 quant | Grouped bar with value on colour instead of length: scales to many levels, loses precision |
+| Marimekko (mosaic, Mekko) | 2 cat + 1 quant | Grouped bar with the cell value on area: column width = one key's share, segment height the other's. See composition |
 | Waffle chart | shares of a whole in unit cells | Pictogram on a fixed grid for part-to-whole. See composition |
 | Slope chart | 1 cat + 2 quant (two states) | Dumbbell turned so the two states are the x positions. See ranking |
 | Bubble chart | 2 quant + 1 quant on size | Proportional symbol with x and y positions. See relationship |
 | Proportional symbol map | positions + 1 quant | Proportional symbol placed by geography. See spatial |
-
-## Sources
-
-- https://www.cs.ubc.ca/~tmm/talks/vad/VAD-tables.pdf — Munzner's idiom slides: bar chart data, mark, channels, task and scalability; radial layout limits
-- https://www.cs.ubc.ca/~tmm/courses/436V-20/slides/tables.pdf — Munzner course slides, same idiom boxes
-- https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf — Heer & Bostock 2010: replication of Cleveland & McGill's ranking; area judgements
-- https://datavis.cs.columbia.edu/files/papers/talbot%20-%204%20experiments.pdf — Talbot, Setlur & Anand 2014: adjacent versus separated bars, aligned versus stacked
-- https://www.data-to-viz.com/graph/barplot.html — bar chart definition, sorting, several values per group
-- https://www.data-to-viz.com/graph/lollipop.html — lollipop, Moiré effect, dumbbell for two subgroups
-- https://www.data-to-viz.com/graph/circularbarplot.html — circular barplot: inner radius, number of levels
-- https://www.data-to-viz.com/caveat/circular_bar_yaxis.html — inner radius distortion
-- https://www.data-to-viz.com/caveat/spider.html — radar chart problems and alternatives
-- https://www.data-to-viz.com/caveat/order_data.html — ordering categories
-- https://www.data-to-viz.com/caveat/error_bar.html — bars hiding distributions
-- https://www.data-to-viz.com/caveat/cut_y_axis.html — zero baseline for bars, not for dots and lines
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT Visual Vocabulary, Magnitude section
-- https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf — Few's bullet graph specification
-- https://datavizcatalogue.com/methods/bullet_graph.html — bullet graph parts
-- https://datavizcatalogue.com/methods/radial_bar_chart.html — racetrack form: outer bars longer
-- https://datavizcatalogue.com/methods/marimekko_chart.html — Marimekko structure and flaws
-- https://datavizcatalogue.com/methods/radar_chart.html — radar chart flaws
-- https://datavizcatalogue.com/methods/multiset_barchart.html — grouped bar limits
-- https://datavizcatalogue.com/methods/pictogram.html — pictogram guidance
-- https://datavizcatalogue.com/methods/population_pyramid.html — population pyramid structure
-- https://en.wikipedia.org/wiki/Radar_chart — radar limitations (area, axis order)
-- https://en.wikipedia.org/wiki/Small_multiple — small multiples definition and limits
-- https://en.wikipedia.org/wiki/Dot_plot_(statistics) — Cleveland dot plot
-- https://www.datawrapper.de/academy/how-to-create-a-range-plot — range plot (dumbbell) purpose
-- https://datavizproject.com/data-type/dumbbell-plot/ — dumbbell aliases and uses
-- https://eagereyes.org/blog/2015/isotype-visualization — summary of Haroz, Kosara & Franconeri 2015
-- https://d3js.org/d3-scale/band — `scaleBand`
-- https://d3js.org/d3-scale/linear — `scaleRadial`
-- https://d3js.org/d3-shape/curve — `curveLinearClosed`
-- https://observablehq.com/@d3/marimekko-chart — Marimekko with `treemapSliceDice` (notebook source read)
-- https://observablehq.com/@d3/radial-stacked-bar-chart/2 — radial bars with `arc`, `scaleRadial` (notebook source read)

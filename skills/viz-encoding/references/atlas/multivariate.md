@@ -80,23 +80,3 @@ All D3 lines assume the core bundle `https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/
 | Parallel sets (categorical parallel coordinates) | n categorical attributes + count | Parallel axes with bands of frequency in place of one line per item; belongs with flow charts. |
 | Tabular bar display (Table Lens, LineUp-style ranking) | items × several quantitative attributes | A sortable table with a bar per cell: aligned length within each column, one row per item; reads values more accurately than a heatmap and holds fewer rows. |
 | Scatter with extra channels | 2 quantitative on position + size, hue, shape | The first step beyond two attributes (see bubble chart in relationship.md); each added channel is weaker than position. |
-
-## Sources
-
-- https://www.cs.ubc.ca/~tmm/talks/minicourse14/minicourse14-session2.pdf — Munzner, VAD tutorial slides: idiom boxes for heatmap, cluster heatmap, SPLOM and parallel coordinates (data, marks, tasks, scalability), correlation patterns in parallel coordinates, accuracy of radial axes
-- https://www.data-to-viz.com/graph/heatmap.html — heatmap: overview not lookup, normalisation, clustering, palette
-- https://www.data-to-viz.com/graph/parallel.html — parallel coordinates: scaling, axis order, overplotting, highlighting
-- https://www.data-to-viz.com/caveat/spider.html — radar criticisms: order-dependent shape, area distortion, unaligned axes, overplotting; alternatives
-- https://datavizcatalogue.com/methods/heatmap.html — heatmap: colour reading accuracy, legend dependence, values in cells
-- https://datavizcatalogue.com/methods/parallel_coordinates.html — parallel coordinates: brushing, axis order, per-axis scales
-- https://github.com/Financial-Times/chart-doctor/blob/main/visual-vocabulary/README.md — FT Visual Vocabulary: XY heatmap and calendar heatmap descriptions
-- https://www.sci.utah.edu/~kpotter/Library/Papers/wilkinson:2009:HCHM/index.html — Wilkinson & Friendly 2009, The History of the Cluster Heat Map: components (tiling, shading, marginal trees), row and column permutation (abstract and summary; the full PDF could not be fetched)
-- https://en.wikipedia.org/wiki/Heat_map — heatmap types, colour scheme guidance
-- https://en.wikipedia.org/wiki/Radar_chart — radar and star plot aliases and limitations
-- https://en.wikipedia.org/wiki/Chernoff_face — Chernoff faces: unequal feature salience, 18 variables per half face in the asymmetric variant
-- https://en.wikipedia.org/wiki/Andrews_plot — Andrews curve formula
-- https://en.wikipedia.org/wiki/Biplot — biplot: scores and loadings from the SVD, scaling parameter and its interpretations
-- https://distill.pub/2016/misread-tsne/ — Wattenberg, Viégas & Johnson 2016: how t-SNE projections mislead (perplexity, cluster size, inter-cluster distance, noise)
-- https://github.com/saehm/DruidJS — DruidJS: dimensionality reduction methods and API shape
-- https://d3js.org/d3-brush — `d3.brushY` for axis brushing
-- https://d3js.org/d3-scale-chromatic/diverging — diverging interpolators and their use with scales

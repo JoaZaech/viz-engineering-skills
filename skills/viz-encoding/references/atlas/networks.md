@@ -104,23 +104,3 @@ Do these before `d3.forceLink`, which replaces each link's `source` and `target`
 | Multi-level force layout (sfdp) | large network plus a derived cluster hierarchy | Same encoding as force-directed, better algorithm; Munzner gives 1K–10K nodes and links before the hairball returns |
 | Aggregated (meta-node) graph | network plus clusters | One node per cluster, link width = number of links between clusters; the node-link answer to a hairball |
 | Tree layouts | a network that is a tree | No cycles: use [hierarchy.md](hierarchy.md) |
-
-## Sources
-
-- https://d3js.org/d3-force/simulation — node properties, alpha and the 300 default ticks, static layout with `stop` and `tick`, deterministic start
-- https://d3js.org/d3-force/link — link format, `id` accessor, mutation of links, default distance and strength
-- https://d3js.org/d3-force/many-body — default strength, Barnes–Hut approximation, `distanceMax`
-- https://d3js.org/d3-shape/curve — `curveBundle`, default β 0.85, lines only, intended for hierarchical edge bundling
-- https://d3js.org/d3-hierarchy/cluster and https://d3js.org/d3-hierarchy/hierarchy — radial cluster layout, `node.path`
-- https://d3js.org/d3-array/group — `d3.group`, `d3.rollup`, `d3.flatRollup`
-- https://cs.ubc.ca/~tmm/talks/vad/VAD-networks.pdf — Munzner's slides: force-directed placement (encoding, proximity and edge-length considerations, E < 4N, 1K nodes), adjacency matrix (1K nodes, 1M edges), node-link versus matrix strengths, sfdp, hierarchical edge bundling
-- https://dblp.org/rec/conf/infovis/GhoniemFC04 and https://mozart.diei.unipg.it/gd/gd2014/data/uploads/gd2014-fekete-keynote.pdf (via search summary) — Ghoniem, Fekete, Castagliola 2004: matrix ahead above twenty vertices except for path finding
-- https://ar5iv.labs.arxiv.org/html/0705.0599 — Henry, Fekete, McGuffin: NodeTrix definition, "globally sparse and locally dense", stated limits
-- https://www.cg.tuwien.ac.at/courses/InfoVis/HallOfFame/2007/Grasberger/ (Holten 2006, via search summary) — bundling strength β, low-level versus high-level connectivity
-- https://mk.bcgsc.ca/linnet and Krzywinski et al., Briefings in Bioinformatics, doi 10.1093/bib/bbr069 (via search summary; the site's certificate failed on direct fetch) — hive plot rules, reproducibility and comparability
-- https://www.data-to-viz.com/graph/network.html — four network types, layout dependence, directed graphs hard to show
-- https://www.data-to-viz.com/graph/arc.html — arc diagram: labels and clusters versus overall structure, node order
-- https://www.data-to-viz.com/graph/edge_bundling.html — hierarchical edge bundling data: hierarchy plus adjacency
-- https://datavizcatalogue.com/methods/network_diagram.html — limited data capacity, "hairballs"
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT on network and chord diagrams
-- Run locally against `d3@7.9.0`: `node.path` output used for bundling

@@ -85,16 +85,3 @@ A designer comes here when items can belong to several sets at once (genes in pa
 | Parallel Sets | few sets as binary categorical attributes | One axis per set, ribbons for combinations with size on width. Flow family |
 | Chord diagram of pairwise overlaps | sets × sets overlap counts | The pairwise overlap matrix as ribbons on a circle. Network family |
 | OnSet | few sets, items as cells of a fixed grid | One pixel matrix per set with interactive AND/OR composition; an interactive technique, not a static chart |
-
-## Sources
-
-- https://upset.app/ — UpSet by its authors (Lex, Gehlenborg, Strobelt, Vuillemot, Pfister 2014): anatomy, sorting, the 3-to-30 set range, set-size caveat
-- https://kar.kent.ac.uk/52106/ (PDF read from https://www.cvast.tuwien.ac.at/sites/default/files/bibcite/459/publik_262247.pdf) — Alsallakh et al., "The State-of-the-Art of Set Visualization", CGF 2016: six categories, strengths and weaknesses table, circle and ellipse limits of area-proportional diagrams, Chapman et al. 2014 result for linear diagrams, Radial Sets, overlays
-- https://www.data-to-viz.com/graph/venn.html — Venn: at most three sets, label regions with numbers, UpSet beyond
-- https://datavizcatalogue.com/methods/venn_diagram.html — Venn description
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT Visual Vocabulary's Venn entry
-- https://en.wikipedia.org/wiki/UpSet_plot — UpSet components, set limit, co-occurrence heat map as the alternative that cannot show higher-order intersections
-- https://github.com/benfred/venn.js — original area-proportional Venn/Euler layout library, input format
-- https://github.com/upsetjs/venn.js — maintained fork: `VennDiagram` and `layout` APIs
-- https://github.com/upsetjs/upsetjs — UpSet.js bundle API, input format, AGPL licence
-- https://d3js.org/d3-shape/pie — `d3.pie` for the Radial Sets sectors

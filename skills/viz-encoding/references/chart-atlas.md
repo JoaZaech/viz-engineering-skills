@@ -16,7 +16,7 @@ What charts exist, and for each the data it takes, the task it serves, its marks
 
 Each family file describes its charts by the same seven lines: **Data** (with the derivation from a flat table), **Task**, **Mark and channels**, **Shows well**, **Breaks when**, **D3** (core functions, or a module with its pinned URL) and **Instead**; rarer variants close the file as table rows. [flow](atlas/flow.md), [hierarchy](atlas/hierarchy.md) and [networks](atlas/networks.md) open with the code that derives links, a tree or a node list from a flat table; [spatial](atlas/spatial.md) opens with where map geometry comes from.
 
-A chart a lookup returns fits the task when it passes three checks against the full entry:
+A chart a lookup returns fits the task when it passes the **fit check** — three tests against the full entry:
 - **Data**: the task's attributes, their types and their counts satisfy it, directly or through the derivation it gives.
 - **Breaks when**: no condition it lists holds on the real values (level counts, range, skew, zeros, label lengths).
 - **Instead**: a chart it names for this situation joins the candidates.
@@ -78,11 +78,11 @@ Count derived shapes too: the row says what to look for on the data card, and th
 
 | Family file | Charts with a full entry |
 |---|---|
-| [comparison](atlas/comparison.md) | bar chart, grouped bar, dot plot, lollipop chart, dumbbell, paired bar, bullet chart, radial bar, radar chart, Marimekko, pictogram, proportional symbol, small multiples; 13 more as table rows |
-| [distribution](atlas/distribution.md) | histogram, density plot, cumulative distribution, box plot, violin plot, strip plot, beeswarm plot, ridgeline plot, raincloud plot, letter-value plot, population pyramid, hexbin and 2D histogram, 2D density and contour plot; 12 more as table rows |
+| [comparison](atlas/comparison.md) | bar chart, grouped bar, dot plot, lollipop chart, dumbbell, paired bar, bullet chart, radial bar, radar chart, pictogram, proportional symbol, small multiples; 14 more as table rows |
+| [distribution](atlas/distribution.md) | histogram, density plot, cumulative distribution, box plot, violin plot, strip plot, beeswarm plot, ridgeline plot, raincloud plot, letter-value plot, population pyramid; 14 more as table rows |
 | [composition](atlas/composition.md) | pie chart, donut chart, waffle chart, stacked bar chart, 100% stacked bar chart, Marimekko chart, waterfall chart, funnel chart, parliament chart, stacked area chart, 100% stacked area chart, streamgraph; 13 more as table rows |
 | [relationship](atlas/relationship.md) | scatter plot, scatter plot with trend line, bubble chart, connected scatter plot, hexbin plot and 2D histogram, density contour plot, scatter plot matrix, correlation matrix, ternary plot; 9 more as table rows |
-| [change-over-time](atlas/change-over-time.md) | line chart, small-multiple line charts, indexed line chart, step chart, area chart, column chart over time, horizon chart, slope chart, bump chart, calendar heatmap, cycle plot, radial line chart, timeline, Gantt chart, candlestick chart; 18 more as table rows |
+| [change-over-time](atlas/change-over-time.md) | line chart, small-multiple line charts, indexed line chart, step chart, area chart, column chart over time, horizon chart, calendar heatmap, cycle plot, radial line chart, timeline, Gantt chart, candlestick chart; 20 more as table rows |
 | [ranking](atlas/ranking.md) | ordered bar, ordered dot plot and lollipop, slope chart, bump chart, Pareto chart, ranked table with bars, bar chart race; 8 more as table rows |
 | [deviation](atlas/deviation.md) | diverging bar, diverging stacked bar, surplus/deficit filled line, spine chart, waterfall, tornado chart, indexed line chart; 10 more as table rows |
 | [flow](atlas/flow.md) | Sankey diagram, alluvial diagram, parallel sets, chord diagram, flow map, flowchart and layered process diagram; 12 more as table rows |
@@ -96,4 +96,4 @@ Count derived shapes too: the row says what to look for on the data card, and th
 | [tables-values](atlas/tables-values.md) | table, heat table, table with in-cell bars, KPI card, sparkline, gauge, progress bar and progress ring; 11 more as table rows |
 | [domain-conceptual](atlas/domain-conceptual.md) | the charts of finance, statistics and ML, quality control, science, biology and medicine, project management; UML, ER, architecture, business and thinking diagrams |
 
-Adapted from *The Data Visualization Atlas* (generated with Claude); family files researched against the sources each one lists.
+Adapted from *The Data Visualization Atlas* (generated with Claude). Each family file's claims are attributed inline; the references behind them, per family, are in [atlas/SOURCES.md](atlas/SOURCES.md) — reach for it to verify or update a claim, not while choosing a chart.

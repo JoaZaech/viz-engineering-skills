@@ -178,37 +178,3 @@ Gotchas that apply to every map below:
 | Extruded (prism) map, 3D surface | regions or field + 1 quant | Value as height; adds occlusion and perspective distortion to what a choropleth or contour map shows flat |
 | Voronoi map | positions | Cells of nearest-site territory (`d3.Delaunay`, or `d3-geo-voronoi` on the sphere); also the usual hover layer for point maps |
 | Globe (orthographic view) | any of the above | `d3.geoOrthographic().clipAngle(90)`; shows true shapes near the centre and hides half the data |
-
-## Sources
-
-- https://cs.ubc.ca/~tmm/talks/vad/VAD-spatial.pdf — Munzner, VAD slides, spatial data: when to use given spatial position; idiom boxes and pros/cons for choropleth, symbol, cartogram, dot density and topographic maps; vector field idiom families
-- https://www.data-to-viz.com/graph/choropleth.html — choropleth definition, normalisation and region-size caveats
-- https://www.data-to-viz.com/graph/bubblemap.html — bubble map data forms; area-not-radius, overlap, legend
-- https://www.data-to-viz.com/graph/hexbinmap.html — the two meanings of hexbin map (tiles per region, binned points); loss of recognisable shape
-- https://www.data-to-viz.com/graph/cartogram.html — cartogram definition and distortion caveat
-- https://www.data-to-viz.com/story/MapConnection.html — connection maps, great circles, drawing order by volume
-- https://datavizcatalogue.com/methods/flow_map.html — flow map description, bundling against clutter
-- https://datavizcatalogue.com/methods/dot_map.html — dot map one-to-one and one-to-many, not for exact values
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT Visual Vocabulary spatial section: rates for choropleths, totals for symbols, equalised and scaled cartograms
-- https://en.wikipedia.org/wiki/Choropleth_map — classed versus unclassed, class-count limit (Monmonier 1977), extensive versus intensive variables, MAUP
-- https://en.wikipedia.org/wiki/Proportional_symbol_map — Flannery scaling, value-range limits, overlap conventions, nested legend
-- https://en.wikipedia.org/wiki/Dot_distribution_map — dot placement, coalescence, valid variables, underestimation, Mackay's range
-- https://en.wikipedia.org/wiki/Cartogram — cartogram taxonomy by shape and topology preservation
-- https://en.wikipedia.org/wiki/Flow_map — flow map taxonomy and history
-- https://en.wikipedia.org/wiki/Contour_line — isoline terms, spacing as gradient, interpolation from samples
-- https://ar5iv.arxiv.org/html/1504.02218 — Nusrat, Alam & Kobourov, "Evaluating Cartogram Effectiveness": per-task results for four cartogram types
-- https://web.engr.oregonstate.edu/~zhange/images/FlowMapPaper.pdf — Jenny et al., "Design principles for origin-destination flow maps": abstract, study findings and the list of principles
-- https://www.joshuastevens.net/cartography/make-a-bivariate-choropleth-map/ — bivariate choropleth construction and the 3×3 limit
-- https://colorbrewer2.org/learnmore/schemes_full.html — sequential, diverging and qualitative scheme definitions
-- https://d3js.org/d3-geo — spherical geometry, winding order, antimeridian cutting
-- https://d3js.org/d3-geo/path — `geoPath`, centroid, null projection for pre-projected geometry
-- https://d3js.org/d3-geo/projection — `fitSize`/`fitExtent`, defaults, `geoIdentity`
-- https://d3js.org/d3-geo/conic — `geoAlbersUsa` composition and limits
-- https://d3js.org/d3-geo/shape and https://d3js.org/d3-geo/math — graticule, circle, `geoInterpolate`, `geoContains`
-- https://d3js.org/d3-contour/contour and https://d3js.org/d3-contour/density — contour and density contour APIs
-- https://d3js.org/d3-force/collide — `forceCollide` for the Dorling layout
-- https://github.com/topojson/topojson-client — `feature`, `mesh` filter, `merge`, `neighbors`
-- https://github.com/topojson/world-atlas and https://github.com/topojson/us-atlas — file lists, ids, sources, the pre-projected `-albers` files
-- https://github.com/d3/d3-geo-projection — extra projections, `geoProject`, `geoStitch`, script-tag loading
-- https://github.com/d3/d3-hexbin and https://github.com/d3/d3-tile — hexbin and tile APIs
-- Known through search-result abstracts only, full text not read: Brewer & Pickle 2002 (classification methods, Annals of the AAG 92(4)); Wood, Dykes & Slingsby 2010 (OD maps, The Cartographic Journal 47(2))

@@ -104,22 +104,3 @@ A designer comes here when a value is an estimate, a forecast or a model output:
 | Icon array | one probability | n icons, k of them marked, for a k-in-n chance; the frequency framing of the quantile dot plot applied to a single binary outcome. |
 | Value-suppressing uncertainty palette (VSUP) | estimate + uncertainty per area or cell | A bivariate colour scale for maps and heatmaps that merges value classes as uncertainty rises (Correll, Moritz & Heer). |
 | Bar chart with error bars | estimate + interval | Error bars on bars from zero; the asymmetric bar produces the within-the-bar bias (Correll & Gleicher). |
-
-## Sources
-
-- https://graphics.cs.wisc.edu/Papers/2014/CG14/Preprint.pdf — Correll & Gleicher, "Error Bars Considered Harmful": within-the-bar bias, gradient and violin encodings, experiment results
-- https://www.mjskay.com/papers/chi_2016_uncertain_bus.pdf — Kay et al.: quantile dot plots, stripe plots, 20/50/100 dots, variance result
-- https://www.mjskay.com/papers/chi2018-uncertain-bus-decisions.pdf — Fernandes et al.: decision quality with quantile dot plots and CDFs
-- https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0142444 — Hullman, Resnick & Adar: hypothetical outcome plots, 400 ms frames, comparison with error bars and violins
-- https://idl.uw.edu/papers/hops-trends — Kale et al.: HOPs for judging trends (read as search summary only)
-- https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1998/the-inflation-report-projections-understanding-the-fan-chart.pdf — Bank of England: fan chart construction, 10% bands, 90% coverage
-- https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10 — Cochrane Handbook: forest plot blocks, weights, intervals, diamond
-- https://link.springer.com/article/10.1186/s41235-017-0076-1 — Padilla, Ruginski & Creem-Regehr: ensemble versus cone displays (read as search summary only)
-- https://www.microsoft.com/en-us/research/?p=627861 — Hofman, Goldstein & Hullman: confidence versus prediction intervals (read as search summary only)
-- https://arxiv.org/abs/2007.05035 — Juul et al.: pointwise intervals over ensembles suppress trajectory peaks
-- https://mjskay.github.io/ggdist/articles/slabinterval.html — slab + point + interval family: eye, half-eye, gradient, CDF bar, dots
-- https://www.data-to-viz.com/caveat/error_bar.html — SD, SE and CI error bars; what they hide
-- https://www.data-to-viz.com/caveat/spaghetti.html — when many-line charts fail
-- https://github.com/Financial-Times/chart-doctor/blob/main/visual-vocabulary/README.md — FT Visual Vocabulary: fan chart for projections
-- https://d3js.org/d3-shape/area — `d3.area` with `y0`/`y1` for bands and fans
-- https://d3js.org/d3-array/summarize — `d3.quantile`, `d3.deviation` for interval bounds

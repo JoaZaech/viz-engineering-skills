@@ -86,17 +86,3 @@ A quantitative attribute with a diverging ordering direction: values measured ag
 | Residual plot | fitted value vs observed − fitted | Deviation from a model in place of a constant. See relationship |
 | Control chart | time series + centre line + control limits | Deviation from a process mean with limits. See domain-specific |
 | Population pyramid | ordinal key + 2 quant, mirrored | Shares the centre-line layout; compares two profiles, not signed values. See distribution |
-
-## Sources
-
-- https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md — FT Visual Vocabulary, Deviation section (including its definition of the spine chart)
-- https://www.jstatsoft.org/article/view/v057i05 — Heiberger & Robbins 2014, abstract: recommendation of diverging stacked bars for Likert scales
-- https://www.datawrapper.de/blog/divergingbars — diverging versus 100% stacked bars: baselines, neutral category, space
-- https://www.perceptualedge.com/blog/?p=2239 — Few on diverging stacked bars, neutral placement, one column of bars per answer level
-- https://www.lsr-online.org/uploads/interpretation-of-spine-chart.pdf — public-health spine chart: centre line, interquartile bar, minimum and maximum, significance-coloured circle
-- https://en.wikipedia.org/wiki/Waterfall_chart — waterfall structure, totals, axis crossing
-- https://en.wikipedia.org/wiki/Tornado_diagram — tornado diagram data, ordering, one-at-a-time sensitivity
-- https://www.cs.ubc.ca/~tmm/talks/vad/VAD-tables.pdf — Munzner: indexed line chart idiom
-- https://d3js.org/d3-shape/stack — `stackOffsetDiverging`
-- https://observablehq.com/@d3/diverging-stacked-bar-chart/2 — diverging stack from negated values (notebook source read)
-- https://observablehq.com/@d3/difference-chart/2 — difference chart with `area` and `clipPath` (notebook source read)
