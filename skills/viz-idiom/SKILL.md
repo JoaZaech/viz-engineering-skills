@@ -1,7 +1,7 @@
 ---
 name: viz-idiom
 description: >-
-  Interaction idiom (Munzner's "How?", the interaction half of block 3, paired with viz-encoding's visual-encoding half): for each primary task, decide which interaction and multiple-view idioms it needs — manipulate (change, select, navigate), facet (superimpose vs small multiples, and how views coordinate/link), reduce (filter, aggregate, embed focus+context) — and write them to docs/idioms.md for viz-integrate to build. Use after viz-encoding has a static design per task, or when asked whether a chart needs filtering, linked views, drill-down, small multiples versus overlay, zoom, or focus+context, or when one static image can't carry a task.
+  Interaction idiom — the interaction half of Munzner's block 3 "How?" (viz-encoding is the visual half). For each primary task, decide which interaction and multiple-view idioms it needs — manipulate, facet (superimpose vs small multiples, how views link), reduce (filter, aggregate, focus+context) — and write them to docs/idioms.md for viz-integrate to build. Use after viz-encoding has a static design per task, or when asked whether a chart needs filtering, linked views, drill-down, small multiples versus overlay, zoom, or focus+context, or when one static image can't carry a task.
 ---
 
 Decide the **interaction idioms** for each primary task: what the user manipulates, how the data is split across views, and what is filtered or aggregated. This is the *interaction* half of Munzner's block 3; the *visual-encoding* half (marks, channels, colour) is the sibling skill `viz-encoding`, which runs first and produces one static image per task. You decide which idioms each task needs and write them down; `viz-integrate` builds them.

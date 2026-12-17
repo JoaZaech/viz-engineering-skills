@@ -1,7 +1,7 @@
 ---
 name: viz-task-abstract
 description: >-
-  Task abstraction (Munzner's "Why?"), the task half of the data/task abstraction block, paired with viz-data-abstract: rewrite each stakeholder's domain question as an abstract task (action + target + data, with analyze, search and query level), check it against the real need behind the question, list missing or derived data, rank the tasks and pick 2-3 primary ones, then run the data/task consistency check. Use after the data abstraction, before choosing a visualization, or when the user asks what users need to do with the data, why they need a visualization, or which tasks a chart must support.
+  Task abstraction (Munzner's "Why?") — the task half of block 2 (viz-data-abstract is the data half): rewrite each stakeholder's domain question as an abstract task (action + target + data, with analyze, search and query level), check it against the real need behind the question, list missing or derived data, rank the tasks and pick 2-3 primary ones, then run the data/task consistency check. Use after the data abstraction, before choosing a visualization, or when the user asks what users need to do with the data, why they need a visualization, or which tasks a chart must support.
 ---
 
 Translate each domain question into one or more **abstract tasks**: an *action* on a *target* in named *data*. Abstract tasks are domain-independent, so the encoding can be chosen and judged against them; a question still in domain words ("which stations run empty?") can't be checked against a chart, an abstract task ("locate + extremes + bike count per station and hour") can.
