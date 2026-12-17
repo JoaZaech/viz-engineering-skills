@@ -42,7 +42,7 @@ A topic that belongs to an outer block, but was never settled, sends you back to
 
 The suite runs either way, and the user chooses once for the whole workflow:
 - **Guided (attended)** — the user wants to be walked through it: each skill grills them, waits for answers, and confirms the summary before writing its doc.
-- **Autonomous** — the user says "go autonomously": each skill answers its own questions from the data and its judgement, marks every such call **assumed**, and writes its doc without stopping, so the whole chain runs block to block end to end. `viz-prototype` is the autonomous entry that runs blocks 1–3 in one go.
+- **Autonomous** — the user says "go autonomously": each skill answers its own questions from the data and its judgement, marks every such call **assumed**, and writes its doc without stopping, so the whole chain runs block to block end to end. `viz-auto` is the autonomous entry for the whole chain, from the data to the running application; `viz-prototype` alone runs blocks 1–3 in one go and stops at designs to choose from.
 
 The mechanics of both — rounds, recommended answers, **D rows** vs **O rows**, the draft fallback — are one shared contract in [interview.md](interview.md). Carry the chosen mode through every block; in autonomous mode the user reviews the O rows afterwards instead of answering up front.
 

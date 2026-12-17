@@ -43,7 +43,7 @@ npx skills add JoaZaech/viz-engineering-skills
 /plugin install viz-engineering-skills@viz-engineering-skills
 ```
 
-Install **all eight skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
+Install **all nine skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
 
 ## Use
 
@@ -51,6 +51,7 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 
 | You say | Skill |
 |---|---|
+| "Here's `data.csv`, build me the dashboard, don't ask me anything" | `viz-auto` |
 | "Who is this chart for and what should it answer?" | `viz-domain` |
 | "What kind of data is `data.csv`?" | `viz-data-abstract` |
 | "What do the planners actually need to do with this data?" | `viz-task-abstract` |
@@ -60,6 +61,8 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 | "Combine Q1 and Q2 into a dashboard and ship it" | `viz-integrate` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
 
+**Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check.
+
 **The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-idiom` → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
 
 ## The skills
@@ -68,6 +71,7 @@ Each skill runs one block of Munzner's model, interviews you in short rounds (nu
 
 | Skill | What it does |
 |---|---|
+| [`viz-auto`](skills/viz-auto) | The full-auto entry point: runs every skill below in order without asking, from the data to a running app, and marks each judgement call **assumed** for you to review afterwards. |
 | [`viz-domain`](skills/viz-domain) | Finds the target user and at least 5 questions in their words, with the real need behind each. |
 | [`viz-data-abstract`](skills/viz-data-abstract) | Types every attribute (categorical / ordinal / quantitative), plus keys and derived data. |
 | [`viz-task-abstract`](skills/viz-task-abstract) | Rewrites each question as action + target + data and picks the 2–3 primary tasks. |
