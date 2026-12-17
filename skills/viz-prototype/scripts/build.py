@@ -3,11 +3,12 @@
     python <this skill folder>/scripts/build.py [prototypes-dir]
 
 - inlines feedback.js (next to this script) into every prototype page (<folder>/index.html, <folder>/interactive.html, link.html), so the pages stay self-contained;
-- writes <folder>/decisions.html (one prototype) and compare.html (all side by side) from each decisions.md.
+- writes <folder>/decisions.html (one prototype) and compare.html (all side by side) from each decisions.md;
+- writes the hub index.html (the navigator that switches between the prototype folders, their decisions, interactive/linked views and compare.html) from the folders that exist, so the hub is always present and in sync — never hand-write it.
 The .md files stay the source of truth; rerun after any decisions.md or index.html change.
 Only .html and .md files are written into the prototypes folder.
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 
 import markdown

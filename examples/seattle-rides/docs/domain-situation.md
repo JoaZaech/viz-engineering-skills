@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Date** | 2026-12-10 |
-| **Status** | confirmed by user (scenario fixed for this example; an autonomous rerun, so interview answers are carried from the example premise and marked accordingly) |
+| **Date** | 2026-12-17 |
+| **Status** | confirmed by user (scenario fixed for this example; an autonomous rerun against the current skills, so interview answers are carried from the example premise and marked accordingly) |
 
 ## 1. Overview
 
@@ -72,4 +72,4 @@
 
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-10 | Regenerated from zero (full-pipeline rerun). Same scenario and conclusions as the prior run; rewritten fresh against `data.csv`. | user asked to rerun the whole workflow |
+| 2026-12-17 | Regenerated from zero (full-pipeline rerun on the current skills). Same scenario and conclusions as the prior run; rewritten fresh against `data.csv`. | user asked to rerun the whole workflow with the new skills |

@@ -4,7 +4,7 @@ Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions an
 
 | | |
 |---|---|
-| **Date** | 2026-12-10 |
+| **Date** | 2026-12-17 |
 | **Status** | confirmed by user (autonomous rerun) |
 
 ## 1. Tasks per question
@@ -138,4 +138,4 @@ Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions an
 
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-10 | Regenerated from zero; same tasks and primaries as the prior run, re-derived from the data. | user asked to rerun the whole workflow |
+| 2026-12-17 | Regenerated from zero; same tasks and primaries as the prior run, re-derived from the data. | user asked to rerun the whole workflow with the new skills |

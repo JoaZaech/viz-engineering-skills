@@ -1,10 +1,10 @@
 # Interaction idioms: 2027 ride calendar for Seattle Weekend Riders
 
-Terms are defined in the `viz-idiom` skill's [handling-complexity.md](../../../skills/viz-idiom/references/handling-complexity.md). Tasks come from `docs/task-abstraction.md`; the static design each idiom is added to comes from `docs/encoding.md`. `viz-integrate` builds what this doc decides.
+Terms are defined in the `viz-idiom` skill's [handling-complexity.md](../../../skills/viz-idiom/references/handling-complexity.md). Tasks come from `docs/task-abstraction.md`; the static design each idiom is added to comes from `docs/encoding.md`; the linkable dimension comes from `docs/shared-encoding.md`. `viz-integrate` builds what this doc decides.
 
 | | |
 |---|---|
-| **Date** | 2026-12-10 |
+| **Date** | 2026-12-17 |
 | **Status** | confirmed by user (autonomous rerun): 1 open question |
 | **Scope** | Interaction and multiple-view idioms only. The static encoding is in docs/encoding.md; the build is in viz-integrate. |
 
@@ -19,7 +19,7 @@ Terms are defined in the `viz-idiom` skill's [handling-complexity.md](../../../s
 | Family | Idiom | Decision | Why the task needs it |
 |---|---|---|---|
 | **Manipulate** | change | not needed | Calendar order is fixed (encoding D1: re-sorting by value would destroy the seasonal shape the task reads). No log/linear switch — one linear count. |
-| **Manipulate** | select | select a month | Clicking/hovering a month drives the detail view below: its `outcome` split (why it fails, design B) and its four per-year values (T3, reliability). Covers the static weakness without a second headline chart. |
+| **Manipulate** | select | select a month | Clicking/hovering a month drives the detail view below: its `outcome` split (why it fails, design B) and its four per-year values (T3, reliability). Covers the static weakness without a second headline chart. On the `month` linkable dimension (shared-encoding). |
 | **Manipulate** | navigate | not needed | 12 months fit at full size; nothing to zoom or pan. |
 | **Facet** | superimpose or juxtapose | one headline view + linked detail | The headline stays a single bar chart. The outcome split (B) and the per-year spread (C/T3) are the *detail*, shown on select, not crammed into the bars. |
 | **Facet** | coordinate | overview + detail (shared selection) | Select a month in the bar chart → the detail panel shows that month's outcome breakdown and its per-year dots. Same-data, same-ish encoding on a subset = overview+detail per the coordination matrix. |
@@ -64,4 +64,4 @@ Terms are defined in the `viz-idiom` skill's [handling-complexity.md](../../../s
 
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-10 | Decided as part of the full-pipeline rerun (block 3, interaction half), reading the regenerated `docs/encoding.md`. | user asked to rerun the whole workflow |
+| 2026-12-17 | Decided as part of the full-pipeline rerun (block 3, interaction half), reading the regenerated `docs/encoding.md` and `docs/shared-encoding.md`. | user asked to rerun the whole workflow with the new skills |

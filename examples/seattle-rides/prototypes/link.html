@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season × rain — pick a month</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+  :root{ --bg:#faf9f7; --chart:#ffffff; --text:#1c1c1a; --ref:#9aa0a6; --ctx:#c9cccf; --line:#edeae4; }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{ margin:0; background:var(--bg); color:var(--text);
+    font-family:'Source Sans 3',system-ui,sans-serif; font-size:13px;
+    display:flex; flex-direction:column; }
+  header{ flex:0 0 auto; padding:10px 20px; border-bottom:1px solid var(--line);
+    font-size:13px; font-weight:600; color:#44433f; letter-spacing:.01em; }
+  header b{ color:var(--text); font-weight:700; margin-right:6px; }
+  .hint{ flex:0 0 auto; padding:9px 22px; font-size:13px; color:#55544f;
+    display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line); }
+  .hint .dot{ width:10px; height:10px; border-radius:2px; background:#3b6ea5; flex:0 0 auto; }
+  .hint b{ color:var(--text); font-weight:700; }
+  #stage{ flex:1 1 auto; min-height:0; display:flex; gap:14px; padding:14px 22px 58px; }
+  .panel{ flex:1 1 50%; min-width:0; display:flex; flex-direction:column; }
+  .panel .title{ margin:0 0 2px; font-size:16px; font-weight:700; }
+  .panel .sub{ margin:0 0 6px; font-size:12.5px; color:#6b6b66; min-height:17px; }
+  .panel .chart{ flex:1 1 auto; min-height:0; background:var(--chart);
+    border:1px solid var(--line); border-radius:8px; }
+  svg{ display:block; }
+  svg text{ font-size:12px; fill:var(--text); }
+  .ax .domain{ stroke:#cfccc5; }
+  .ax .tick line{ stroke:#cfccc5; }
+  .axlbl{ fill:#6b6b66; font-size:12px; }
+  .bar{ cursor:pointer; }
+  #tip{ position:fixed; z-index:20; pointer-events:none; opacity:0;
+    background:#1c1c1a; color:#fff; padding:6px 9px; border-radius:6px;
+    font-size:12px; line-height:1.35; box-shadow:0 4px 14px rgba(0,0,0,.25);
+    transition:opacity .08s; white-space:nowrap; }
+  #tip b{ font-weight:700; }
+  @media (max-width:900px){ #stage{ flex-direction:column; } }
+</style>
+</head>
+<body>
+<header><b>Linked</b>Season × rain — pick a month</header>
+<div class="hint">
+  <span class="dot"></span>
+  <span>Pick a month on the left to see the rain spells that <b>start</b> then highlighted on the right.</span>
+</div>
+<div id="stage" data-design="1">
+  <div class="panel">
+    <h2 class="title">Good riding days per month</h2>
+    <p class="sub" id="subL">Click a month to select it.</p>
+    <div class="chart" id="chartL"></div>
+  </div>
+  <div class="panel">
+    <h2 class="title">How long do wet spells last?</h2>
+    <p class="sub" id="subR">All 204 wet spells, 2012–2015.</p>
+    <div class="chart" id="chartR"></div>
+  </div>
+</div>
+<div id="tip"></div>
+<script>
+// ---- data (verified; inline) ----
+const q1Months = [{"m":1,"name":"Jan","good":0.5},{"m":2,"name":"Feb","good":1.25},{"m":3,"name":"Mar","good":5.0},{"m":4,"name":"Apr","good":10.5},{"m":5,"name":"May","good":21.25},{"m":6,"name":"Jun","good":18.75},{"m":7,"name":"Jul","good":22.5},{"m":8,"name":"Aug","good":21.5},{"m":9,"name":"Sep","good":20.25},{"m":10,"name":"Oct","good":11.0},{"m":11,"name":"Nov","good":0.5},{"m":12,"name":"Dec","good":0.0}];
+const q2Spells = [{"length":5,"startMonth":1},{"length":2,"startMonth":1},{"length":9,"startMonth":1},{"length":3,"startMonth":1},{"length":4,"startMonth":1},{"length":8,"startMonth":2},{"length":3,"startMonth":2},{"length":3,"startMonth":2},{"length":1,"startMonth":2},{"length":1,"startMonth":2},{"length":2,"startMonth":2},{"length":1,"startMonth":3},{"length":2,"startMonth":3},{"length":14,"startMonth":3},{"length":6,"startMonth":3},{"length":1,"startMonth":4},{"length":2,"startMonth":4},{"length":2,"startMonth":4},{"length":5,"startMonth":4},{"length":4,"startMonth":4},{"length":6,"startMonth":4},{"length":4,"startMonth":5},{"length":4,"startMonth":5},{"length":2,"startMonth":6},{"length":2,"startMonth":6},{"length":1,"startMonth":6},{"length":2,"startMonth":6},{"length":2,"startMonth":6},{"length":1,"startMonth":6},{"length":2,"startMonth":6},{"length":2,"startMonth":7},{"length":1,"startMonth":7},{"length":1,"startMonth":7},{"length":1,"startMonth":7},{"length":1,"startMonth":7},{"length":1,"startMonth":7},{"length":2,"startMonth":9},{"length":1,"startMonth":9},{"length":4,"startMonth":10},{"length":5,"startMonth":10},{"length":1,"startMonth":10},{"length":12,"startMonth":10},{"length":4,"startMonth":11},{"length":6,"startMonth":11},{"length":1,"startMonth":11},{"length":10,"startMonth":11},{"length":19,"startMonth":12},{"length":1,"startMonth":12},{"length":8,"startMonth":1},{"length":10,"startMonth":1},{"length":1,"startMonth":2},{"length":3,"startMonth":2},{"length":1,"startMonth":2},{"length":4,"startMonth":2},{"length":4,"startMonth":2},{"length":6,"startMonth":2},{"length":2,"startMonth":3},{"length":5,"startMonth":3},{"length":1,"startMonth":3},{"length":3,"startMonth":3},{"length":2,"startMonth":3},{"length":5,"startMonth":4},{"length":5,"startMonth":4},{"length":1,"startMonth":4},{"length":2,"startMonth":4},{"length":1,"startMonth":4},{"length":2,"startMonth":4},{"length":2,"startMonth":5},{"length":1,"startMonth":5},{"length":1,"startMonth":5},{"length":4,"startMonth":5},{"length":4,"startMonth":5},{"length":1,"startMonth":6},{"length":1,"startMonth":6},{"length":1,"startMonth":6},{"length":2,"startMonth":6},{"length":5,"startMonth":6},{"length":1,"startMonth":8},{"length":1,"startMonth":8},{"length":2,"startMonth":8},{"length":5,"startMonth":8},{"length":4,"startMonth":9},{"length":2,"startMonth":9},{"length":1,"startMonth":9},{"length":2,"startMonth":9},{"length":1,"startMonth":9},{"length":7,"startMonth":9},{"length":3,"startMonth":10},{"length":3,"startMonth":10},{"length":1,"startMonth":10},{"length":5,"startMonth":10},{"length":3,"startMonth":11},{"length":1,"startMonth":11},{"length":1,"startMonth":11},{"length":2,"startMonth":11},{"length":3,"startMonth":11},{"length":4,"startMonth":11},{"length":2,"startMonth":12},{"length":2,"startMonth":12},{"length":1,"startMonth":12},{"length":4,"startMonth":12},{"length":1,"startMonth":12},{"length":2,"startMonth":12},{"length":2,"startMonth":1},{"length":7,"startMonth":1},{"length":1,"startMonth":1},{"length":2,"startMonth":1},{"length":2,"startMonth":1},{"length":18,"startMonth":2},{"length":6,"startMonth":3},{"length":3,"startMonth":3},{"length":5,"startMonth":3},{"length":1,"startMonth":3},{"length":5,"startMonth":3},{"length":1,"startMonth":4},{"length":1,"startMonth":4},{"length":1,"startMonth":4},{"length":3,"startMonth":4},{"length":1,"startMonth":4},{"length":4,"startMonth":4},{"length":2,"startMonth":4},{"length":3,"startMonth":5},{"length":3,"startMonth":5},{"length":1,"startMonth":5},{"length":1,"startMonth":5},{"length":2,"startMonth":6},{"length":3,"startMonth":6},{"length":2,"startMonth":6},{"length":2,"startMonth":6},{"length":2,"startMonth":7},{"length":1,"startMonth":8},{"length":3,"startMonth":8},{"length":1,"startMonth":8},{"length":2,"startMonth":8},{"length":1,"startMonth":9},{"length":2,"startMonth":9},{"length":5,"startMonth":9},{"length":1,"startMonth":9},{"length":2,"startMonth":10},{"length":3,"startMonth":10},{"length":2,"startMonth":10},{"length":12,"startMonth":10},{"length":5,"startMonth":11},{"length":1,"startMonth":11},{"length":10,"startMonth":11},{"length":3,"startMonth":12},{"length":4,"startMonth":12},{"length":4,"startMonth":12},{"length":2,"startMonth":12},{"length":2,"startMonth":12},{"length":1,"startMonth":1},{"length":2,"startMonth":1},{"length":3,"startMonth":1},{"length":1,"startMonth":1},{"length":3,"startMonth":1},{"length":3,"startMonth":1},{"length":1,"startMonth":1},{"length":10,"startMonth":2},{"length":1,"startMonth":2},{"length":1,"startMonth":2},{"length":2,"startMonth":2},{"length":3,"startMonth":2},{"length":2,"startMonth":3},{"length":5,"startMonth":3},{"length":6,"startMonth":3},{"length":1,"startMonth":3},{"length":3,"startMonth":3},{"length":1,"startMonth":4},{"length":2,"startMonth":4},{"length":1,"startMonth":4},{"length":2,"startMonth":4},{"length":1,"startMonth":4},{"length":3,"startMonth":4},{"length":2,"startMonth":4},{"length":1,"startMonth":5},{"length":3,"startMonth":5},{"length":2,"startMonth":6},{"length":1,"startMonth":6},{"length":1,"startMonth":6},{"length":1,"startMonth":7},{"length":1,"startMonth":7},{"length":1,"startMonth":8},{"length":1,"startMonth":8},{"length":1,"startMonth":8},{"length":3,"startMonth":8},{"length":1,"startMonth":9},{"length":3,"startMonth":9},{"length":1,"startMonth":9},{"length":2,"startMonth":9},{"length":1,"startMonth":9},{"length":1,"startMonth":9},{"length":1,"startMonth":10},{"length":2,"startMonth":10},{"length":2,"startMonth":10},{"length":3,"startMonth":10},{"length":2,"startMonth":10},{"length":7,"startMonth":10},{"length":1,"startMonth":11},{"length":13,"startMonth":11},{"length":2,"startMonth":11},{"length":14,"startMonth":11},{"length":4,"startMonth":12},{"length":6,"startMonth":12},{"length":2,"startMonth":12}];
+const q2Hist = [{length:1,count:70},{length:2,count:52},{length:3,count:27},{length:4,count:17},{length:5,count:14},{length:6,count:7},{length:7,count:3},{length:8,count:2},{length:9,count:1},{length:10,count:4},{length:12,count:2},{length:13,count:1},{length:14,count:2},{length:18,count:1},{length:19,count:1}];
+const MONTH_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+// ---- colours — copied from docs/colors.md, never picked on the page ----
+const GOOD="#3f9a5b", WET="#3b6ea5", REF="#9aa0a6", CTX="#c9cccf", TEXT="#1c1c1a";
+const CTX_FAINT="#dadcde"; // faint context fill for the full distribution when a subset is shown
+
+// ---- shared selection on the linkable dimension `month` (shared-encoding.md) ----
+let selMonth = null; // 1–12, or null = nothing selected
+
+// ---- tooltip ----
+const tip = document.getElementById("tip");
+function showTip(ev,html){ tip.innerHTML=html; tip.style.opacity=1; moveTip(ev); }
+function moveTip(ev){ const pad=14; let x=ev.clientX+pad, y=ev.clientY+pad;
+  const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=ev.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=ev.clientY-r.height-pad;
+  tip.style.left=x+"px"; tip.style.top=y+"px"; }
+function hideTip(){ tip.style.opacity=0; }
+
+function frame(el, mo){
+  el.innerHTML="";
+  const W=Math.max(40, el.clientWidth), H=Math.max(40, el.clientHeight);
+  const m=Object.assign({t:18,r:18,b:44,l:52}, mo||{});
+  const w=Math.max(10, W-m.l-m.r), h=Math.max(10, H-m.t-m.b);
+  const svg=d3.select(el).append("svg").attr("width",W).attr("height",H);
+  const g=svg.append("g").attr("transform",`translate(${m.l},${m.t})`);
+  return {svg,g,w,h,m,W,H};
+}
+
+// ---- helper: bin a set of spells into 1..8 + "9+" bins (matches Q2 Lengths histogram) ----
+function binSpells(spells){
+  const bins=[];
+  for(let L=1; L<=8; L++) bins.push({key:String(L), count:spells.filter(s=>s.length===L).length, short:L<=3});
+  bins.push({key:"9+", count:spells.filter(s=>s.length>=9).length, short:false, grouped:true});
+  return bins;
+}
+function fullBins(){
+  const bins=[];
+  for(let L=1; L<=8; L++) bins.push({key:String(L), count:(q2Hist.find(d=>d.length===L)||{count:0}).count, short:L<=3});
+  bins.push({key:"9+", count:d3.sum(q2Hist.filter(d=>d.length>=9),d=>d.count), short:false, grouped:true});
+  return bins;
+}
+function median(arr){ if(!arr.length) return 0; const a=arr.slice().sort((x,y)=>x-y); const n=a.length;
+  return n%2 ? a[(n-1)/2] : (a[n/2-1]+a[n/2])/2; }
+
+// ============ Left panel — Q1 Months bars (select a month) ============
+function drawLeft(){
+  const el=document.getElementById("chartL");
+  const {g,w,h}=frame(el,{t:18,r:20,b:44,l:54});
+  const x=d3.scaleBand().domain(q1Months.map(d=>d.name)).range([0,w]).padding(0.2);
+  const y=d3.scaleLinear().domain([0, d3.max(q1Months,d=>d.good)]).nice().range([h,0]);
+  // y gridlines
+  g.append("g").selectAll("line").data(y.ticks(6)).join("line")
+    .attr("x1",0).attr("x2",w).attr("y1",y).attr("y2",y).attr("stroke","#eceae6");
+  // bars: nothing selected -> all Good green; a month selected -> that bar green, others dim to context grey
+  g.selectAll("rect.bar").data(q1Months).join("rect").attr("class","bar")
+    .attr("x",d=>x(d.name)).attr("width",x.bandwidth())
+    .attr("y",d=>y(d.good)).attr("height",d=>h-y(d.good)).attr("rx",2)
+    .attr("fill",d=> selMonth==null ? GOOD : (d.m===selMonth ? GOOD : CTX))
+    .attr("stroke",d=> d.m===selMonth ? "#2b6b40" : "none").attr("stroke-width",1.5)
+    .on("mousemove",(e,d)=>showTip(e,`<b>${d.name}</b> · ${d.good} good days/yr<br><span style="opacity:.75">click to link the rain spells</span>`))
+    .on("mouseleave",hideTip)
+    .on("click",(e,d)=> selectMonth(d.m===selMonth ? null : d.m));
+  // value labels
+  g.selectAll("text.val").data(q1Months).join("text").attr("class","val")
+    .attr("x",d=>x(d.name)+x.bandwidth()/2).attr("y",d=>y(d.good)-5)
+    .attr("text-anchor","middle").attr("font-weight",600)
+    .attr("fill",d=> selMonth==null||d.m===selMonth ? TEXT : "#9b9e9f")
+    .text(d=>d.good);
+  // "rideable" reference rule at 20
+  const yr=y(20);
+  if(yr>=0 && yr<=h){
+    g.append("line").attr("x1",0).attr("x2",w).attr("y1",yr).attr("y2",yr)
+      .attr("stroke",REF).attr("stroke-dasharray","5 4");
+    g.append("text").attr("x",2).attr("y",yr-5).attr("fill",REF).text("rideable month ≈ 20 days");
+  }
+  g.append("g").attr("class","ax").attr("transform",`translate(0,${h})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(7));
+  g.append("g").attr("class","ax").call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(6));
+  g.append("text").attr("class","axlbl").attr("transform","rotate(-90)")
+    .attr("x",-h/2).attr("y",-40).attr("text-anchor","middle").text("avg good days per year");
+}
+
+// ============ Right panel — Q2 Lengths histogram (linked highlight) ============
+function drawRight(){
+  const el=document.getElementById("chartR");
+  const {g,w,h}=frame(el,{t:40,r:18,b:44,l:48});
+  const full=fullBins();
+  const subset = selMonth==null ? null : binSpells(q2Spells.filter(s=>s.startMonth===selMonth));
+  const x=d3.scaleBand().domain(full.map(d=>d.key)).range([0,w]).padding(0.18);
+  const maxC=d3.max(full,d=>d.count);
+  const y=d3.scaleLinear().domain([0, maxC*1.18]).range([h,0]);
+  // y gridlines
+  g.append("g").selectAll("line").data(y.ticks(5)).join("line")
+    .attr("x1",0).attr("x2",w).attr("y1",y).attr("y2",y).attr("stroke","#eceae6");
+  // full distribution: Wet blue when nothing selected (full colour), faint grey context when a month is selected
+  g.selectAll("rect.full").data(full).join("rect").attr("class","full bar")
+    .attr("x",d=>x(d.key)).attr("width",x.bandwidth())
+    .attr("y",d=>y(d.count)).attr("height",d=>h-y(d.count)).attr("rx",2)
+    .attr("fill",selMonth==null ? WET : CTX_FAINT)
+    .on("mousemove",(e,d)=>showTip(e,`${d.grouped?"9+ days":d.key+(d.key==="1"?" day":" days")}: <b>${d.count}</b> of all spells`))
+    .on("mouseleave",hideTip);
+  // subset drawn over the faint full distribution: spells that START in the selected month, saturated Wet blue
+  if(subset){
+    g.selectAll("rect.sub").data(subset).join("rect").attr("class","sub")
+      .attr("x",d=>x(d.key)).attr("width",x.bandwidth())
+      .attr("y",d=>y(d.count)).attr("height",d=>h-y(d.count)).attr("rx",2)
+      .attr("fill",WET).style("pointer-events","none");
+    // count labels on the highlighted bars that have room
+    g.selectAll("text.subc").data(subset.filter(d=>d.count>0)).join("text").attr("class","subc")
+      .attr("x",d=>x(d.key)+x.bandwidth()/2).attr("y",d=>y(d.count)-4)
+      .attr("text-anchor","middle").attr("font-weight",600).attr("fill",WET).text(d=>d.count);
+  }
+  // x axis
+  g.append("g").attr("class","ax").attr("transform",`translate(0,${h})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(7));
+  g.append("text").attr("class","axlbl").attr("x",w/2).attr("y",h+36)
+    .attr("text-anchor","middle").text("spell length (days)");
+  // y axis
+  g.append("g").attr("class","ax").call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(6));
+  g.append("text").attr("class","axlbl").attr("transform","rotate(-90)")
+    .attr("x",-h/2).attr("y",-36).attr("text-anchor","middle").text("spells");
+  // legend / status at the top of the panel
+  if(selMonth!=null){
+    const n=q2Spells.filter(s=>s.startMonth===selMonth).length;
+    g.append("rect").attr("x",0).attr("y",-28).attr("width",12).attr("height",12).attr("rx",2).attr("fill",WET);
+    g.append("text").attr("x",18).attr("y",-18).attr("font-weight",700)
+      .text(`${MONTH_FULL[selMonth-1]}: ${n} wet spell${n===1?"":"s"} start here`);
+    g.append("rect").attr("x",0).attr("y",-28).attr("width",0).attr("height",0); // spacer
+  } else {
+    g.append("rect").attr("x",0).attr("y",-28).attr("width",12).attr("height",12).attr("rx",2).attr("fill",WET);
+    g.append("text").attr("x",18).attr("y",-18).attr("fill","#6b6b66")
+      .text("All spells — pick a month on the left to highlight when they start");
+  }
+}
+
+// ---- coordination: one shared selection on `month` drives both views + the readout ----
+function selectMonth(m){
+  selMonth=m;
+  const subL=document.getElementById("subL"), subR=document.getElementById("subR");
+  if(m==null){
+    subL.textContent="Click a month to select it.";
+    subR.textContent="All 204 wet spells, 2012–2015.";
+  } else {
+    const spells=q2Spells.filter(s=>s.startMonth===m);
+    const n=spells.length, med=median(spells.map(s=>s.length));
+    subL.textContent=`Selected: ${MONTH_FULL[m-1]} (${q1Months[m-1].good} good days/yr). Click again to clear.`;
+    subR.innerHTML = n
+      ? `<b>${MONTH_FULL[m-1]}</b>: ${n} wet spell${n===1?"":"s"} start here, median length ${med} day${med===1?"":"s"}.`
+      : `<b>${MONTH_FULL[m-1]}</b>: no wet spells start this month.`;
+  }
+  draw();
+}
+function draw(){ drawLeft(); drawRight(); }
+
+// ---- feedback hooks that build.py needs (it inlines the pill; do not add it here) ----
+const D = [{short:'link', name:'Season × rain (linked)'}];
+let cur = 1;
+function show(i){ /* single linked view; no-op */ }
+window.show = show;
+
+let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(draw,120); });
+document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

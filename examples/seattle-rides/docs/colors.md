@@ -4,7 +4,7 @@ Defined once for the whole project. The same value gets the same colour in every
 
 | | |
 |---|---|
-| **Date** | 2026-12-09 |
+| **Date** | 2026-12-17 |
 | **Status** | confirmed by user |
 
 ## `outcome` (categorical, identity)
@@ -76,5 +76,4 @@ Deliberate departures from the default, so the next agent doesn't "fix" them.
 
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-09 | First version. | — |
-| 2026-12-10 | Full-pipeline rerun: palette left unchanged (confirmed by user; recolouring needs the user and every view depends on it). | user asked to rerun the whole workflow |
+| 2026-12-17 | Regenerated with the full-pipeline rerun: palette kept unchanged from the prior run (recolouring needs the user and every view depends on it), re-verified against the colourblind checks above. | user asked to rerun the whole workflow with the new skills |

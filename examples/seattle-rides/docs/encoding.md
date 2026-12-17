@@ -1,10 +1,10 @@
 # Visual encoding: 2027 ride calendar for Seattle Weekend Riders
 
-Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`, colours from `docs/colors.md`. Sketches: [encoding-sketches.html](encoding-sketches.html).
+Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`, colours from `docs/colors.md`, cross-view agreements from `docs/shared-encoding.md`. Sketches: [encoding-sketches.html](encoding-sketches.html).
 
 | | |
 |---|---|
-| **Date** | 2026-12-10 |
+| **Date** | 2026-12-17 |
 | **Status** | confirmed by user (autonomous rerun) |
 | **Scope** | Static: one still image per task. Interaction (tooltips, filtering, linked views, arrangement across views) is deferred to `viz-idiom` and `viz-integrate`. |
 
@@ -15,7 +15,7 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 | Rank | Attribute | Type | Levels / range | Channel | Reason |
 |---|---|---|---|---|---|
 | 1 | `good_days` per month | quantitative | 0 – 22.5 days | position / length on a common scale (bar height) | the magnitude being compared → most effective channel |
-| 2 | `month` | ordinal (cyclic) | 12 levels | position on the x axis, calendar order | keeps the seasonal order; comparison reads left to right |
+| 2 | `month` | ordinal (cyclic) | 12 levels | position on the x axis, calendar order | keeps the seasonal order; comparison reads left to right (shared-encoding contract) |
 | 3 | `outcome` | categorical | 4 levels | hue (only in alternative B, to show *why* a month fails) | identity channel for categories, from `docs/colors.md` |
 
 **Mark(s):** one mark = one aggregate (a month's average good-day count); type: rect (bar), or one rect per day in alternative C.
@@ -87,7 +87,7 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 |---|---|---|---|---|
 | D1 | T1 | Sort months by value or keep calendar order? | Keep calendar order. | The shape of the year is preserved; the season reads as a block. |
 | D2 | T2 | Bin width for the histogram? | One bin per day up to ~8, then a grouped 7+ tail. | The short bulk stays legible and the tail doesn't clip. |
-| D3 | both | One colour system across tasks? | Yes, `outcome` hues and the blue length ramp from `docs/colors.md`. | A category looks the same in every design and in the app. |
+| D3 | both | One colour system across tasks? | Yes, `outcome` hues and the blue length ramp from `docs/colors.md`; month on x in calendar order per `docs/shared-encoding.md`. | A category looks the same in every design and in the app. |
 
 ## Open questions
 
@@ -102,4 +102,4 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-10 | Regenerated from zero; samples re-pulled from `data.csv` (identical). Added O2 making the per-year arrangement an explicit viz-idiom question (the block split post-dates the prior run). | user asked to rerun the whole workflow |
+| 2026-12-17 | Regenerated from zero on the current skills; samples re-pulled from `data.csv` (identical). Cross-view agreements now point to the new `docs/shared-encoding.md` (D3). | user asked to rerun the whole workflow with the new skills |

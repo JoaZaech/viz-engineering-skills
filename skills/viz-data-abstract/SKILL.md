@@ -12,7 +12,7 @@ Vocabulary and allowed values: [data-types.md](references/data-types.md), with v
 
 ## 1. Ground
 
-Read the domain situation (stakeholders, questions, data) from the conversation; if absent, run `viz-domain` first. Identify the dataset it concerns, which may be several files, searching the working directory if the user didn't name it.
+Read the domain situation (stakeholders, questions, data) from `docs/domain-situation.md`; if absent, run `viz-domain` first. Identify the dataset it concerns, which may be several files, searching the working directory if the user didn't name it.
 
 Done when the file(s) are named and the stakeholders' questions are known.
 

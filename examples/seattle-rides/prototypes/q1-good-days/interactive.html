@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q1: Which months give the most good riding days?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+  :root{ --bg:#faf9f7; --chart:#ffffff; --text:#1c1c1a; --ref:#9aa0a6; --ctx:#c9cccf; --line:#edeae4; }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{ margin:0; background:var(--bg); color:var(--text);
+    font-family:'Source Sans 3',system-ui,sans-serif; font-size:13px;
+    display:flex; flex-direction:column; }
+  header{ flex:0 0 auto; padding:10px 20px; border-bottom:1px solid var(--line);
+    font-size:13px; font-weight:600; color:#44433f; letter-spacing:.01em; }
+  header b{ color:var(--text); font-weight:700; margin-right:6px; }
+  header .mode{ color:#8b8a84; font-weight:600; margin-left:6px; }
+  #stage{ flex:1 1 auto; min-height:0; position:relative; }
+  .view{ position:absolute; inset:0; display:flex; padding:14px 22px 52px; gap:18px; }
+  .chartwrap{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+  .chartwrap .title{ margin:0 0 6px; font-size:17px; font-weight:700; }
+  .chartwrap .chart{ flex:1 1 auto; min-height:0; background:var(--chart); border-radius:8px; }
+  /* detail panel */
+  #panel{ flex:0 0 330px; width:330px; background:var(--chart); border:1px solid var(--line);
+    border-radius:10px; padding:16px 18px; overflow:auto; }
+  #panelPrompt{ color:#8b8a84; font-size:13px; line-height:1.5; }
+  #panelPrompt b{ color:#5a5954; font-weight:700; }
+  #panelContent .pTitle{ margin:0; font-size:18px; font-weight:700; }
+  #panelContent .pSub{ margin:2px 0 16px; font-size:12px; color:#8b8a84; }
+  .block{ margin-bottom:20px; }
+  .blabel{ font-size:12px; font-weight:700; color:#5a5954; margin-bottom:7px;
+    text-transform:uppercase; letter-spacing:.03em; }
+  .bnote{ font-size:12px; color:#8b8a84; margin-top:7px; line-height:1.45; }
+  .legrow{ display:flex; align-items:center; gap:7px; font-size:12px; margin-top:5px; }
+  .legrow .sw{ width:11px; height:11px; border-radius:2px; flex:0 0 auto; }
+  .legrow .lv{ margin-left:auto; font-variant-numeric:tabular-nums; font-weight:600; color:#44433f; }
+  .legrow.zero{ opacity:.4; }
+  svg{ display:block; }
+  svg text{ font-size:12px; fill:var(--text); }
+  .gridl line{ stroke:var(--line); shape-rendering:crispEdges; }
+  .gridl .domain{ display:none; }
+  .ax .domain{ stroke:#cfccc5; }
+  .ax .tick line{ stroke:#cfccc5; }
+  .axlbl{ fill:#6b6b66; font-size:12px; }
+  .bar{ cursor:pointer; }
+  #tip{ position:fixed; z-index:20; pointer-events:none; opacity:0;
+    background:#1c1c1a; color:#fff; padding:6px 9px; border-radius:6px;
+    font-size:12px; line-height:1.35; box-shadow:0 4px 14px rgba(0,0,0,.25);
+    transition:opacity .08s; white-space:nowrap; }
+  #tip b{ font-weight:700; }
+  @media (max-width:820px){
+    .view{ flex-direction:column; }
+    #panel{ flex:0 0 auto; width:auto; }
+  }
+</style>
+</head>
+<body>
+<header><b>Q1</b>Which months give the most good riding days?<span class="mode">· interactive</span></header>
+<div id="stage"></div>
+<div id="tip"></div>
+<script>
+const MONTHS = [{"m":1,"name":"Jan","good":0.5,"split":{"Good":0.5,"Wet":16.5,"Too cold":14.0,"Too hot":0.0},"years":[0,0,0,2]},{"m":2,"name":"Feb","good":1.25,"split":{"Good":1.25,"Wet":18.25,"Too cold":8.75,"Too hot":0.0},"years":[2,0,0,3]},{"m":3,"name":"Mar","good":5.0,"split":{"Good":5.0,"Wet":18.25,"Too cold":7.75,"Too hot":0.0},"years":[2,5,4,9]},{"m":4,"name":"Apr","good":10.5,"split":{"Good":10.5,"Wet":14.75,"Too cold":4.75,"Too hot":0.0},"years":[12,8,10,12]},{"m":5,"name":"May","good":21.25,"split":{"Good":21.25,"Wet":8.5,"Too cold":1.0,"Too hot":0.25},"years":[18,18,23,26]},{"m":6,"name":"Jun","good":18.75,"split":{"Good":18.75,"Wet":9.25,"Too cold":0.0,"Too hot":2.0},"years":[16,18,21,20]},{"m":7,"name":"Jul","good":22.5,"split":{"Good":22.5,"Wet":2.75,"Too cold":0.0,"Too hot":5.75},"years":[24,25,22,19]},{"m":8,"name":"Aug","good":21.5,"split":{"Good":21.5,"Wet":5.5,"Too cold":0.0,"Too hot":4.0},"years":[24,20,20,22]},{"m":9,"name":"Sep","good":20.25,"split":{"Good":20.25,"Wet":8.75,"Too cold":0.0,"Too hot":1.0},"years":[26,15,19,21]},{"m":10,"name":"Oct","good":11.0,"split":{"Good":11.0,"Wet":15.25,"Too cold":4.75,"Too hot":0.0},"years":[10,6,12,16]},{"m":11,"name":"Nov","good":0.5,"split":{"Good":0.5,"Wet":17.75,"Too cold":11.75,"Too hot":0.0},"years":[0,1,0,1]},{"m":12,"name":"Dec","good":0.0,"split":{"Good":0.0,"Wet":20.25,"Too cold":10.75,"Too hot":0.0},"years":[0,0,0,0]}];
+const OUTCOMES = ["Good","Wet","Too cold","Too hot"];
+const YEARS = [2012,2013,2014,2015];
+const RIDEABLE = 20;
+
+// colours — copied from docs/colors.md, never picked on the page
+const outcomeColor = d3.scaleOrdinal()
+  .domain(["Good","Wet","Too cold","Too hot"])
+  .range(["#3f9a5b","#3b6ea5","#8aa7bd","#e08a2e"]);
+const GOOD="#3f9a5b", REF="#9aa0a6", CTX="#c9cccf", TEXT="#1c1c1a";
+
+const yearMax = d3.max(MONTHS, d => d3.max(d.years));  // 26, shared across months
+
+// ---- tooltip ----
+const tip = document.getElementById("tip");
+function showTip(ev,html){ tip.innerHTML=html; tip.style.opacity=1; moveTip(ev); }
+function moveTip(ev){ const pad=14; let x=ev.clientX+pad, y=ev.clientY+pad;
+  const r=tip.getBoundingClientRect();
+  if(x+r.width>innerWidth-8) x=ev.clientX-r.width-pad;
+  if(y+r.height>innerHeight-8) y=ev.clientY-r.height-pad;
+  tip.style.left=x+"px"; tip.style.top=y+"px"; }
+function hideTip(){ tip.style.opacity=0; }
+
+// ---- build the view scaffold once ----
+const stage = d3.select("#stage");
+const view = stage.append("div").attr("class","view").attr("data-design","1");
+const chartwrap = view.append("div").attr("class","chartwrap");
+chartwrap.append("h2").attr("class","title").text("Good riding days per month");
+const chartEl = chartwrap.append("div").attr("class","chart").node();
+const panel = view.append("div").attr("id","panel");
+
+let sel = null;   // selected month object, or null
+
+// =====================================================================
+//  Overview: the month bars  (select a month — the linkable `month` dim)
+// =====================================================================
+function drawBars(){
+  chartEl.innerHTML="";
+  const W=Math.max(40,chartEl.clientWidth), H=Math.max(40,chartEl.clientHeight);
+  const m={t:16,r:20,b:42,l:54};
+  const w=Math.max(10,W-m.l-m.r), h=Math.max(10,H-m.t-m.b);
+  const svg=d3.select(chartEl).append("svg").attr("width",W).attr("height",H);
+  const g=svg.append("g").attr("transform",`translate(${m.l},${m.t})`);
+
+  const x=d3.scaleBand().domain(MONTHS.map(d=>d.name)).range([0,w]).padding(0.2);
+  const y=d3.scaleLinear().domain([0,d3.max(MONTHS,d=>d.good)]).nice().range([h,0]);
+
+  // y gridlines
+  g.append("g").attr("class","gridl")
+   .call(d3.axisLeft(y).ticks(6).tickSize(-w).tickFormat(""));
+
+  // click an empty area to clear the selection
+  g.append("rect").attr("width",w).attr("height",h).attr("fill","transparent")
+   .on("click",()=>select(null));
+
+  g.selectAll("rect.bar").data(MONTHS).join("rect").attr("class","bar")
+    .attr("x",d=>x(d.name)).attr("width",x.bandwidth())
+    .attr("y",d=>y(d.good)).attr("height",d=>h-y(d.good))
+    .attr("rx",2)
+    .attr("fill",d=> sel ? (d.m===sel.m?GOOD:CTX) : GOOD)
+    .on("mousemove",(e,d)=>showTip(e,`<b>${d.name}</b> · ${d.good} good days/yr`))
+    .on("mouseenter",function(e,d){ if(!sel||d.m!==sel.m) d3.select(this).attr("fill", sel?"#a9cdb4":"#2f7e47"); })
+    .on("mouseleave",function(e,d){ hideTip(); d3.select(this).attr("fill", sel?(d.m===sel.m?GOOD:CTX):GOOD); })
+    .on("click",(e,d)=>{ e.stopPropagation(); select(sel && sel.m===d.m ? null : d); });
+
+  // selected month gets an emphasis outline
+  if(sel){
+    const d=sel;
+    g.append("rect").attr("class","selOutline").attr("pointer-events","none")
+      .attr("x",x(d.name)-2).attr("width",x.bandwidth()+4)
+      .attr("y",y(d.good)-2).attr("height",h-y(d.good)+2)
+      .attr("fill","none").attr("stroke",GOOD).attr("stroke-width",2).attr("rx",3);
+  }
+
+  // value labels
+  g.selectAll("text.val").data(MONTHS).join("text").attr("class","val")
+    .attr("x",d=>x(d.name)+x.bandwidth()/2).attr("y",d=>y(d.good)-5)
+    .attr("text-anchor","middle").attr("font-weight",600)
+    .attr("fill",d=> sel && d.m!==sel.m ? "#9b9e9f" : TEXT)
+    .text(d=>d.good);
+
+  // "rideable" reference rule at 20
+  const yr=y(RIDEABLE);
+  if(yr>=0 && yr<=h){
+    g.append("line").attr("x1",0).attr("x2",w).attr("y1",yr).attr("y2",yr)
+      .attr("pointer-events","none")
+      .attr("stroke",REF).attr("stroke-dasharray","5 4");
+    g.append("text").attr("x",2).attr("y",yr-5).attr("fill",REF)
+      .attr("pointer-events","none").text("rideable month ≈ 20 days");
+  }
+
+  g.append("g").attr("class","ax").attr("transform",`translate(0,${h})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(7));
+  g.append("g").attr("class","ax")
+    .call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(6));
+  g.append("text").attr("class","axlbl").attr("transform","rotate(-90)")
+    .attr("x",-h/2).attr("y",-40).attr("text-anchor","middle")
+    .text("avg good days per year");
+}
+
+// =====================================================================
+//  Linked detail: outcome split + per-year good days for the selection
+// =====================================================================
+function drawDetail(){
+  panel.html("");
+  if(!sel){
+    panel.append("div").attr("id","panelPrompt")
+      .html("<b>Pick a month.</b><br>Click a bar to see why its days work or fail, and whether it holds steady across 2012–2015.");
+    return;
+  }
+  const d=sel;
+  const box=panel.append("div").attr("id","panelContent");
+  box.append("div").attr("class","pTitle").text(d.name);
+  box.append("div").attr("class","pSub")
+    .text(`${d.good} good days in an average year · 2012–2015`);
+
+  const PW=Math.max(180, panel.node().clientWidth-36);
+
+  // --- Block 1: outcome split (why the month works or fails) ---
+  const b1=box.append("div").attr("class","block");
+  b1.append("div").attr("class","blabel").text("What the days were");
+  const total=d3.sum(OUTCOMES,o=>d.split[o]);
+  const bh=30;
+  const sv=b1.append("svg").attr("width",PW).attr("height",bh);
+  let xo=0;
+  const xs=d3.scaleLinear().domain([0,total]).range([0,PW]);
+  OUTCOMES.forEach(o=>{
+    const vw=xs(d.split[o]);
+    if(vw<=0) return;
+    sv.append("rect").attr("x",xo).attr("y",0).attr("width",vw).attr("height",bh)
+      .attr("fill",outcomeColor(o))
+      .on("mousemove",e=>showTip(e,`<b>${o}</b> · ${d.split[o]} days/mo (${Math.round(100*d.split[o]/total)}%)`))
+      .on("mouseleave",hideTip);
+    if(vw>30) sv.append("text").attr("x",xo+vw/2).attr("y",bh/2+4)
+      .attr("text-anchor","middle").attr("fill","#fff").attr("font-weight",700)
+      .attr("pointer-events","none").text(Math.round(100*d.split[o]/total)+"%");
+    xo+=vw;
+  });
+  // legend with exact day counts
+  const leg=b1.append("div");
+  OUTCOMES.forEach(o=>{
+    const r=leg.append("div").attr("class","legrow"+(d.split[o]===0?" zero":""));
+    r.append("span").attr("class","sw").style("background",outcomeColor(o));
+    r.append("span").text(o);
+    r.append("span").attr("class","lv").text(d.split[o]+" d");
+  });
+
+  // --- Block 2: per-year good days (T3 reliability — is it steady?) ---
+  const b2=box.append("div").attr("class","block");
+  b2.append("div").attr("class","blabel").text("Good days each year");
+  const ym={t:14,r:12,b:22,l:4};
+  const yh=130, yw=Math.max(120,PW-ym.l-ym.r), yhh=yh-ym.t-ym.b;
+  const ysvg=b2.append("svg").attr("width",PW).attr("height",yh);
+  const yg=ysvg.append("g").attr("transform",`translate(${ym.l},${ym.t})`);
+  const xb=d3.scaleBand().domain(YEARS).range([0,yw]).padding(0.34);
+  const yy=d3.scaleLinear().domain([0,yearMax]).nice().range([yhh,0]);
+
+  // rideable reference at 20, shared with the overview
+  const ry=yy(RIDEABLE);
+  yg.append("line").attr("x1",0).attr("x2",yw).attr("y1",ry).attr("y2",ry)
+    .attr("stroke",REF).attr("stroke-dasharray","4 4");
+  yg.append("text").attr("x",yw).attr("y",ry-4).attr("text-anchor","end")
+    .attr("fill",REF).text("20");
+
+  yg.selectAll("rect.yb").data(YEARS).join("rect").attr("class","yb")
+    .attr("x",y0=>xb(y0)).attr("width",xb.bandwidth())
+    .attr("y",(y0,i)=>yy(d.years[i])).attr("height",(y0,i)=>yhh-yy(d.years[i]))
+    .attr("rx",2).attr("fill",GOOD)
+    .on("mousemove",(e,y0)=>showTip(e,`<b>${d.name} ${y0}</b> · ${d.years[YEARS.indexOf(y0)]} good days`))
+    .on("mouseleave",hideTip);
+  yg.selectAll("text.yv").data(YEARS).join("text").attr("class","yv")
+    .attr("x",y0=>xb(y0)+xb.bandwidth()/2).attr("y",(y0,i)=>yy(d.years[i])-4)
+    .attr("text-anchor","middle").attr("font-weight",600)
+    .text((y0,i)=>d.years[i]);
+  yg.append("g").attr("class","ax").attr("transform",`translate(0,${yhh})`)
+    .call(d3.axisBottom(xb).tickSize(0).tickPadding(6)
+      .tickFormat(d3.format("d")));
+
+  const lo=d3.min(d.years), hi=d3.max(d.years);
+  b2.append("div").attr("class","bnote")
+    .text(hi-lo<=4 ? `Steady: ${lo}–${hi} good days across the four years.`
+                   : `Swings: ${lo}–${hi} good days across the four years.`);
+}
+
+function select(d){ sel=d; drawBars(); drawDetail(); }
+
+// ---- render + resize ----
+function render(){ drawBars(); drawDetail(); }
+
+// ---------------------------------------------------------------------
+//  Feedback hooks that build.py inlines the pill against — keep these.
+// ---------------------------------------------------------------------
+const D = [{short:'interactive', name:'Months — interactive'}];
+let cur = 1;
+function show(i){ cur=1; render(); }   // one design: re-render
+
+window.addEventListener("resize", render);
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
+  .then(render);
+</script>
+</body>
+</html>

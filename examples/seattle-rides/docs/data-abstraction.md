@@ -6,7 +6,7 @@ Terms are defined in the `viz-data-abstract` skill's data-types.md. Use only tho
 |---|---|
 | **File(s)** | `data.csv` |
 | **Metadata** | NOAA daily weather for Seattle (SeaTac), 2012–2015; the "seattle-weather" dataset distributed with Vega datasets. Units: precipitation mm, temperature °C, wind m/s. |
-| **Date** | 2026-12-10 |
+| **Date** | 2026-12-17 |
 | **Status** | confirmed by user (autonomous rerun; same conclusions as the prior run) |
 
 ## 1. Dataset
@@ -109,4 +109,4 @@ Terms are defined in the `viz-data-abstract` skill's data-types.md. Use only tho
 
 | Date | What changed | Why (evidence) |
 |---|---|---|
-| 2026-12-10 | Regenerated from zero; reprofiled `data.csv` fresh. Same attributes and issues as the prior run. | user asked to rerun the whole workflow |
+| 2026-12-17 | Regenerated from zero; reprofiled `data.csv` fresh (every figure reproduced identically). Same attributes and issues as the prior run. | user asked to rerun the whole workflow with the new skills |
