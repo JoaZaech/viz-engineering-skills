@@ -2,7 +2,7 @@
 
     python <this skill folder>/scripts/build.py [prototypes-dir]
 
-- inlines feedback.js (next to this script) into every <folder>/index.html, so the pages stay self-contained;
+- inlines feedback.js (next to this script) into every prototype page (<folder>/index.html, <folder>/interactive.html, link.html), so the pages stay self-contained;
 - writes <folder>/decisions.html (one prototype) and compare.html (all side by side) from each decisions.md.
 The .md files stay the source of truth; rerun after any decisions.md or index.html change.
 Only .html and .md files are written into the prototypes folder.
@@ -15,7 +15,8 @@ import markdown
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "prototypes").resolve()
 FEEDBACK = Path(__file__).resolve().parent / "feedback.js"
 MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>", re.S)
-BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "Encoding"), ("5.", "Build")]
+BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "Encoding"), ("5.", "Build"),
+          ("9.", "Interaction (idioms)"), ("10.", "Linked views")]
 SRCWORD = {"assumed": "assumed", "doc": "from docs", "data": "from data", "user": "confirmed"}
 CSS = """
 :root{--ink:#1c1c1a;--muted:#6b6b66;--line:#e6e5e1;--doc:#c9c7c0;--data:#7a9cc6;--assumed:#e0a526;--user:#3f9a5b}
@@ -311,7 +312,10 @@ def compare(folders):
 def main(root=None):
     global ROOT
     ROOT = Path(root).resolve() if root else ROOT
-    for page in sorted(ROOT.glob("*/index.html")):
+    pages = sorted(ROOT.glob("*/index.html")) + sorted(ROOT.glob("*/interactive.html"))
+    if (ROOT / "link.html").exists():
+        pages.append(ROOT / "link.html")
+    for page in pages:
         inline_feedback(page)
     folders = sorted(p.parent for p in ROOT.glob("*/decisions.md"))
     for f in folders:

@@ -7,7 +7,7 @@ description: >-
 **The outcome:** the visualizations you chose, pulled together into connected views and shipped as a real application the persona uses. Not a chart per question sitting on disk, but KPIs and linked charts the persona reads together and drills into, placed on the screens of the product where their work already happens, reading live data, leading to actions that do something, deployed where they can open it, and instrumented so you can tell whether it changed anything. This is the last stage of the suite: everything before it produced finished charts to react to; this turns them into one tool that ships.
 
 It does three things, in order:
-- **Connect** — combine the chosen charts into focused views: a few KPIs and the two or three charts that explain them, linked so a click in one refines the others, with drill-down by period, granularity and category.
+- **Connect** — combine the chosen charts into focused views: a few KPIs and the two or three charts that explain them, linked so a click in one refines the others, with drill-down by period, granularity and category. Where `viz-prototype`'s idiom round (`interactive.html`) and link round (`link.html`) already prototyped the drill-down and the cross-view coordination, carry those decisions in and make them production-real — don't re-invent the interaction here.
 - **Place** — put those views on the surfaces and screens the persona's flow actually takes them to, and connect the screens into one experience.
 - **Ship** — make it real software: live data, the user's own framework and design system, the real states, a wired action, a deployment, and usage you can measure.
 
@@ -31,7 +31,7 @@ If any answer is no, that is the work — and a wrong-fit or over-full view is a
 
 ## 1. Gather, select the chosen designs, and read the app
 
-Read the block docs in `docs/`, every `prototypes/<name>/decisions.md`, any views already built, and `docs/colors.md`. Per question, take the **chosen design** — the first of these that exists, marking everything after the first as **assumed**:
+Read the block docs in `docs/` (including `docs/idioms.md` and, for a multi-question project, the `docs/shared-encoding.md` contract), every `prototypes/<name>/decisions.md` (sections 9–10 carry the idiom and link rounds), any `interactive.html` or `prototypes/link.html` already built, any views already built, and `docs/colors.md`. The interactive and linked prototypes, where they exist, are your starting point for the drill-down and coordination — productionize them rather than specifying the interaction afresh. Per question, take the **chosen design** — the first of these that exists, marking everything after the first as **assumed**:
 1. the design chosen in section 8 (Outcome) of its `decisions.md`;
 2. the ★ Closest design in the latest feedback round (section 7, or `docs/feedback-<folder>.md`);
 3. with no rating, the design whose "Best for" in the section 4 table matches the question's main task (section 3) most directly; break ties by the persona's moment of use, and name the runner-up under Open;

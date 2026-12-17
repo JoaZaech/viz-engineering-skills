@@ -17,6 +17,17 @@ References:
 
 Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or, when the user names a question or task, only for that one: list the other primaries under Open questions as not yet encoded. Start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, go ahead, but list the encoding's dependence on them under Open questions.
 
+## Before the per-task steps: the shared encoding contract (multi-question projects)
+
+When the project has more than one question whose views will later sit together in one application, one decision comes **before** encoding any single task: the handful of attributes that appear in more than one question get **one** agreed encoding, so the views cohere by construction instead of being reconciled late. Munzner's rule is to use consistent visual encoding across views so the eye can connect them — a design decision, not a cleanup chore. Decide it once, write it to `docs/shared-encoding.md` ([shared-encoding-template.md](references/shared-encoding-template.md)), and have every later view honour it: each per-task encoding here, every `viz-prototype` design, and `viz-integrate`.
+
+The contract holds three things:
+- **Shared attributes.** Every attribute used by more than one question, with its one agreed encoding: the channel and, where it matters for cross-view reading, the axis orientation and the scale domain (so time runs the same way and the same quantity uses the same scale on every screen). Colour stays defined once in `docs/colors.md` (step 6), the single colour source; the contract points to it rather than copying hues.
+- **Linkable dimensions.** Which attributes a selection, brush or filter travels on when the views are later linked (usually time and the main category). Naming them now tells each design which dimension to make selectable, so the link round of `viz-prototype` and `viz-integrate` land on an encoding built for it.
+- **Open questions.** Where two questions want to encode a shared attribute differently and the conflict isn't resolved yet — an O row, as elsewhere.
+
+A single-question project has nothing to share: say so in one line and skip to step 1. Don't invent cross-view agreements a one-view project will never use.
+
 ## 1. Task and attributes
 
 Copy the task from `docs/task-abstraction.md` (action + target + data). List the attributes it uses with their type from the data card and their number of levels (categorical, ordinal) or range (quantitative), and rank them by importance **for this task**: the attribute the target is about comes first.
@@ -34,6 +45,7 @@ Assign one channel per attribute, in priority order:
 - An attribute that doesn't fit is left out, and you say so. A cluttered encoding answers no task well.
 - A cyclic attribute (month, hour, weekday) keeps its order on the axis; say how the wrap is handled (Dec next to Jan: repeat a month, or a radial layout if the wrap matters for the task).
 - Several series or groups (one line per region, one histogram per year): whether to **superimpose** them (overlay) or **juxtapose** them (small multiples) is a facet idiom, decided in [`viz-idiom`](../viz-idiom/SKILL.md#3-facet), not here. For the static sketches in step 4, draw the arrangement the task's main comparison needs, and record the choice as a `viz-idiom` question so it's settled there.
+- An attribute named in `docs/shared-encoding.md` keeps the contract's channel, axis orientation and scale domain, so this view reads the same way as the others; deviate only with a reason, recorded as a View override in the contract.
 - Reference marks (a mean tick, a threshold rule) and layout devices (a small offset to separate ties) are not data attributes; list them separately with their purpose.
 
 Run the effectiveness checklist in [viz-effectiveness.md](references/viz-effectiveness.md#4-effectiveness-checklist) on the result.

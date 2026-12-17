@@ -19,7 +19,7 @@
 
 ---
 
-Most AI-made charts start with "which chart type?". **viz-engineering-skills** starts where a visualization researcher starts: **who is the chart for, what do they need to find out, and what kind of data is this?** Only then does it choose marks, channels and colours — and then it builds **five genuinely different, near-finished D3.js designs** for you to react to, instead of one guess.
+Most AI-made charts start with "which chart type?". **viz-engineering-skills** starts where a visualization researcher starts: **who is the chart for, what do they need to find out, and what kind of data is this?** Only then does it choose marks, channels and colours — and then it builds **five genuinely different, near-finished D3.js designs** for you to react to, instead of one guess. Once you pick one, it keeps going down Munzner's "How?" block: it makes the chosen design interactive (drill-down, filter, details-on-demand) and links several questions into one coordinated view — real behaviour to react to, not just a static picture, before any of it is shipped.
 
 The skills are plain [`SKILL.md`](https://agentskills.io) folders, so they work in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and any agent that reads Agent Skills. The method is Tamara Munzner's nested model from *Visualization Analysis and Design*.
 
@@ -60,7 +60,7 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 | "Combine Q1 and Q2 into a dashboard and ship it" | `viz-integrate` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
 
-**The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-idiom` → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
+**The usual path:** jump straight to `viz-prototype` to see five options per question, rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` → `viz-idiom` → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
 
 ## The skills
 
@@ -73,7 +73,7 @@ Each skill runs one block of Munzner's model, interviews you in short rounds (nu
 | [`viz-task-abstract`](skills/viz-task-abstract) | Rewrites each question as action + target + data and picks the 2–3 primary tasks. |
 | [`viz-encoding`](skills/viz-encoding) | Picks the mark and channels per task against three sketched alternatives; fixes one colour per value. |
 | [`viz-idiom`](skills/viz-idiom) | Decides the interaction idioms per task — manipulate, facet (overlay vs small multiples, linking), reduce — and writes `docs/idioms.md`. |
-| [`viz-prototype`](skills/viz-prototype) | Runs all four blocks on its own and builds **5 different D3.js designs per question** + a `decisions.md`. |
+| [`viz-prototype`](skills/viz-prototype) | Runs the blocks on its own in rounds: **5 static D3.js designs per question** to pick from, then an interactive prototype of the chosen design (drill-down, filter), then a linked prototype across questions — plus a `decisions.md`. |
 | [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one app — linked views, live data, your framework — and ships it. |
 | [`viz-iterate`](skills/viz-iterate) | Reworks a chart: finds the earliest block a problem touches and re-runs from there. |
 
