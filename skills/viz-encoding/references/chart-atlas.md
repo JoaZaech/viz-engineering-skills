@@ -1,6 +1,6 @@
 # Chart Atlas
 
-What charts exist, and for each the data it takes, the task it serves, its marks and channels, what it shows well, when it breaks and how to build it in D3. Consult it **after** the encoding is derived, bottom-up: in `viz-encoding` steps 1 to 3 the task's ranked attributes and the channel ranking produce a mark and a channel per attribute; the atlas then names that encoding, says where it breaks and how to build it, and widens the search for alternatives. An encoding that matches no chart is a valid result, kept as your own design; reshaping it into the nearest chart is a loss.
+What charts exist, and for each the data it takes, the task it serves, its marks and channels, what it shows well, when it breaks and how to build it in D3. Use it **top-down first, then bottom-up**: in `viz-encoding` step 1 you shortlist candidate charts from this index by the task's **target** (§1) and its **data shape** (§2), so the design comes from charts that exist; steps 2 to 3 then derive a mark and a channel per attribute to adapt the best candidate, and the atlas confirms the match, says where it breaks and how to build it, and widens the search for alternatives. An encoding that matches no chart is a valid result, kept as your own design against its nearest neighbours; reshaping it into the nearest chart by reflex is a loss, but inventing one without first shortlisting what exists is the more common mistake.
 
 ## Entry points
 
