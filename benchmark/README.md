@@ -36,8 +36,7 @@ not microscopic.
 
 ## Current result
 
-The committed reference passes every check: **7 files · 3 chart pages · 0 failures**.
-That's the line surfaced in the repo's main README.
+The committed reference passes every check: **8 files · 4 chart pages · 0 failures · 0 warnings**.
 
 ## Limits (read before trusting it)
 

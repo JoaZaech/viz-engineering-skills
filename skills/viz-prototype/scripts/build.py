@@ -35,10 +35,10 @@ details{margin:4px 0 2px}summary{cursor:pointer;color:var(--muted);font-size:12p
 summary::-webkit-details-marker{display:none}summary:before{content:"▸ "}details[open] summary:before{content:"▾ "}
 .dcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
 .dcard h3{font-size:13px;margin:0 0 8px}
-.dd{margin:6px 0}.dd .k{display:block;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px}
+.dd{margin:6px 0}.dd .k{display:block;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px}
 ul.why{list-style:none;margin:2px 0 0;padding:0}ul.why li{padding:2px 0 2px 13px;position:relative}
 ul.why li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--assumed)}
-ul.why .pw{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+ul.why .pw{display:block;color:var(--muted);font-size:12px;margin-top:1px}
 """
 KEY = ('<p class="key">Source:<i style="background:var(--assumed)"></i>assumed by Claude, check these'
        '<i style="background:var(--doc)"></i>from your docs<i style="background:var(--data)"></i>read from the data<i style="background:var(--user)"></i>confirmed by you</p>')

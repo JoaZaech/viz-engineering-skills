@@ -43,7 +43,7 @@
   .kpi .k-val .unit{font-size:14px;font-weight:600;color:var(--muted)}
   .kpi .k-delta{font-size:12.5px;margin-top:4px;color:var(--muted)}
   .kpi .k-delta.up{color:var(--good)} .kpi .k-delta.down{color:var(--hot)}
-  .info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--ref);color:var(--ref);font-size:10px;font-weight:700;cursor:help;font-style:normal}
+  .info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--ref);color:var(--ref);font-size:12px;font-weight:700;cursor:help;font-style:normal}
   .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
   @media(max-width:860px){.grid2{grid-template-columns:1fr}}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
@@ -62,20 +62,20 @@
   @media(max-width:520px){.cal{grid-template-columns:1fr}}
   .cal-month{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
   .cal-month h3{margin:0 0 2px;font-size:14px}
-  .cal-month .mmix{font-size:11px;color:var(--muted);margin:0 0 9px}
+  .cal-month .mmix{font-size:12px;color:var(--muted);margin:0 0 9px}
   .wk{display:flex;align-items:center;gap:9px;padding:5px 6px;border-radius:7px;cursor:pointer;border:1px solid transparent}
   .wk:hover{background:var(--bg)}
   .wk.planned{border-color:var(--good);background:var(--band-ride)}
   .wk.dim{opacity:.32}
   .wk .date{font-size:12.5px;width:46px;font-weight:600;flex-shrink:0}
   .wk .mix{flex:1;height:12px;border-radius:3px;overflow:hidden;display:flex}
-  .wk .check{width:17px;height:17px;border-radius:4px;border:1.5px solid var(--ctx);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+  .wk .check{width:17px;height:17px;border-radius:4px;border:1.5px solid var(--ctx);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
   .wk.planned .check{background:var(--good);border-color:var(--good)}
   .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px}
-  .bar-val{font-size:10px;fill:var(--muted)}
-  .axis text{font-size:11px;fill:var(--muted)} .axis line,.axis path{stroke:var(--line)}
+  .bar-val{font-size:12px;fill:var(--muted)}
+  .axis text{font-size:12px;fill:var(--muted)} .axis line,.axis path{stroke:var(--line)}
   .ref-line{stroke:var(--ref);stroke-dasharray:4 3;stroke-width:1}
-  .ref-label{font-size:10.5px;fill:var(--ref)}
+  .ref-label{font-size:12px;fill:var(--ref)}
 </style>
 </head>
 <body>
@@ -132,7 +132,7 @@
         <div class="legend" id="len-legend"></div>
       </div>
       <div class="panel">
-        <h2>Tomorrow: will the rain continue?</h2>
+        <h2>Rain continuation odds</h2>
         <p class="cap">Once a wet spell has run <em>k</em> days, the chance day <em>k</em>+1 is still wet. The postpone-or-cancel call.</p>
         <div id="chart-tomorrow"></div>
       </div>
