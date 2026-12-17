@@ -337,6 +337,102 @@ def compare(folders):
     return "".join(out)
 
 
+HUB_CSS = """
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#fafaf9;color:#1c1c1a;font:14px/1.4 'IBM Plex Sans',system-ui,sans-serif}
+#bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:9px 16px;border-bottom:1px solid #e6e5e1;background:#fff;transition:opacity .15s}
+#bar .grp{display:flex;align-items:center;gap:4px}#bar .grp.right{margin-left:auto}
+#bar .lbl{color:#6b6b66;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:2px}
+#bar button,#bar a{font:inherit;border:1px solid transparent;background:transparent;color:#6b6b66;padding:5px 11px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+#bar button:hover,#bar a:hover{background:#f1f0ed;color:#1c1c1a}
+#bar button[aria-current=true]{background:#1c1c1a;color:#fff}
+#bar button:disabled{color:#c9c7c0;cursor:default;background:transparent}
+#bar a.ext{border-color:#e6e5e1}
+#frame{flex:1 1 auto;width:100%;border:0;background:#fafaf9}
+"""
+
+
+def hub_items(folders):
+    """One entry per prototype folder: its Qn id, label, full question, folder name, and whether it has an interactive round."""
+    out = []
+    for f in folders:
+        h1 = re.search(r"^# (.+)", (f / "decisions.md").read_text(), re.M).group(1).replace("Prototype decisions: ", "")
+        m = re.match(r"(Q\d+)\s*[:.]?\s*(.*)", h1)
+        out.append({"id": (m.group(1).lower() if m else f.name), "label": (m.group(1) if m else f.name),
+                    "q": (m.group(2) if m else h1), "folder": f.name, "interactive": (f / "interactive.html").exists()})
+    return out
+
+
+def hub(folders, has_link):
+    """The navigator that switches between the prototype folders, their interactive/decisions views, compare.html and link.html.
+
+    Written from the folders that exist, so it is always in sync; never hand-write it. Routes on the hash:
+    #q1, #q1/3 (design 3), #q1/interactive, #q1/decisions, #compare, #link.
+    """
+    data = json.dumps({"QS": hub_items(folders), "HAS_LINK": has_link}, ensure_ascii=False)
+    script = """
+const {QS, HAS_LINK} = %s;
+const bar = document.getElementById("bar"), frame = document.getElementById("frame");
+function parse(){
+  const h = (location.hash||"").replace(/^#/,"").toLowerCase();
+  if(h==="compare") return {special:"compare"};
+  if(h==="link" && HAS_LINK) return {special:"link"};
+  const [qid, sub] = h.split("/");
+  const q = QS.find(x=>x.id===qid) || QS[0];
+  let view="prototype", design="";
+  if(sub==="interactive" && q.interactive) view="interactive";
+  else if(sub==="decisions") view="decisions";
+  else if(/^[1-9][0-9]*$/.test(sub||"")) design=sub;
+  return {q, view, design};
+}
+function srcFor(s){
+  if(s.special==="compare") return "compare.html";
+  if(s.special==="link") return "link.html";
+  const f = s.q.folder;
+  if(s.view==="interactive") return f+"/interactive.html";
+  if(s.view==="decisions") return f+"/decisions.html";
+  return f+"/index.html"+(s.design?("#"+s.design):"");
+}
+function pill(label, current, onclick, dis, title){
+  const b=document.createElement("button"); b.textContent=label; if(title)b.title=title;
+  b.setAttribute("aria-current", !!current); if(dis)b.disabled=true; if(onclick)b.onclick=onclick; return b;
+}
+function go(hash){ location.hash = hash; }
+function render(){
+  const s = parse(); bar.innerHTML="";
+  const q = document.createElement("div"); q.className="grp";
+  q.append(Object.assign(document.createElement("span"),{className:"lbl",textContent:"Question"}));
+  QS.forEach(x=> q.append(pill(x.label, !s.special && s.q.id===x.id, ()=>go("#"+x.id), false, x.q)));
+  bar.append(q);
+  if(!s.special){
+    const v = document.createElement("div"); v.className="grp";
+    v.append(Object.assign(document.createElement("span"),{className:"lbl",textContent:"View"}));
+    v.append(pill("Prototype", s.view==="prototype", ()=>go("#"+s.q.id)));
+    v.append(pill("Interactive", s.view==="interactive", s.q.interactive?()=>go("#"+s.q.id+"/interactive"):null, !s.q.interactive,
+      s.q.interactive?"":"No interactive round for this question"));
+    v.append(pill("Decisions", s.view==="decisions", ()=>go("#"+s.q.id+"/decisions")));
+    bar.append(v);
+  }
+  const r = document.createElement("div"); r.className="grp right";
+  r.append(pill("Compare all", s.special==="compare", ()=>go("#compare")));
+  if(HAS_LINK) r.append(pill("Linked", s.special==="link", ()=>go("#link")));
+  const a = document.createElement("a"); a.className="ext"; a.textContent="Open on its own \\u2197";
+  a.target="_blank"; a.rel="noopener"; a.href=srcFor(s); r.append(a);
+  bar.append(r);
+  frame.src = srcFor(s);
+}
+addEventListener("hashchange", render);
+addEventListener("message", e=>{ if(e.data && e.data.viz==="dim") bar.style.opacity = e.data.on?0.15:1; });
+render();
+""" % data
+    body = '<div id="bar"></div><iframe id="frame" title="prototype"></iframe><script>%s</script>' % script
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Seattle Weekend Riders \\u2014 prototypes</title>'
+            '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">'
+            '<style>%s</style></head><body>%s</body></html>' % (HUB_CSS, body)).replace("\\u2014", "\u2014").replace("\\u2197", "\u2197")
+
+
 def main(root=None):
     global ROOT
     ROOT = Path(root).resolve() if root else ROOT
@@ -350,9 +446,10 @@ def main(root=None):
     for f in folders:
         (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS, body=f'<div class="one">{KEY}{overview(f)}</div>'))
     (ROOT / "compare.html").write_text(PAGE.format(title="Compare prototypes", css=CSS + CMP_CSS, body=compare(folders)))
+    (ROOT / "index.html").write_text(hub(folders, (ROOT / "link.html").exists()))
     for f in folders:
         assert len(designs(block(sections((f / "decisions.md").read_text()), "4."))) in range(1, 10), f"{f.name}: expected 1-9 designs"
-    print("built", ", ".join(f.name for f in folders), "+ compare.html")
+    print("built", ", ".join(f.name for f in folders), "+ compare.html + hub")
 
 
 if __name__ == "__main__":
