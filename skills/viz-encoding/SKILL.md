@@ -40,9 +40,9 @@ Done when every attribute the task uses is listed with its type, role, levels or
 
 ## 2. Mark
 
-Derive the mark from the dataset type and the level the task reads at: a table gives item or aggregate marks, links and a network give connection marks between node marks, a tree gives connection or containment, geometry gives the regions' own areas. State what one mark represents (one item, one aggregate, or one link) and its type (point, line or area for an item; connection or containment for a link). If the task's data is an aggregate (a mean per month), the mark is the aggregate, not the raw item.
+Derive the mark from the dataset type and the level the task reads at: a table gives item or aggregate marks, links and a network give connection marks between node marks, a tree gives connection or containment, geometry gives the regions' own areas. State what one mark represents (one item, one aggregate, or one link) and its type (point, line or area for an item; connection or containment for a link). If the task's data is an aggregate (a mean per month), the mark is the aggregate, not the raw item — and an aggregate mark can state the opposite of the rows under it, so run the aggregate-integrity check in [handling-complexity.md §4](../viz-idiom/references/handling-complexity.md#4-reduce) (Simpson's paradox, Anscombe, MAUP) before building on it.
 
-Done when the mark, its type and what one mark represents are named.
+Done when the mark, its type and what one mark represents are named, and any aggregate mark has passed the integrity check: the attribute it pools over is named, its direction survives its subgroups, and its unit (bin width, boundary, granularity) is stated.
 
 ## 3. Channels
 
