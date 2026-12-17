@@ -27,22 +27,40 @@ CSS = """
 :root{--ink:#1c1c1a;--muted:#6b6b66;--line:#e6e5e1;--doc:#c9c7c0;--data:#7a9cc6;--assumed:#e0a526;--user:#3f9a5b}
 *{box-sizing:border-box}body{margin:0;background:#fafaf9;color:var(--ink);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif}
 main{padding:20px 24px 48px}.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(340px,1fr);gap:24px;overflow-x:auto}
-.one{max-width:760px;margin:0 auto}
+.one{max-width:880px;margin:0 auto}
 h1{font-size:22px;font-weight:600;margin:0 0 16px;line-height:1.3}h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
 ul{list-style:none;margin:0;padding:0}li{padding:3px 0 3px 14px;position:relative}
 li:before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--doc)}
 li.data:before{background:var(--data)}li.assumed:before{background:var(--assumed)}li.user:before{background:var(--user)}li.assumed{background:#fdf6e6}
 .n{color:var(--muted);font-size:12px;margin-right:4px}.p{display:block;color:var(--muted);font-size:12px}
-.check li:before{background:var(--assumed)}.key{color:var(--muted);font-size:12px;margin:0 0 12px}
+.check{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.check li{padding:9px 13px;background:#fdf6e6;border:1px solid #f0e2bd;border-left:3px solid var(--assumed);border-radius:8px}
+.check li:before{display:none}.check li strong:first-child{color:#8a6400}
+.key{color:var(--muted);font-size:12px;margin:0 0 12px}
 .key i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 10px}
 code{font-size:12px;background:#f1f0ed;padding:0 3px;border-radius:3px}a{color:inherit}
 p.lead{font-size:12px;color:var(--assumed);font-weight:600;margin:12px 0 2px}
 details{margin:4px 0 2px}summary{cursor:pointer;color:var(--muted);font-size:12px;list-style:none;padding:2px 0}
 summary::-webkit-details-marker{display:none}summary:before{content:"▸ "}details[open] summary:before{content:"▾ "}
-.dcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
-.dcard h3{font-size:13px;margin:0 0 8px}
-.dd{margin:6px 0}.dd .k{display:block;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px}
-ul.why{list-style:none;margin:2px 0 0;padding:0}ul.why li{padding:2px 0 2px 13px;position:relative}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin:8px 0}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:0}
+.dcard.primary{border-color:#bcd9c4;box-shadow:inset 3px 0 0 var(--user)}
+.dcard h3{font-size:13px;margin:0 0 10px}
+.dd{display:grid;grid-template-columns:116px 1fr;gap:3px 12px;margin:0;padding:5px 0;border-top:1px solid #f2f1ed}
+.dcard .dd:first-of-type{border-top:0;padding-top:0}
+.dd .k{color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase;align-self:start;padding-top:2px}
+details.whyd2{margin:7px 0 0}details.whyd2>summary{color:var(--muted);font-size:12px}
+table.dtab{width:100%;border-collapse:collapse;margin:4px 0 2px;font-size:13px}
+table.dtab td{padding:8px 10px 8px 0;border-top:1px solid #eeede9;vertical-align:top}
+table.dtab tr:first-child td{border-top:0}
+table.dtab td:first-child{padding-left:12px}
+table.dtab td.src{width:84px;white-space:nowrap;padding-top:9px}
+table.dtab td.pid{width:40px;white-space:nowrap;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+table.dtab tr.assumed td{background:#fdf6e6;border-top-color:#f6eccf}
+table.dtab tr.assumed td:first-child{border-left:3px solid var(--assumed);padding-left:9px}
+.srcpill{display:inline-block;font-size:10px;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;font-weight:500}
+.srcpill.assumed{background:var(--assumed)}.srcpill.doc{background:#d9d7d1;color:var(--muted)}.srcpill.data{background:var(--data)}.srcpill.user{background:var(--user)}
+ul.why{list-style:none;margin:5px 0 0;padding:0}ul.why li{padding:2px 0 2px 13px;position:relative}
 ul.why li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--assumed)}
 ul.why .pw{display:block;color:var(--muted);font-size:12px;margin-top:1px}
 """
@@ -136,14 +154,32 @@ DETAIL = [("Best for", "Best for"), ("Marks", "Marks"), ("Strongest channel", "S
           ("Other channels", "Other channels"), ("Trade-off", "Trade-off")]
 
 
-def design_detail(d):
-    """Full explainability for one design: what it is, what it's best at, its trade-off and the principles behind it."""
+def design_detail(d, open_why=False):
+    """Full explainability for one design: what it is, what it's best at, its trade-off and the principles behind it.
+
+    open_why: show the principle rationale expanded (the compare dialog is itself "why this design");
+    on the decisions page it stays collapsed so the long glosses don't bury the decisions.
+    """
     out = "".join(f'<div class="dd"><span class="k">{label}</span><span>{inline(d.get(col, ""))}</span></div>'
                   for label, col in DETAIL if d.get(col, "").strip())
     pr = d.get("Principles", "")
     if pr.strip():
-        out += f'<div class="dd"><span class="k">Why these choices</span>{principle_lines(pr)}</div>'
+        out += (f'<details class="whyd2"{" open" if open_why else ""}>'
+                f'<summary>Why these choices</summary>{principle_lines(pr)}</details>')
     return out
+
+
+PILL = {"assumed": "assumed", "doc": "docs", "data": "data", "user": "you"}
+SRC_ORDER = {"assumed": 0, "doc": 1, "data": 2, "user": 3}  # assumed first: what to check rises to the top
+
+
+def decision_table(decs):
+    """One block's decisions as a scannable Source | ID | Decision table, assumed rows first and tinted."""
+    rows_html = "".join(
+        f'<tr class="{s}"><td class="src"><span class="srcpill {s}">{PILL[s]}</span></td>'
+        f'<td class="pid">{i}</td><td>{inline(t)}</td></tr>'
+        for i, t, s in sorted(decs, key=lambda r: SRC_ORDER.get(r[2], 9)))  # stable: keeps doc order within a source
+    return f'<table class="dtab"><tbody>{rows_html}</tbody></table>'
 
 
 def overview(folder, link=False):
@@ -159,24 +195,16 @@ def overview(folder, link=False):
         text = block(secs, pre)
         design_items = ""
         if pre == "4.":
-            design_items = "".join(f'<div class="dcard" id="d{d["#"]}"><h3>{d["#"]} · {inline(d.get("Design", ""))}</h3>{design_detail(d)}</div>'
-                                   for d in designs(text))
+            cards = "".join(f'<div class="dcard{" primary" if "primary" in d.get("Design", "").lower() else ""}" id="d{d["#"]}">'
+                            f'<h3>{d["#"]} · {inline(d.get("Design", ""))}</h3>{design_detail(d)}</div>'
+                            for d in designs(text))
+            design_items = f'<div class="dgrid">{cards}</div>' if cards else ""
         decs = decisions(text)
-        assumed = [t for _, t, s in decs if s == "assumed"]
-        settled = [(t, s) for _, t, s in decs if s != "assumed"]
-        if not (design_items or assumed or settled):
+        if not (design_items or decs):
             continue
         out.append(f"<h2>{name}</h2>{design_items}")
-        if assumed:
-            out.append('<p class="lead">⚠ Check these — assumed by Claude</p><ul>'
-                       + "".join(f'<li class="assumed">{inline(t)}</li>' for t in assumed) + "</ul>")
-        if settled:
-            c = {}
-            for _, s in settled:
-                c[s] = c.get(s, 0) + 1
-            summ = ", ".join(f"{v} {SRCWORD[k]}" for k, v in c.items())
-            out.append(f'<details><summary>Settled — {summ}</summary><ul>'
-                       + "".join(f'<li class="{s}">{inline(t)}</li>' for t, s in settled) + "</ul></details>")
+        if decs:
+            out.append(decision_table(decs))
     fb = [r for r in rows(block(secs, "7.")) if r and r[0].isdigit()]
     if fb:
         out.append("<h2>Your feedback</h2><ul>" + "".join(
@@ -321,7 +349,7 @@ def compare(folders):
                          f'<button class="whybtn" type="button" onclick="why(this)">Why this design →</button>'
                          f'<dialog class="whyd"><div class="whyhead"><h3>{k} · {inline(d.get("Design", ""))}</h3>'
                          f'<button class="x" type="button" onclick="this.closest(\'dialog\').close()" aria-label="Close">×</button></div>'
-                         f'{design_detail(d)}</dialog>'
+                         f'{design_detail(d, open_why=True)}</dialog>'
                          "</div>")
         out.append(f'<div class="row"><b><a href="{f.name}/decisions.html">{q}</a>{counts_bar(block(secs, "4."))}</b>{"".join(cards)}</div>')
     out += ["</section>",
