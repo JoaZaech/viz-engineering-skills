@@ -74,3 +74,7 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 | Domain: the question and its real need | yes / no | <…> |
 | Persona: readable in their moment of use | yes / no | <…> |
 | Data: attribute types, real counts, aggregate integrity | yes / no | <…> |
+
+## Related
+
+From [domain-situation.md](domain-situation.md), [data-abstraction.md](data-abstraction.md). Feeds [encoding.md](encoding.md), [idioms.md](idioms.md).

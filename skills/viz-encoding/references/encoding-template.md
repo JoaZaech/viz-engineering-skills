@@ -72,3 +72,7 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 | Persona: readable in their moment of use | yes / no | <…> |
 | Task: the primary task, right action on the right target | yes / no | <…> |
 | Data: attribute types, real counts, aggregate integrity | yes / no | <…> |
+
+## Related
+
+From [task-abstraction.md](task-abstraction.md), [data-abstraction.md](data-abstraction.md). Decided with [idioms.md](idioms.md); colours in [colors.md](colors.md); cross-view rules in [shared-encoding.md](shared-encoding.md).

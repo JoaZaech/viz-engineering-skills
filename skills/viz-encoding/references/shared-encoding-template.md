@@ -35,3 +35,7 @@ A view that deliberately departs from a shared agreement, so the next agent does
 
 | # | About | Question | Best guess used |
 |---|---|---|---|
+
+## Related
+
+Under [encoding.md](encoding.md); colour in [colors.md](colors.md).

@@ -47,3 +47,7 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 | Persona: readable in their moment of use | yes / no | <…> |
 | Task: the primary task, right action on the right target | yes / no | <…> |
 | Data: attribute types, real counts, aggregate integrity | yes / no | <…> |
+
+## Related
+
+Decided with [encoding.md](encoding.md); from [task-abstraction.md](task-abstraction.md).

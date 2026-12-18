@@ -64,3 +64,7 @@ Questions still waiting for the user. Each has the best guess this doc uses unti
 | # | About | Question | Best guess used | Who could answer |
 |---|---|---|---|---|
 | O1 | <S1 / T1 / Q1 / data> | <question> | <guess> | <user / stakeholder / data owner> |
+
+## Related
+
+Downstream (Munzner block 2): [data-abstraction.md](data-abstraction.md), [task-abstraction.md](task-abstraction.md).

@@ -107,3 +107,7 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 | Positions | <n> | (`<lon>`, `<lat>`) <CRS> |
 | Grids | <n> | <grid> |
 | Hierarchies | <n> | `<a>` → `<b>` → `<c>` |
+
+## Related
+
+From [domain-situation.md](domain-situation.md). Pairs with [task-abstraction.md](task-abstraction.md); feeds [encoding.md](encoding.md).
