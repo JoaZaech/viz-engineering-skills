@@ -71,8 +71,7 @@ project/
       feedback.md              # the user's ratings, written by the feedback pill
     compare.html               # generated cross-question overview
     index.html                 # generated hub
-    link/                      # round 3's React source (several charts → app stack)
-    link.html                  # round 3: linked across questions, link/'s single-file build
+    link.html                  # round 3: linked across questions, plain D3 page
   app/                       # the shipped application (viz-integrate), React + D3
     <name>/
       src/                     # data seam, metrics, colours, selection, charts, views

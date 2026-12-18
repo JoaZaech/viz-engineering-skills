@@ -4,7 +4,6 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 
 | | |
 |---|---|
-| **Date** | <YYYY-MM-DD> |
 | **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
 | **Scope** | Static: one still image per task, no tooltips, filtering, zooming, animation or linked views |
 
@@ -72,9 +71,3 @@ Widening: target <…> → <families>; data <…> → <families>; by encoding: r
 | O1 | <…> | <…> | <…> |
 
 **Deferred:** interaction (tooltips, filtering, linked views), <other later topics, or none>
-
-## Changes
-
-| Date | What changed | Why (evidence) |
-|---|---|---|
-| <YYYY-MM-DD> | <first version> | <—> |

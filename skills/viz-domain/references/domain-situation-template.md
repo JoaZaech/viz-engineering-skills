@@ -2,7 +2,6 @@
 
 | | |
 |---|---|
-| **Date** | <YYYY-MM-DD> |
 | **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
 
 ## 1. Overview
@@ -65,11 +64,3 @@ Questions still waiting for the user. Each has the best guess this doc uses unti
 | # | About | Question | Best guess used | Who could answer |
 |---|---|---|---|---|
 | O1 | <S1 / T1 / Q1 / data> | <question> | <guess> | <user / stakeholder / data owner> |
-
-## 7. Changes
-
-The domain situation is a working document: when a later block shows a question or user was wrong, keep the first version and log the change.
-
-| Date | What changed | Why (evidence) |
-|---|---|---|
-| <YYYY-MM-DD> | <first version> | <—> |

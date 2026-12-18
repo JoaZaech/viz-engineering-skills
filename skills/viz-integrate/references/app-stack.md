@@ -1,6 +1,6 @@
 # App stack
 
-How to build anything that puts **several charts together**: the linked prototype (`viz-prototype` round 3) and the app (`viz-integrate`). A single chart stays a plain D3 HTML page (`viz-prototype` rounds 1–2). Once charts share a screen, the layout, the shared selection and the chrome around them decide whether it feels like a tool, and that is a framework's job.
+How to build anything that puts **several charts together**: the app (`viz-integrate`). Every `viz-prototype` round, the linked one included, stays a plain D3 HTML page. Once charts share a screen, the layout, the shared selection and the chrome around them decide whether it feels like a tool, and that is a framework's job.
 
 An existing app's framework and design system take precedence over this stack: build in theirs, keeping the division of labour in §2 (the other frameworks are in [shipping-patterns.md §4](shipping-patterns.md#4-framework-handoff)). Everything below is the greenfield default.
 
@@ -29,7 +29,7 @@ Svelte fits D3 just as well; choose it only when the team already writes Svelte.
 ## 3. Project layout
 
 ```
-<dir>/                 # prototypes/link/ (round 3) or app/<name>/ (viz-integrate)
+<dir>/                 # app/<name>/ (viz-integrate)
   src/
     data.ts            # the data seam: the only place rows come from
     metrics.ts         # every derived attribute, defined once

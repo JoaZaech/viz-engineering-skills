@@ -6,7 +6,6 @@ Terms are defined in the `viz-data-abstract` skill's data-types.md. Use only tho
 |---|---|
 | **File(s)** | `<path>` (one line per file) |
 | **Metadata** | <README, codebook, schema, URL; or none> |
-| **Date** | <YYYY-MM-DD> |
 | **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
 
 ## 1. Dataset
@@ -99,11 +98,3 @@ What neither the data, the documentation nor the user has answered yet. Each has
 | Positions | <n> | (`<lon>`, `<lat>`) <CRS> |
 | Grids | <n> | <grid> |
 | Hierarchies | <n> | `<a>` → `<b>` → `<c>` |
-
-## 10. Changes
-
-The abstraction is a working document: when the task abstraction, the encoding or a prototype shows an attribute or issue was wrong, keep the first version and log the change.
-
-| Date | What changed | Why (evidence) |
-|---|---|---|
-| <YYYY-MM-DD> | <first version> | <—> |

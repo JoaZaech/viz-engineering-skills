@@ -93,7 +93,7 @@ Done when one design is recommended with a task-based reason and its one named w
 
 ## 6. Colour definition
 
-Colour is defined once for the whole project, not per chart: the same value of an attribute gets the same colour in every view, prototype and dashboard, at any time. Write it to `docs/colors.md`; if it already exists, read it and only add what is missing. You may recolour an existing entry, but it is a project-wide change, not a per-chart one: every view built so far depends on it. So don't do it silently or on a whim — change the entry in the file (mark it **assumed**, not **user**), record the old and new hue and the reason in the Changes section, surface the change to the user so they can confirm or revert it, and rebuild every view from the file rather than patching one chart. Keep an entry the user has confirmed (**user**) unless you have a real reason to change it and you say what it is.
+Colour is defined once for the whole project, not per chart: the same value of an attribute gets the same colour in every view, prototype and dashboard, at any time. Write it to `docs/colors.md`; if it already exists, read it and only add what is missing. You may recolour an existing entry, but it is a project-wide change, not a per-chart one: every view built so far depends on it. So don't do it silently or on a whim — change the entry in the file in place (mark it **assumed**, not **user**), name the old and new hue and the reason in your message, surface the change to the user so they can confirm or revert it, and rebuild every view from the file rather than patching one chart. Keep an entry the user has confirmed (**user**) unless you have a real reason to change it and you say what it is.
 
 First decide what colour is **for** in each view, because the goal sets the palette ([viz-effectiveness.md](references/viz-effectiveness.md) on pop-out and discriminability):
 - **Identity:** tell categories apart (a line per fuel, a stacked bar). Uses the categorical colours below.
@@ -120,7 +120,7 @@ Consistency is the default, and the exceptions are deliberate and written down: 
   - Where two categories must be told apart on small marks, they also differ in luminance or carry a second cue (shape, a direct label), so hue is never the only cue.
   - Note in the doc which pairs failed and how you fixed them.
 
-Format: a table per attribute `| Value | Hex | Area hex | Reason | Source |` (Area hex `—` when the value never fills a large area), with the source **doc**, **assumed** or **user** as elsewhere. Then a short "D3 snippet" with the scales as code (`d3.scaleOrdinal().domain([...]).range([...])`, ordered scales with their named interpolator) that builds can copy unchanged, the View overrides table, and a Changes section (date, what changed, why).
+Format: a table per attribute `| Value | Hex | Area hex | Reason | Source |` (Area hex `—` when the value never fills a large area), with the source **doc**, **assumed** or **user** as elsewhere. Then a short "D3 snippet" with the scales as code (`d3.scaleOrdinal().domain([...]).range([...])`, ordered scales with their named interpolator) that builds can copy unchanged, and the View overrides table.
 
 Done when `docs/colors.md` covers every attribute any primary task could colour, each ordered scale named with its type, domain and interpolator, plus the fixed roles and the colour-blind, role-contrast and luminance-contrast checks, with a D3 snippet a build can copy unchanged.
 

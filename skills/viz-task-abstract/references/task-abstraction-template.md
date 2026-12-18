@@ -4,7 +4,6 @@ Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions an
 
 | | |
 |---|---|
-| **Date** | <YYYY-MM-DD> |
 | **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
 
 ## 1. Tasks per question
@@ -65,11 +64,3 @@ One block per domain question. A task the domain doc implies but no question ask
 | # | About | Question | Best guess used | Who could answer |
 |---|---|---|---|---|
 | O1 | <T1> | <question> | <guess> | <stakeholder / data owner> |
-
-## 7. Changes
-
-The abstraction is a working document: when encoding or a prototype shows a task was wrong, keep the first version above (struck through) and log the change here.
-
-| Date | What changed | Why (evidence) |
-|---|---|---|
-| <YYYY-MM-DD> | <first version> | <—> |

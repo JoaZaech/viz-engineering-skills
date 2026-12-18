@@ -4,7 +4,6 @@ The cross-view agreements every view honours, so the separate question views coh
 
 | | |
 |---|---|
-| **Date** | <date> |
 | **Status** | <draft / confirmed by user> |
 
 ## Shared attributes
@@ -36,8 +35,3 @@ A view that deliberately departs from a shared agreement, so the next agent does
 
 | # | About | Question | Best guess used |
 |---|---|---|---|
-
-## Changes
-
-| Date | What changed | Why (evidence) |
-|---|---|---|

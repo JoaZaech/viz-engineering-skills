@@ -4,7 +4,6 @@ Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom
 
 | | |
 |---|---|
-| **Date** | <YYYY-MM-DD> |
 | **Status** | <confirmed by user / draft: n open questions> |
 | **Scope** | Interaction and multiple-view idioms only. The static encoding is in docs/encoding.md; the build is in viz-integrate. |
 
@@ -35,9 +34,3 @@ Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom
 | # | About | Question | Best guess used |
 |---|---|---|---|
 | O1 | <…> | <…> | <…> |
-
-## Changes
-
-| Date | What changed | Why (evidence) |
-|---|---|---|
-| <YYYY-MM-DD> | <first version> | <—> |
