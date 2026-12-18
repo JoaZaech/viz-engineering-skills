@@ -117,7 +117,7 @@ Finish with the chosen design per question in one line and the one command to ru
 
 Run when the task needs interaction or the user asks to drill down, once a question has a chosen design (step 6). Build **one** runnable `prototypes/<folder>/interactive.html` of that chosen design with exactly the idioms `docs/idioms.md` names for **that design** (deciding them first with `viz-encoding`'s idiom phase when `docs/idioms.md` is missing or was written for a different design), on the dimension `docs/shared-encoding.md` flags as linkable; or record that the task needs no idiom and skip the round. Record one row per idiom, with its own weakness, in section 9 of `decisions.md`. The page writes its ratings to its own `feedback-interactive.md`. The full procedure is in [rounds-2-and-3.md](references/rounds-2-and-3.md#7-round-2--make-the-chosen-design-interactive-idiom-round).
 
-Done when each question whose task needs an idiom has a screenshot-checked `interactive.html` and section 9 records its idioms (or that none is needed).
+Done when each question whose task needs an idiom has a screenshot-checked `interactive.html` that passes the [interaction-craft](../viz-encoding/references/interaction-craft.md#done-when-checkable) check (glance, one-line tooltips, widgets matched to attributes) and section 9 records its idioms (or that none is needed).
 
 ## 8. Round 3 — link the chosen designs across questions (link round)
 

@@ -157,11 +157,11 @@ Only for genuinely spatial or 3D data (volumes, maps, scans), from `docs/data-ab
 
 ## 13. Write the idioms
 
-Fill [idioms-template.md](references/idioms-template.md) into `docs/idioms.md`: one section per primary task, each naming its idioms (manipulate, facet, reduce, navigate), or **none** with the reason. Record decisions (D1, …) and open questions (O1, …), with sources (**doc**, **data**, **assumed**, **user**) as elsewhere in the suite. For each idiom, write one line on *why the task needs it* — the same test `viz-integrate` applies to every chart it builds.
+Fill [idioms-template.md](references/idioms-template.md) into `docs/idioms.md`: one section per primary task, each naming its idioms (manipulate, facet, reduce, navigate), or **none** with the reason. Record decisions (D1, …) and open questions (O1, …), with sources (**doc**, **data**, **assumed**, **user**) as elsewhere in the suite. For each idiom, write one line on *why the task needs it* — the same test `viz-integrate` applies to every chart it builds. Then settle how the reader meets it, from [interaction-craft.md](references/interaction-craft.md): the hover line, and for each manipulate or reduce idiom the gesture on the chart or the widget (matched to its attribute), so the builders never invent controls.
 
 If deciding idioms shows the task or the encoding is wrong (every option tangles, the data can't support the drill-down), hand off to `viz-iterate` instead of patching here.
 
-Done when `docs/idioms.md` names each primary task's idioms (or **none**, with a reason), every idiom has a one-line why, and every judgement call is a D row or an O row.
+Done when `docs/idioms.md` names each primary task's idioms (or **none**, with a reason), every idiom has a one-line why, a gesture or widget, and at most three visible controls per view, and every judgement call is a D row or an O row.
 
 ---
 

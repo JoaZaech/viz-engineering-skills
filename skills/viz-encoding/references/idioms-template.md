@@ -23,6 +23,8 @@ Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom
 | **Reduce** | embed focus+context (one view) | <elide / superimpose layer / distort, or not needed> | <…> |
 | **Navigate** | slice / cut / project | <not needed unless spatial> | <…> |
 
+**Glance and controls** ([interaction-craft.md](interaction-craft.md)): the default state answers the task by <what the reader sees first> · **hover line:** `<mark name · value>` · **controls:** <idiom → gesture on the chart or widget + its option labels, at most three visible; or none>
+
 ## Decisions
 
 | # | About | Question | Answer | Consequence |

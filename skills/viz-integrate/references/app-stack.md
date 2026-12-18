@@ -24,7 +24,7 @@ Svelte fits D3 just as well; choose it only when the team already writes Svelte.
 - **Marks are JSX.** Compute scales in `useMemo` from the rows the chart currently shows (domains from `d3.extent` / `d3.max`, recomputed on every selection change), then render `<rect>`, `<circle>`, `<path d={line(rows)}>` with `.map`. Hover, selected and faded are props and state (opacity from the selection), so linking is a re-render.
 - **Axes, brush and zoom get their own `<g ref>`.** In a `useEffect` keyed on the scale, call `d3.select(ref.current).call(d3.axisBottom(x))` or attach `d3.brushX()`; the cleanup detaches the listeners. D3 writes only inside that `<g>`.
 - **Size from the panel.** The grid item decides a chart's size, and the chart fills it. A `useSize(ref)` hook over `ResizeObserver` gives the panel body's width and height (the panel minus its header). Charts take `width` and `height` as props and never read the window, so a resized or re-flowed panel just redraws.
-- **Tooltips** are one absolutely positioned element per chart, driven by hover state, formatted with the same `d3.format` as the axis.
+- **Tooltips** are one absolutely positioned element per chart, driven by hover state, formatted with the same `d3.format` as the axis. One line each ([interaction-craft.md](../../viz-encoding/references/interaction-craft.md#tooltips)); a breakdown is a click, not a longer tooltip.
 - **Porting a prototype's `draw(el, data)`:** scales → `useMemo`; each `.selectAll(...).data(...).join('rect')` → a JSX `.map`; axes → the ref'd `<g>`. A chart that is mostly a layout simulation (force-directed, animated treemap) may keep its whole `draw` behind one container ref in a `useEffect`: the whole chart then, never half of it.
 
 ## 3. Project layout

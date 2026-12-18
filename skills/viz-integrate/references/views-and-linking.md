@@ -131,12 +131,14 @@ Follow the craft and encoding rules of [viz-prototype step 3](../../viz-prototyp
 - **Colour.** Mostly neutral — greys for context, axes and less important series. Strong colour is reserved for what matters: the highlighted series, the selection, an alert, a value outside its target.
 - **Marks.** Prefer position and length (bars, lines, dots) over angle, area or colour intensity: no pie charts or gauges for KPIs, no 3D, no dual y-axes. Keep the same scale for the same measure wherever charts are compared.
 - **Text on the page:** only what reading the data needs — one short panel title (2–6 words) with the unit, axis labels, direct labels or a compact legend, tooltips. No question text, no numbering, no narrative subtitles, no finding sentences, no "Drag across a chart to…" hints; a brush cursor, a hover state and the context strip teach the interaction. Event markers (a rule with a one- or two-word label like "Nuclear exit") are fine where the domain needs them.
+- **Glance, hover, drill.** The default state of each view answers its question with no hover and no click; a tooltip is one line; a breakdown opens on click. Controls follow [interaction-craft.md](../../viz-encoding/references/interaction-craft.md): the widget its attribute calls for, gestures on the chart first, at most three visible per view.
 - **Trust.** Show the data source and the date of the last data point; give every KPI and derived measure a precise definition in a tooltip on its label (what counts, which formula, which reference). One number that disagrees with another report makes people distrust the whole thing — so every figure must match what the prototypes and the metric definitions (see [metrics as code](shipping-patterns.md#3-metrics-as-code)) produce for the same period.
 
 ## 7. Faults to catch
 
 Screenshot every view in its default state, then with one selection made (when the data has a time axis: zoomed into one period at its finest granularity; always: one category or item selected); look at each, and fix:
 
+- **wordy interaction:** a tooltip over one line, a list or sentence inside a tooltip, more than three visible controls on a view, a widget that doesn't match its attribute (a segmented control for 8 options, a date range as option buttons), option labels over two words;
 - **too much:** more than three charts or three KPIs on a view, or a chart whose "why needed" line you can't write;
 - **text that belongs to a prototype:** any question, `Q<n>` or finding sentence on the page;
 - **wrong drill-down:** a period selection that only greys out instead of zooming, a granularity switch that doesn't change the marks, totals that differ between granularities (the yearly sum must equal the sum of its months), shares averaged instead of recomputed, a KPI compared with itself;
