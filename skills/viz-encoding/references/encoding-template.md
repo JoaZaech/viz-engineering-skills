@@ -1,6 +1,6 @@
 # Visual encoding: <project name>
 
-Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`. Sketches: [encoding-sketches.html](encoding-sketches.html) (next to this doc).
+Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`. Sketches: `encoding-sketches.html` (next to this doc).
 
 | | |
 |---|---|
@@ -69,5 +69,16 @@ Widening: target <…> → <families>; data <…> → <families>; by encoding: r
 | # | About | Question | Best guess used |
 |---|---|---|---|
 | O1 | <…> | <…> | <…> |
+
+## Upstream-fit
+
+The check from [visualization-blocks.md](../../viz-domain/references/visualization-blocks.md#the-upstream-fit-check), one line each, run before the doc was written. Mark an answer **assumed** when nobody confirmed the block it rests on.
+
+| Outer block | Still served? | Evidence |
+|---|---|---|
+| Domain: the question and its real need | yes / no | <…> |
+| Persona: readable in their moment of use | yes / no | <…> |
+| Task: the primary task, right action on the right target | yes / no | <…> |
+| Data: attribute types, real counts, aggregate integrity | yes / no | <…> |
 
 **Deferred:** interaction (tooltips, filtering, linked views), <other later topics, or none>

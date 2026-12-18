@@ -16,7 +16,7 @@ When the user drifts, return to the domain and record the drift under Deferred i
 
 ## 1. Ground
 
-Read what the user already said, plus README and docs if present. List the data files and look at them as far as it helps you ask better questions (the columns, the period, a few rows). What a field *means to the users* still comes from them: turn what you read into questions ("is `weather` something you trust, or do you go by the rain amount?"), not into answers. The full profile belongs to `viz-data-abstract`. Fill the template with what is settled; list the rest as gaps.
+Fix the **project root** first ([Files on disk](references/visualization-blocks.md#files-on-disk): the cwd if it already holds `docs/`, otherwise the dataset's folder), work from it and say which folder it is. Then read what the user already said, plus README and docs if present. List the data files and look at them as far as it helps you ask better questions (the columns, the period, a few rows). What a field *means to the users* still comes from them: turn what you read into questions ("is `weather` something you trust, or do you go by the rain amount?"), not into answers. The full profile belongs to `viz-data-abstract`. Fill the template with what is settled; list the rest as gaps.
 
 Done when every template field is filled or listed as a gap.
 
@@ -59,4 +59,4 @@ Done when the target users are one concrete role and a specific persona for ever
 
 Finish with the primary persona in one sentence, the questions as the story they tell, and the questions with missing data.
 
-**You are here → what to do next.** The domain situation is written to `docs/domain-situation.md`. Next: run **`viz-data-abstract`** to type the data, or say "keep going" to continue the workflow. (In full-auto mode the conductor continues on its own — don't print this.)
+**You are here → what to do next.** The domain situation is written to `docs/domain-situation.md`. Next: run **`viz-data-abstract`** to type the data, or say "keep going" to continue the workflow. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)

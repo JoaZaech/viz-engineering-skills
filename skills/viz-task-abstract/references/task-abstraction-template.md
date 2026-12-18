@@ -64,3 +64,13 @@ One block per domain question. A task the domain doc implies but no question ask
 | # | About | Question | Best guess used | Who could answer |
 |---|---|---|---|---|
 | O1 | <T1> | <question> | <guess> | <stakeholder / data owner> |
+
+## Upstream-fit
+
+The check from [visualization-blocks.md](../../viz-domain/references/visualization-blocks.md#the-upstream-fit-check), one line each, run before the doc was written. Mark an answer **assumed** when nobody confirmed the block it rests on.
+
+| Outer block | Still served? | Evidence |
+|---|---|---|
+| Domain: the question and its real need | yes / no | <…> |
+| Persona: readable in their moment of use | yes / no | <…> |
+| Data: attribute types, real counts, aggregate integrity | yes / no | <…> |

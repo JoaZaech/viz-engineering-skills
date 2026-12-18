@@ -1,48 +1,62 @@
 ---
 name: viz-auto
 description: >-
-  Autonomous end-to-end run of the whole viz suite: from a dataset and a request to a running application without asking the user anything — every design block, the three prototype rounds and the integration, each judgement call marked assumed for review afterwards. Use when the user wants the full visualization workflow run for them (full auto, end to end, "just build it, don't ask me"), or hands over data and wants a finished dashboard or app back rather than options to choose from.
+  Run the whole viz suite unattended, from a dataset to a running application, marking every judgement call assumed for review afterwards. Use when the user wants the full visualization workflow done for them (full auto, end to end, "just build it, don't ask me") or hands over data and wants a finished dashboard or app back. Not for stepping through one block or steering the design yourself: run the block skills one at a time for that, or viz-iterate to rework a result.
 ---
 
 **The outcome:** starting from a dataset and whatever the user said, a connected, placed application in `app/<name>/` that answers the domain questions — opening from disk against the real data, with its shipping spec written for the user's own build — and the full record behind it: block docs in `docs/`, a prototype folder per question, every judgement call marked **assumed**, so the user's first act is to review a finished thing, not to answer a question.
 
-You are the **conductor**: you run the suite's skills in order, each in **autonomous** mode, and decide in the user's place wherever a skill waits for them. The work itself is in the skills; a stage here is done when the skill it names reaches its own final "Done when", so open that skill's `SKILL.md` and follow it in full rather than working from this summary. The mode's contract — your recommended answer becomes an **O row**, the questions go to `docs/questions-for-user.md`, the doc gets draft status — is "If the user can't answer now" in [interview.md](../viz-domain/references/interview.md); it replaces every ask, confirm and wait step in every skill you run.
+**The suite works both ways.** Every skill it runs is also a skill the user can run alone, one block at a time, answering its questions and steering. This conductor only supplies the answers a user would give, as **assumed** rows, and carries on. So whatever the user already did stands: a block doc, a prototype folder, a rating in `feedback*.md`, an outcome they chose. Scan `docs/`, `prototypes/` and `app/`, use what is there as it is, and run only what is missing, resuming from the first block with no doc. The mode's contract — your recommended answer becomes an **O row**, the questions go to `docs/questions-for-user.md`, the doc gets draft status — is "If the user can't answer now" in [interview.md](../viz-domain/references/interview.md); it replaces every ask, confirm and wait step in every skill you run.
 
-**What already exists stands.** A block doc, a prototype folder, a rating in `feedback.md` or an outcome the user chose is the user's word: use it as it is and run only what is missing. Scan `docs/`, `prototypes/` and `app/` to see which blocks already have their output and resume from the first one that doesn't.
+**You are the conductor, and you stay thin.** Run each stage as a **fresh subagent** (the Agent tool) that reads only the files on disk. The docs are the entire hand-off between stages, so nothing a stage knew can be lost between them, and a doc that a fresh reader can't act on is a defect to fix, not a gap to cover with chat context. Brief each subagent like a peer, in this order: the goal and the stage's skill (`SKILL.md` path, to follow in full, in autonomous mode); the project root; the docs and data to read; exactly which paths it may write (never another stage's files); and what to send back: the files written, the number of **assumed** rows, and anything it could not do. Then check the stage's own "Done when" yourself (open the files, look at the screenshots) before starting the next; never accept "done" on the subagent's word. Stages that don't depend on each other run in parallel (one prototype subagent per question). Without an Agent tool, or when launching one fails, run the stage yourself inline with the same steps and brief; say so in the hand-back.
 
-The one question you may ask: which dataset, when the working directory doesn't settle it.
+**Preflight, once, before stage 1.** Work from the **project root** ([Files on disk](../viz-domain/references/visualization-blocks.md#files-on-disk): the cwd if it already holds `docs/` or `prototypes/`, otherwise the dataset's folder; `cd` there and say which it is). Run `python <this skill folder>/scripts/preflight.py`: it reports the interpreter that has the `markdown` package, Node and npm, the network, and a headless browser, and prints `READY` or `DEGRADED: …`. A missing tool never stops the run: it degrades one step, you pass the exact interpreter and screenshot command to every subagent, and each skipped check (no browser: screenshots, so designs unchecked; no Node or network: no app build) becomes an **assumed** row and a line in the hand-back. The one question you may ask the user is which dataset, when the working directory doesn't settle it.
 
-## 1. Prototype every primary question
+## 1. Run the blocks
 
-Run `viz-prototype` round 1 (its steps 1–4). Its step 1 runs the missing blocks and writes their docs; its abstraction gate does **not** fire for you — you are the never-pause end of the dial, so the inferred persona and primary tasks become **assumed** rows for later review, not a question. Build a prototype folder for the question behind **each primary task** in `docs/task-abstraction.md`, since the application needs all of them.
+One fresh subagent per block, in order, each following its skill with the mode above: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding`'s **encoding phase** (steps 1–7, for every primary task, with `docs/shared-encoding.md` first when there are two or more questions, and `docs/colors.md`). Its idiom phase is not run now: an idiom is behaviour for a design that already works as a still image, so it waits for the chosen design (stage 4). Each writes its doc, marks every call **assumed**, runs its own upstream-fit check and appends its questions to `docs/questions-for-user.md`.
 
-Done when `docs/` holds all four block docs (plus `docs/shared-encoding.md` when there are two or more questions), every primary question has a folder whose designs you have checked in screenshots, and `build.py` has run clean.
+Between blocks, read the doc just written and check it is usable by the next: the persona is a specific person, the questions have real needs, every primary task names an action and a target. The abstraction gate of `viz-prototype` does **not** fire for you; the inferred persona and primary tasks are **assumed** rows for later review.
 
-## 2. Choose in the user's place
+Done when `docs/` holds the four block docs (plus `shared-encoding.md` for two or more questions and `colors.md`), each with its Upstream-fit section filled.
 
-`viz-prototype` steps 5–6 wait for the user's ratings. Take the choice yourself: per question, the design that `viz-integrate` step 1 would select (its rule 3: the design whose "Best for" matches the question's main task most directly, ties broken by the persona's moment of use). Write it into section 8 of that question's `decisions.md` marked **assumed**, with the runner-up and why each other design lost, and list it in section 6 (Open). Section 7 (Feedback) and `feedback.md` stay the user's: they record what a person said, so leave them as they are.
+## 2. Prototype every primary question (round 1)
+
+Run `viz-prototype` steps 2–4: one fresh subagent per primary question's folder (`prototypes/q<n>-<slug>/`), all at once, each reading the block docs first and building only contender designs (the persona-literacy gate applies). The designs and `decisions.md` are theirs; `docs/`, the hub and `compare.html` are not. When they finish, run `build.py` once (with the interpreter preflight named), look at a screenshot of every design and of the "All" grid and the thumbnails in `compare.html` (`scripts/shot.py --scroll`), and send a subagent back with the specific fault for any that fail.
+
+Done when every primary question has a folder whose designs you have seen in screenshots, and `build.py` ran clean.
+
+## 3. Choose in the user's place
+
+`viz-prototype` steps 5–6 wait for the user's ratings. Take the choice yourself, per question: the design whose "Best for" matches the question's main task most directly, ties broken by the persona's moment of use (`viz-integrate` step 1, rule 3). Write it into section 8 of that question's `decisions.md` marked **assumed**, with the runner-up and why each other design lost, and list it in section 6 (Open). Sections 7 (Feedback) and every `feedback*.md` stay the user's: they record what a person said.
 
 Done when every primary question has one chosen design in section 8, marked **assumed** and listed in Open.
 
-## 3. Make it interactive, then link it
+## 4. Make it interactive, then link it
 
-Run `viz-prototype` round 2 (step 7) for every chosen design; it runs `viz-encoding`'s idiom phase and skips a question whose task needs no idiom. With two or more questions, run round 3 (step 8). Where a round ends on the user's reaction, your screenshot check of the behaviour stands in for it, recorded in sections 9–10 as **assumed**.
+One fresh subagent for `viz-encoding`'s idiom phase (steps 8–13) **for the chosen designs** (`docs/idioms.md`; a task that needs no idiom says so), then, in parallel per question, `viz-prototype` round 2 (`interactive.html`), then for two or more questions round 3 (`prototypes/link.html`). Your screenshot check of the behaviour stands in for the user's reaction, recorded in sections 9–10 as **assumed**. Run `build.py` again.
 
-Done when `docs/idioms.md` covers every primary task, each task that needs an idiom has a checked `interactive.html`, and two or more questions share a checked `prototypes/link.html`.
+Done when `docs/idioms.md` covers every primary task, each task that needs an idiom has a screenshot-checked `interactive.html`, and two or more questions share a checked `link.html`.
 
-## 4. Integrate
+## 5. Integrate
 
-Run `viz-integrate` steps 1–6 on the chosen designs. Its app interview is answered from the repo: an existing app's stack if there is one, otherwise a greenfield React + D3 app in `app/<name>/` on the stack in [app-stack.md](../viz-integrate/references/app-stack.md).
+One fresh subagent runs `viz-integrate` steps 1–5 on the chosen designs, **unattended**: its step 6 (the walk-through with the user) is replaced by the hand-back below, and only its upstream-fit check runs. Its app interview is answered from the repo: an existing app's stack if there is one, otherwise the greenfield React + D3 app in `app/<name>/` on [app-stack.md](../viz-integrate/references/app-stack.md). It always builds the app, even when its own build-vs-buy would lean to buying, and records that as an **assumed** note. Live data, the wired action and deploying stay with the user's build, as decisions under the spec; the single-file build opens from disk against the real data so the user can walk the flow.
 
-**Build the views, spec the ship.** `viz-integrate` builds the chosen designs into linked views on the persona's surfaces as a real app, and writes the shipping spec (data seam, metrics, states, the action, where it deploys and the success metric) into `app/<name>/decisions.md`. Live data, the wired action and deploying stay with the user's build. The app's single-file build opens from disk against the real data so the user can walk the flow; everything the build must still do is a decision under the spec, and the riskiest calls are **assumed** in Open.
+You then check it yourself: `npm run build` clean, `dist/index.html` opened from disk in the headless browser, every view and one drill-down screenshotted and looked at, and the numbers on screen compared with the prototype data.
 
-Done when `npm run build` is clean and `app/<name>/dist/index.html` opens from disk (checked in a headless browser, every view and one drill-down), and `app/<name>/decisions.md` has every section filled, with the shipping spec and its **assumed** calls in Open.
+Done when `npm run build` is clean, `app/<name>/dist/index.html` opens from disk with every view and one drill-down checked, and `app/<name>/decisions.md` has every section filled, with the shipping spec and its **assumed** calls in Open.
 
-## 5. Hand back
+## 6. Gather the questions
 
-Open the prototype hub and the app, then tell the user, in this order:
+Every **assumed** row a person could answer differently must be in `docs/questions-for-user.md`, keyed by the row (`domain O3`, `prototype q1-months P15`, `app A12`): the block docs' O rows already are; append each prototype folder's section 6 Open and the app's Open. Write the file so it can be answered by "yes" or a correction.
+
+## 7. Hand back
+
+Open the prototype hub and the app (`open <path>` on macOS, `xdg-open` on Linux), then tell the user, in this order:
 1. what to open: `app/<name>/dist/index.html` and `prototypes/index.html`, by absolute path;
 2. per question, the chosen design in one line;
-3. the **assumed** calls most likely to be wrong — the O rows that, if answered differently, change a block (persona, a derived attribute's definition, the primary tasks, the chosen design) — and that all of them are in `docs/questions-for-user.md`;
-4. what was left for them: live data, the wired action and deploying, from the shipping spec (step 4);
-5. the next move: rate the designs with the feedback pill and run `viz-iterate`, which re-runs from the earliest block an answer changes.
+3. the **assumed** calls most likely to be wrong — the rows that, if answered differently, change a block (persona, a derived attribute's definition, the primary tasks, the chosen design) — and that all of them are in `docs/questions-for-user.md`;
+4. what was left for them: live data, the wired action and deploying, from the shipping spec, and anything the preflight degraded (a check or build that could not run);
+5. the next move: rate the designs with the feedback pill and run `viz-iterate`, which reads the ratings and any answers in `docs/questions-for-user.md` and re-runs from the earliest block an answer changes.
+
+Say plainly what you did not check and what failed on the way.

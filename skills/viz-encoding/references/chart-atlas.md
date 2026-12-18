@@ -7,8 +7,8 @@ What charts exist, and for each the data it takes, the task it serves, its marks
 | You have | Look in | You get |
 |---|---|---|
 | An encoding: a mark and a channel per attribute (step 3) | [atlas/by-encoding.md](atlas/by-encoding.md): the rows for your main value's channel, then your mark | the charts that already use that encoding: a match, near matches, or none |
-| A task target (step 4) | §1 | the families made for that question |
-| The data the task can supply, derived shapes included (step 4) | §2 | the families the data makes possible; the design often comes from this list |
+| A task target (steps 1 and 4) | §1 | the families made for that question |
+| The data the task can supply, derived shapes included (steps 1 and 4) | §2 | the families the data makes possible; the design often comes from this list |
 | A chart name | `grep -n "^## .*<name>" atlas/*.md` (aliases sit in the parentheses); a rarer variant with `grep -n "<name>" atlas/*.md` | its full entry, or its table row |
 | A near fit that a variant might fix | [atlas/transformations.md](atlas/transformations.md) | the same data in another coordinate system, layout or aggregation |
 

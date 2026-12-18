@@ -82,6 +82,15 @@ What neither the data, the documentation nor the user has answered yet. Each has
 |---|---|---|---|---|
 | O1 | `<attribute>` | <question> | <guess> | <data owner / docs URL> |
 
+## Upstream-fit
+
+The check from [visualization-blocks.md](../../viz-domain/references/visualization-blocks.md#the-upstream-fit-check), one line each, run before the doc was written. Mark an answer **assumed** when nobody confirmed the block it rests on.
+
+| Outer block | Still served? | Evidence |
+|---|---|---|
+| Domain: the question and its real need | yes / no | <…> |
+| Persona: readable in their moment of use | yes / no | <…> |
+
 ## 9. Summary
 
 | Group | Count | Attributes |

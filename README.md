@@ -61,9 +61,11 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 | "Combine Q1 and Q2 into a dashboard and ship it" | `viz-integrate` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
 
-**Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check.
+**Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check (each stage runs as a fresh subagent that reads only the docs on disk, so the docs are the whole hand-off).
 
-**The usual path:** jump straight to `viz-prototype` to see several options per question (up to five), rate them in the page (★ Closest · Keep · Drop · tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` (encoding then idiom) → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
+**Or steer it yourself.** Every skill is also a standalone, human-in-the-loop step: run `viz-domain`, `viz-data-abstract`, … one at a time, answer their short rounds of numbered questions, and edit the docs. The two mix: whatever doc, prototype or rating already exists stands, and `viz-auto` (or `viz-prototype`) runs only what is missing.
+
+**The usual path:** jump straight to `viz-prototype` to see several options per question (up to five), rate them in the page (1–5 stars · Delete · issue tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` (encoding then idiom) → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
 
 ## The skills
 
@@ -93,8 +95,8 @@ open viz-engineering-skills/examples/seattle-rides/prototypes/index.html   # xdg
 
 ## Requirements
 
-- **No server.** Every page is a self-contained HTML file you open from disk; your data stays inlined in it. Prototype pages load D3.js and a web font from a CDN, so viewing them needs an internet connection.
-- The agent uses **Python 3** with the [`markdown`](https://pypi.org/project/Markdown/) package to build `viz-prototype`'s overview pages (`pip install markdown`). You never run it yourself. The other skills need nothing beyond the agent.
+- **No server.** Every page is a self-contained HTML file you open from disk; your data stays inlined in it. `build.py` inlines a vendored copy of D3.js into every page, so they open offline; only the web font is loaded from the network and falls back to the system font without it.
+- The agent uses **Python 3** with the [`markdown`](https://pypi.org/project/Markdown/) package to build `viz-prototype`'s overview pages (`pip install markdown`), and a headless Chrome, Chromium, Brave or Edge to look at what it builds. `viz-integrate` and `viz-auto` also need **Node 20+ and npm** (with network) to build the app. `python skills/viz-auto/scripts/preflight.py` reports what a machine has; a missing tool degrades one step and is recorded in the run, it doesn't stop it.
 
 ## Credits
 

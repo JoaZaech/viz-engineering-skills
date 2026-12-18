@@ -22,14 +22,14 @@ Four nested blocks. Each inner block is a subset of the block immediately surrou
 
 ## Where am I?
 
-Each block has a skill. Find the skill you are running, do only that block's work, then hand off to the next.
+Each block has a skill. Find the skill you are running, do only that block's work, then hand off to the next. A skill prints its closing "You are here → next" note only when the user called it directly; when `viz-auto`, `viz-prototype` or another skill runs it as a step, it skips the note (the caller decides what comes next).
 
 | Block | Skill | Answers | Output | Next |
 |---|---|---|---|---|
 | [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves, in two phases: visual encoding first, then interaction idiom) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md`, `docs/idioms.md` | `viz-prototype` |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves, in two phases: visual encoding first, then interaction idiom) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md`, `docs/idioms.md` (+ `docs/shared-encoding.md` for several questions) | `viz-prototype` |
 | [4. Algorithm](#4-algorithm) | **deferred** — not yet handled | How to render? | | |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
@@ -42,8 +42,12 @@ A topic that belongs to an outer block, but was never settled, sends you back to
 The suite is **one pipeline** with **one dial** — how often it stops to ask the user. It is not three separate workflows; the entry points below are just preset positions of the same dial. The positions, from most to least human-in-the-loop:
 
 - **Pause every block (guided / "walk me through it")** — each block skill grills the user, waits, and confirms its summary before writing its doc. Reached by calling a block skill directly, or by asking to be walked through it. This is the full engineering mode: you drive block by block and the skill tells you what to run next at every stop.
-- **Pause once at the abstraction boundary (the default)** — for a request that names no mode (e.g. "here's `data.csv`, show me options"), the suite confirms the two outer, cheapest-to-correct levels **once** — the target user and the primary tasks — then runs autonomously through encoding, idiom and the designs. This is the default for `viz-prototype`: one short gate, not a full interview, so the human still owns *what matters* before any tokens go on 5×N designs.
+- **Pause once at the abstraction boundary (the default)** — for a request that names no mode (e.g. "here's `data.csv`, show me options"), the suite confirms the two outer, cheapest-to-correct levels **once** — the target user and the primary tasks — then runs autonomously through encoding, idiom and the designs. This is the default for `viz-prototype`: one short gate, not a full interview, so the human still owns *what matters* before any tokens go on the designs.
 - **Never pause (full auto)** — `viz-auto` runs the whole chain from data to a running application without asking anything; each judgement call is marked **assumed** for review afterwards, collected in `docs/questions-for-user.md`. The one question it may still ask is which dataset.
+
+**Every skill works both ways.** Each skill is written to be run by a person, step by step, and to be run by a conductor with no one to answer: the steps, the "Done when" lines and the doc are the same, only who supplies the answers changes. So a user can run `viz-domain`, `viz-data-abstract`, … one at a time and steer each, or hand the whole chain to `viz-auto`, and can mix the two: whatever a block doc already holds stands, and a conductor resumes from the first block that has no doc.
+
+**Who does the work in an autonomous run.** The conductor stays thin: it runs each stage as a **fresh subagent** that reads only the docs on disk (the docs are the whole hand-off between stages, which also proves they are self-sufficient), checks the stage's "Done when" itself, and never writes a stage's output itself. Where the environment has no subagent tool, it runs the stage inline with the same steps. A person running a skill directly works inline in their own session.
 
 The mechanics are one shared contract in [interview.md](interview.md): rounds, recommended answers, **D rows** vs **O rows**, and the draft fallback that any autonomous stretch uses. Whichever position is in force, carry it through every block; where the suite runs autonomously the user reviews the O rows afterwards instead of answering up front.
 
@@ -51,9 +55,12 @@ The mechanics are one shared contract in [interview.md](interview.md): rounds, r
 
 One project, one tree. Every skill writes into this layout; none invents its own paths.
 
+**The project root** is the folder that holds `docs/`, `prototypes/` and `app/`. It is the cwd when the cwd already has `docs/` or `prototypes/`; otherwise it is the dataset's own folder (a dataset in `examples/rides/data.csv` gives the root `examples/rides/`). Work from it (`cd` there) and say which folder it is. `<name>` for `app/<name>/` is a short kebab-case product name, the same everywhere it is written. A prototype folder is `q<n>-<slug>` (the domain question's number and a one- or two-word slug, `q1-months`), one per domain question that owns a primary task.
+
 ```
 project/
   docs/                      # the specs: one per block, plus the shared contracts
+    questions-for-user.md      # every assumed row a person could answer differently (autonomous runs)
     domain-situation.md        # block 1             (viz-domain)
     data-abstraction.md        # block 2, data       (viz-data-abstract)
     task-abstraction.md        # block 2, task       (viz-task-abstract)
@@ -64,14 +71,16 @@ project/
     shared-encoding.md         # cross-question contract, multi-question only
   prototypes/                # disposable pictures to react to (viz-prototype)
     <question>/
-      index.html               # the 5 static designs
+      index.html               # 1-5 static designs (contenders)
       interactive.html         # round 2: the chosen design's idioms
       decisions.md             # the record for this question
       decisions.html           # generated from decisions.md
-      feedback.md              # the user's ratings, written by the feedback pill
+      feedback.md              # ratings of index.html, written by the feedback pill
+      feedback-interactive.md  # ratings of interactive.html (the pill writes one file per page)
     compare.html               # generated cross-question overview
-    index.html                 # generated hub
+    index.html                 # generated hub (build.py writes it; never by hand)
     link.html                  # round 3: linked across questions, plain D3 page
+    feedback-link.md           # ratings of link.html
   app/                       # the shipped application (viz-integrate), React + D3
     <name>/
       src/                     # data seam, metrics, colours, selection, charts, views
@@ -79,7 +88,7 @@ project/
       decisions.md
 ```
 
-**Authored vs generated.** `decisions.html`, `compare.html`, `prototypes/index.html` and each `feedback.md` are rebuilt by the skills or the feedback pill — never hand-edit them. Everything else is authored. A question's feedback lives beside its prototype in `prototypes/<question>/feedback.md`, not in `docs/`, so one question's whole record (designs, decisions, ratings) sits in one folder.
+**Authored vs generated.** `decisions.html`, `compare.html`, `prototypes/index.html` and each `feedback*.md` are rebuilt by the skills or the feedback pill — never hand-edit them. Everything else is authored. A question's feedback lives beside its prototype in `prototypes/<question>/feedback.md`, not in `docs/`, so one question's whole record (designs, decisions, ratings) sits in one folder.
 
 ## Validating a block
 
@@ -97,7 +106,7 @@ A block nests inside the ones around it, so its output is only right while it st
 - **Task** — does it serve the primary task, the right action on the right target (`docs/task-abstraction.md`)?
 - **Data** — does the data actually support it (`docs/data-abstraction.md`): the attribute types, the real counts, the aggregate's integrity?
 
-Record the four answers where the block records its decisions, so the self-check is visible, not assumed. If any answer is **no**, the design is wrong at *that outer block*, not at yours: re-open it with `viz-iterate` (it re-runs from the earliest wrong block) rather than patching inward. This is the nested model's core discipline — each block earns its place by re-passing the ones around it.
+Record the four answers in the block's own **Upstream-fit** section (every block doc template has one; the prototype's is in `decisions.md` section 4, the app's in its Open section), so the self-check is visible, not assumed. If any answer is **no**, the design is wrong at *that outer block*, not at yours: re-open it with `viz-iterate` (it re-runs from the earliest wrong block) rather than patching inward. This is the nested model's core discipline — each block earns its place by re-passing the ones around it.
 
 ---
 

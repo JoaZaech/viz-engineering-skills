@@ -1,7 +1,7 @@
 ---
 name: viz-data-abstract
 description: >-
-  Data abstraction (Munzner's "What?"): identify and describe a dataset's type(s), items, keys, attributes and their types, derived and dropped attributes, data-quality issues and open questions. Use after the domain situation is clarified, before choosing a visualization, or when the user asks what kind of data they have.
+  Data abstraction (Munzner's "What?"): identify and describe a dataset's type(s), items, keys, attributes and their types, derived and dropped attributes, data-quality issues and open questions. Use as the data half of block 2 in the viz suite (after viz-domain, before viz-task-abstract), or when the user asks what kind of data they have before choosing a visualization.
 ---
 
 Describe the dataset in abstract terms: its **dataset type(s)**, its **items**, and each **attribute**'s type. Types follow **semantics**, never storage: `"5k"` is a string but ordinal; a ZIP code is an integer but categorical.
@@ -12,7 +12,7 @@ Vocabulary and allowed values: [data-types.md](references/data-types.md), with v
 
 ## 1. Ground
 
-Read the domain situation (stakeholders, questions, data) from `docs/domain-situation.md`; if absent, run `viz-domain` first. Identify the dataset it concerns, which may be several files, searching the working directory if the user didn't name it.
+Read the domain situation (stakeholders, questions, data) from `docs/domain-situation.md`; if absent, run `viz-domain` first. Identify the dataset it concerns, which may be several files, looking in the project root (the cwd if it holds `docs/`, otherwise the folder the data file sits in) if the user didn't name it.
 
 Done when the file(s) are named and the stakeholders' questions are known.
 
@@ -61,6 +61,6 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 
 Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions.
 
-**Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: does it still serve the outer block that exists — the domain question, the real need and the persona (`docs/domain-situation.md`)? Record the answer in the doc. If it fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
+**Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: does it still serve the outer block that exists — the domain question, the real need and the persona (`docs/domain-situation.md`)? Record the answer in the doc's **Upstream-fit** section. If it fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
 
-**You are here → what to do next.** The data abstraction is written to `docs/data-abstraction.md`. Next: run **`viz-task-abstract`**, the other half of this block, or say "keep going" to continue the workflow. (In full-auto mode the conductor continues on its own — don't print this.)
+**You are here → what to do next.** The data abstraction is written to `docs/data-abstraction.md`. Next: run **`viz-task-abstract`**, the other half of this block, or say "keep going" to continue the workflow. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)

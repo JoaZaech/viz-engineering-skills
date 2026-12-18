@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+body { margin: 0; background: #fbfbf9; color: #1f2933; font-family: 'Public Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; }
+button { font: inherit; }

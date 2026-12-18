@@ -1,23 +1,77 @@
 """Build the prototype pages in the user's prototypes/ folder (default: ./prototypes).
 
-    python <this skill folder>/scripts/build.py [prototypes-dir]
+    python <this skill folder>/scripts/build.py [prototypes-dir] [--title "Hub title"]
+    python <this skill folder>/scripts/build.py --vendor page.html [page2.html ...]   # no `markdown` package needed
 
+What it does (rerun after any decisions.md or page change; the .md files stay the source of truth):
 - inlines the pinned D3 libraries from ../vendor in place of their jsDelivr <script src> tags, so the pages work offline
-  (`build.py --vendor page.html ...` does only this, for any page);
-- inlines feedback.js (next to this script) into every prototype page (<folder>/index.html, <folder>/interactive.html of each folder with a decisions.md, and link.html, round 3's linked page), so the pages stay self-contained;
-- writes <folder>/decisions.html (one prototype) and compare.html (all side by side) from each decisions.md;
-- writes the hub index.html (the navigator that switches between the prototype folders, their decisions, interactive/linked views and compare.html) from the folders that exist, so the hub is always present and in sync — never hand-write it.
-The .md files stay the source of truth; rerun after any decisions.md or index.html change.
-Only .html and .md files are written into the prototypes folder.
+  (`--vendor` does only this, for any page);
+- inlines feedback.js (next to this script) into every prototype page: <folder>/index.html and <folder>/interactive.html of each
+  folder with a decisions.md, and prototypes/link.html (round 3's linked page), so the pages stay self-contained;
+- writes <folder>/decisions.html (one question) and prototypes/compare.html (all questions side by side) from each decisions.md;
+- writes the hub prototypes/index.html (see "Hub" below). The hub is generated, never hand-written: edits are overwritten.
+Only .html and .md files are written into the prototypes folder. Needs the python `markdown` package (`pip install markdown`)
+except for `--vendor`.
+
+Hub (prototypes/index.html), generated from the folders that contain a decisions.md:
+- one slim top bar and, below it, one full-size iframe holding the selected page; no other text;
+- bar group "Question": one pill per folder, in folder-name order, labelled `Q<n>` from the `# Prototype decisions: Q<n>: <question>`
+  H1 of its decisions.md (the folder name when the H1 has no Q<n>), the full question as the tooltip. The list of questions is one
+  JSON array (`QS`) at the top of the hub's script;
+- bar group "View" (when a question is selected): Prototype (<folder>/index.html), Interactive (<folder>/interactive.html, disabled
+  and greyed when that file doesn't exist), Decisions (<folder>/decisions.html);
+- right-hand group: "Compare all" (compare.html), "Linked" (link.html, only when prototypes/link.html exists), and an
+  "Open on its own" link to the page currently shown;
+- state lives in the URL hash: #q1 (prototype), #q1/3 (its design 3), #q1/interactive, #q1/decisions, #compare, #link;
+  an unknown hash opens the first question; the hash changes with every pill, so a view can be bookmarked or sent;
+- compare.html asks the hub (postMessage {viz:"dim"}) to fade its bar while a "Why this design" dialog is open.
+Hub title: --title, default "<Project folder> — prototypes" where the project folder is the parent of the prototypes folder
+(dashes/underscores become spaces, title-cased).
+
+decisions.md contract (see references/decisions-template.md): `# Prototype decisions: Q<n>: <question>` H1; sections headed
+`## N. Name` for N = 1..10 (a missing or mis-numbered one is warned about, and that block is left out of the pages); decision rows
+`| P<n> | decision | source |` with source doc/data/assumed/user; section 4 a table `| # | Design | Marks | ... | Principles |` with
+1-5 design rows (an error otherwise); section 6 a `- [ ]` checklist; section 7 feedback rows `| Round | Design | Closeness | Status |
+Issues |`; the current round from a Status table cell `| **Status** | round N ...` or a bold line `**Status:** round N` (without
+either, a warning is printed and the highest feedback round is used). compare.html shows only the current round's stars.
+feedback.md / feedback-*.md (written by the feedback pill, one file per page) are never read here: the agent copies their rows
+into section 7.
+
+Page contract (index.html of each folder; interactive.html and link.html need only the header and the feedback hooks):
+- globals `D` (array of designs, each with a `short` name), `cur` (active index, 0-based, -1 = the All grid) and `show(i)`:
+  without them the feedback pill falls back to one design, so the star rating/Delete/Undo apply to a single page-wide design
+  and Delete cannot hide anything;
+- an `<h1>` or `<header>` with the page's title: the pill's file header and the single-design fallback name come from it;
+- nav buttons and All-grid cards carrying `data-design="<n>"` (1-based): without them Delete has nothing to hide;
+- `?thumb` in the URL: the page must render the chart only (feedback.js hides header, nav, .cap, .sub and the pill), because
+  compare.html embeds every design as `<folder>/index.html?thumb#<n>`; a page that ignores `#<n>` shows the wrong design there;
+- hash `#<n>` opens design n (the hub's #q1/3 forwards it).
 """
-import json, re, sys
+import argparse, html, json, re, sys
 from pathlib import Path
 
-import markdown
-
-ROOT = Path(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "prototypes").resolve()
+ROOT = Path("prototypes").resolve()
 FEEDBACK = Path(__file__).resolve().parent / "feedback.js"
 VENDOR = Path(__file__).resolve().parent.parent / "vendor"  # mirrors cdn.jsdelivr.net/npm/<package>@<version>/<path>
+MAX_DESIGNS = 5
+SECTION_NAMES = ["Domain situation", "Data abstraction", "Task abstraction", "Encoding", "Build", "Open", "Feedback", "Outcome",
+                 "Idiom round", "Link round"]
+_md = None
+
+
+def markdown_mod():
+    """Import `markdown` only when a page needs it, so `--vendor` works without the package."""
+    global _md
+    if _md is None:
+        try:
+            import markdown as m
+        except ImportError:
+            sys.exit("build.py needs the python package 'markdown' (not installed for this interpreter): pip install markdown"
+                     " -- or run it with an interpreter that has it. (build.py --vendor works without it.)")
+        _md = m
+    return _md
+
+
 CDN_TAG = re.compile(r'<script\s+src="(https://cdn\.jsdelivr\.net/npm/([^"]+))"\s*>\s*</script>')
 MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>", re.S)
 BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "Encoding"), ("5.", "Build"),
@@ -48,7 +102,7 @@ summary::-webkit-details-marker{display:none}summary:before{content:"▸ "}detai
 .dcard h3{font-size:13px;margin:0 0 10px}
 .dd{display:grid;grid-template-columns:116px 1fr;gap:3px 12px;margin:0;padding:5px 0;border-top:1px solid #f2f1ed}
 .dcard .dd:first-of-type{border-top:0;padding-top:0}
-.dd .k{color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase;align-self:start;padding-top:2px}
+.dd .k{color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;align-self:start;padding-top:2px}
 details.whyd2{margin:7px 0 0}details.whyd2>summary{color:var(--muted);font-size:12px}
 table.dtab{width:100%;border-collapse:collapse;margin:4px 0 2px;font-size:13px}
 table.dtab td{padding:8px 10px 8px 0;border-top:1px solid #eeede9;vertical-align:top}
@@ -58,7 +112,7 @@ table.dtab td.src{width:84px;white-space:nowrap;padding-top:9px}
 table.dtab td.pid{width:40px;white-space:nowrap;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 table.dtab tr.assumed td{background:#fdf6e6;border-top-color:#f6eccf}
 table.dtab tr.assumed td:first-child{border-left:3px solid var(--assumed);padding-left:9px}
-.srcpill{display:inline-block;font-size:10px;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;font-weight:500}
+.srcpill{display:inline-block;font-size:12px;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;font-weight:500}
 .srcpill.assumed{background:var(--assumed)}.srcpill.doc{background:#d9d7d1;color:var(--muted)}.srcpill.data{background:var(--data)}.srcpill.user{background:var(--user)}
 ul.why{list-style:none;margin:5px 0 0;padding:0}ul.why li{padding:2px 0 2px 13px;position:relative}
 ul.why li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--assumed)}
@@ -87,7 +141,7 @@ def rows(text):
 
 def inline(s):
     s = re.sub(r"~~(.+?)~~", r"<del>\1</del>", s)  # python-markdown has no strikethrough; viz-iterate strikes first versions
-    return markdown.markdown(s).removeprefix("<p>").removesuffix("</p>")
+    return markdown_mod().markdown(s).removeprefix("<p>").removesuffix("</p>")
 
 
 def source(cell):
@@ -254,7 +308,7 @@ CMP_CSS = """
 .bar span{display:block}.cnt{font-size:12px;color:var(--muted);margin-bottom:6px}
 .chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#f1f0ed;margin:2px 4px 0 0}
 .task{font-weight:600;background:#e8eef7}
-.row{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:10px;align-items:start;margin-bottom:14px}
+.row{display:grid;grid-template-columns:150px repeat(var(--n,5),minmax(0,1fr));gap:10px;align-items:start;margin-bottom:14px}
 .row>b{font-size:12px;padding-top:4px}
 .th{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .th:hover{border-color:#1c1c1a}.fr{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fafaf9}
@@ -297,12 +351,24 @@ def html_attr(s):
     return re.sub(r"~~.+?~~\s*(→\s*)?|[*`]", "", s).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
-def feedback_of(md, secs):
+STATUS = re.compile(r"\*\*Status(?::\*\*|\*\*\s*[:|])\s*round\s+(\d+)", re.I)  # `| **Status** | round N`, `**Status:** round N`, `**Status**: round N`
+
+
+def current_round(md, name="decisions.md"):
+    """The round from the Status line, or None (with a warning) when there is none."""
+    m = STATUS.search(md)
+    if not m:
+        print(f"{name}: no Status line, falling back to the highest feedback round")
+    return int(m.group(1)) if m else None
+
+
+def feedback_of(md, secs, name="decisions.md"):
     """Section-7 rows | round | design | closeness | status | issues | -> {design#: (closeness, deleted)}."""
     fb = [r for r in rows(block(secs, "7.")) if r and r[0].isdigit() and r[1][:1].isdigit()]
     # only ratings of the page's current round: a revised round reuses design numbers for new designs
-    m = re.search(r"\*\*Status\*\*\s*\|\s*round (\d+)", md)
-    cur = int(m.group(1)) if m else max((int(r[0]) for r in fb), default=0)
+    cur = current_round(md, name)
+    if cur is None:
+        cur = max((int(r[0]) for r in fb), default=0)
     return {r[1].split()[0]: (r[2] if len(r) > 2 else "", len(r) > 3 and r[3].strip().lower() == "deleted")
             for r in fb if int(r[0]) == cur}
 
@@ -316,6 +382,7 @@ def compare(folders):
         qid = re.search(r"Q\d", q)
         data.append((f, secs, q, qid.group(0).lower() if qid else f.name, md))
     n = len(data)
+    ncols = max([len(designs(block(secs, "4."))) for _, secs, *_ in data] + [1])  # one column per design of the widest question
 
     def cells(fn):
         return f'<div class="grid" style="--n:{n}">' + "".join(f'<div class="cell"><h3>{q}</h3>{fn(secs)}</div>' for f, secs, q, *_ in data) + "</div>"
@@ -334,7 +401,7 @@ def compare(folders):
            '<section class="blk"><h2>2 · Task abstraction</h2><p class="sub">The main task as {action, target}.</p>', cells(task), "</section>",
            '<section class="blk"><h2>3 · Encoding / interaction idiom</h2><p class="sub">The designs per question. Chips name the principles applied; click a design to open it.</p>']
     for f, secs, q, qid, md in data:
-        fb = feedback_of(md, secs)
+        fb = feedback_of(md, secs, f"{f.name}/decisions.md")
         cards = []
         for d in designs(block(secs, "4.")):
             k = d["#"]
@@ -351,7 +418,7 @@ def compare(folders):
                          f'<button class="x" type="button" onclick="this.closest(\'dialog\').close()" aria-label="Close">×</button></div>'
                          f'{design_detail(d, open_why=True)}</dialog>'
                          "</div>")
-        out.append(f'<div class="row"><b><a href="{f.name}/decisions.html">{q}</a>{counts_bar(block(secs, "4."))}</b>{"".join(cards)}</div>')
+        out.append(f'<div class="row" style="--n:{ncols}"><b><a href="{f.name}/decisions.html">{q}</a>{counts_bar(block(secs, "4."))}</b>{"".join(cards)}</div>')
     out += ["</section>",
             '<section class="blk"><h2>4 · Algorithm / build</h2><p class="sub">Library, layout and rendering choices.</p>',
             cells(lambda s: counts_bar(block(s, "5.")) + decision_list(block(s, "5."))), "</section>",
@@ -391,13 +458,19 @@ def hub_items(folders):
     return out
 
 
-def hub(folders, has_link):
+def default_title(root):
+    """'<Project folder> — prototypes', the project folder being the parent of the prototypes folder."""
+    name = re.sub(r"[-_]+", " ", root.parent.name).strip().title() or "Project"
+    return f"{name} \u2014 prototypes"
+
+
+def hub(folders, has_link, title):
     """The navigator that switches between the prototype folders, their interactive/decisions views, compare.html and link.html.
 
     Written from the folders that exist, so it is always in sync; never hand-write it. Routes on the hash:
     #q1, #q1/3 (design 3), #q1/interactive, #q1/decisions, #compare, #link.
     """
-    data = json.dumps({"QS": hub_items(folders), "HAS_LINK": has_link}, ensure_ascii=False)
+    data = json.dumps({"QS": hub_items(folders), "HAS_LINK": has_link}, ensure_ascii=False).replace("</", "<\\/")
     script = """
 const {QS, HAS_LINK} = %s;
 const bar = document.getElementById("bar"), frame = document.getElementById("frame");
@@ -456,15 +529,40 @@ render();
     body = '<div id="bar"></div><iframe id="frame" title="prototype"></iframe><script>%s</script>' % script
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Seattle Weekend Riders \\u2014 prototypes</title>'
+            '<title>%s</title>'
             '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">'
-            '<style>%s</style></head><body>%s</body></html>' % (HUB_CSS, body)).replace("\\u2014", "\u2014").replace("\\u2197", "\u2197")
+            '<style>%s</style></head><body>%s</body></html>' % (html.escape(title), HUB_CSS, body)).replace("\\u2197", "\u2197")
 
 
-def main(root=None):
+def check_decisions(f):
+    """Warn about section headings build.py relies on; return the number of designs in section 4."""
+    md = (f / "decisions.md").read_text()
+    heads = re.findall(r"^## (.*)$", md, re.M)
+    nums = [int(m.group(1)) for h in heads if (m := re.match(r"(\d+)\.\s", h))]
+    unnumbered = [h for h in heads if not re.match(r"\d+\.\s", h)]
+    missing = [n for n in range(1, len(SECTION_NAMES) + 1) if n not in nums]
+    if missing or unnumbered or nums != sorted(nums) or len(nums) != len(set(nums)):
+        why = []
+        if missing:
+            why.append("missing " + ", ".join(f"'## {n}. {SECTION_NAMES[n - 1]}'" for n in missing))
+        if unnumbered:
+            why.append("not numbered: " + ", ".join(f"'## {h}'" for h in unnumbered))
+        if nums != sorted(nums) or len(nums) != len(set(nums)):
+            why.append("sections out of order or repeated")
+        print(f"{f.name}/decisions.md: section headings must be '## N. Name' for N=1..{len(SECTION_NAMES)} ({'; '.join(why)})")
+    return len(designs(block(sections(md), "4.")))
+
+
+def main(root=None, title=None):
     global ROOT
     ROOT = Path(root).resolve() if root else ROOT
+    if not ROOT.is_dir():
+        sys.exit(f"build.py: no such folder: {ROOT}")
     folders = sorted(p.parent for p in ROOT.glob("*/decisions.md"))
+    markdown_mod()  # fail before touching any page when the package is missing
+    bad = [(f.name, n) for f in folders if not 1 <= (n := check_decisions(f)) <= MAX_DESIGNS]
+    if bad:
+        sys.exit("build.py: expected 1-%d designs in section 4 of each decisions.md, found: %s" % (MAX_DESIGNS, ", ".join(f"{a}: {n}" for a, n in bad)))
     pages = [p for name in ("index.html", "interactive.html") for f in folders if (p := f / name).exists()]
     if (ROOT / "link.html").exists():
         pages.append(ROOT / "link.html")
@@ -474,15 +572,18 @@ def main(root=None):
     for f in folders:
         (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS, body=f'<div class="one">{KEY}{overview(f)}</div>'))
     (ROOT / "compare.html").write_text(PAGE.format(title="Compare prototypes", css=CSS + CMP_CSS, body=compare(folders)))
-    (ROOT / "index.html").write_text(hub(folders, (ROOT / "link.html").exists()))
-    for f in folders:
-        assert len(designs(block(sections((f / "decisions.md").read_text()), "4."))) in range(1, 10), f"{f.name}: expected 1-9 designs"
+    (ROOT / "index.html").write_text(hub(folders, (ROOT / "link.html").exists(), title or default_title(ROOT)))
     print("built", ", ".join(f.name for f in folders), "+ compare.html + hub")
 
 
 if __name__ == "__main__":
-    if "--vendor" in sys.argv:  # build.py --vendor page.html ...: only inline the vendored libraries into these pages
-        for f in sys.argv[sys.argv.index("--vendor") + 1:]:
+    ap = argparse.ArgumentParser(description="Build the prototype pages, decisions.html, compare.html and the hub index.html.")
+    ap.add_argument("root", nargs="?", default="prototypes", help="the prototypes folder (default: ./prototypes)")
+    ap.add_argument("--title", help="hub title (default: '<project folder> \u2014 prototypes')")
+    ap.add_argument("--vendor", nargs="+", metavar="PAGE", help="only inline the vendored libraries into these pages (no markdown needed)")
+    a = ap.parse_args()
+    if a.vendor:
+        for f in a.vendor:
             inline_vendor(Path(f))
     else:
-        main()
+        main(a.root, a.title)

@@ -1,8 +1,10 @@
 // Feedback pill for viz-prototype pages; build.py inlines this file into every prototype index.html. Needs the page globals D, cur and show(i).
 // Each design gets a 1–5 star closeness rating (how close it is to what the user imagined) and issue tags. Delete hides a design from the page —
 // its nav entry and All-grid card (both carry data-design="<n>", 1-based) and the active view — while keeping it in the record; "Show deleted" brings them back.
-// No server: feedback lives in localStorage. "Save feedback" (Chromium; File System Access API) links the project's prototypes/ folder once,
-// after which every click rewrites prototypes/<folder>/feedback.md, which viz-iterate reads. "Copy" puts the table on the clipboard as the fallback. Works from file://.
+// No server and no browser storage: the ratings live in memory for as long as the page is open. "Download" saves them as a file named after
+// the page (feedback.md for index.html, feedback-<page>.md for interactive.html, link.html, ...) that the user drops into prototypes/<folder>/
+// (link.html's feedback-link.md into prototypes/); "Copy" puts the same table on the clipboard to paste into the chat. Closing the page with
+// ratings that are neither downloaded nor copied asks for confirmation. Works from file://.
 (() => {
   // ?thumb = thumbnail mode for compare.html: chart only, no header, captions, nav or feedback
   if (new URLSearchParams(location.search).has("thumb")) {
@@ -11,46 +13,39 @@
     document.head.append(st);
     return;
   }
+  // One file per page. index.html (or a folder URL with no file name) -> feedback.md; any other page (interactive.html, link.html, ...) ->
+  // feedback-<name>.md, so one page's download never overwrites another's. link.html lives in prototypes/, so its file is prototypes/feedback-link.md.
   const dir = decodeURIComponent(location.pathname.split("/").slice(-2, -1)[0] || "prototype");
-  const KEY = "viz-feedback:" + dir;
+  const base = decodeURIComponent(location.pathname.split("/").pop() || "");
+  const main = base === "" || base.toLowerCase() === "index.html";
+  const FILE = main ? "feedback.md" : "feedback-" + base.replace(/\.[^.]*$/, "") + ".md";
+  const WHO = dir + (main ? "" : "/" + base);
   const TAGS = ["Wrong chart type", "Hard to read", "Too busy", "Headline off", "Colours", "Missing context"];
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-  const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} write(); };
-  const idb = (mode, f) => new Promise(res => { // the linked folder handle survives reloads in IndexedDB
-    const r = indexedDB.open("viz-feedback", 1); r.onupgradeneeded = () => r.result.createObjectStore("h");
-    r.onsuccess = () => { const q = f(r.result.transaction("h", mode).objectStore("h")); q.onsuccess = () => res(q.result); q.onerror = () => res(); };
-    r.onerror = () => res();
-  });
-  let root, failed = false; // the picked prototypes/ folder; feedback is written to <dir>/feedback.md inside it
-  if (window.showDirectoryPicker) idb("readonly", s => s.get("root")).then(h => { root = h; render(); });
+  let dirty = false; // ratings changed since the last Download or Copy
+  const save = () => { dirty = true; };
   function table() {
     const rows = Object.keys(st).sort((a, b) => a - b).filter(k => st[k].stars || st[k].deleted || (st[k].tags || []).length)
       .map(k => `| ${k} ${st[k].name} | ${st[k].stars ? st[k].stars + "/5" : ""} | ${st[k].deleted ? "deleted" : ""} | ${(st[k].tags || []).join(", ")} |`);
     return `| Design | Closeness | Status | Issues |\n|---|---|---|---|\n${rows.join("\n")}`;
   }
-  async function write() {
-    if (!root) return;
-    try {
-      const o = { mode: "readwrite" }; // after a reload the permission must be re-granted, which the rating click allows
-      if (await root.queryPermission(o) !== "granted" && await root.requestPermission(o) !== "granted") throw 0;
-      let d = root; try { d = await root.getDirectoryHandle(dir); } catch {} // picked prototypes/ → write <dir>/feedback.md; picked the folder itself → write feedback.md in it
-      const w = await (await d.getFileHandle("feedback.md", { create: true })).createWritable();
-      await w.write(`# Feedback: ${dir}\n\n${document.querySelector("h1")?.textContent || ""}\n\nWritten by the feedback pill, updated ${new Date().toISOString()}. Closeness is the user's 1–5 star rating of how close each design is to what they want; a "deleted" status means the user hid it as a wrong direction. The agent copies these into section 7 of decisions.md with the round number.\n\n${table()}\n`);
-      await w.close(); failed = false;
-    } catch { failed = true; }
-    render();
+  function fileText() {
+    return `# Feedback: ${WHO}\n\n${document.querySelector("h1")?.textContent || ""}\n\nWritten by the feedback pill, updated ${new Date().toISOString()}. Closeness is the user's 1–5 star rating of how close each design is to what they want; a "deleted" status means the user hid it as a wrong direction. The agent copies these into section 7 of decisions.md with the round number.\n\n${table()}\n`;
   }
-  async function link() {
-    try { root = await showDirectoryPicker({ id: "viz-prototypes", mode: "readwrite" }); idb("readwrite", s => s.put(root, "root")); write(); } catch {}
+  function download() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([fileText()], { type: "text/markdown" }));
+    a.download = FILE; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    dirty = false; downloaded = true; render();
   }
-  let copied = false, showDeleted = false, tagsOpen = false;
+  addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  let downloaded = false, copied = false, showDeleted = false, tagsOpen = false;
   // A multi-design index.html defines the globals D (the design list) and cur (the active index); a single-design
   // interactive.html or link.html doesn't, so fall back to one design and index 0. typeof reads the lexical global without redeclaring it.
   const D2 = (typeof D !== "undefined" && Array.isArray(D)) ? D
     : [{ short: (document.querySelector("header")?.textContent || document.title || "Design").trim() }];
   const curNow = () => (typeof cur !== "undefined" ? cur : 0);
-  let st = load();
-  for (const k in st) if (st[k].name && st[k].name !== D2[+k - 1]?.short) delete st[k]; // designs were removed or renumbered: drop stale ratings
+  const st = {};
 
   const css = document.createElement("style");
   css.textContent = `
@@ -117,14 +112,19 @@
     const n = Object.values(st).filter(x => x.stars || x.deleted || (x.tags || []).length).length;
     const e = document.createElement("div"); e.className = "row";
     if (nDead) e.append(btn(showDeleted ? `Hide deleted (${nDead})` : `Show deleted (${nDead})`, showDeleted, () => { showDeleted = !showDeleted; applyHide(); render(); }));
-    if (window.showDirectoryPicker) e.append(btn(failed ? "Feedback ⚠ retry" : root ? `Feedback ✓ (${n})` : "Save feedback", false, root && !failed ? write : link));
+    if (n) e.append(btn(downloaded && !dirty ? `Downloaded ✓ ${FILE}` : `Download ${FILE}`, false, download));
     e.append(btn(copied ? "Copied ✓" : "Copy", false, copyRows));
     if (i < 0) box.append(e); else box.lastChild.append(...e.childNodes);
   }
   function copyRows() {
-    const text = `Feedback for ${dir}:\n${table()}`;
-    navigator.clipboard.writeText(text).then(() => { copied = true; render(); setTimeout(() => { copied = false; render(); }, 1500); },
-      () => prompt("Copy this feedback:", text));
+    const text = `Feedback for ${WHO}:\n${table()}`;
+    const done = () => { dirty = false; copied = true; render(); setTimeout(() => { copied = false; render(); }, 1500); };
+    const fallback = () => { // no async clipboard on file:// in some browsers: select a textarea and execCommand
+      const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove();
+      if (ok) done(); else prompt("Copy this feedback:", text);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   }
   const orig = window.show || function () {};
   window.show = function (i) { orig(skipDeleted(i)); applyHide(); render(); };

@@ -34,3 +34,14 @@ Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom
 | # | About | Question | Best guess used |
 |---|---|---|---|
 | O1 | <…> | <…> | <…> |
+
+## Upstream-fit
+
+The check from [visualization-blocks.md](../../viz-domain/references/visualization-blocks.md#the-upstream-fit-check), one line each, run before the doc was written. Mark an answer **assumed** when nobody confirmed the block it rests on.
+
+| Outer block | Still served? | Evidence |
+|---|---|---|
+| Domain: the question and its real need | yes / no | <…> |
+| Persona: readable in their moment of use | yes / no | <…> |
+| Task: the primary task, right action on the right target | yes / no | <…> |
+| Data: attribute types, real counts, aggregate integrity | yes / no | <…> |
