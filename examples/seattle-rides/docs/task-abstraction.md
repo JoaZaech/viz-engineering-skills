@@ -4,7 +4,7 @@ Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions an
 
 | | |
 |---|---|
-| **Status** | draft: 10 open questions, see docs/questions-for-user.md |
+| **Status** | draft: 10 assumptions, see docs/questions-for-user.md |
 
 Written in an unattended run: nobody was available to answer, so the choice of primary tasks and every real-need revision is an **assumed** O row (O1–O10). The only settled inputs are the user's own questions Q1 and Q3 (domain D2, D3). Numbers below were read from `data.csv` or the data card; the three marked "(new)" were counted for this block.
 
@@ -174,7 +174,7 @@ Ranked by how much the planner's two decisions (the calendar, the rain-out rule)
 
 | Attribute | Attribute type | Meaning | Formula | Base | Why |
 |---|---|---|---|---|---|
-| `next_week_good` | categorical (bool) | rained-out weekend day: `is_good_day` of the same weekday one week later (date + 7 days). Open (O3, O10). | for each day with `is_rained_out` and `is_weekend`, look up `is_good_day` at `date` + 7; no value if date + 7 is past 2015-12-31 (2015-12-27) | share of rained-out weekend days (136); reported by weekday and by season only with counts: Saturday 24 of 61 (39 %), Sunday 25 of 75 (33 %); Dec–Feb 7 of 50, Mar–May 19 of 35, Jun–Aug 10 of 12, Sep–Nov 13 of 39 (new). "Next week not rained out" instead of "good": 53 % instead of 36 % (O10). | Q3 (T3c) |
+| `next_week_good` | categorical (bool) | rained-out weekend day: `is_good_day` of the same weekday one week later (date + 7 days). Assumed (O3, O10). | for each day with `is_rained_out` and `is_weekend`, look up `is_good_day` at `date` + 7; no value if date + 7 is past 2015-12-31 (2015-12-27) | share of rained-out weekend days (136); reported by weekday and by season only with counts: Saturday 24 of 61 (39 %), Sunday 25 of 75 (33 %); Dec–Feb 7 of 50, Mar–May 19 of 35, Jun–Aug 10 of 12, Sep–Nov 13 of 39 (new). "Next week not rained out" instead of "good": 53 % instead of 36 % (O10). | Q3 (T3c) |
 | `season` | ordinal, cyclic | month: Dec–Feb, Mar–May, Jun–Aug, Sep–Nov | map from `month` | n/a (grouping); the groups hold 50–53 weekends | Q4, Q5, Q6 (the grouping the sample sizes support) |
 
 ## 5. Decisions
@@ -185,7 +185,7 @@ Only what the user's own words and the domain doc settle; the run could not ask 
 |---|---|---|---|---|
 | D1 | T1, T3 | Which questions are the user's own? | Q1 ("which months give the most good riding days") and Q3 ("when rain cancels a ride, how long does it last") (domain D2, D3) | T1 and T3 must be answerable from the data, whatever else is chosen; both are primary. What "good" and "how long" mean stays assumed (domain O5–O7). |
 
-## 6. Open questions
+## 6. Assumptions
 
 All **assumed**: the best guess is what this doc uses, and each is also in `docs/questions-for-user.md`.
 

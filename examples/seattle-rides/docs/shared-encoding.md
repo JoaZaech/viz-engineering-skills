@@ -4,7 +4,7 @@ The cross-view agreements every view honours, so the separate question views coh
 
 | | |
 |---|---|
-| **Status** | draft: 3 open questions, see docs/questions-for-user.md. Written in an unattended run; every agreement below is **assumed**. |
+| **Status** | draft: 3 assumptions, see docs/questions-for-user.md. Written in an unattended run; every agreement below is **assumed**. |
 
 ## Shared attributes
 
@@ -37,7 +37,7 @@ The attributes a selection, brush or filter travels on when the views are linked
 |---|---|---|---|
 | none yet | | | The three chosen designs follow every agreement. The unchosen alternatives that use rows (T1 B, T5 C) turn the key axis vertical; they are sketches only and would be recorded here if chosen. |
 
-## Open questions
+## Assumptions
 
 | # | About | Question | Best guess used |
 |---|---|---|---|

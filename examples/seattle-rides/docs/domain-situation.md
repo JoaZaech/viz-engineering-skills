@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | draft: 15 open questions, see docs/questions-for-user.md |
+| **Status** | draft: 15 assumptions, see docs/questions-for-user.md |
 
 Project root: `examples/seattle-rides/`. Written in an unattended run: nobody was available to answer, so everything beyond the user's one sentence (D1–D4) is an **assumed** O row, each with the best guess this doc uses.
 
@@ -76,7 +76,7 @@ Only what the user said in the one-sentence brief and what the run was handed.
 
 **Deferred to later blocks:** none raised by the user. (Chart types, layout, interaction, format and hosting were not discussed; the attribute types, keys and the abstract form of Q1–Q6 go to `viz-data-abstract` and `viz-task-abstract`.)
 
-## 6. Open questions
+## 6. Assumptions
 
 Everything below is an **assumed** guess used until the planner answers; each is also in `docs/questions-for-user.md`.
 

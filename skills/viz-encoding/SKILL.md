@@ -24,7 +24,7 @@ When the project has more than one question whose views will later sit together 
 The contract holds three things:
 - **Shared attributes.** Every attribute used by more than one question, with its one agreed encoding: the channel and, where it matters for cross-view reading, the axis orientation and the scale domain (so time runs the same way and the same quantity uses the same scale on every screen). Colour stays defined once in `docs/colors.md` (step 6), the single colour source; the contract points to it rather than copying hues.
 - **Linkable dimensions.** Which attributes a selection, brush or filter travels on when the views are later linked (usually time and the main category). Naming them now tells each design which dimension to make selectable, so the link round of `viz-prototype` and `viz-integrate` land on an encoding built for it.
-- **Open questions.** Where two questions want to encode a shared attribute differently and the conflict isn't resolved yet: ask the user to decide it (attended), or an O row when unattended.
+- **Assumptions.** Where two questions want to encode a shared attribute differently and the conflict isn't resolved yet: ask the user to decide it (attended), or an O row when unattended.
 
 **When the user is answering (attended), the contract waits for the chart names.** Don't write `docs/shared-encoding.md` first. Name each question's chart types (the step 4 checkpoint), then propose the shared attributes' channels and linkable dimensions in a few lines from those names, and write the file once the user has reacted. When you run unattended, write it first, as above.
 
@@ -102,7 +102,7 @@ Done when the charts considered in widening are listed as kept or dropped with t
 
 Recommend one design, with the reason in 2 to 3 sentences that refer to the task (not to taste), and name one thing it shows badly. Every encoding has a weakness, and naming it shows what a second view or the interaction milestone must cover. Ask the user to confirm the choice (when they already picked from the names in step 4, that is the confirmation), as in [interview.md](../viz-domain/references/interview.md); if they can't answer now, the choice is an O row and the doc a draft, as described there.
 
-Done when one design is recommended with a task-based reason and its one named weakness, and the choice is confirmed (D row); unattended, recorded open (O row).
+Done when one design is recommended with a task-based reason and its one named weakness, and the choice is confirmed (D row); unattended, recorded assumed (O row).
 
 ## 6. Colour definition
 
@@ -120,7 +120,7 @@ Done when `docs/colors.md` covers every attribute any primary task could colour,
 
 ## 7. Write
 
-Fill [encoding-template.md](references/encoding-template.md) into `docs/encoding.md` (attended: each task's section was written when you confirmed that task, so this step completes the doc and runs the upstream-fit check): one section per primary task with the task sentence, the attribute table (attribute, type, role, levels or range, rank, channel, reason), the dataset type and the counts after derivation, the mark, the arrangement and orientation, the encoding line and its atlas match, the charts considered when widening, the three alternatives, the real-value sample, the chosen design and its weakness. Record decisions (D1, …) and open questions (O1, …). The colours themselves live only in `docs/colors.md`; `docs/encoding.md` refers to it.
+Fill [encoding-template.md](references/encoding-template.md) into `docs/encoding.md` (attended: each task's section was written when you confirmed that task, so this step completes the doc and runs the upstream-fit check): one section per primary task with the task sentence, the attribute table (attribute, type, role, levels or range, rank, channel, reason), the dataset type and the counts after derivation, the mark, the arrangement and orientation, the encoding line and its atlas match, the charts considered when widening, the three alternatives, the real-value sample, the chosen design and its weakness. Record decisions (D1, …) and assumptions (O1, …). The colours themselves live only in `docs/colors.md`; `docs/encoding.md` refers to it.
 
 Done when `docs/encoding.md` is filled for every primary task, and **each chosen design names a real atlas chart (its family and name) with the fit check passed, or is a justified own-design that names the 2–3 nearest atlas charts it was kept over** — a design naming no atlas chart and no rejected neighbours is not done, and sends you back to the step-1 shortlist — and the doc's **Upstream-fit** section is filled.
 
@@ -172,7 +172,7 @@ Only for genuinely spatial or 3D data (volumes, maps, scans), from `docs/data-ab
 
 ## 13. Write the idioms
 
-Fill [idioms-template.md](references/idioms-template.md) into `docs/idioms.md` (attended: each task's section was written when the user confirmed it at its checkpoint, so this step completes the doc and runs the upstream-fit check): one section per primary task, each naming its idioms (manipulate, facet, reduce, navigate), or **none** with the reason. Record decisions (D1, …), asking the user for every judgement call that is theirs (open questions, O1, …, only when unattended or deferred), with sources (**doc**, **data**, **assumed**, **user**) as elsewhere in the suite. For each idiom, write one line on *why the task needs it* — the same test `viz-integrate` applies to every chart it builds. Then settle how the reader meets it, from [interaction-craft.md](references/interaction-craft.md): the hover line, and for each manipulate or reduce idiom the gesture on the chart or the widget (matched to its attribute), so the builders never invent controls.
+Fill [idioms-template.md](references/idioms-template.md) into `docs/idioms.md` (attended: each task's section was written when the user confirmed it at its checkpoint, so this step completes the doc and runs the upstream-fit check): one section per primary task, each naming its idioms (manipulate, facet, reduce, navigate), or **none** with the reason. Record decisions (D1, …), asking the user for every judgement call that is theirs (assumptions, O1, …, only when unattended or deferred), with sources (**doc**, **data**, **assumed**, **user**) as elsewhere in the suite. For each idiom, write one line on *why the task needs it* — the same test `viz-integrate` applies to every chart it builds. Then settle how the reader meets it, from [interaction-craft.md](references/interaction-craft.md): the hover line, and for each manipulate or reduce idiom the gesture on the chart or the widget (matched to its attribute), so the builders never invent controls.
 
 If deciding idioms shows the task or the encoding is wrong (every option tangles, the data can't support the drill-down), hand off to `viz-iterate` instead of patching here.
 

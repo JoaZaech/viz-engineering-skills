@@ -4,10 +4,10 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 
 | | |
 |---|---|
-| **Status** | draft: 9 open questions, see docs/questions-for-user.md |
+| **Status** | draft: 9 assumptions, see docs/questions-for-user.md |
 | **Scope** | Static: one still image per task, no tooltips, filtering, zooming, animation or linked views. Encoding phase only (steps 1–7); the idiom phase has not run. |
 
-Written in an unattended run: nobody was available, so every choice is an **assumed** O row except where a doc already settles it (D1). Persona gate: Dana reads bar and line charts, tables and a calendar, not box plots, ECDFs, violins, radial charts or interval charts (domain O14, assumed). Primary tasks are T1, T3 and T5 of the task doc; T2, T4, T6 are not encoded here (listed under Open questions).
+Written in an unattended run: nobody was available, so every choice is an **assumed** O row except where a doc already settles it (D1). Persona gate: Dana reads bar and line charts, tables and a calendar, not box plots, ECDFs, violins, radial charts or interval charts (domain O14, assumed). Primary tasks are T1, T3 and T5 of the task doc; T2, T4, T6 are not encoded here (listed under Assumptions).
 
 ## T1: compare and rank all 12 months on `good_share`, then locate the break points between the months worth a full schedule, the in-between and the thin ones, and read each month's level (discover/verify; browse; compare, then identify; targets extremes and trend)
 
@@ -254,7 +254,7 @@ A and B are close in effectiveness: B shows n and the winter claim ("2 filled sq
 |---|---|---|---|---|
 | D1 | T1, T3 | Which tasks must be encoded whatever else is chosen? | The user's own questions Q1 and Q3 (domain D2, D3; task D1) | T1 and T3 are encoded, with their primary status taken from the task doc; T5 is the third primary task there (assumed, task O1). |
 
-## Open questions
+## Assumptions
 
 All **assumed**: the best guess is what this doc uses, and each is also in `docs/questions-for-user.md` (the cross-view agreements are `docs/shared-encoding.md` O1–O3).
 

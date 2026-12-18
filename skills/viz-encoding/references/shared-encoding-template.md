@@ -31,7 +31,7 @@ A view that deliberately departs from a shared agreement, so the next agent does
 | View | Agreement | What differs | Why |
 |---|---|---|---|
 
-## Open questions
+## Assumptions
 
 | # | About | Question | Best guess used |
 |---|---|---|---|

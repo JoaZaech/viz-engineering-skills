@@ -4,7 +4,7 @@ Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom
 
 | | |
 |---|---|
-| **Status** | <confirmed by user / draft: n open questions> |
+| **Status** | <confirmed by user / draft: n assumptions> |
 | **Scope** | Interaction and multiple-view idioms only. The static encoding is in docs/encoding.md; the build is in viz-integrate. |
 
 ## T1: <action + target + data, copied from the task abstraction>
@@ -31,7 +31,7 @@ Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom
 |---|---|---|---|---|
 | D1 | <T1 / facet> | <question> | <answer> | <consequence> |
 
-## Open questions
+## Assumptions
 
 | # | About | Question | Best guess used |
 |---|---|---|---|

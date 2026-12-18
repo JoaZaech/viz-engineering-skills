@@ -6,7 +6,7 @@ Terms are defined in the `viz-data-abstract` skill's data-types.md. Use only tho
 |---|---|
 | **File(s)** | `<path>` (one line per file) |
 | **Metadata** | <README, codebook, schema, URL; or none> |
-| **Status** | <confirmed by user / draft: n open questions, the O rows below> |
+| **Status** | <confirmed by user / draft: n assumptions, the O rows below> |
 
 ## 1. Dataset
 
@@ -41,7 +41,7 @@ One row per attribute you keep, raw and derived. Attribute type is exactly one v
 
 | Attribute | Attribute type | Ordering direction | Unit | Meaning | Source | Data type | Data model | Confidence |
 |---|---|---|---|---|---|---|---|---|
-| `<attribute>` | <categorical / ordinal / quantitative> | <— / sequential / diverging / cyclic> | <unit, format or reference system / —> | <meaning, nuance, why this type> | <D / M / D+M> | <attribute / attribute (key) / link / position / grid> | <int / float / string / bool / date string> | <clear / confirmed (D1) / open (O1)> |
+| `<attribute>` | <categorical / ordinal / quantitative> | <— / sequential / diverging / cyclic> | <unit, format or reference system / —> | <meaning, nuance, why this type> | <D / M / D+M> | <attribute / attribute (key) / link / position / grid> | <int / float / string / bool / date string> | <clear / confirmed (D1) / assumed (O1)> |
 
 ## 4. Derived attributes
 
@@ -74,7 +74,7 @@ Findings from the profiling checklist. Every check gets a row, even if nothing w
 |---|---|---|---|---|
 | D1 | `<attribute>` | <question> | <answer> | <consequence> |
 
-## 8. Open questions
+## 8. Assumptions
 
 What neither the data, the documentation nor the user has answered yet. Each has a best guess, which this abstraction currently uses; when answered, it moves to Decisions.
 

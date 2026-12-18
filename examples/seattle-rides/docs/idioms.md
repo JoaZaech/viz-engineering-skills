@@ -4,7 +4,7 @@ Terms are defined in the `viz-encoding` skill's handling-complexity.md (the idio
 
 | | |
 |---|---|
-| **Status** | draft: 9 open questions, see docs/questions-for-user.md under `## docs/idioms.md`. Written in an unattended run: nobody was available, so every row below is **assumed** unless it says **doc** or **data**. |
+| **Status** | draft: 9 assumptions, see docs/questions-for-user.md under `## docs/idioms.md`. Written in an unattended run: nobody was available, so every row below is **assumed** unless it says **doc** or **data**. |
 | **Scope** | Interaction and multiple-view idioms only. The static encoding is in docs/encoding.md; colours in docs/colors.md; the shared axes and the linkable dimensions in docs/shared-encoding.md; the build is in viz-prototype and viz-integrate. |
 | **Persona gate** | Dana: bar, line and calendar literacy only, a laptop, 20–30 minutes. Every control is a click on a mark or a two-word switch with words she already uses; nothing needs a drag-to-select range, a statistics term or a hover to be understood (hover only adds detail, never the one fact a task needs). |
 
@@ -152,7 +152,7 @@ All data is inlined and every aggregate is 60 numbers or fewer, so every idiom a
 | D14 | all | Is the selection stored? | No: in memory only, no URL hash, no browser storage. | A reload starts at all seasons, default settings. | assumed |
 | D15 | all | Does any task need zoom, pan, slice, cut or project? | No. The data is tabular; every view shows at most 60 marks. | Manipulate/navigate and the spatial step are "not needed" for all three tasks. | data |
 
-## Open questions
+## Assumptions
 
 All **assumed**: the best guess is what this doc uses, and each is also in `docs/questions-for-user.md` under `## docs/idioms.md`.
 

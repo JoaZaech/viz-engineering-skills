@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | <confirmed by user / draft: n open questions, the O rows below> |
+| **Status** | <confirmed by user / draft: n assumptions, the O rows below> |
 
 ## 1. Overview
 
@@ -49,7 +49,7 @@ At least 5, in the users' words, in story order: the answer to one leads to the 
 
 ## 5. Decisions
 
-Answers the user gave or confirmed. A guess you made goes under Open questions instead.
+Answers the user gave or confirmed. A guess you made goes under Assumptions instead.
 
 | # | About | Question | Answer | Consequence |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ Answers the user gave or confirmed. A guess you made goes under Open questions i
 
 **Deferred to later blocks:** <downstream topics the user raised (encoding, interaction, deliverable, deadline), or none>
 
-## 6. Open questions
+## 6. Assumptions
 
 Questions still waiting for the user. Each has the best guess this doc uses until then; when answered, it moves to Decisions.
 

@@ -1,7 +1,7 @@
 ---
 name: viz-data-abstract
 description: >-
-  Data abstraction (Munzner's "What?"): identify and describe a dataset's type(s), items, keys, attributes and their types, derived and dropped attributes, data-quality issues and open questions. Use as the data half of block 2 in the viz suite (after viz-domain, before viz-task-abstract), or when the user asks what kind of data they have before choosing a visualization.
+  Data abstraction (Munzner's "What?"): identify and describe a dataset's type(s), items, keys, attributes and their types, derived and dropped attributes, data-quality issues and assumptions. Use as the data half of block 2 in the viz suite (after viz-domain, before viz-task-abstract), or when the user asks what kind of data they have before choosing a visualization.
 ---
 
 Describe the dataset in abstract terms: its **dataset type(s)**, its **items**, and each **attribute**'s type. Types follow **semantics**, never storage: `"5k"` is a string but ordinal; a ZIP code is an integer but categorical.
@@ -46,7 +46,7 @@ Interview the user on the doubts as described in [interview.md](../viz-domain/re
 - **Keep, derive, drop**: which attributes the questions need, which derived attributes they need (formula and raw inputs), and one reason for each dropped attribute. Every derived count or sum gets its **base** (raw, per base or share), and every aggregate a question reads gets its **aggregate check** against the item-level rows, run with the profile script ([data-types.md §8](references/data-types.md#8-from-raw-to-visualized-data)). A base the question leaves ambiguous ("busiest station": most trips, or most trips per dock?) is asked, with a recommendation.
 - **Data issues**: for each finding, the handling: filter, impute, flag, or keep and show.
 
-Done when every attribute and issue is **clear**, **confirmed** by the user (attended), or recorded **open** with a best guess (unattended, or deferred by the user). No doubts: skip this step.
+Done when every attribute and issue is **clear**, **confirmed** by the user (attended), or recorded **assumed** with a best guess (unattended, or deferred by the user). No doubts: skip this step.
 
 ## 4. Write
 
@@ -57,9 +57,9 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 - Every derived attribute in **Derived attributes** has its Base and its Aggregate check filled (`—` where it is not a count, sum or aggregate).
 - Every dropped attribute appears in **Dropped attributes** with its attribute type and one reason. Kept plus dropped equals all raw attributes, and every raw attribute has a type: dropping is a decision about the questions, and a later question may need it back.
 - **Data issues** has a row for each check, even when nothing was found, plus a row for any other finding.
-- Answers the user gave or confirmed, and settled facts from a confirmed doc, go into **Decisions** (D1, D2, …); a guess goes into **Open questions** (O1, O2, …, with the best guess used) only for an unattended run or a question the user deferred; attended, ask it, as defined in [interview.md](../viz-domain/references/interview.md). Cite them in the attribute's confidence (`confirmed (D1)`, `open (O1)`).
+- Answers the user gave or confirmed, and settled facts from a confirmed doc, go into **Decisions** (D1, D2, …); a guess goes into **Assumptions** (O1, O2, …, with the best guess used) only for an unattended run or a question the user deferred; attended, ask it, as defined in [interview.md](../viz-domain/references/interview.md). Cite them in the attribute's confidence (`confirmed (D1)`, `assumed (O1)`).
 
-Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions.
+Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the assumptions.
 
 **Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: does it still serve the outer block that exists — the domain question, the real need and the persona (`docs/domain-situation.md`)? Record the answer in the doc's **Upstream-fit** section. If it fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
 

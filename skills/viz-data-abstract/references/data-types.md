@@ -98,7 +98,7 @@ Recorded per attribute in the data abstraction, alongside its [attribute type](#
     - **per base**: per day in the period, per capita, per trip, per station-day;
     - **share** of a whole.
     
-    The question decides which. Keep it raw only when the question is about the total itself (load, capacity, how many to staff for). When the groups being compared differ in size or exposure (months of 28 to 31 days, stations with different traffic, regions with different populations), a raw count mostly shows the size of the base, not the effect asked about. Then divide by the base, and record the base attribute and where it comes from. A base the data lacks (population, opening hours) is missing data: it is either added from another source or recorded open.
+    The question decides which. Keep it raw only when the question is about the total itself (load, capacity, how many to staff for). When the groups being compared differ in size or exposure (months of 28 to 31 days, stations with different traffic, regions with different populations), a raw count mostly shows the size of the base, not the effect asked about. Then divide by the base, and record the base attribute and where it comes from. A base the data lacks (population, opening hours) is missing data: it is either added from another source or recorded assumed.
   - **Aggregate check**: run once with the profile script against the item-level rows, for every aggregate a question reads (a mean, sum, count or share per group). Print per group:
     - the number of items, and the groups with very few (an average of 3 days is not a typical month);
     - the spread (min, max, or quartiles). When the spread within groups is as large as the differences between them, the summary alone hides the answer;
@@ -111,7 +111,7 @@ Recorded per attribute in the data abstraction, alongside its [attribute type](#
   - **Impute**: replace the value with an estimate, and record the method.
   - **Flag**: keep the item and mark it with an attribute such as `is_suspect`.
   - **Keep and show**: keep the item as is and make it visible in the visualization (e.g. a "missing" category).
-- **Open question**: something the documentation does not answer, recorded with the best guess currently in use.
+- **Assumption**: something the documentation does not answer, recorded with the best guess currently in use.
 
 ## 9. Temporal and hierarchical semantics
 

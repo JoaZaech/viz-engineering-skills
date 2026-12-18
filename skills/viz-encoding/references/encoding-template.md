@@ -4,7 +4,7 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 
 | | |
 |---|---|
-| **Status** | <confirmed by user / draft: n open questions, the O rows below> |
+| **Status** | <confirmed by user / draft: n assumptions, the O rows below> |
 | **Scope** | Static: one still image per task, no tooltips, filtering, zooming, animation or linked views |
 
 ## T1: <action + target + data, copied from the task abstraction>
@@ -64,7 +64,7 @@ Widening: target <…> → <families>; data <…> → <families>; by encoding: r
 |---|---|---|---|---|
 | D1 | <T1 / attribute> | <question> | <answer> | <consequence> |
 
-## Open questions
+## Assumptions
 
 | # | About | Question | Best guess used |
 |---|---|---|---|

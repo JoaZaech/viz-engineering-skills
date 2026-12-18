@@ -4,7 +4,7 @@ Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions an
 
 | | |
 |---|---|
-| **Status** | <confirmed by user / draft: n open questions, the O rows below> |
+| **Status** | <confirmed by user / draft: n assumptions, the O rows below> |
 
 ## 1. Tasks per question
 
@@ -59,7 +59,7 @@ One block per domain question. A task the domain doc implies but no question ask
 |---|---|---|---|---|
 | D1 | <Q1 / T1 / attribute> | <question asked> | <answer> | <consequence for the tasks or the card> |
 
-## 6. Open questions
+## 6. Assumptions
 
 | # | About | Question | Best guess used | Who could answer |
 |---|---|---|---|---|
