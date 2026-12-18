@@ -1,4 +1,4 @@
-"""Contract tests for scripts/build.py and scripts/feedback.js: plain asserts, no pytest.
+"""Contract tests for scripts/build.py: plain asserts, no pytest.
 
     /opt/anaconda3/bin/python skills/viz-prototype/tests/test_build.py     # any python that has `markdown`
 
@@ -13,9 +13,8 @@ BUILD = SCRIPTS / "build.py"
 D3 = "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"
 
 
-def decisions_md(n, name, status, feedback=None):
+def decisions_md(n, name, status):
     """A decisions.md with every section of decisions-template.md."""
-    fb = feedback if feedback is not None else ["| 1 | 4/5 | Colours |"]
     return f"""# Prototype decisions: Q{n}: {name}?
 
 {status}
@@ -42,15 +41,10 @@ def decisions_md(n, name, status, feedback=None):
 ## 6. Open
 - [ ] P2 Tone is plain: confirm
 
-## 7. Feedback
-| Round | Closeness | Issues |
-|---|---|---|
-{chr(10).join(fb)}
-
-## 8. Outcome
+## 7. Outcome
 Empty.
 
-## 9. Link
+## 8. Link
 Empty.
 """
 
@@ -59,12 +53,12 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><title>t</title><scri
 <header><h1>Q%d: question</h1></header><main id="v"></main></body></html>"""
 
 
-def make_project(root, status="| | |\n|---|---|\n| **Status** | round 1. Every call assumed |", link=False, feedback=None, extra_files=()):
+def make_project(root, status="| | |\n|---|---|\n| **Status** | round 1. Every call assumed |", link=False, extra_files=()):
     proto = root / "prototypes"
     for n, folder in ((1, "q1-alpha"), (2, "q2-beta")):
         f = proto / folder
         f.mkdir(parents=True)
-        (f / "decisions.md").write_text(decisions_md(n, f"Question {n}", status, feedback))
+        (f / "decisions.md").write_text(decisions_md(n, f"Question {n}", status))
         (f / "index.html").write_text(PAGE % (D3, n))
     if link:
         (proto / "link.html").write_text(PAGE % (D3, 1))
@@ -105,17 +99,11 @@ def test_clean_build_and_hub():
     assert "interactive" not in hub.lower()  # the prototype is interactive; no separate round
     for page in ("compare.html", "q1-alpha/decisions.html", "q2-beta/decisions.html"):
         assert (proto / page).is_file(), page
-    # pages got the pill and the vendored d3, inline
+    # pages point d3 at the vendored sibling copy (relative src), not the CDN URL; no feedback pill is injected
     for page in ("q1-alpha/index.html", "link.html"):
         s = (proto / page).read_text()
-        assert "viz-feedback" in s and f'data-src="{D3}"' in s and f'<script src="{D3}"' not in s, page
-    # the pill's assumptions are inlined as JSON, once per page even after a rebuild, and empty for link.html (no decisions.md beside it)
-    rc, out = run([proto]); assert rc == 0, out
-    for page, nn in (("q1-alpha/index.html", 1), ("link.html", 1)):
-        assert (proto / page).read_text().count('id="viz-assumptions">') == nn, page
-    blob = (proto / "q1-alpha/index.html").read_text().split('id="viz-assumptions">')[1].split("</script>")[0]
-    assert "P2: Tone is plain" in blob and "P4: " in blob, blob  # every assumed row, and only those
-    assert (proto / "link.html").read_text().split('id="viz-assumptions">')[1].startswith("[]")
+        assert "vendor/d3@7.9.0/dist/d3.min.js" in s and f'src="{D3}"' not in s, page
+        assert "viz-feedback" not in s and "viz-assumptions" not in s, page
     shutil.rmtree(root.parent)
 
 
@@ -128,49 +116,19 @@ def test_title_flag():
     shutil.rmtree(root.parent)
 
 
-def test_closeness_and_principles_in_compare_and_decisions():
+def test_principles_and_thumbnail_in_compare_and_decisions():
     root = tmp() / "proj"
-    proto = make_project(root, extra_files=[("q1-alpha/feedback.md", "| Closeness | Issues |\n|---|---|\n| 1/5 | Colours |\n")])
+    proto = make_project(root)
     rc, out = run([proto])
     assert rc == 0, out
     cmp_ = (proto / "compare.html").read_text()
-    assert '<span class="r">4/5</span>' in cmp_, "closeness badge missing"
-    assert "1/5" not in cmp_, "feedback.md must not be parsed"
     assert "Effectiveness" in cmp_ and "Gestalt" in cmp_, "principle chips missing"
     assert 'index.html?thumb' in cmp_, "prototype thumbnail missing"
     assert 'style="--n:2"' in cmp_
+    assert 'class="r"' not in cmp_, "no closeness badge now that feedback is gone"
     dec = (proto / "q1-alpha" / "decisions.html").read_text()
-    assert "Your feedback" in dec and "4/5" in dec
     assert "Why these choices" in dec, "section-4 principles missing from decisions.html"
-    shutil.rmtree(root.parent)
-
-
-def test_only_current_round_counts():
-    fb = ["| 1 | 5/5 |  |", "| 2 | 2/5 |  |"]
-    root = tmp() / "proj"
-    proto = make_project(root, status="**Status:** round 2. Reworked", feedback=fb)
-    rc, out = run([proto])
-    assert rc == 0, out
-    assert "no Status line" not in out, out
-    cmp_ = (proto / "compare.html").read_text()
-    assert '<span class="r">2/5</span>' in cmp_ and '<span class="r">5/5</span>' not in cmp_, "bold **Status:** line not honoured"
-    shutil.rmtree(root.parent)
-    # `**Status**: round 2` too
-    root = tmp() / "proj"
-    proto = make_project(root, status="**Status**: round 2", feedback=fb)
-    rc, out = run([proto])
-    assert "no Status line" not in out and '<span class="r">2/5</span>' in (proto / "compare.html").read_text()
-    shutil.rmtree(root.parent)
-
-
-def test_missing_status_warns_and_falls_back():
-    fb = ["| 1 | 5/5 |  |", "| 2 | 2/5 |  |"]
-    root = tmp() / "proj"
-    proto = make_project(root, status="Run unattended.", feedback=fb)
-    rc, out = run([proto])
-    assert rc == 0, out
-    assert "decisions.md: no Status line, falling back to the highest feedback round" in out, out
-    assert '<span class="r">2/5</span>' in (proto / "compare.html").read_text()  # highest round wins
+    assert "Your feedback" not in dec, "no feedback section now that it is removed"
     shutil.rmtree(root.parent)
 
 
@@ -178,10 +136,10 @@ def test_heading_problems_warn():
     root = tmp() / "proj"
     proto = make_project(root)
     p = proto / "q1-alpha" / "decisions.md"
-    p.write_text(p.read_text().replace("## 6. Open", "## Open").replace("## 8. Outcome\nEmpty.\n\n", ""))
+    p.write_text(p.read_text().replace("## 6. Open", "## Open").replace("## 7. Outcome\nEmpty.\n\n", ""))
     rc, out = run([proto])
     assert rc == 0, out
-    assert "q1-alpha/decisions.md: section headings" in out and "'## 6. Open'" in out and "'## 8. Outcome'" in out and "not numbered: '## Open'" in out, out
+    assert "q1-alpha/decisions.md: section headings" in out and "'## 6. Open'" in out and "'## 7. Outcome'" in out and "not numbered: '## Open'" in out, out
     assert "q2-beta/decisions.md: section headings" not in out
     shutil.rmtree(root.parent)
 
@@ -191,25 +149,12 @@ def test_vendor_without_markdown():
     proto = make_project(root)
     rc, out = run(["--vendor", proto / "q1-alpha" / "index.html"], blocked=True)
     assert rc == 0, out
-    assert f'data-src="{D3}"' in (proto / "q1-alpha" / "index.html").read_text()
+    assert "../vendor/d3@7.9.0/dist/d3.min.js" in (proto / "q1-alpha" / "index.html").read_text()
     # the full build without markdown stops early with a one-line message and writes nothing
     rc, out = run([proto], blocked=True)
     assert rc != 0 and "pip install markdown" in out and len(out.strip().splitlines()) == 1, out
     assert not (proto / "index.html").exists()
     shutil.rmtree(root.parent)
-
-
-def test_feedback_js_contract():
-    js = (SCRIPTS / "feedback.js").read_text()
-    for banned in ("localStorage", "showDirectoryPicker", "indexedDB", "sessionStorage"):
-        assert banned not in js, f"feedback.js must not use {banned}"
-    for needed in ('"feedback.md"', '"feedback-"', "beforeunload", "download", "thumb", "| Closeness | Issues |", "Pins", "viz-assumptions"):
-        assert needed in js, needed
-    # the multi-design machinery is gone ("Closest" the feature, not the .closest() DOM call)
-    for gone in ("Closest", "data-design", "showDeleted", "skipDeleted"):
-        assert gone not in js, f"feedback.js should no longer mention {gone}"
-    # build.py's docstring documents none of the removed storage either
-    assert "localStorage" not in BUILD.read_text() and "showDirectoryPicker" not in BUILD.read_text()
 
 
 if __name__ == "__main__":

@@ -74,14 +74,12 @@ project/
         data.ts                # the data seam: loadRows(), the one place the data file is read
         model/                 # block 4: pure, tested compute functions over rows (viz-algorithm); promotes to app/<name>/src/metrics.ts
         charts/ legends/       # the view: one render module per chart or legend, each over the model's output
-      index.html               # the combined, interactive prototype, built from src/ (feedback pill wrapped)
+      index.html               # the combined, interactive prototype, built from src/
       decisions.md             # the record for this question
       decisions.html           # generated from decisions.md
-      feedback.md              # the user's reaction to index.html, written by the feedback pill
     compare.html               # generated cross-question overview
     index.html                 # generated hub (build.py writes it; never by hand)
-    link.html                  # optional: the prototypes linked across questions, plain D3 page
-    feedback-link.md           # the user's reaction to link.html
+    link.html                  # optional: the prototypes linked across questions
   app/                       # the shipped application (viz-integrate), React + D3
     <name>/
       src/                     # data seam, metrics, colours, selection, charts, views
@@ -89,7 +87,7 @@ project/
       decisions.md
 ```
 
-**Authored vs generated.** `decisions.html`, `compare.html`, `prototypes/index.html` and each `feedback*.md` are rebuilt by the skills or the feedback pill — never hand-edit them. Everything else is authored. A question's feedback lives beside its prototype in `prototypes/<question>/feedback.md`, not in `docs/`, so one question's whole record (designs, decisions, ratings) sits in one folder.
+**Authored vs generated.** `decisions.html`, `compare.html` and `prototypes/index.html` (the hub) are rebuilt by `build.py` from the `decisions.md` files — never hand-edit them. Everything else is authored. A question's whole record (its `src/` prototype and `decisions.md`) sits in its own folder, so it can be reused without the conversation.
 
 ## Validating a block
 

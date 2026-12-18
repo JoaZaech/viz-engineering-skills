@@ -10,8 +10,6 @@ What it does (rerun after any decisions.md or page change; the .md files stay th
 - copies the pinned D3 libraries from ../vendor into <prototypes>/vendor and points each page's jsDelivr <script src>
   at that local copy by a relative path, so the pages work offline yet stay small and editable (`--vendor` does only
   this, for any page); the shared vendor/ folder is the one place library code lives, never a blob inside a page;
-- inlines feedback.js (next to this script) into every prototype page: <folder>/index.html of each folder with a decisions.md,
-  and prototypes/link.html (the optional linked page), so the pages stay self-contained;
 - writes <folder>/decisions.html (one question) and prototypes/compare.html (all questions side by side) from each decisions.md;
 - writes the hub prototypes/index.html (see "Hub" below). The hub is generated, never hand-written: edits are overwritten.
 The prototypes folder holds .html and .md files, plus one shared vendor/ of library .js (written by --vendor too). Needs the
@@ -32,28 +30,22 @@ Hub title: --title, default "<Project folder> — prototypes" where the project 
 (dashes/underscores become spaces, title-cased).
 
 decisions.md contract (see references/decisions-template.md): `# Prototype decisions: Q<n>: <question>` H1; sections headed
-`## N. Name` for N = 1..9 (a missing or mis-numbered one is warned about, and that block is left out of the pages); decision rows
+`## N. Name` for N = 1..8 (a missing or mis-numbered one is warned about, and that block is left out of the pages); decision rows
 `| P<n> | decision | source |` with source doc/data/assumed/user; section 4 (The visualization) its decision rows plus one
-`**Principles:** Name: how; …` line; section 7 feedback rows `| Round | Closeness | Issues |`; the current round from a Status
-table cell `| **Status** | round N ...` or a bold line `**Status:** round N` (without either, a warning is printed and the highest
-feedback round is used). compare.html shows only the current round's rating. feedback.md (written by the feedback pill, one file
-per page) is never read here: the agent copies its row into section 7. The pill's Assumptions panel is built here from the
-decisions.md next to each page (section 1's persona, need and task lines plus every row whose source is assumed) and inlined as
-JSON, so a builder never writes it.
+`**Principles:** Name: how; …` line.
 
-Page contract (index.html of each folder; link.html needs only the header and the feedback hooks):
-- an `<h1>` or `<header>` with the page's title: the pill's file header and the page name come from it;
-- `?thumb` in the URL: the page must render the visualization only (feedback.js hides header, nav, .cap, .sub and the pill),
+Page contract (index.html of each folder; link.html needs only the header):
+- an `<h1>` or `<header>` with the page's title: the page name comes from it;
+- `?thumb` in the URL: the page renders the visualization only (it hides its own header, nav, .cap and .sub),
   because compare.html embeds each prototype as `<folder>/index.html?thumb`.
 """
 import argparse, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path("prototypes").resolve()
-FEEDBACK = Path(__file__).resolve().parent / "feedback.js"
 VENDOR = Path(__file__).resolve().parent.parent / "vendor"  # mirrors cdn.jsdelivr.net/npm/<package>@<version>/<path>
 SECTION_NAMES = ["Domain situation", "Data abstraction", "Task abstraction", "The visualization", "Build", "Open",
-                 "Feedback", "Outcome", "Link"]
+                 "Outcome", "Link"]
 _md = None
 
 
@@ -73,9 +65,7 @@ def markdown_mod():
 CDN_TAG = re.compile(r'<script\s+src="(https://cdn\.jsdelivr\.net/npm/([^"]+))"\s*>\s*</script>')
 # a copy inlined by an older build.py, so re-running de-bloats the page back to a relative <script src>
 INLINED_TAG = re.compile(r'<script data-src="(https://cdn\.jsdelivr\.net/npm/([^"]+))">.*?</script>', re.S)
-MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>"
-                  r"|<script type=\"application/json\" id=\"viz-assumptions\">.*?</script>", re.S)
-BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "The visualization"), ("5.", "Build"), ("9.", "Linked views")]
+BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "The visualization"), ("5.", "Build"), ("8.", "Linked views")]
 SRCWORD = {"assumed": "assumed", "doc": "from docs", "data": "from data", "user": "confirmed"}
 CSS = """
 :root{--ink:#1c1c1a;--muted:#6b6b66;--line:#e6e5e1;--doc:#c9c7c0;--data:#7a9cc6;--assumed:#e0a526;--user:#3f9a5b}
@@ -230,10 +220,6 @@ def overview(folder, link=False):
             out.append(decision_table(decs))
         if prins:
             out.append("<p class=\"prin\">Why these choices</p>" + prins)
-    fb = [r for r in rows(block(secs, "7.")) if r and r[0].isdigit()]
-    if fb:
-        out.append("<h2>Your feedback</h2><ul>" + "".join(
-            f'<li class="user"><span class="n">round {r[0]}</span>{" · ".join(x for x in r[1:] if x)}</li>' for r in fb) + "</ul>")
     return "".join(out) + "</section>"
 
 
@@ -270,29 +256,6 @@ def vendorize(page):
         print(f"not vendored, still loads from the network: {url} ({page})")
 
 
-def assumptions_of(folder):
-    """What a question's prototype rests on, for the pill's Assumptions panel: the read-back's persona, need and task lines
-    from section 1, then every decision whose source is assumed (any section). [] when the folder has no decisions.md."""
-    f = folder / "decisions.md"
-    if not f.is_file():
-        return []
-    md = f.read_text()
-    out = [plain(l.lstrip("- "), 400) for l in block(sections(md), "1.").splitlines()
-           if re.match(r"- \*\*(Persona|Real need|Primary task)", l)]
-    return out + [f"{i}: {plain(t, 400)}" for i, t, src in decisions(md) if src == "assumed"]
-
-
-def inline_feedback(page):
-    """Replace the old <script src> or a previous inline copy with the current feedback.js, before </body>.
-    Also writes the page's assumptions as JSON (id viz-assumptions) for the pill to show next to the chart."""
-    s = page.read_text()
-    tag = ('<script type="application/json" id="viz-assumptions">' + json.dumps(assumptions_of(page.parent)).replace("</", "<\\/")
-           + "</script>\n<script>/* viz-feedback */\n" + FEEDBACK.read_text() + "</script>")
-    s = MARK.sub("", s)
-    i = s.rindex("</body>")
-    page.write_text(s[:i] + tag + s[i:])
-
-
 CMP_CSS = """
 .blk{margin:0 0 28px}.blk>h2{font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 2px}
 .blk>.sub{color:var(--muted);font-size:12px;margin:0 0 10px}
@@ -308,7 +271,6 @@ CMP_CSS = """
 .th{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .th:hover{border-color:#1c1c1a}.fr{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fafaf9}
 .fr iframe{position:absolute;top:0;left:0;width:1440px;height:810px;border:0;transform-origin:0 0;pointer-events:none}
-.r{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:4px;background:#f1f0ed;color:#1c1c1a}
 """
 
 
@@ -333,29 +295,6 @@ def decision_list(text):
 
 def html_attr(s):
     return re.sub(r"~~.+?~~\s*(→\s*)?|[*`]", "", s).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
-
-
-STATUS = re.compile(r"\*\*Status(?::\*\*|\*\*\s*[:|])\s*round\s+(\d+)", re.I)  # `| **Status** | round N`, `**Status:** round N`, `**Status**: round N`
-
-
-def current_round(md, name="decisions.md"):
-    """The round from the Status line, or None (with a warning) when there is none."""
-    m = STATUS.search(md)
-    if not m:
-        print(f"{name}: no Status line, falling back to the highest feedback round")
-    return int(m.group(1)) if m else None
-
-
-def feedback_of(md, secs, name="decisions.md"):
-    """Section-7 rows | round | closeness | issues | -> (closeness, issues) of the page's current round, or ("", "")."""
-    fb = [r for r in rows(block(secs, "7.")) if r and r[0].isdigit()]
-    cur = current_round(md, name)
-    if cur is None:
-        cur = max((int(r[0]) for r in fb), default=0)
-    for r in fb:
-        if int(r[0]) == cur:
-            return (r[1] if len(r) > 1 else "", " · ".join(x for x in r[2:] if x))
-    return ("", "")
 
 
 def compare(folders):
@@ -385,16 +324,14 @@ def compare(folders):
            '<section class="blk"><h2>2 · Task abstraction</h2><p class="sub">The main task as {action, target}.</p>', cells(task), "</section>",
            '<section class="blk"><h2>3 · The visualization</h2><p class="sub">One prototype per question — the combined diagram, composition and idioms. Chips name the principles applied; click to open it.</p>']
     for f, secs, q, qid, md in data:
-        close, issues = feedback_of(md, secs, f"{f.name}/decisions.md")
         prins = principles_of(block(secs, "4."))
         chips = sorted({name.split(" ")[0] for name, _ in prins})
-        badge = f' <span class="r">{close}</span>' if close else ""
         thumb = (f'<a class="th" target="_top" href="index.html#{qid}" title="{html_attr(q)}">'
                  f'<div class="fr"><iframe loading="lazy" tabindex="-1" src="{f.name}/index.html?thumb"></iframe></div></a>')
-        lab = (f'<div class="lab"><b><a href="{f.name}/decisions.html">{q}</a>{badge}</b>'
+        lab = (f'<div class="lab"><b><a href="{f.name}/decisions.html">{q}</a></b>'
                + counts_bar(block(secs, "4."))
                + "".join(f'<span class="chip" title="{html_attr(principle_why(c))}">{c}</span>' for c in chips) + "</div>")
-        out.append(f'<div class="row">{lab}{thumb}<div>{decision_list(block(secs, "4."))}{" · ".join(f"<i>{issues}</i>" for _ in [0] if issues)}</div></div>')
+        out.append(f'<div class="row">{lab}{thumb}<div>{decision_list(block(secs, "4."))}</div></div>')
     out += ["</section>",
             '<section class="blk"><h2>4 · Algorithm / build</h2><p class="sub">Library, layout and rendering choices.</p>',
             cells(lambda s: counts_bar(block(s, "5.")) + decision_list(block(s, "5."))), "</section>",
@@ -532,7 +469,6 @@ def main(root=None, title=None):
         pages.append(ROOT / "link.html")
     for page in pages:
         vendorize(page)
-        inline_feedback(page)
     for f in folders:
         (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS, body=f'<div class="one">{KEY}{overview(f)}</div>'))
     (ROOT / "compare.html").write_text(PAGE.format(title="Compare prototypes", css=CSS + CMP_CSS, body=compare(folders)))
