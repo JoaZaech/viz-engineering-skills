@@ -11,7 +11,7 @@ body{margin:0;display:flex;flex-direction:column;background:#fafaf9;color:#1c1c1
 #bar a.ext{border-color:#e6e5e1}
 #frame{flex:1 1 auto;width:100%;border:0;background:#fafaf9}
 </style></head><body><div id="bar"></div><iframe id="frame" title="prototype"></iframe><script>
-const {QS, HAS_LINK} = {"QS": [{"id": "q1", "label": "Q1", "q": "Which months give the most good riding days?", "folder": "q1-months", "interactive": true}, {"id": "q4", "label": "Q4", "q": "When rain cancels a ride, how long until it stops?", "folder": "q4-rain-wait", "interactive": true}], "HAS_LINK": true};
+const {QS, HAS_LINK} = {"QS": [{"id": "q1", "label": "Q1", "q": "Which months give the most good riding days?", "folder": "q1-months", "interactive": true}, {"id": "q3", "label": "Q3", "q": "When rain cancels a ride, how long does it last?", "folder": "q3-rain-length", "interactive": true}, {"id": "q5", "label": "Q5", "q": "If Saturday is rained out, how often is Sunday good?", "folder": "q5-sunday-fallback", "interactive": true}], "HAS_LINK": true};
 const bar = document.getElementById("bar"), frame = document.getElementById("frame");
 function parse(){
   const h = (location.hash||"").replace(/^#/,"").toLowerCase();

@@ -1,78 +1,120 @@
-# Colours: Seattle weekend rides
+# Colours: Weekend rides in Seattle
 
-The project's single colour source (`viz-encoding` step 6). The same value of an attribute gets the same colour in every view. Source is **doc**, **assumed** or **user**; the run was unattended, so everything here is **assumed**.
+The project's single colour source. The same value of an attribute gets the same colour in every view, prototype and dashboard. Procedure: the `viz-encoding` skill's colour-definition.md. Colour **never carries position, order or n**: those sit on position and length (see `docs/shared-encoding.md`).
 
-## Day outcome (`good`)
+| | |
+|---|---|
+| **Status** | draft: written in an unattended run, every row is **assumed**; the colour questions are in `docs/questions-for-user.md` (encoding O8–O9) |
+| **Background / surface** | white `#FFFFFF`; every contrast below is against it |
 
-| Value | Hex | Area hex | Reason | Source |
-|---|---|---|---|---|
-| good day | `#00896A` | `#7FC4AF` | a calm green: the day the club can ride; Okabe–Ito bluish green, darkened to 4.2:1 on the page | assumed |
-| not a good day | `#B8BDC4` | `#B8BDC4` | the neutral grey: the context everything else sits on; deliberately the quietest hue | assumed |
+## What colour is for, per view
 
-## Why a day is not good (`why_not_good`), for views that split the non-good days
+| View | Goal | Colour used for |
+|---|---|---|
+| T1 months (good share by month) | none (position says it all); one series, so the single value-colour: **Good** | the bars/dots are good days, so they take the `Good` hue; nothing else is coloured |
+| T3 days of rain left, then two shares | identity of status | the count of cancelled days = `Rained out`; the "next week good" share = `Good`; a "not good" split (alternative B) = `Neutral` |
+| T5 Sunday after a rained-out Saturday | none; one series: **Good** (good Sundays) | bars = `Good`; the thin-evidence flag is a dashed outline and hatch, not a hue |
 
-| Value | Hex | Area hex | Reason | Source |
-|---|---|---|---|---|
-| rain | `#1F4E9E` | `#8DA6D1` | rain is blue by convention | assumed |
-| cold | `#B07CC6` | `#D6BCE2` | purple: a cool hue that stays apart from rain's blue for red–green colour blindness | assumed |
-| wind | `#C4502B` | `#E5A58F` | a rust red: the one warm reason | assumed |
-
-## Season (`season`)
+## Outcome of a day (categorical: `is_good_day`, `is_rained_out`)
 
 | Value | Hex | Area hex | Reason | Source |
 |---|---|---|---|---|
-| riding season (Apr–Oct) | `#C98200` | `#E8BE6A` | amber: warm months; 3.0:1 on the page, so the area hex is for fills and labels carry the value | assumed |
-| off season (Nov–Mar) | `#4B5563` | `#9AA3AF` | slate: the cold months, dark enough to differ from amber by 24 L* | assumed |
+| Good riding day (also "next week good", "Sunday good") | `#2E9E6B` | `#7CC9A4` | Green = fine to ride; fine on a colour-blind-safe green (Okabe–Ito bluish green family), 3.4:1 on white | assumed |
+| Rained out (also "cancelled day") | `#1D4F91` | `#7FA6D6` | Blue = rain, the domain's natural convention; dark enough for 8.1:1 on white | assumed |
+| Not good / other (a dry but cold or windy day, "next week not good") | `#6B7480` | `#DDE1E6` | A day that is neither of the above is plain grey, not a third hue; 4.7:1 | assumed |
+
+Use **Area hex** (lighter, less saturated) for big fills (bars, heat cells, unit squares) **with a 1.5 px outline in the main hex**; use the **main hex** for dots, thin lines and text. The area hex alone fails 3:1 on white by design: the outline carries the contrast.
+
+## Season (categorical, ordinal and cyclic: `season`; only if a view colours by season)
+
+No chosen view colours by season: it is the x position (T1 band labels, T5 columns). Defined so that a later view does not invent them.
+
+| Value | Hex | Area hex | Reason | Source |
+|---|---|---|---|---|
+| Dec–Feb | `#4338A8` | `#A9A3DB` | Cold indigo; far from the status blues in hue | assumed |
+| Mar–May | `#D0709F` | `#EBB7CF` | Blossom pink | assumed |
+| Jun–Aug | `#A87900` | `#E0C46E` | Dark gold (plain yellow fails 3:1 on white, so it is darkened) | assumed |
+| Sep–Nov | `#8A3B0F` | `#CF9A78` | Autumn brown | assumed |
+
+A view that colours by season does not also colour by status in the same marks (6 hues plus greys is the budget).
+
+## Weekday (categorical, cyclic: `weekday`; Saturday and Sunday only)
+
+| Value | Hex | Area hex | Reason | Source |
+|---|---|---|---|---|
+| Saturday | `#3E4C59` | `#9AA5B1` | Neutrals only, so the weekday never competes with the status hues; the two differ by 36 in L* | assumed |
+| Sunday | `#9AA5B1` | `#CDD4DB` | The lighter of the pair | assumed |
+
+Position or a text label is the first choice for the weekday; these only serve a build that must tint by weekday.
+
+## Not coloured
+
+`year` is a position within the month band (left to right 2012 → 2015) in T1; if a build must colour it, use the ordered scale below, never category hues. `month` is position and a label. `weekend_lost` and any count (n) are length, not hue.
 
 ## Ordered scales
 
-| Attribute | Scale | Domain | Interpolator | Reason | Source |
+| Attribute | Type | Domain | D3 | Reason | Source |
 |---|---|---|---|---|---|
-| share of good days (magnitude) | sequential, one hue from the `good` green | 0 → 1 | `d3.interpolateLab('#E6F2ED', '#00634B')` | luminance rises with the share; Lab keeps the steps even | assumed |
-| `days_until_dry` as a bin (1, 2, 3, 4, 5+) | sequential, one hue | 1 → 5 | `d3.interpolateLab('#DBE5F2', '#173A73')` | a wait, in the blue of rain; not read alongside the categorical `rain` | assumed |
-| `year` (lines, one per year) | sequential grey, 4 steps | 2012 → 2015 | `#8A93A0`, `#6B7482`, `#4B5563`, `#2F3742` | an ordered attribute gets a luminance ramp; grey keeps the year lines behind the pooled `good` line; lightest step is 3.1:1 on the page; every line is also labelled | assumed |
-| `month` (if ever coloured) | cyclic | 1 → 12 | `d3.interpolateSinebow` | Dec and Jan meet | assumed |
+| `good_share`, `sun_good_share`, any share of good days (heat cells) | sequential, one hue | 0 → 1, fixed in every view | `d3.scaleSequential(d3.interpolateLab('#EEF7F2', '#14633F')).domain([0, 1])` | Built from the Good hue, light to dark; a fixed domain so 50 % is the same colour everywhere; Lab keeps steps even | assumed |
+| `wet_days_left`, counts of cancelled days (heat cells) | sequential, one hue | 0 → max of the view | `d3.scaleSequential(d3.interpolateLab('#EDF2FA', '#1D4F91')).domain([0, max])` | Built from the Rained-out hue | assumed |
+| `year` (when it must be coloured) | ordinal, sequential | 2012 → 2015, 4 steps | `d3.scaleOrdinal([2012, 2013, 2014, 2015], [0.15, 0.4, 0.65, 0.9].map(t => d3.interpolateLab('#C3CAD2', '#1F2933')(t)))` | Neutral greys, light to dark; 4 steps is the most small marks carry, so the year is also labelled | assumed |
+| Diverging | none | | | No attribute has a midpoint the tasks read (a share against the overall 26 % is the nearest, and no view needs it) | assumed |
+| Cyclic | none | | | `month` and `season` are drawn as position in calendar order; no continuous cyclic colour is needed | assumed |
+
+Heat-cell text turns white where `d3.lab(fill).l < 58`.
 
 ## Fixed roles
 
-| Role | Hex | Reason |
-|---|---|---|
-| background | `#FBFBF9` | quiet and neutral |
-| text | `#1F2933` | 14:1 on the background |
-| secondary text, reference lines | `#6B7280` | 4.8:1 on the background |
-| gridlines | `#E3E5E8` | light |
-| context grey (de-emphasised items) | `#B8BDC4` | same as "not a good day" |
-| selection highlight (outline) | `#1F2933` | stronger than any category hue |
-| missing data | `#E3E5E8` hatched | none is missing in this data; kept for the next dataset |
+| Role | Hex | Contrast on white | Use | Source |
+|---|---|---|---|---|
+| Missing / no value | hatch: `#FFFFFF` with `#6B7480` 45° lines | 4.7:1 (lines) | the one cancelled day with no "a week later" (T3), the thin-evidence bar (T5) | assumed |
+| Other / grey context | `#6B7480` (area `#DDE1E6`) | 4.7:1 | de-emphasised items; same as the Neutral outcome | assumed |
+| Highlight (pop-out) | ink `#1F2933` 2 px outline plus a bold label; the item keeps its own hue | 14.8:1 | the selected month or season; no new highlight hue | assumed |
+| Reference line | `#6B7480`, dashed `4 3` | 4.7:1 | break lines, the overall-share line | assumed |
+| Gridline | `#E5E8EC` | decorative | grid only | assumed |
+| Axis, text | `#1F2933` | 14.8:1 | labels, axes | assumed |
+| Secondary text | `#5B6670` | 5.9:1 | n counts, captions | assumed |
+| Background | `#FFFFFF` | | | assumed |
 
 ## Checks
 
-- **Colour blindness** (deuteranopia and protanopia simulated with the Machado matrices, CIELAB distance between the simulated colours): every pair that can share a view stays above 24, except where noted. The first palette failed three pairs and was changed: `cold` `#7FB2DC` had 2.2:1 contrast and sat 24 from the context grey, so it became `#B07CC6`; `wind` `#B97A00` was 6 from `riding` `#C98200`, so it became `#C4502B`; `rain` and `off` (the first slate blue) were 5 L* apart, so `off` became the grey slate `#4B5563`.
-- **Contrast** against `#FBFBF9`: good 4.2, rain 7.7, cold 3.1, wind 4.5, riding 3.0 (borderline: used for fills with direct labels, never as thin text), off 7.3. The context grey (1.8) is meant to recede, and its marks carry a direct label or a position, never a colour alone.
-- **Luminance and a second cue:** where two categories must be told apart on small marks (good vs not good; rain, cold and wind), they differ in L* by at least 9 and are also labelled directly.
+- **Red–green and blue–yellow colour blindness** (simulated with the Machado et al. matrices, ΔE76 between pairs that can share a view):
+  - Good / Rained out: 82 normal, 68 protan, 64 deutan, 30 tritan. Passes.
+  - Good / Neutral: 51 normal, 33 protan, 24 deutan, 33 tritan. The weakest pair that shares a view (T3 alternative B, the stacked bars): 24 is borderline, so the two also differ in luminance (L* 58 against 48) and in the area hex (L* 75 against 89), the fills carry an outline, and the legend names both. **Fixed from:** a light grey `#B9C0C8` that failed 3:1 on white (1.8:1), then `#8A939E` that passed 3:1 but sat 3 L* from the green (ΔE 22 under deuteranopia); the final `#6B7480` is 10 L* darker than the green.
+  - Rained out / Neutral: 38, 34, 40, 21 (tritan). Differs by 15 in L*; passes with the legend.
+  - Season hues: every pair except Jun–Aug / Sep–Nov is ≥ 47 under normal, protan and deutan vision; that pair is 35 normal, 29 protan, 24 deutan (L* 54 against 35, so it also differs in luminance). **Failed:** Mar–May / Jun–Aug under tritanopia (ΔE 18, L* 59 against 54); mitigated by always labelling seasons by text and position, never by hue alone. Summer and autumn first came out far too close (a vermillion, ΔE 4 under deuteranopia) and autumn was changed to the brown above.
+  - Saturday / Sunday: 36 in every simulation.
+- **Luminance contrast against white:** every main hex ≥ 3:1 for marks (Good 3.4, Rained out 8.1, Neutral 4.7, seasons 3.2–8.9) and ≥ 4.5:1 for text (ink 14.8, secondary 5.9). The area hexes are below 3:1 by design and always carry a main-hex outline. **Failed and fixed:** plain yellow for Jun–Aug (below 2:1) became the dark gold; the first grey for Other (1.8:1) became `#6B7480`.
+- **Small marks:** the dots in T1 are ink with a white fill (position carries the year), so hue is never the only cue for any pair.
 
 ## D3 snippet
 
 ```js
-const C = {
-  bg: '#FBFBF9', text: '#1F2933', muted: '#6B7280', grid: '#E3E5E8', ctx: '#B8BDC4', hi: '#1F2933',
-  outcome: d3.scaleOrdinal().domain(['good', 'notgood']).range(['#00896A', '#B8BDC4']),
-  outcomeArea: d3.scaleOrdinal().domain(['good', 'notgood']).range(['#7FC4AF', '#B8BDC4']),
-  why: d3.scaleOrdinal().domain(['rain', 'cold', 'wind']).range(['#1F4E9E', '#B07CC6', '#C4502B']),
-  whyArea: d3.scaleOrdinal().domain(['rain', 'cold', 'wind']).range(['#8DA6D1', '#D6BCE2', '#E5A58F']),
-  season: d3.scaleOrdinal().domain(['riding', 'off']).range(['#C98200', '#4B5563']),
-  seasonArea: d3.scaleOrdinal().domain(['riding', 'off']).range(['#E8BE6A', '#9AA3AF']),
-  share: d3.scaleSequential(d3.interpolateLab('#E6F2ED', '#00634B')).domain([0, 1]),
-  wait: d3.scaleSequential(d3.interpolateLab('#DBE5F2', '#173A73')).domain([1, 5]),
-  year: d3.scaleOrdinal().domain([2012, 2013, 2014, 2015]).range(['#8A93A0', '#6B7482', '#4B5563', '#2F3742']),
-  month: d3.scaleSequential(d3.interpolateSinebow).domain([1, 13]),
+const colors = {
+  good:     { main: '#2E9E6B', area: '#7CC9A4' },
+  rainedOut:{ main: '#1D4F91', area: '#7FA6D6' },
+  neutral:  { main: '#6B7480', area: '#DDE1E6' },   // "not good", other, grey context
+  season: d3.scaleOrdinal()
+    .domain(['Dec–Feb', 'Mar–May', 'Jun–Aug', 'Sep–Nov'])
+    .range(['#4338A8', '#D0709F', '#A87900', '#8A3B0F']),
+  seasonArea: d3.scaleOrdinal()
+    .domain(['Dec–Feb', 'Mar–May', 'Jun–Aug', 'Sep–Nov'])
+    .range(['#A9A3DB', '#EBB7CF', '#E0C46E', '#CF9A78']),
+  weekday: d3.scaleOrdinal().domain(['Saturday', 'Sunday']).range(['#3E4C59', '#9AA5B1']),
+  goodShare: d3.scaleSequential(d3.interpolateLab('#EEF7F2', '#14633F')).domain([0, 1]),
+  rainCount: max => d3.scaleSequential(d3.interpolateLab('#EDF2FA', '#1D4F91')).domain([0, max]),
+  year: d3.scaleOrdinal([2012, 2013, 2014, 2015],
+    [0.15, 0.4, 0.65, 0.9].map(t => d3.interpolateLab('#C3CAD2', '#1F2933')(t))),
+  roles: { ink: '#1F2933', muted: '#5B6670', grid: '#E5E8EC', ref: '#6B7480', bg: '#FFFFFF', highlight: '#1F2933' }
 };
+// Large fill + outline:  .attr('fill', colors.good.area).attr('stroke', colors.good.main).attr('stroke-width', 1.5)
+// Missing: a white pattern with 45° lines in colors.roles.ref
 ```
 
 ## View overrides
 
 | View | Colour goal | What differs | Why |
 |---|---|---|---|
-| T1, months (share of good days) | identity of one series | the columns use the `good` hue itself rather than a neutral mark colour | the column's length is the share of good days, so the series is the `good` outcome (viz-encoding step 6, "None" goal) |
-| T4, wait after a rained-out day | identity of two seasons | the two series use the `season` hues, not `good` | the comparison is between seasons; `good` means something else here |
-| T1 → T4 link | pop-out | the selected month keeps its hue; the other months turn to the context grey `#B8BDC4` | the focus is a defined hue, everything else is context |
+| T1 months, T5 seasons | none (one series) | the one series takes the `Good` hue instead of a neutral mark colour | the bars are good days (T1) and good Sundays (T5), which have their own hue; recorded so a build does not "neutralise" it |
+| T5 thin evidence | flag, not identity | the bar with fewer than 10 cases is hatched with a dashed outline in the same `Good` hue | n is not a colour attribute; the flag is a pattern so the hue keeps meaning "good" |
+| T3 alternative C (table) | magnitude by length, not hue | no sequential ramp; bars use the status area hexes | the table reads numbers; a ramp would add a second, weaker encoding of the same count |

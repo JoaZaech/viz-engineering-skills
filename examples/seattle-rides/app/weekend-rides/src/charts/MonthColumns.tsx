@@ -1,52 +1,135 @@
-// Chosen design Q1/1: columns in calendar order, one dot per year; ranked order on demand. D3 computes the scales, React renders the marks.
-import { useMemo, useState } from 'react'
-import { max, scaleBand, scaleLinear } from 'd3'
-import { C } from '../colors'
-import { MONTHS, MONTH_FULL, pct, type MonthStat } from '../metrics'
+import { useRef } from 'react'
+import { range, scaleBand, scaleLinear } from 'd3'
+import { C, R } from '@/colors'
+import { pct } from '@/format'
+import { GROUPS, groupOf, pctWhole, SEASONS, type MonthStat, type Season, type Tally } from '@/metrics'
+import { useTip } from '@/hooks'
+import { T } from './common'
 
-export type Order = 'calendar' | 'ranked'
-const YEARS = [2012, 2013, 2014, 2015]
+type Props = {
+  width: number
+  height: number
+  stats: MonthStat[]
+  seasonTallies: Record<Season, Tally>
+  season: Season | null
+  sort: 'calendar' | 'rank'
+  br: [number, number]
+  onPick: (s: Season) => void
+  onBreaks: (br: [number, number]) => void
+}
 
-export function MonthColumns({ months, order, selected, onPick, width, height }: { months: MonthStat[]; order: Order; selected: number | null; onPick: (m: number) => void; width: number; height: number }) {
-  const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(null)
-  const m = { t: 40, r: 14, b: 62, l: 46 }
-  const iw = Math.max(50, width - m.l - m.r), ih = Math.max(50, height - m.t - m.b)
-  const ordered = useMemo(() => (order === 'ranked' ? [...months].sort((a, b) => b.share - a.share) : months), [months, order])
-  const x = useMemo(() => scaleBand<string>().domain(ordered.map((d) => d.name)).range([0, iw]).padding(0.2), [ordered, iw])
-  const y = useMemo(() => scaleLinear().domain([0, Math.max(1, max(months, (d) => max(Object.values(d.byYear)) ?? 0) ?? 1)]).range([ih, 0]), [months, ih])
-  const bw = x.bandwidth()
-  const a = x('Apr'), b = x('Oct')
+/** Q1, design 1: one column per month on a fixed 0-100 % scale, four year dots per column, dashed break lines with group names, season brackets, n under each month. */
+export function MonthColumns({ width: W, height: H, stats, seasonTallies, season: sel, sort, br, onPick, onBreaks }: Props) {
+  const tip = useTip()
+  const svg = useRef<SVGSVGElement>(null)
+  const m = { t: 38, r: W < 1100 ? 112 : 132, b: 78, l: 46 }
+  if (H - m.b - m.t < 90 || W < 520) return null
+  const rank = sort === 'rank'
+  // slot per month: calendar order, or best to worst by exact share (ties keep calendar order)
+  const order = rank ? [...stats].sort((a, b) => b.share - a.share || a.i - b.i) : stats
+  const slotOf = new Map(order.map((d, k) => [d.i, k]))
+  const rankNo = new Map(order.map((d) => [d.i, 1 + order.filter((o) => pctWhole(o.share) > pctWhole(d.share)).length]))
+  const slot = scaleBand<number>().domain(range(12)).range([m.l, W - m.r]).paddingInner(0.2).paddingOuter(0.1)
+  const y = scaleLinear().domain([0, 1]).range([H - m.b, m.t])
+  const bw = slot.bandwidth(), step = slot.step(), y0 = y(0)
+  const dot = Math.max(2.6, Math.min(3.8, bw / 13))
+  const gIn = (d: MonthStat) => (d.season === sel)
+
+  const moveLine = (k: 0 | 1, p: number) => {
+    const [a, b] = br
+    if (k === 0) onBreaks([Math.max(b + 10, Math.min(90, p)), b])
+    else onBreaks([a, Math.max(10, Math.min(a - 10, p))])
+  }
+  const pctAt = (clientY: number) => Math.round(y.invert(clientY - svg.current!.getBoundingClientRect().top) * 100)
+  const edges = [1, br[0] / 100, br[1] / 100, 0]
+
+  const showCol = (d: MonthStat, x: number, yy: number) =>
+    tip.show(
+      <>
+        <b>{d.m}</b>: {d.g} of {d.n} weekend days good ({pct(d.share)})
+        {d.yrs.map((v) => <div key={v.y}>{v.y}: {v.g} of {v.n}</div>)}
+        <div className="text-[#5B6670]">{sel === d.season ? 'Click to clear' : 'Click to select'} {d.season}</div>
+      </>, x, yy)
+
   return (
     <>
-      <svg width={width} height={height} role="img" aria-label="Share of good riding days by month" style={{ fontSize: 12, display: 'block' }}>
-        <g transform={`translate(${m.l},${m.t})`}>
-          {[0, 0.25, 0.5, 0.75, 1].map((t) => (
-            <g key={t}><line x1={0} x2={iw} y1={y(t)} y2={y(t)} stroke={C.grid} /><text x={-8} y={y(t)} textAnchor="end" dominantBaseline="middle" fill={C.muted}>{pct(t)}</text></g>
-          ))}
-          {ordered.map((d) => {
-            const dim = selected !== null && selected !== d.month
-            const bx = x(d.name) ?? 0
-            const years = YEARS.map((yr) => d.byYear[yr])
-            const top = Math.max(d.share, ...years)
+      <svg ref={svg} width={W} height={H} role="group" aria-label="Share of good weekend days, by month" className="absolute top-0 left-0 overflow-visible">
+        {[0, 1].map((v) => (
+          <g key={v}>
+            <line x1={m.l} x2={W - m.r} y1={y(v)} y2={y(v)} stroke={v === 0 ? R.ink : R.grid} strokeWidth={v === 0 ? 1.2 : 1} />
+            <T x={m.l - 7} y={y(v)} anchor="end" base="middle" fill={R.muted}>{pct(v)}</T>
+          </g>
+        ))}
+        {/* the dashed break lines: dragged, or moved a point at a time with the arrow keys once focused */}
+        {br.map((v, k) => (
+          <g key={k} role="slider" tabIndex={0} aria-label={k === 0 ? 'Full-schedule line' : 'Thin-out line'} aria-valuemin={k === 0 ? br[1] + 10 : 10}
+            aria-valuemax={k === 0 ? 90 : br[0] - 10} aria-valuenow={v} aria-valuetext={`${v} percent`} className="line-handle cursor-ns-resize outline-none"
+            onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+            onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) moveLine(k as 0 | 1, pctAt(e.clientY)) }}
+            onKeyDown={(e) => {
+              const d = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -1 : 0
+              if (d) { e.preventDefault(); moveLine(k as 0 | 1, v + d) }
+            }}>
+            <rect x={m.l} y={y(v / 100) - 8} width={W - m.r - m.l + 14} height={16} fill="transparent" />
+            <line x1={m.l} x2={W - m.r + 6} y1={y(v / 100)} y2={y(v / 100)} stroke={R.ref} strokeDasharray="4 3" strokeWidth={1.2} />
+            <circle cx={W - m.r + 6} cy={y(v / 100)} r={4.5} fill="#fff" stroke={R.ref} strokeWidth={1.5} />
+            <T x={m.l - 7} y={y(v / 100)} anchor="end" base="middle" fill={R.ref} w={600}>{v + '%'}</T>
+          </g>
+        ))}
+        {GROUPS.map((gr, k) => {
+          const cy = (y(edges[k]) + y(edges[k + 1])) / 2
+          const n = stats.filter((d) => groupOf(d.share, br) === gr.k).length
+          return (
+            <g key={gr.k}>
+              <T x={W - m.r + 22} y={cy - 2} size={13} w={600}>{gr.name}</T>
+              <T x={W - m.r + 22} y={cy + 13} fill={R.muted}>{n} {n === 1 ? 'month' : 'months'}</T>
+            </g>
+          )
+        })}
+        {stats.map((d) => {
+          const x = slot(slotOf.get(d.i)!)!
+          const on = gIn(d)
+          return (
+            <g key={d.m} tabIndex={0} role="button" aria-pressed={on} className="col cursor-pointer outline-none"
+              style={{ transform: `translate(${x}px, 0px)`, transition: 'transform 300ms ease' }}
+              aria-label={`${d.m}: ${d.g} of ${d.n} weekend days good, ${pct(d.share)}. Season ${d.season}. Press Enter to ${on ? 'clear' : 'select'} the season.`}
+              onMouseMove={(e) => showCol(d, e.clientX + 14, e.clientY + 14)} onMouseLeave={tip.hide}
+              onClick={() => onPick(d.season)}
+              onFocus={(e) => { const b = e.currentTarget.getBoundingClientRect(); showCol(d, b.right + 8, b.top + 20) }} onBlur={tip.hide}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(d.season) } }}>
+              <rect className="hit" x={-(step - bw) / 2} width={step} y={m.t - 22} height={y0 + 30 - (m.t - 22)} fill="transparent" rx={6} />
+              <rect x={0} width={bw} y={y(d.share)} height={y0 - y(d.share)} fill={C.good.area} stroke={C.good.main} strokeWidth={1.5} />
+              {on && <rect x={-3.5} width={bw + 7} y={y(d.share) - 3.5} height={y0 - y(d.share) + 5.5} fill="none" stroke={R.ink} strokeWidth={2} rx={2} />}
+              {d.yrs.map((v, k) => (
+                <circle key={v.y} cx={(bw * (k + 0.5)) / 4} cy={y(v.share)} r={dot} fill="#fff" stroke={R.ink} strokeWidth={1.3} />
+              ))}
+              <T x={bw / 2} y={m.t - 8} anchor="middle" size={14} w={on ? 700 : 600}>{pct(d.share)}</T>
+              <T x={bw / 2} y={y0 + 16} anchor="middle" size={13} w={on ? 700 : 500}>{d.m}</T>
+              <T x={bw / 2} y={y0 + 31} anchor="middle" fill={R.muted}>{'n ' + d.n}</T>
+              <g style={{ opacity: rank ? 1 : 0, transition: 'opacity 300ms' }}>
+                <T x={bw / 2} y={y0 + 46} anchor="middle" fill={R.muted}>{'rank ' + rankNo.get(d.i)}</T>
+              </g>
+            </g>
+          )
+        })}
+        {/* season brackets under the months; the selected one prints the season's pooled share. Not drawn in best-to-worst order. */}
+        <g style={{ opacity: rank ? 0 : 1, transition: 'opacity 300ms', pointerEvents: rank ? 'none' : undefined }}>
+          {SEASONS.map((se, k) => {
+            const a = slot(k * 3)! + 2, b = slot(k * 3 + 2)! + bw - 2, yb = y0 + 38, on = se === sel, st = seasonTallies[se]
             return (
-              <g key={d.month} style={{ cursor: 'pointer' }} onClick={() => onPick(d.month)}
-                onMouseMove={(e) => { const r = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect(); setTip({ x: e.clientX - r.left + 12, y: e.clientY - r.top + 12, text: `${MONTH_FULL[d.month - 1]}: ${d.good} of ${d.n} days good (${pct(d.share)}). ${YEARS.map((yr, i) => `${yr} ${pct(years[i])}`).join(' · ')}` }) }}
-                onMouseLeave={() => setTip(null)}>
-                <rect x={bx - 3} width={bw + 6} y={0} height={ih} fill="transparent" />
-                <rect x={bx} width={bw} y={y(d.share)} height={ih - y(d.share)} fill={dim ? C.ctx : C.goodArea} opacity={dim ? 0.55 : 1} />
-                {years.map((v, i) => <circle key={i} cx={bx + bw / 2 + (i - 1.5) * (bw / 4.4)} cy={y(v)} r={3.6} fill={dim ? '#8b9199' : C.good} stroke={C.bg} />)}
-                <text x={bx + bw / 2} y={y(top) - 8} textAnchor="middle" fontWeight={600} fill={dim ? C.muted : C.text}>{pct(d.share)}</text>
-                <text x={bx + bw / 2} y={ih + 18} textAnchor="middle" fontWeight={selected === d.month ? 700 : 400} fill={C.text}>{MONTHS[d.month - 1]}</text>
+              <g key={se} className="cursor-pointer" onClick={() => onPick(se)}>
+                <rect x={a - 4} width={b - a + 8} y={yb - 6} height={46} fill="transparent" />
+                <path d={`M${a},${yb - 5}V${yb}H${b}V${yb - 5}`} fill="none" stroke={on ? R.ink : R.muted} strokeWidth={on ? 2 : 1.2} />
+                <T x={(a + b) / 2} y={yb + 15} anchor="middle" fill={on ? R.ink : R.muted} w={on ? 700 : 400}>{se}</T>
+                {on && <T x={(a + b) / 2} y={yb + 30} anchor="middle" w={600}>{(b - a >= 250 ? `${st.g} of ${st.n} weekend days good` : `${st.g} of ${st.n} good`) + ` · ${pct(st.share)}`}</T>}
               </g>
             )
           })}
-          {order === 'calendar' && a !== undefined && b !== undefined && (
-            <g><line x1={a} x2={b + bw} y1={ih + 36} y2={ih + 36} stroke={C.riding} strokeWidth={3} /><text x={(a + b + bw) / 2} y={ih + 54} textAnchor="middle" fill={C.muted}>riding season (Apr–Oct)</text></g>
-          )}
-          <text x={iw} y={-24} textAnchor="end" fill={C.muted}>● one dot per year, 2012–2015, left to right</text>
         </g>
+        {/* the key: what a bar and a dot are, in the page's own words */}
+        <T x={m.l} y={12} fill={R.muted}>Bar: four years together · ○ one year, left to right 2012 → 2015</T>
       </svg>
-      {tip && <div className="pointer-events-none absolute z-10 max-w-xs rounded-md bg-[#1f2933] px-2 py-1.5 text-xs text-white" style={{ left: Math.min(tip.x, width - 260), top: tip.y }}>{tip.text}</div>}
+      {tip.el}
     </>
   )
 }

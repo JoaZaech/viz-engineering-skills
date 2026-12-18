@@ -1,12 +1,26 @@
-export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+/** A two- or three-word switch with words Dana already uses; one value is always on. */
+export function Segmented<T extends string>({ aria, label, value, options, onChange }: {
+  aria: string; label?: string; value: T; options: { v: T; label: string }[]; onChange: (v: T) => void
+}) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-full border border-[#e6e5e1] bg-white p-[3px]">
-      {options.map((o) => (
-        <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}
-          className={`rounded-full px-3 py-1.5 text-xs font-medium ${o.value === value ? 'bg-[#1c1c1a] text-white' : 'text-[#6b6b66] hover:bg-[#f1f0ed]'}`}>
-          {o.label}
-        </button>
-      ))}
+    <div className="flex items-center gap-1.5 text-xs text-[#5B6670]">
+      {label && <span>{label}</span>}
+      <ToggleGroup
+        aria-label={aria}
+        variant="outline"
+        size="sm"
+        spacing={0}
+        value={[value]}
+        onValueChange={(v) => { if (v[0]) onChange(v[0] as T) }}
+      >
+        {options.map((o) => (
+          <ToggleGroupItem key={o.v} value={o.v} className="px-2.5 text-xs aria-pressed:bg-[#1F2933] aria-pressed:text-white aria-pressed:hover:bg-[#1F2933]">
+            {o.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
     </div>
   )
 }

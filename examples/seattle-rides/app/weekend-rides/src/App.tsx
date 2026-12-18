@@ -1,53 +1,83 @@
-import { HashRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom'
-import { Months } from './views/Months'
-import { RainDates } from './views/RainDates'
-import { Notice, Skeleton } from './components/ui/Kpi'
-import { useData, useSelection } from './hooks'
-import { SOURCE } from './data'
-import { MONTH_FULL, THRESHOLDS } from './metrics'
+import { useEffect } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { fmtShort, plural } from '@/format'
+import { useModel } from '@/hooks'
+import { TABS, useSelection, type Tab } from '@/selection'
+import { MonthsView } from '@/views/Months'
+import { RainRuleView } from '@/views/RainRule'
 
-function Shell() {
-  const data = useData()
-  const { month, setMonth, search } = useSelection()
-  const link = ({ isActive }: { isActive: boolean }) => `block rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-[#1c1c1a] text-white' : 'text-[#6b6b66] hover:bg-[#f1f0ed]'}`
+function Chip({ children, onClear, label }: { children: string; onClear: () => void; label: string }) {
   return (
-    <div className="flex min-h-screen">
-      <aside className="w-48 shrink-0 border-r border-[#e3e5e8] p-4">
-        <div className="mb-4 text-sm font-semibold">Weekend rides</div>
-        <nav className="grid gap-1" aria-label="Screens">
-          <NavLink to={{ pathname: '/', search }} end className={link}>Months</NavLink>
-          <NavLink to={{ pathname: '/rain', search }} className={link}>Rain dates</NavLink>
-        </nav>
-      </aside>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex h-12 items-center gap-2 border-b border-[#e3e5e8] px-6 text-xs">
-          {month ? (
-            <>
-              <button type="button" onClick={() => setMonth(null)} className="rounded-full border border-[#e6e5e1] bg-white px-3 py-1 font-medium">Month: {MONTH_FULL[month - 1]} ×</button>
-              <button type="button" onClick={() => setMonth(null)} className="text-[#6b7280] underline">Reset</button>
-            </>
-          ) : <span className="text-[#6b7280]">No month selected</span>}
-        </div>
-        <main className="flex-1 p-6">
-          {data.status === 'loading' && <div className="grid gap-4"><div className="grid grid-cols-3 gap-4"><Skeleton className="h-28" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div><Skeleton className="h-96" /></div>}
-          {data.status === 'error' && <Notice title="The data did not load">{data.message}</Notice>}
-          {data.status === 'ready' && data.days.length === 0 && <Notice title="No days in the data">The file has no rows.</Notice>}
-          {data.status === 'ready' && data.days.length > 0 && (
-            <Routes>
-              <Route path="/" element={<Months months={data.months} />} />
-              <Route path="/rain" element={<RainDates days={data.days} />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          )}
-        </main>
-        <footer className="border-t border-[#e3e5e8] px-6 py-3 text-xs text-[#6b7280]">
-          {SOURCE} · 2012-01-01 to 2015-12-31 · good day: under {THRESHOLDS.wetMm} mm rain, high ≥ {THRESHOLDS.coldC} °C, wind ≤ {THRESHOLDS.windMs} m/s
-        </footer>
-      </div>
+    <span className="inline-flex items-center gap-1 rounded-full border border-[#C7CED6] bg-white py-0.5 pr-1 pl-3 text-xs text-[#1F2933]">
+      {children}
+      <button type="button" aria-label={label} onClick={onClear} className="grid size-5 place-items-center rounded-full text-[#5B6670] hover:bg-[#EEF1F4] hover:text-[#1F2933] focus-visible:outline-2 focus-visible:outline-[#1F2933]">×</button>
+    </span>
+  )
+}
+
+function Loading() {
+  return (
+    <div className="grid grid-cols-3 gap-3" aria-busy="true" aria-label="Loading the weather history">
+      {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[114px] rounded-xl" />)}
+      <Skeleton className="col-span-3 h-[618px] rounded-xl" />
     </div>
   )
 }
 
 export default function App() {
-  return <HashRouter><Shell /></HashRouter>
+  const [sel, set, reset] = useSelection()
+  const [data, retry] = useModel()
+
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && (sel.season || sel.weekday !== 'both')) reset() }
+    addEventListener('keydown', k)
+    return () => removeEventListener('keydown', k)
+  }, [sel.season, sel.weekday, reset])
+
+  const model = data.status === 'ready' ? data.model : null
+  const empty = model && model.days.length === 0
+  return (
+    <TooltipProvider>
+      <div className="min-h-screen bg-[#F6F7F9] px-4 pb-6 text-[#1F2933]">
+        <header className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-3">
+          <h1 className="text-base font-semibold tracking-tight">Weekend rides</h1>
+          <p className="m-0 text-xs text-[#5B6670]">
+            {model ? `NOAA daily weather, Seattle · ${fmtShort(model.first)} to ${fmtShort(model.last)} · ${plural(model.days.length, 'day')} of history, not a forecast` : 'NOAA daily weather, Seattle'}
+          </p>
+          <div className="ml-auto flex flex-wrap items-center gap-2" aria-live="polite">
+            {sel.season && <Chip label="Clear the season" onClear={() => set({ season: null })}>{`Season: ${sel.season}`}</Chip>}
+            {sel.weekday !== 'both' && <Chip label="Clear the weekday" onClear={() => set({ weekday: 'both' })}>{`${sel.weekday}s only`}</Chip>}
+            <Button variant="outline" size="sm" className="h-7 text-xs" disabled={!sel.season && sel.weekday === 'both'} onClick={reset}>Reset</Button>
+          </div>
+        </header>
+
+        <Tabs value={sel.tab} onValueChange={(v) => set({ tab: v as Tab })} className="mt-2 gap-3">
+          <TabsList variant="line" className="h-9 border-b border-[#D5DAE0] pb-0">
+            {TABS.map((t) => (
+              <TabsTrigger key={t.id} value={t.id} className="px-4 text-sm">{t.label}</TabsTrigger>
+            ))}
+          </TabsList>
+          {data.status === 'loading' && <Loading />}
+          {data.status === 'error' && (
+            <Card className="max-w-xl gap-2 p-5" role="alert">
+              <p className="m-0 text-sm font-semibold">The weather history could not be loaded.</p>
+              <p className="m-0 text-xs text-[#5B6670]">{data.message}</p>
+              <div><Button size="sm" onClick={retry}>Try again</Button></div>
+            </Card>
+          )}
+          {empty && <Card className="max-w-xl p-5 text-sm">The data file has no days.</Card>}
+          {model && !empty && (
+            <>
+              <TabsContent value="months"><MonthsView model={model} sel={sel} set={set} /></TabsContent>
+              <TabsContent value="rain"><RainRuleView model={model} sel={sel} set={set} /></TabsContent>
+            </>
+          )}
+        </Tabs>
+      </div>
+    </TooltipProvider>
+  )
 }

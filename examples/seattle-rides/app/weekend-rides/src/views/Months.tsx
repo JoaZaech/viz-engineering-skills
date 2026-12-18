@@ -1,54 +1,61 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Card } from '../components/ui/Card'
-import { Kpi } from '../components/ui/Kpi'
-import { Segmented } from '../components/ui/Segmented'
-import { Sized } from '../charts/Sized'
-import { MonthColumns, type Order } from '../charts/MonthColumns'
-import { useSelection } from '../hooks'
-import { MONTHS, MONTH_FULL, THRESHOLDS, pct, pts, type MonthStat } from '../metrics'
+import { Button } from '@/components/ui/button'
+import { Grid } from '@/components/Grid'
+import { Kpi } from '@/components/ui/Kpi'
+import { Panel, PanelMessage } from '@/components/ui/Panel'
+import { Segmented } from '@/components/ui/Segmented'
+import { MonthColumns } from '@/charts/MonthColumns'
+import { pct } from '@/format'
+import { DEFAULT_BREAKS, SEASONS, groupOf, seasonTally, type MonthStat, type Tally } from '@/metrics'
+import type { Model } from '@/data'
+import type { Sel } from '@/selection'
 
-const YEARS = [2012, 2013, 2014, 2015]
+const names = (ms: MonthStat[]) => (ms.length ? ms.map((m) => m.m).join(', ') : 'none')
 
-export function Months({ months }: { months: MonthStat[] }) {
-  const { month, setMonth, search } = useSelection()
-  const [order, setOrder] = useState<Order>('calendar')
-  const totalGood = months.reduce((s, d) => s + d.good, 0), totalN = months.reduce((s, d) => s + d.n, 0), avg = totalGood / totalN
-  const best = months.reduce((a, b) => (b.share > a.share ? b : a)), worst = months.reduce((a, b) => (b.share < a.share ? b : a))
-  const strong = months.filter((d) => d.share >= THRESHOLDS.goodMonthShare)
-  const strongNames = strong.length ? `${MONTHS[strong[0].month - 1]}–${MONTHS[strong[strong.length - 1].month - 1]}` : 'none'
-  const sel = month ? months[month - 1] : null
-  const rule = `A good day has under ${THRESHOLDS.wetMm} mm of rain, a high of at least ${THRESHOLDS.coldC} °C and wind of at most ${THRESHOLDS.windMs} m/s.`
+/** Tab "Months": which months to put rides in. KPIs first (the answer), then the month columns (the shape). */
+export function MonthsView({ model, sel, set }: { model: Model; sel: Sel; set: (p: Partial<Sel>) => void }) {
+  const { days, months } = model
+  const t = seasonTally(days, sel.season)
+  const all = seasonTally(days, null)
+  const scope = sel.season ? months.filter((m) => m.season === sel.season) : months
+  const full = scope.filter((m) => groupOf(m.share, sel.br) === 'full')
+  const thin = scope.filter((m) => groupOf(m.share, sel.br) === 'thin')
+  const tallies = Object.fromEntries(SEASONS.map((s) => [s, seasonTally(days, s)])) as Record<(typeof SEASONS)[number], Tally>
+  const moved = sel.br[0] !== DEFAULT_BREAKS[0] || sel.br[1] !== DEFAULT_BREAKS[1]
+  const where = sel.season ?? 'all seasons'
+
   return (
-    <div className="grid gap-4">
-      <div className="grid grid-cols-3 gap-4">
-        <Kpi label="Best month" value={`${MONTH_FULL[best.month - 1]} ${pct(best.share)}`} delta={pts(best.share - avg)} sub={`vs ${pct(avg)} of days over the year`} definition={`Share of the month's days that are good, pooled over 2012–2015. ${rule}`} />
-        <Kpi label={`Months at ${pct(THRESHOLDS.goodMonthShare)} or more`} value={`${strong.length} of 12`} sub={strongNames} definition={`Months whose share of good days is at least ${pct(THRESHOLDS.goodMonthShare)}. The cut-off is an assumption, not a club rule. ${rule}`} />
-        <Kpi label="Weakest month" value={`${MONTH_FULL[worst.month - 1]} ${pct(worst.share)}`} delta={pts(worst.share - avg)} sub={`vs ${pct(avg)} of days over the year`} definition={`Share of the month's days that are good, pooled over 2012–2015. ${rule}`} />
+    <Grid tab="months">
+      <div key="k1">
+        <Kpi label="Good weekend days"
+          definition="Share of Saturdays and Sundays with under 1 mm of rain, a high of at least 10 °C and wind under 6 m/s, 2012–2015 pooled. Months are compared on this share because a month holds 8–10 weekend days per year."
+          value={pct(t.share)} base={`${t.g} of ${t.n} weekend days · ${where}`}
+          compare={sel.season ? `All seasons ${pct(all.share)} (${all.g} of ${all.n})` : undefined} />
       </div>
-      <div className="grid grid-cols-3 gap-4" style={{ minHeight: 440 }}>
-        <Card className="col-span-2" title="Good days by month, %" right={<Segmented label="Order" value={order} onChange={setOrder} options={[{ value: 'calendar', label: 'Calendar' }, { value: 'ranked', label: 'Ranked' }]} />}>
-          <Sized min={380}>{(w, h) => <MonthColumns months={months} order={order} selected={month} onPick={(m) => setMonth(month === m ? null : m)} width={w} height={h} />}</Sized>
-        </Card>
-        <Card title={sel ? MONTH_FULL[sel.month - 1] : 'All months'}>
-          {sel ? (
-            <div className="grid gap-3 text-sm">
-              <div><span className="text-2xl font-semibold">{pct(sel.share)}</span> <span className="text-[#6b7280]">good days · {sel.good} of {sel.n}</span></div>
-              <table className="w-full text-left text-sm">
-                <thead className="text-xs text-[#6b7280]"><tr><th className="py-1 font-medium">Year</th><th className="py-1 text-right font-medium">Good days</th></tr></thead>
-                <tbody>{YEARS.map((y) => <tr key={y} className="border-t border-[#e3e5e8]"><td className="py-1">{y}</td><td className="py-1 text-right tabular-nums">{pct(sel.byYear[y])}</td></tr>)}</tbody>
-              </table>
-              <Link to={{ pathname: '/rain', search }} className="rounded-lg bg-[#1c1c1a] px-3 py-2 text-center text-sm font-medium text-white">Rain dates for {MONTH_FULL[sel.month - 1]} →</Link>
-            </div>
-          ) : (
-            <div className="grid gap-2 text-sm text-[#6b7280]">
-              <div><span className="text-2xl font-semibold text-[#1f2933]">{pct(avg)}</span> good days · {totalGood.toLocaleString('en-US')} of {totalN.toLocaleString('en-US')}</div>
-              <p>{rule}</p>
-              <p>Pooled over four years, 2012–2015; the dots show each single year.</p>
-            </div>
-          )}
-        </Card>
+      <div key="k2">
+        <Kpi label="Full-schedule months"
+          definition={`Months where ${sel.br[0]}% or more of weekend days are good: enough to schedule rides in every weekend. The line starts at 70% and can be moved on the chart.`}
+          value={`${full.length} of ${scope.length}`} base={names(full)} compare={`${sel.br[0]}% or more`} />
       </div>
-    </div>
+      <div key="k3">
+        <Kpi label="Thin-out months"
+          definition={`Months where under ${sel.br[1]}% of weekend days are good: drop them or thin them out. The line starts at 40% and can be moved on the chart.`}
+          value={`${thin.length} of ${scope.length}`} base={names(thin)} compare={`under ${sel.br[1]}%`} />
+      </div>
+      <div key="months">
+        <Panel title="Good weekend days by month" unit="share of weekend days"
+          actions={
+            <>
+              {sel.season && <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => set({ tab: 'rain' })}>Rain rule for {sel.season} →</Button>}
+              <Segmented aria="Order of the months" label="Order" value={sel.sort} options={[{ v: 'calendar', label: 'Calendar order' }, { v: 'rank', label: 'Best to worst' }]} onChange={(sort) => set({ sort })} />
+              <Button variant="outline" size="sm" className="h-7 text-xs" disabled={!moved} onClick={() => set({ br: [...DEFAULT_BREAKS] })}>Reset lines</Button>
+            </>
+          }>
+          {(w, h) => (months.length ? (
+            <MonthColumns width={w} height={h} stats={months} seasonTallies={tallies} season={sel.season} sort={sel.sort} br={sel.br}
+              onPick={(s) => set({ season: sel.season === s ? null : s })} onBreaks={(br) => set({ br })} />
+          ) : <PanelMessage>No days in the data.</PanelMessage>)}
+        </Panel>
+      </div>
+    </Grid>
   )
 }
