@@ -1,11 +1,11 @@
 # Visual encoding: <project name>
 
-Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`. Sketches: `encoding-sketches.html` (next to this doc) when they were drawn; attended runs name the alternatives first and draw them only on request.
+Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`. The interaction idioms that go with each encoding are decided together with it and recorded in `docs/idioms.md`.
 
 | | |
 |---|---|
-| **Status** | <confirmed by user / draft: n assumptions, the O rows below> |
-| **Scope** | Static: one still image per task, no tooltips, filtering, zooming, animation or linked views |
+| **Status** | <confirmed by user / draft: n open questions, the O rows below> |
+| **Scope** | The visual encoding (diagram, marks, channels, composition) per task; the idioms it goes with are in docs/idioms.md |
 
 ## T1: <action + target + data, copied from the task abstraction>
 
@@ -32,31 +32,23 @@ Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come fr
 
 **Effectiveness checklist:** <result of each check in viz-effectiveness.md §4, one line each>
 
-### Alternatives
+### Charts considered
 
-Widening: target <…> → <families>; data <…> → <families>; by encoding: rows with this data on <other channels>.
+Shortlist and widening: target <…> → <families>; data <…> → <families>; by encoding: rows with this data on <other channels>.
 
 | Chart considered | Family | Kept? | Reason (Data, Breaks when, Instead against this task and these counts) |
 |---|---|---|---|
 | <chart> | <family> | <kept / dropped> | <…> |
 
-| # | Design (main chart + supporting parts, each with what it adds) | Atlas family | Mark | Channel of the top attribute | Other channels | Shows well | Shows badly |
-|---|---|---|---|---|---|---|---|
-| A | <the step-3 encoding> | <family / own> | <…> | <…> | <…> | <…> | <…> |
-| B | <name> | <family / own> | <…> | <…> | <…> | <…> | <…> |
-| C | <name> | <family / own> | <…> | <…> | <…> | <…> | <…> |
+### Composition
 
-**Real-value sample** (<n> values, how selected):
-
-| <key attribute> | <attribute> | … |
-|---|---|---|
-| <value> | <value> | … |
+<One view, or a main chart with supporting parts.> Main chart: <chart>. Supporting parts: <part — what it adds, each through the mark/channel/fit/persona check / none: the main chart answers the task alone>.
 
 ### Decision
 
-**Chosen:** <A / B / C>. <2–3 sentences referring to the task.>
+**Chosen:** <the diagram and composition in one line>. <2–3 sentences referring to the task.>
 
-**Weakness:** <one thing the design shows badly, and what could cover it>
+**Weakness:** <one thing the design shows badly, and what an idiom or a supporting part covers — see docs/idioms.md>
 
 ## Decisions
 
@@ -80,5 +72,3 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 | Persona: readable in their moment of use | yes / no | <…> |
 | Task: the primary task, right action on the right target | yes / no | <…> |
 | Data: attribute types, real counts, aggregate integrity | yes / no | <…> |
-
-**Deferred:** interaction (tooltips, filtering, linked views), <other later topics, or none>

@@ -14,33 +14,33 @@ description: >-
 
 ## 1. Run the blocks
 
-One fresh subagent per block, in order, each following its skill with the mode above: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding`'s **encoding phase** (steps 1–7, for every primary task, with `docs/shared-encoding.md` first when there are two or more questions, and `docs/colors.md`). Its idiom phase is not run now: an idiom is behaviour for a design that already works as a still image, so it waits for the chosen design (stage 4). Each writes its doc, marks every call **assumed**, runs its own upstream-fit check.
+One fresh subagent per block, in order, each following its skill with the mode above: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` run in full, for every primary task, deciding the visual encoding and the interaction idioms together as one combination and writing both `docs/encoding.md` and `docs/idioms.md` (plus `docs/colors.md`, and `docs/shared-encoding.md` first when there are two or more questions). Each writes its doc, marks every call **assumed**, runs its own upstream-fit check.
 
 Between blocks, read the doc just written and check it is usable by the next: the persona is a specific person, the questions have real needs, every primary task names an action and a target. The abstraction gate of `viz-prototype` does **not** fire for you; the inferred persona and primary tasks are **assumed** rows for later review.
 
-Done when `docs/` holds the four block docs (plus `shared-encoding.md` for two or more questions and `colors.md`), each with its Upstream-fit section filled.
+Done when `docs/` holds the four block docs — including `encoding.md` and `idioms.md`, both written now — (plus `shared-encoding.md` for two or more questions and `colors.md`), each with its Upstream-fit section filled.
 
-## 2. Prototype every primary question (round 1)
+## 2. Prototype every primary question
 
-Run `viz-prototype` steps 2–4: one fresh subagent per primary question's folder (`prototypes/q<n>-<slug>/`), all at once, each reading the block docs first and building only contender designs (the persona-literacy gate applies). The designs and `decisions.md` are theirs; `docs/`, the hub and `compare.html` are not. When they finish, run `build.py` once (with the interpreter preflight named), look at a screenshot of every design and of the "All" grid and the thumbnails in `compare.html` (`scripts/shot.py --scroll`), and send a subagent back with the specific fault for any that fail.
+Run `viz-prototype` step 2: one fresh subagent per primary question's folder (`prototypes/q<n>-<slug>/`), all at once, each reading the block docs first and building **one** combined, interactive prototype from the combination in the docs — diagram + composition + idioms + colours (the persona-literacy gate applies). The prototype and `decisions.md` are theirs; `docs/` and the hub are not. When they finish, run `build.py` once (with the interpreter preflight named), screenshot each prototype's default state and one drilled or filtered state (`scripts/shot.py --scroll`), look at them, and send a subagent back with the specific fault for any that fail.
 
-Done when every primary question has a folder whose designs you have seen in screenshots, and `build.py` ran clean.
+Done when every primary question has a folder whose prototype you have seen in screenshots, and `build.py` ran clean.
 
-## 3. Choose in the user's place
+## 3. Sign off in the user's place
 
-`viz-prototype` steps 5–6 wait for the user's ratings. Take the choice yourself, per question: the design whose "Best for" matches the question's main task most directly, ties broken by the persona's moment of use (`viz-integrate` step 1, rule 3). Write it into section 8 of that question's `decisions.md` marked **assumed**, with the runner-up and why each other design lost, and list it in section 6 (Open). Sections 7 (Feedback) and every `feedback*.md` stay the user's: they record what a person said.
+`viz-prototype`'s sign-off waits for the user's reaction. Do it yourself, per question: run `viz-prototype`'s upstream-fit check on the one prototype, then record section 8 (Outcome) marked **assumed** with the fit answers, and list it in section 6 (Open). Sections 7 (Feedback) and every `feedback*.md` stay the user's: they record what a person said.
 
-Done when every primary question has one chosen design in section 8, marked **assumed** and listed in Open.
+Done when every primary question's prototype has section 8 (Outcome) filled, marked **assumed** and listed in Open.
 
-## 4. Make it interactive, then link it
+## 4. Link across questions (optional)
 
-One fresh subagent for `viz-encoding`'s idiom phase (steps 8–13) **for the chosen designs** (`docs/idioms.md`; a task that needs no idiom says so), then, in parallel per question, `viz-prototype` round 2 (`interactive.html`), then for two or more questions round 3 (`prototypes/link.html`). Your screenshot check of the behaviour stands in for the user's reaction, recorded in sections 9–10 as **assumed**. Run `build.py` again.
+The idioms are already decided (stage 1) and already built into each prototype (stage 2), so this stage is only the optional link across questions. For two or more questions, one fresh subagent runs `viz-prototype`'s link step to build `prototypes/link.html` coordinating them; skip the stage entirely for a single question. Your screenshot check of the linked behaviour stands in for the user's reaction, recorded as **assumed**. Run `build.py` again.
 
-Done when `docs/idioms.md` covers every primary task, each task that needs an idiom has a screenshot-checked `interactive.html`, and two or more questions share a checked `link.html`.
+Done when, for two or more questions, a screenshot-checked `prototypes/link.html` coordinates them (nothing to do for a single question).
 
 ## 5. Integrate
 
-One fresh subagent runs `viz-integrate` steps 1–5 on the chosen designs, **unattended**: its step 6 (the walk-through with the user) is replaced by the hand-back below, and only its upstream-fit check runs. Its app interview is answered from the repo: an existing app's stack if there is one, otherwise the greenfield React + D3 app in `app/<name>/` on [app-stack.md](../viz-integrate/references/app-stack.md). It always builds the app, even when its own build-vs-buy would lean to buying, and records that as an **assumed** note. Live data, the wired action and deploying stay with the user's build, as decisions under the spec; the single-file build opens from disk against the real data so the user can walk the flow.
+One fresh subagent runs `viz-integrate` steps 1–5 on the prototypes, **unattended**: its step 6 (the walk-through with the user) is replaced by the hand-back below, and only its upstream-fit check runs. Its app interview is answered from the repo: an existing app's stack if there is one, otherwise the greenfield React + D3 app in `app/<name>/` on [app-stack.md](../viz-integrate/references/app-stack.md). It always builds the app, even when its own build-vs-buy would lean to buying, and records that as an **assumed** note. Live data, the wired action and deploying stay with the user's build, as decisions under the spec; the single-file build opens from disk against the real data so the user can walk the flow.
 
 You then check it yourself: `npm run build` clean, `dist/index.html` opened from disk in the headless browser, every view and one drill-down screenshotted and looked at, and the numbers on screen compared with the prototype data.
 
@@ -50,9 +50,9 @@ Done when `npm run build` is clean, `app/<name>/dist/index.html` opens from disk
 
 Open the prototype hub and the app (`open <path>` on macOS, `xdg-open` on Linux), then tell the user, in this order:
 1. what to open: `app/<name>/dist/index.html` and `prototypes/index.html`, by absolute path;
-2. per question, the chosen design in one line;
-3. the **assumed** calls most likely to be wrong — the rows that, if answered differently, change a block (persona, a derived attribute's definition, the primary tasks, the chosen design) — as numbered questions worded so "yes" accepts the guess, all still open as O, P and A rows in their own docs;
+2. per question, the prototype in one line;
+3. the **assumed** calls most likely to be wrong — the rows that, if answered differently, change a block (persona, a derived attribute's definition, the primary tasks, the prototype's combination) — as numbered questions worded so "yes" accepts the guess, all still open as O, P and A rows in their own docs;
 4. what was left for them: live data, the wired action and deploying, from the shipping spec, and anything the preflight degraded (a check or build that could not run);
-5. the next move: react to the designs in chat (the pill's Copy button helps), answer the numbered questions, and run `viz-iterate`, which records the answers and re-runs from the earliest block an answer changes.
+5. the next move: react to the prototypes in chat (the pill's Copy button helps), answer the numbered questions, and run `viz-iterate`, which records the answers and re-runs from the earliest block an answer changes.
 
 Say plainly what you did not check and what failed on the way.

@@ -56,8 +56,8 @@ Before placing anything, collect the facts that decide the layout into a short *
 | **Chart literacy** | the S row (or **assumed**, as in viz-encoding step 1) | how many panels a tab can carry, how large they are |
 | **Questions in story order, with the real need behind each** | the Q rows | which questions share a tab (the same moment) and which follow as the next tab |
 | **Task ranking** | `docs/task-abstraction.md` §3 | prominence: the rank-1 primary task's chart is the main chart and gets the most room |
-| **Links and idioms** | `docs/idioms.md`, `decisions.md` sections 9–10, `prototypes/link.html` and its feedback | which panels must sit side by side or share an aligned axis, because a click in one refines the other |
-| **The chosen designs** | each question's chosen design and its `interactive.html` | each panel's shape: the aspect ratio the chart was built at (a trend banked to 45° wants width, a ranked bar list wants height) and the smallest size at which it still reads |
+| **Links and idioms** | `docs/idioms.md`, `decisions.md` section 4 (idioms) and 9 (link), `prototypes/link.html` and its feedback | which panels must sit side by side or share an aligned axis, because a click in one refines the other |
+| **The chosen designs** | each question's combined prototype (`index.html`) | each panel's shape: the aspect ratio the chart was built at (a trend banked to 45° wants width, a ranked bar list wants height) and the smallest size at which it still reads |
 
 A supporting stakeholder with a different moment of use (a manager who glances at the totals once a week) gets their own tab, laid out from their own brief. One who shares the primary persona's moment shares their tabs. Only make a second layout for a stakeholder when their moment differs.
 
@@ -83,7 +83,7 @@ The persona sets how each tab's grid behaves. Start from the kind (§1), then le
 
 ### 3.4 Panels from the question and the prototypes
 
-Within a tab, the question's shape gives the starting arrangement on the 12-column grid. The brief then adjusts it: the rank-1 task's chart gets the most room, linked panels sit next to each other with their shared axis aligned, and each panel takes the shape its chosen design was built at. When `link.html` already arranged these charts and the feedback liked it, start from that arrangement. Each tab gets the arrangement that fits its question, so tabs look different. A grid of equal tiles is the shape of no question.
+Within a tab, the question's shape gives the starting arrangement on the 12-column grid. The brief then adjusts it: the rank-1 task's chart gets the most room, linked panels sit next to each other with their shared axis aligned, and each panel takes the shape its prototype was built at. When `link.html` already arranged these charts and the feedback liked it, start from that arrangement. Each tab gets the arrangement that fits its question, so tabs look different. A grid of equal tiles is the shape of no question.
 
 | Question shape | Layout | Grid (12 columns, at the designed breakpoint) | Charts and how they connect |
 |---|---|---|---|
@@ -109,7 +109,7 @@ When a step fails, change the layout and walk it again. Record the walk and its 
 
 ## 4. Juxtapose or superimpose
 
-Wherever a chart shows several series or groups, decide with the rule in [viz-encoding's facet step](../../viz-encoding/SKILL.md#10-facet): **superimpose** (one chart, one line per group) when there are few groups and the task compares them at the same x; **juxtapose** (small multiples) when there are many groups, lines tangle, or the task is each group's own shape. Small multiples share their axes unless only the shape matters (then say so on the chart). Which attribute splits the multiples, and in which order, follows the attribute ranking of the task. Small multiples count as one chart toward the limit of three.
+Wherever a chart shows several series or groups, decide with the rule in [viz-encoding's idiom step (step 5)](../../viz-encoding/SKILL.md#5-idioms--what-the-persona-manipulates): **superimpose** (one chart, one line per group) when there are few groups and the task compares them at the same x; **juxtapose** (small multiples) when there are many groups, lines tangle, or the task is each group's own shape. Small multiples share their axes unless only the shape matters (then say so on the chart). Which attribute splits the multiples, and in which order, follows the attribute ranking of the task. Small multiples count as one chart toward the limit of three.
 
 ## 5. Drill-down and linking
 

@@ -29,7 +29,7 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves, in two phases: visual encoding first, then interaction idiom) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md`, `docs/idioms.md` (+ `docs/shared-encoding.md` for several questions) | `viz-prototype` |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves as one combination: visual encoding and interaction idiom together) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/colors.md`, `docs/idioms.md` (+ `docs/shared-encoding.md` for several questions) | `viz-prototype` |
 | [4. Algorithm](#4-algorithm) | **deferred** — not yet handled | How to render? | | |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
@@ -41,7 +41,7 @@ A topic that belongs to an outer block, but was never settled, sends you back to
 
 The suite is **one pipeline** with **one dial**: how often it stops to ask the user. **The default is to stop** (attended); the dial moves toward "never pause" only when the user says so, and only for what they name.
 
-- **Attended (the default)** — each block skill grills the user, waits, and confirms its summary before writing its doc; name-and-pick for encoding and idiom (the chart types and how each would be built, in text, for the user to judge; sketches from the data only when they ask). Everything a script or the files can answer is automated (profiling, reading docs, builds, screenshots); only judgement, definitions and priorities are asked. The user drives block by block, and each skill ends by naming what to run next. No skill starts another for the user. `viz-prototype` with a missing block runs that block's skill attended, after reading the state.
+- **Attended (the default)** — each block skill grills the user, waits, and confirms its summary before writing its doc; for block 3, it presents the chosen combination (the diagram, marks, channels, composition and idioms, in text, for the user to judge) and raises what it cannot settle as open questions — no sketches. Everything a script or the files can answer is automated (profiling, reading docs, builds, screenshots); only judgement, definitions and priorities are asked. The user drives block by block, and each skill ends by naming what to run next. No skill starts another for the user. `viz-prototype` with a missing block runs that block's skill attended, after reading the state.
 - **Scoped autonomy** — the user hands over named parts ("run the domain and data blocks autonomously", "just prototype it, I'll react", "do everything after encoding yourself"). The named skills run unattended: each judgement call becomes an **assumed** row in its own doc and the doubtful ones are put to the user afterwards. Every skill outside the scope stays attended.
 - **Never pause (full auto)** — the user explicitly runs `viz-auto` or hands over the whole workflow: the chain runs from data to a running application without asking anything; each judgement call is marked **assumed** in its own doc and the most doubtful ones are put to the user in the final message. The one question it may still ask is which dataset.
 
@@ -64,22 +64,19 @@ project/
     data-abstraction.md        # block 2, data       (viz-data-abstract)
     task-abstraction.md        # block 2, task       (viz-task-abstract)
     encoding.md                # block 3, encoding   (viz-encoding)
-    encoding-sketches.html     #   its rendered alternatives
-    idioms.md                  # block 3, idiom      (viz-encoding, idiom phase)
-    colors.md                  # project-wide colour source (viz-encoding step 6)
+    idioms.md                  # block 3, idiom      (viz-encoding, decided with the encoding)
+    colors.md                  # project-wide colour source (viz-encoding step 7)
     shared-encoding.md         # cross-question contract, multi-question only
-  prototypes/                # disposable pictures to react to (viz-prototype)
+  prototypes/                # one combined prototype per question to react to (viz-prototype)
     <question>/
-      index.html               # 1-5 static designs (contenders)
-      interactive.html         # round 2: the chosen design's idioms
+      index.html               # the one combined, interactive prototype for this question
       decisions.md             # the record for this question
       decisions.html           # generated from decisions.md
-      feedback.md              # ratings of index.html, written by the feedback pill
-      feedback-interactive.md  # ratings of interactive.html (the pill writes one file per page)
+      feedback.md              # the user's reaction to index.html, written by the feedback pill
     compare.html               # generated cross-question overview
     index.html                 # generated hub (build.py writes it; never by hand)
-    link.html                  # round 3: linked across questions, plain D3 page
-    feedback-link.md           # ratings of link.html
+    link.html                  # optional: the prototypes linked across questions, plain D3 page
+    feedback-link.md           # the user's reaction to link.html
   app/                       # the shipped application (viz-integrate), React + D3
     <name>/
       src/                     # data seam, metrics, colours, selection, charts, views
@@ -156,7 +153,7 @@ This block later links tasks → data → design, so the result is useful, trust
 
 **Outcome:** design decisions on visual encoding and interaction.
 
-**One skill, two phases.** Munzner pairs visual encoding and interaction idiom as one level, so one skill runs the whole block: `viz-encoding` first designs the static visual encoding of each view (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)), then — once that design is confirmed — decides the interaction idiom for each task (manipulate, facet, reduce; Reference: [handling-complexity.md](../../viz-encoding/references/handling-complexity.md)) and writes it to `docs/idioms.md`. `viz-integrate` later builds those idioms, combines the views (overview first, then drill-down and details on demand) and ships them into the application. Running only the encoding phase is **half** of block 3, not a finished block.
+**One skill, one combined decision.** Munzner pairs visual encoding and interaction idiom as one level, so one skill runs the whole block: `viz-encoding` decides, per task, the visual encoding — the diagram, mark, channels and composition (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)) — **and** the interaction idioms that go with it (manipulate, facet, reduce; Reference: [handling-complexity.md](../../viz-encoding/references/handling-complexity.md)) **together**, because the chart you read at a glance and the way you manipulate it are one design, not a still image with interaction added later. It writes `docs/encoding.md` and `docs/idioms.md`. `viz-prototype` then builds one combined, interactive prototype per question from both, and `viz-integrate` combines the views (overview first, then drill-down and details on demand) and ships them into the application. Deciding the encoding without its idioms is **half** of block 3, not a finished block.
 
 **Inside:** [Data/task abstraction](#2-datatask-abstraction) · **Feeds into:** [Algorithm](#4-algorithm)
 

@@ -1,6 +1,6 @@
 # Interaction craft: glance first, drill on demand
 
-How an interactive visualization reads and feels: its tooltips, labels and controls. Decided in the idiom phase ([viz-encoding step 13](../SKILL.md#13-write-the-idioms)), built in `viz-prototype` round 2 and by `viz-integrate`. One source for all three: they point here instead of restating it.
+How an interactive visualization reads and feels: its tooltips, labels and controls. Decided in viz-encoding with the encoding ([step 5](../SKILL.md#5-idioms--what-the-persona-manipulates)), built in `viz-prototype` and by `viz-integrate`. One source for all three: they point here instead of restating it.
 
 Three layers, each earning the next:
 
@@ -39,7 +39,7 @@ Then apply:
 - **Labels in the reader's words, two words or fewer per option:** `Winter · Spring · Summer · Autumn`, not `Dec–Feb · Mar–May …`; `By next week` rather than `Split by next week`. A control's own label names what it changes (`Season`), and sits beside it.
 - **The default is the answer.** Controls start in the state that gives the glance read; the reader never has to touch one to understand the chart.
 - **Visible state, one reset.** Active selections show as chips or highlighted options, with a single way back to the default.
-- **Immediate and stable.** Each change redraws at once (the feedback times of [step 9](../SKILL.md#9-manipulate)); the layout, axes and control positions stay put, so the reader's eyes stay where they were.
+- **Immediate and stable.** Each change redraws at once (the feedback times of [step 5](../SKILL.md#5-idioms--what-the-persona-manipulates)); the layout, axes and control positions stay put, so the reader's eyes stay where they were.
 - **Keyboard and focus**: every control reachable by keyboard, with a visible focus ring.
 
 ## Done when (checkable)

@@ -1,15 +1,15 @@
 # Interaction idioms: <project name>
 
-Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom phase's reference. Tasks come from `docs/task-abstraction.md`; the static design each idiom is added to comes from `docs/encoding.md`. `viz-integrate` builds what this doc decides.
+Terms are defined in [handling-complexity.md](handling-complexity.md), the idiom reference. Tasks come from `docs/task-abstraction.md`; the encoding each idiom goes with comes from `docs/encoding.md`, decided together with it. `viz-integrate` builds what this doc decides.
 
 | | |
 |---|---|
 | **Status** | <confirmed by user / draft: n assumptions> |
-| **Scope** | Interaction and multiple-view idioms only. The static encoding is in docs/encoding.md; the build is in viz-integrate. |
+| **Scope** | Interaction and multiple-view idioms only, decided with the encoding. The encoding is in docs/encoding.md; the build is in viz-prototype and viz-integrate. |
 
 ## T1: <action + target + data, copied from the task abstraction>
 
-**Static design (from docs/encoding.md):** <the chosen design in one line> · **its weakness:** <the one thing it shows badly>
+**Encoding (from docs/encoding.md):** <the chosen diagram and composition in one line> · **its weakness:** <the one thing it shows badly, which these idioms help cover>
 
 **Idioms needed:** <none / the list below>. <If none: one line on why the still image answers the task on its own.>
 
