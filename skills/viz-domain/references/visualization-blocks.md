@@ -47,7 +47,7 @@ The suite is **one pipeline** with **one dial** — how often it stops to ask th
 
 **Every skill works both ways.** Each skill is written to be run by a person, step by step, and to be run by a conductor with no one to answer: the steps, the "Done when" lines and the doc are the same, only who supplies the answers changes. So a user can run `viz-domain`, `viz-data-abstract`, … one at a time and steer each, or hand the whole chain to `viz-auto`, and can mix the two: whatever a block doc already holds stands, and a conductor resumes from the first block that has no doc.
 
-**Who does the work in an autonomous run.** The conductor stays thin: it runs each stage as a **fresh subagent** that reads only the docs on disk (the docs are the whole hand-off between stages, which also proves they are self-sufficient), checks the stage's "Done when" itself, and never writes a stage's output itself. Where the environment has no subagent tool, it runs the stage inline with the same steps. A person running a skill directly works inline in their own session.
+**Who does the work in an autonomous run.** The conductor stays thin: it runs each stage as a **fresh subagent** that reads only the docs on disk (the docs are the whole hand-off between stages, which also proves they are self-sufficient), checks the stage's "Done when" itself, and never writes a stage's output itself. Where the environment has no subagent tool, it runs the stage inline with the same steps. A person running a skill directly works inline in their own session, the interview and its doc in one agent, since the doc's job is to capture that interview; the [cold-read check](#the-cold-read-check) then gives the doc the same test a fresh subagent would, and the next block can start in a fresh session (`/clear`).
 
 The mechanics are one shared contract in [interview.md](interview.md): rounds, recommended answers, **D rows** vs **O rows**, and the draft fallback that any autonomous stretch uses. Whichever position is in force, carry it through every block; where the suite runs autonomously the user reviews the O rows afterwards instead of answering up front.
 
@@ -107,6 +107,15 @@ A block nests inside the ones around it, so its output is only right while it st
 - **Data** — does the data actually support it (`docs/data-abstraction.md`): the attribute types, the real counts, the aggregate's integrity?
 
 Record the four answers in the block's own **Upstream-fit** section (every block doc template has one; the prototype's is in `decisions.md` section 4, the app's in its Open section), so the self-check is visible, not assumed. If any answer is **no**, the design is wrong at *that outer block*, not at yours: re-open it with `viz-iterate` (it re-runs from the earliest wrong block) rather than patching inward. This is the nested model's core discipline — each block earns its place by re-passing the ones around it.
+
+### The cold-read check
+
+The docs are the only hand-off between blocks, so a doc is done only when a reader who never saw your conversation can run the next block from it. When a person drives a block, the interview lives in the chat, and whatever the doc leaves out is lost once the session ends or the next block starts in a fresh one. So **after the block writes its doc and its upstream-fit check, have the doc read cold** while the conversation that can fill its gaps is still here:
+
+1. Launch one fresh subagent (the Agent tool). Brief it with the project root, every doc in `docs/` so far, and the next block's `SKILL.md` (the skill names it), and nothing from the chat. Its job: read only those files, walk the next block's steps as far as the docs take it, and list every point where it would have to guess: a term used but never defined, a decision referred to but not recorded, a question without its real need or source, a number without its origin, two docs that disagree. Each item cites its doc and line. It edits nothing.
+2. Resolve each item in the doc: what the conversation settled goes in as a D row, a definition or the missing field; what nobody settled goes to the user, or in as an O row.
+
+Done when every item on the reader's list is in the doc. Run it when a person called the block directly; when `viz-auto` or `viz-prototype` runs the block as a step, the next stage's fresh subagent is already the cold reader. Without a subagent tool, say the check was skipped.
 
 ---
 

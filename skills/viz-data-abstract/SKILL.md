@@ -63,4 +63,6 @@ Finish with the visualized dataset type, the attribute count per type, the issue
 
 **Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: does it still serve the outer block that exists — the domain question, the real need and the persona (`docs/domain-situation.md`)? Record the answer in the doc's **Upstream-fit** section. If it fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
 
-**You are here → what to do next.** The data abstraction is written to `docs/data-abstraction.md`. Next: run **`viz-task-abstract`**, the other half of this block, or say "keep going" to continue the workflow. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)
+**If the user called this skill directly, run the [cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check)** with `viz-task-abstract` as the next block.
+
+**You are here → what to do next.** The data abstraction is written to `docs/data-abstraction.md`. Next: run **`viz-task-abstract`**, the other half of this block, in a fresh session if you like (`/clear`: the docs carry everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)

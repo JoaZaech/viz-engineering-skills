@@ -59,4 +59,6 @@ Done when the target users are one concrete role and a specific persona for ever
 
 Finish with the primary persona in one sentence, the questions as the story they tell, and the questions with missing data.
 
-**You are here → what to do next.** The domain situation is written to `docs/domain-situation.md`. Next: run **`viz-data-abstract`** to type the data, or say "keep going" to continue the workflow. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)
+**If the user called this skill directly, run the [cold-read check](references/visualization-blocks.md#the-cold-read-check)** with `viz-data-abstract` as the next block.
+
+**You are here → what to do next.** The domain situation is written to `docs/domain-situation.md`. Next: run **`viz-data-abstract`** to type the data, in a fresh session if you like (`/clear`: the doc carries everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)

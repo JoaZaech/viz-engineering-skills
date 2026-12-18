@@ -63,7 +63,7 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 
 **Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check (each stage runs as a fresh subagent that reads only the docs on disk, so the docs are the whole hand-off).
 
-**Or steer it yourself.** Every skill is also a standalone, human-in-the-loop step: run `viz-domain`, `viz-data-abstract`, … one at a time, answer their short rounds of numbered questions, and edit the docs. The two mix: whatever doc, prototype or rating already exists stands, and `viz-auto` (or `viz-prototype`) runs only what is missing.
+**Or steer it yourself.** Every skill is also a standalone, human-in-the-loop step: run `viz-domain`, `viz-data-abstract`, … one at a time, answer their short rounds of numbered questions, and edit the docs. Before a block ends, a fresh subagent reads its doc cold and lists what the next block would have to guess, so you can `/clear` between blocks without losing anything. The two mix: whatever doc, prototype or rating already exists stands, and `viz-auto` (or `viz-prototype`) runs only what is missing.
 
 **The usual path:** jump straight to `viz-prototype` to see several options per question (up to five), rate them in the page (1–5 stars · Delete · issue tags), then `viz-iterate` until it's right. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` (encoding then idiom) → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
 
