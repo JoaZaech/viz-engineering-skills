@@ -52,10 +52,10 @@ Done when the user confirms; wait for that before writing. If the user can't ans
 Fill the template into `docs/domain-situation.md`:
 
 - One S row for the primary target users (plus supporting rows if any) each with its persona, one T row per task, one Q row per question with its real need, source and the data needed (or marked missing), in story order.
-- Every answer the user gave or confirmed is a D row (D1, D2, ...: about, question, answer, consequence); every guess still waiting for them is an O row under Open questions, as defined in [interview.md](references/interview.md).
+- Every answer the user gave or confirmed is a D row (D1, D2, ...: about, question, answer, consequence); an O row under Open questions exists only for an unattended run or a question the user deferred, never for something an attended run could have asked, as defined in [interview.md](references/interview.md).
 - Every defined term goes under Domain definitions; every deferred item under Deferred.
 
-Done when the target users are one concrete role and a specific persona for every stakeholder, every question has a real need and a source, and every grill answer is a D row or an O row.
+Done when the target users are one concrete role and a specific persona for every stakeholder, every question has a real need and a source, and every grill answer is a D row (an O row only when unattended or deferred).
 
 Finish with the primary persona in one sentence, the questions as the story they tell, and the questions with missing data.
 

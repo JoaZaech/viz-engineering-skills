@@ -15,7 +15,7 @@ References:
 - [viz-effectiveness.md](references/viz-effectiveness.md): accuracy, discriminability, separability, popout, grouping, and the effectiveness checklist ([example_seperability.png](assets/example_seperability.png)).
 - [handling-complexity.md](references/handling-complexity.md): the full interaction-idiom space — derive, manipulate, facet, reduce, navigate ([handling-complexity.png](assets/handling-complexity.png), [manipulate.png](assets/manipulate.png), [facet.png](assets/facet.png)) — read by the idiom phase (steps 8–13); [idioms-template.md](references/idioms-template.md) is that phase's output template.
 
-Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or, when the user names a question or task, only for that one: list the other primaries under Open questions as not yet encoded. When `viz-prototype` or `viz-auto` runs you, encode **every** primary task (and, when unattended, write the shared contract first, below) so each question's builder finds its encoding in the doc. Start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, go ahead, but list the encoding's dependence on them under Open questions.
+Output format: [encoding-template.md](references/encoding-template.md). Work through the steps below for each primary task, or, when the user names a question or task, only for that one: say in the doc's Scope row that the other primaries are not yet encoded. When `viz-prototype` or `viz-auto` runs you, encode **every** primary task (and, when unattended, write the shared contract first, below) so each question's builder finds its encoding in the doc. Start with the top-ranked one. Each task gets its own view; combining views is a later decision. If the primaries are not yet confirmed, ask the user to confirm them before encoding; unattended, go ahead and record the dependence as an O row.
 
 ## Before the per-task steps: the shared encoding contract (multi-question projects)
 
@@ -24,7 +24,7 @@ When the project has more than one question whose views will later sit together 
 The contract holds three things:
 - **Shared attributes.** Every attribute used by more than one question, with its one agreed encoding: the channel and, where it matters for cross-view reading, the axis orientation and the scale domain (so time runs the same way and the same quantity uses the same scale on every screen). Colour stays defined once in `docs/colors.md` (step 6), the single colour source; the contract points to it rather than copying hues.
 - **Linkable dimensions.** Which attributes a selection, brush or filter travels on when the views are later linked (usually time and the main category). Naming them now tells each design which dimension to make selectable, so the link round of `viz-prototype` and `viz-integrate` land on an encoding built for it.
-- **Open questions.** Where two questions want to encode a shared attribute differently and the conflict isn't resolved yet — an O row, as elsewhere.
+- **Open questions.** Where two questions want to encode a shared attribute differently and the conflict isn't resolved yet: ask the user to decide it (attended), or an O row when unattended.
 
 **When the user is answering (attended), the contract waits for the chart names.** Don't write `docs/shared-encoding.md` first. Name each question's chart types (the step 4 checkpoint), then propose the shared attributes' channels and linkable dimensions in a few lines from those names, and write the file once the user has reacted. When you run unattended, write it first, as above.
 
@@ -93,7 +93,7 @@ Done when the charts considered in widening are listed as kept or dropped with t
 
 Recommend one design, with the reason in 2 to 3 sentences that refer to the task (not to taste), and name one thing it shows badly. Every encoding has a weakness, and naming it shows what a second view or the interaction milestone must cover. Ask the user to confirm the choice (when they already picked from the names in step 4, that is the confirmation), as in [interview.md](../viz-domain/references/interview.md); if they can't answer now, the choice is an O row and the doc a draft, as described there.
 
-Done when one design is recommended with a task-based reason and its one named weakness, and the choice is confirmed (D row) or recorded open (O row).
+Done when one design is recommended with a task-based reason and its one named weakness, and the choice is confirmed (D row); unattended, recorded open (O row).
 
 ## 6. Colour definition
 
@@ -161,11 +161,11 @@ Only for genuinely spatial or 3D data (volumes, maps, scans), from `docs/data-ab
 
 ## 13. Write the idioms
 
-Fill [idioms-template.md](references/idioms-template.md) into `docs/idioms.md`: one section per primary task, each naming its idioms (manipulate, facet, reduce, navigate), or **none** with the reason. Record decisions (D1, …) and open questions (O1, …), with sources (**doc**, **data**, **assumed**, **user**) as elsewhere in the suite. For each idiom, write one line on *why the task needs it* — the same test `viz-integrate` applies to every chart it builds. Then settle how the reader meets it, from [interaction-craft.md](references/interaction-craft.md): the hover line, and for each manipulate or reduce idiom the gesture on the chart or the widget (matched to its attribute), so the builders never invent controls.
+Fill [idioms-template.md](references/idioms-template.md) into `docs/idioms.md`: one section per primary task, each naming its idioms (manipulate, facet, reduce, navigate), or **none** with the reason. Record decisions (D1, …), asking the user for every judgement call that is theirs (open questions, O1, …, only when unattended or deferred), with sources (**doc**, **data**, **assumed**, **user**) as elsewhere in the suite. For each idiom, write one line on *why the task needs it* — the same test `viz-integrate` applies to every chart it builds. Then settle how the reader meets it, from [interaction-craft.md](references/interaction-craft.md): the hover line, and for each manipulate or reduce idiom the gesture on the chart or the widget (matched to its attribute), so the builders never invent controls.
 
 If deciding idioms shows the task or the encoding is wrong (every option tangles, the data can't support the drill-down), hand off to `viz-iterate` instead of patching here.
 
-Done when `docs/idioms.md` names each primary task's idioms (or **none**, with a reason), every idiom has a one-line why, a gesture or widget, and at most three visible controls per view, and every judgement call is a D row or an O row.
+Done when `docs/idioms.md` names each primary task's idioms (or **none**, with a reason), every idiom has a one-line why, a gesture or widget, and at most three visible controls per view, and every judgement call is a D row (an O row only when unattended or deferred).
 
 ---
 

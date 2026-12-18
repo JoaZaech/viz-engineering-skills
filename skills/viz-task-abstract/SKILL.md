@@ -37,7 +37,7 @@ Rank all tasks by how much the target users' decision depends on them (the real 
 
 Interview the user as described in [interview.md](../viz-domain/references/interview.md) on: the primary tasks, each real-need revision, the meaning of ambiguous words, and any task the data can only partly answer. Recommend an answer for each. Read each primary task back in the user's domain words ("so you want to find the stations that run empty most often, then see at what hour"): an abstraction the domain expert doesn't recognise is not shared yet.
 
-Done when the primaries are confirmed and every doubt is confirmed or recorded open with a best guess. If the user can't answer now, your proposed primaries stand as O rows and the doc is a draft, as in "If the user can't answer now" in [interview.md](../viz-domain/references/interview.md).
+Done when the primaries are confirmed and every doubt is confirmed by the user (attended) or recorded open with a best guess (unattended, or deferred by the user). If the user can't answer now, your proposed primaries stand as O rows and the doc is a draft, as in "If the user can't answer now" in [interview.md](../viz-domain/references/interview.md).
 
 ## 4. Consistency check
 
