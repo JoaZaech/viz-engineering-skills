@@ -30,7 +30,7 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
 | [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves as one combination: visual encoding and interaction idiom together) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/colors.md`, `docs/idioms.md` (+ `docs/shared-encoding.md` for several questions) | `viz-prototype` |
-| [4. Algorithm](#4-algorithm) | **deferred** — not yet handled | How to render? | | |
+| [4. Algorithm](#4-algorithm) | `viz-algorithm` | How is it computed, and is it correct? | the model (pure, tested compute functions the view imports); promotes to `app/<name>/src/metrics.ts` | `viz-prototype` builds the view on it |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
 The last row runs **inside-out**: once the idioms exist (block 3), `viz-integrate` carries them back to the block-1 domain situation — the persona's moment of use, the decision that follows, the application they already work in — and places them on real screens in a flow. This is the domain situation's **downstream validation** (does the design fit the workflow and get adopted?), which can only be checked once the inner blocks are built.
@@ -68,8 +68,13 @@ project/
     colors.md                  # project-wide colour source (viz-encoding step 7)
     shared-encoding.md         # cross-question contract, multi-question only
   prototypes/                # one combined prototype per question to react to (viz-prototype)
+    data/                      # the data file(s), read once and shared across every question's prototype
     <question>/
-      index.html               # the one combined, interactive prototype for this question
+      src/                     # the prototype's source, split so it scales across iterations
+        data.ts                # the data seam: loadRows(), the one place the data file is read
+        model/                 # block 4: pure, tested compute functions over rows (viz-algorithm); promotes to app/<name>/src/metrics.ts
+        charts/ legends/       # the view: one render module per chart or legend, each over the model's output
+      index.html               # the combined, interactive prototype, built from src/ (feedback pill wrapped)
       decisions.md             # the record for this question
       decisions.html           # generated from decisions.md
       feedback.md              # the user's reaction to index.html, written by the feedback pill
@@ -159,11 +164,11 @@ This block later links tasks → data → design, so the result is useful, trust
 
 ## 4. Algorithm
 
-**Decides:** how to render the visualization — rendering, aggregation and scalability at large N. Each block represents one rendering design decision.
+**Decides:** how the visualization is **computed** — the calculations a view needs (aggregations, bins, scale domains, layouts, derived metrics), their correctness, and, at large N, the aggregation/rendering strategy. Each block represents one implementation decision.
 
-- Keep idiom design separate from implementation.
-- Some idioms may not be feasible at the algorithm level; if so, revisit [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom).
+- Keep idiom design separate from implementation: block 3 decides *what* is drawn and *how* you interact; this block decides *how it is computed*, in code the view merely imports.
+- Some idioms may not be feasible at the algorithm level (an interaction too slow, a mark count too high at this N); if so, revisit [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) rather than weakening the idiom in the implementation.
 
-**Deferred, not yet handled.** This is a real Munzner level and it genuinely applies here — a view with hundreds of thousands of marks needs an aggregation or rendering strategy (server-side aggregation, canvas/WebGL instead of SVG), not just a good encoding. The suite does **not** cover it yet: at the data sizes the other blocks assume, D3/SVG renders without a bespoke algorithm block, so rendering is handled inline in `viz-prototype` and `viz-integrate`. When a project outgrows that, this is the known gap to fill.
+**Skill:** `viz-algorithm` · Reference: [algorithm-layer.md](../../viz-algorithm/references/algorithm-layer.md). Its output is the **model**: one module of pure, render-agnostic functions that turn the raw rows into exactly what the view draws, with every non-trivial calculation pinned by a test against a known number. This is the one block whose hand-off is **code, not a `docs/` spec** — the view (`viz-prototype`) imports the model directly, and it promotes into `viz-integrate`'s `src/metrics.ts` unchanged. It keeps the computation out of the view, so the view can scale across iterations and the math can be verified on its own. At the modest data sizes the other blocks assume, step 4's large-N strategy is skipped and D3/SVG draws directly; the block's work is then purely the clean, verified model.
 
 **Inside:** [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom)

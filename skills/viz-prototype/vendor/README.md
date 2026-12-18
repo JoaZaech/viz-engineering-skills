@@ -1,12 +1,12 @@
 # Vendored D3 libraries
 
-Copies of the libraries a prototype's charts commonly need, so a prototype page works offline and does not depend on a CDN staying up or unchanged. `scripts/build.py` replaces each `<script src="https://cdn.jsdelivr.net/npm/<package>@<version>/<path>"></script>` tag in a page with the file at `vendor/<package>@<version>/<path>`, inlined, and keeps the URL in `data-src` as the record of what was inlined.
+Copies of the libraries a prototype's charts commonly need, so a prototype page works offline and does not depend on a CDN staying up or unchanged. `scripts/build.py` copies the file at `vendor/<package>@<version>/<path>` into a shared `prototypes/vendor/<package>@<version>/<path>` and rewrites each `<script src="https://cdn.jsdelivr.net/npm/<package>@<version>/<path>"></script>` tag in a page to a relative `<script src="../vendor/<package>@<version>/<path>"></script>`, so the library sits beside the pages as one shared copy rather than inlined into each one (keeping the editable pages small).
 
 The folder mirrors the jsDelivr path, so the URL is the lookup key and the version is pinned by the folder name. Each package folder holds its own `LICENSE`.
 
 ## Vendored libraries
 
-A `<script>` tag with one of these URLs is inlined by `build.py`; any other library needs the network (look up its pinned URL yourself).
+A `<script>` tag with one of these URLs is pointed at a local copy in `prototypes/vendor/` by `build.py`; any other library needs the network (look up its pinned URL yourself).
 
 | Script URL |
 |---|

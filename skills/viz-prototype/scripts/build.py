@@ -1,20 +1,21 @@
 """Build the prototype pages in the user's prototypes/ folder (default: ./prototypes).
 
     python <this skill folder>/scripts/build.py [prototypes-dir] [--title "Hub title"]
-    python <this skill folder>/scripts/build.py --vendor page.html [page2.html ...]   # no `markdown` package needed
+    python <this skill folder>/scripts/build.py --vendor page.html [page2.html ...]   # no `markdown` package needed; run from the project root
 
 Each question folder holds ONE prototype (index.html): a single visualization that combines its diagram(s), composition,
 idioms and colours to answer the question. There is no gallery of contenders and no separate interactive page.
 
 What it does (rerun after any decisions.md or page change; the .md files stay the source of truth):
-- inlines the pinned D3 libraries from ../vendor in place of their jsDelivr <script src> tags, so the pages work offline
-  (`--vendor` does only this, for any page);
+- copies the pinned D3 libraries from ../vendor into <prototypes>/vendor and points each page's jsDelivr <script src>
+  at that local copy by a relative path, so the pages work offline yet stay small and editable (`--vendor` does only
+  this, for any page); the shared vendor/ folder is the one place library code lives, never a blob inside a page;
 - inlines feedback.js (next to this script) into every prototype page: <folder>/index.html of each folder with a decisions.md,
   and prototypes/link.html (the optional linked page), so the pages stay self-contained;
 - writes <folder>/decisions.html (one question) and prototypes/compare.html (all questions side by side) from each decisions.md;
 - writes the hub prototypes/index.html (see "Hub" below). The hub is generated, never hand-written: edits are overwritten.
-Only .html and .md files are written into the prototypes folder. Needs the python `markdown` package (`pip install markdown`)
-except for `--vendor`.
+The prototypes folder holds .html and .md files, plus one shared vendor/ of library .js (written by --vendor too). Needs the
+python `markdown` package (`pip install markdown`) except for `--vendor`.
 
 Hub (prototypes/index.html), generated from the folders that contain a decisions.md:
 - one slim top bar and, below it, one full-size iframe holding the selected page; no other text;
@@ -70,6 +71,8 @@ def markdown_mod():
 
 
 CDN_TAG = re.compile(r'<script\s+src="(https://cdn\.jsdelivr\.net/npm/([^"]+))"\s*>\s*</script>')
+# a copy inlined by an older build.py, so re-running de-bloats the page back to a relative <script src>
+INLINED_TAG = re.compile(r'<script data-src="(https://cdn\.jsdelivr\.net/npm/([^"]+))">.*?</script>', re.S)
 MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>"
                   r"|<script type=\"application/json\" id=\"viz-assumptions\">.*?</script>", re.S)
 BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "The visualization"), ("5.", "Build"), ("9.", "Linked views")]
@@ -234,23 +237,33 @@ def overview(folder, link=False):
     return "".join(out) + "</section>"
 
 
-def inline_vendor(page):
-    """Replace each pinned jsDelivr <script src> that has a copy in ../vendor with that copy, inline.
+def vendorize(page):
+    """Point each pinned jsDelivr <script> at a local copy in <prototypes>/vendor, loaded by a relative src.
 
-    The page then opens offline and no longer depends on the CDN; the URL stays in data-src as the record of
-    which package and version was inlined. A URL with no vendored copy is left as it is and reported.
+    Copies the needed file from this skill's ../vendor into <prototypes>/vendor once (keeping its
+    <pkg>@<ver>/<path> subpath), then rewrites both a CDN <script src> and any copy an older build.py inlined
+    (<script data-src>) to <script src="<rel>/vendor/<pkg>@<ver>/<path>">. The page then opens from disk
+    offline, yet stays small and editable because the library is a sibling file, not a blob inside it. Re-runs
+    are idempotent: a tag already pointing at vendor/ matches neither pattern. A URL with no vendored copy is
+    left as it is and reported.
     """
     s = page.read_text()
+    prefix = "vendor/" if page.parent == ROOT else "../vendor/"  # folder pages sit one level below prototypes/
     missing = []
 
     def swap(m):
-        f = VENDOR / m.group(2)
-        if not f.is_file():
+        sub = m.group(2)  # <pkg>@<ver>/<path>, the subpath under both ../vendor and prototypes/vendor
+        src = VENDOR / sub
+        if not src.is_file():
             missing.append(m.group(1))
             return m.group(0)
-        return f'<script data-src="{m.group(1)}">' + f.read_text().replace("</script", "<\\/script") + "</script>"
+        dest = ROOT / "vendor" / sub
+        if not dest.is_file():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(src.read_bytes())
+        return f'<script src="{prefix}{sub}"></script>'
 
-    out = CDN_TAG.sub(swap, s)
+    out = INLINED_TAG.sub(swap, CDN_TAG.sub(swap, s))
     if out != s:
         page.write_text(out)
     for url in missing:
@@ -518,7 +531,7 @@ def main(root=None, title=None):
     if (ROOT / "link.html").exists():
         pages.append(ROOT / "link.html")
     for page in pages:
-        inline_vendor(page)
+        vendorize(page)
         inline_feedback(page)
     for f in folders:
         (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS, body=f'<div class="one">{KEY}{overview(f)}</div>'))
@@ -531,10 +544,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Build the prototype pages, decisions.html, compare.html and the hub index.html.")
     ap.add_argument("root", nargs="?", default="prototypes", help="the prototypes folder (default: ./prototypes)")
     ap.add_argument("--title", help="hub title (default: '<project folder> \u2014 prototypes')")
-    ap.add_argument("--vendor", nargs="+", metavar="PAGE", help="only inline the vendored libraries into these pages (no markdown needed)")
+    ap.add_argument("--vendor", nargs="+", metavar="PAGE", help="only point these pages at the shared vendor/ library copies (no markdown needed)")
     a = ap.parse_args()
     if a.vendor:
         for f in a.vendor:
-            inline_vendor(Path(f))
+            vendorize(Path(f))
     else:
         main(a.root, a.title)
