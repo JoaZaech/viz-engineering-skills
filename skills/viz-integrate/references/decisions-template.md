@@ -6,7 +6,7 @@ Start it with `# Application decisions: <product name>`, then number every decis
 
 0. **Purpose** — the product, the persona, existing app or greenfield, the stack/design system, and which kind it is (strategic, analytical, operational).
 1. **Flows** — per persona, trigger → steps → view consulted → what they read → decision/action → next.
-2. **Views** — the tab order and why (story order, the tab the trigger lands on); per view, its tab name, the question it answers, the answer path, its grid (designed breakpoint, fixed or editable, each panel's span) with the persona line and question shape it comes from, and per chart why it is needed and how it links to the others.
+2. **Views** — the layout brief per stakeholder (each fact with where it was read from); the tab order and why (story order, the tab the trigger lands on); per view, its tab name, the question it answers, the answer path, its grid (designed breakpoint, fixed or editable, each panel's span with the brief fact that placed it), and per chart why it is needed and how it links to the others; then the persona walk and its result.
 3. **KPIs and drill-down** — each KPI with its formula and comparison; the granularities, the aggregation rule per measure, the default and auto-stepping granularity, and the zoom/filter behaviour.
 4. **Surfaces and screens** — per view/chart its surface and why; the tab map; the drill-across (what selection carries where); the progressive-disclosure path; the shared encoding.
 5. **Build** — build-vs-buy and why; the data seam and how it refreshes; each metric's single definition and what imports it; the detected stack and each chart's component; the states handled, the permission model, and the row-count budget.
