@@ -63,7 +63,9 @@ A supporting stakeholder with a different moment of use (a manager who glances a
 
 ### 3.2 Tabs from the user story
 
-Each view is one tab. Order the tabs by the **story order** of the questions, so the persona's next question is the next tab. The first tab is the one the trigger lands on: the Overview when there is one (§3.5), otherwise the first question in story order. Questions the persona explores in the same moment share a tab. A question reached at a later moment gets its own tab, and a drill-across switches tab and carries the selection. A supporting stakeholder's tab goes after the primary persona's tabs. Tab names are short topic names (§1).
+Each view is one tab. Order the tabs by the **story order** of the questions, so the persona's next question is the next tab. The first tab is the one the trigger lands on: the Overview when there is one (below), otherwise the first question in story order. Questions the persona explores in the same moment share a tab. A question reached at a later moment gets its own tab, and a drill-across switches tab and carries the selection. A supporting stakeholder's tab goes after the primary persona's tabs. Tab names are short topic names (§1).
+
+**Overview tab (optional).** With three or more views, a first "Overview" tab can show one headline KPI per view, each with a small sparkline, plus at most one chart. Clicking a KPI opens its tab with the same period. Skip it when the views' own KPIs already give the overview.
 
 ### 3.3 The grid from the persona
 
@@ -104,8 +106,6 @@ Before building, test the layout against the user story by walking it as the per
 - a supporting stakeholder finds their own answer on their tab without passing through the primary persona's detail.
 
 When a step fails, change the layout and walk it again. Record the walk and its result in `decisions.md` section 2.
-
-**Overview tab (optional).** With three or more views, a first "Overview" tab can show one headline KPI per view, each with a small sparkline, plus at most one chart. Clicking a KPI opens its tab with the same period. Skip it when the views' own KPIs already give the overview.
 
 ## 4. Juxtapose or superimpose
 
