@@ -29,7 +29,7 @@ Two situations lead here. The task is lookup or identify on exact values (the re
 - **Mark and channels:** per cell a line mark whose length carries the value on that column's scale, beside or behind the printed number; row order carries the sort attribute.
 - **Shows well:** the distribution and extremes of each column as aligned bars, without losing the row's identity or the exact number.
 - **Breaks when:** bars are compared across columns, which have different scales; a column's scale does not start at zero; rows are so many that the column profile needs scrolling.
-- **D3:** core, by hand: one `scaleLinear` per column, each cell a `<div>` with a percentage width or a small `<svg>` `<rect>`. LineUp's own library is separate from D3: `https://cdn.jsdelivr.net/npm/lineupjs@4.13.0/build/LineUpJS.js`.
+- **D3:** core, by hand: one `scaleLinear` per column, each cell a `<div>` with a percentage width or a small `<svg>` `<rect>`. LineUp's own library is separate from D3 (`lineupjs`).
 - **Instead:** ordered bar chart when one attribute matters; parallel coordinates or a scatter plot matrix when relations between the attributes are the task.
 
 ## KPI card (big number, stat tile, big number with delta)

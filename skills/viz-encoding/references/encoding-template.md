@@ -1,6 +1,6 @@
 # Visual encoding: <project name>
 
-Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`. Sketches: `encoding-sketches.html` (next to this doc).
+Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`. Sketches: `encoding-sketches.html` (next to this doc) when they were drawn; attended runs name the alternatives first and draw them only on request.
 
 | | |
 |---|---|

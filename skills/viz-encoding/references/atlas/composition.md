@@ -89,7 +89,7 @@ A designer comes here with one quantitative attribute that sums to a meaningful 
 - **Mark and channels:** One point mark per seat, placed on concentric half-rings; party on colour hue and on angular region. The count is carried by the number of marks and the angle the group spans.
 - **Shows well:** Each seat as one unit; the majority line at the vertical; coalitions of neighbouring groups.
 - **Breaks when:** Two groups of similar size are compared (angle and area judgement between sectors, no baseline), small groups shrink to a few dots, or the units are not discrete and equal.
-- **D3:** Separate module `d3-parliament-chart` 0.0.8, which adds `d3.parliamentChart()` (half circle only): https://cdn.jsdelivr.net/npm/d3-parliament-chart@0.0.8/build/d3-parliament-chart.min.js. By hand: give each concentric row a seat count proportional to its radius, compute every seat's polar position, sort all seats by angle, then assign parties in order so that each party forms a wedge.
+- **D3:** Separate module `d3-parliament-chart` 0.0.8, which adds `d3.parliamentChart()` (half circle only). By hand: give each concentric row a seat count proportional to its radius, compute every seat's polar position, sort all seats by angle, then assign parties in order so that each party forms a wedge.
 - **Instead:** A single stacked bar with a line at 50 %: the majority is read on aligned position, without the seat units. A sorted bar chart for comparing groups.
 
 ## Stacked area chart

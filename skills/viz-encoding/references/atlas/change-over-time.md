@@ -2,7 +2,7 @@
 
 A table whose key is time (a time series: one value per time step, often with a second categorical key for the series) or whose items carry time as a value (events with a date, tasks with a start and an end) brings a designer here; the targets are trends, features such as peaks and turning points, outliers, and recurring patterns. Two distinctions split the family. Time is drawn either as a **linear** axis, which shows change, or as a **cyclic** arrangement (calendar grid, season panels, circle), which shows recurrence. And the item is either a **value sampled at an instant** (lines, areas, columns) or an **event or interval** that has a time but no continuous measure (timeline, Gantt).
 
-All charts in this family are built from the core bundle, `https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js`; none needs a separate module. `d3.scaleUtc` is the time scale to use unless local time is the point: the D3 documentation prefers it because days are always 24 hours and the result does not depend on the browser's time zone.
+All charts in this family are built from the core bundle; none needs a separate module. `d3.scaleUtc` is the time scale to use unless local time is the point: the D3 documentation prefers it because days are always 24 hours and the result does not depend on the browser's time zone.
 
 ## Line chart (line graph, time-series plot, fever chart)
 

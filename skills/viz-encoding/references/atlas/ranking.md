@@ -59,7 +59,7 @@ A list: items whose position in an order is the thing of interest, usually deriv
 - **Mark and channels:** one row per item, order carries the rank; in each attribute column a line mark (bar) whose length carries the value; LineUp stacks the weighted bars into the score and joins two rankings with slope lines.
 - **Shows well:** rank together with exact values and the contribution of each attribute; an item is found by its name, which a chart of unlabelled marks does not allow.
 - **Breaks when:** the list is longer than the screen and the overall profile cannot be seen without scrolling; bars in different columns are compared although each column has its own scale; the weights behind a combined score are not shown.
-- **D3:** core, by hand: an HTML `<table>` built with `selection.join`, a `<div>` or small `<svg>` bar per cell from one `scaleLinear` per column. The LineUp authors' library is separate from D3: `https://cdn.jsdelivr.net/npm/lineupjs@4.13.0/build/LineUpJS.js` (plus `LineUpJS.css`).
+- **D3:** core, by hand: an HTML `<table>` built with `selection.join`, a `<div>` or small `<svg>` bar per cell from one `scaleLinear` per column. The LineUp authors' library is separate from D3 (`lineupjs`, plus its CSS).
 - **Instead:** ordered bar when one attribute decides the rank; bump or slope chart when change of rank is the task and the values are not.
 
 ## Bar chart race (animated ranked bar)

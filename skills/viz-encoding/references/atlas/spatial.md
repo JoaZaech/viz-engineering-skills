@@ -8,21 +8,10 @@ Every chart below needs geometry before it needs a layout. A prototype page gets
 
 - **Core bundle** (`d3@7.9.0`): `d3.geoPath(projection)` turns GeoJSON into SVG path data (or draws to canvas with `d3.geoPath(projection, context)`); `path.centroid(feature)` gives a pixel position for a symbol or label. Projections in the bundle: `geoEqualEarth`, `geoNaturalEarth1`, `geoEquirectangular`, `geoMercator`, `geoTransverseMercator` (cylindrical and pseudocylindrical); `geoAlbers`, `geoAlbersUsa`, `geoConicEqualArea`, `geoConicConformal`, `geoConicEquidistant` (conic); `geoOrthographic`, `geoAzimuthalEqualArea`, `geoAzimuthalEquidistant`, `geoStereographic`, `geoGnomonic` (azimuthal). Also `geoGraticule10()`, `geoCircle()`, `geoInterpolate(a, b)`, `geoCentroid`, `geoContains`, `geoDistance`.
 - **Fitting:** `projection.fitSize([width, height], geojson)` sets scale and translate from the data; `fitExtent` adds margins. Use it instead of hand-tuned `scale`/`translate`, whose defaults assume a 960×500 canvas.
-- **`topojson-client`** (not in the bundle; global `topojson`): `https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js`. `topojson.feature(topology, topology.objects.x)` returns a GeoJSON FeatureCollection; `topojson.mesh(topology, object, (a, b) => a !== b)` returns interior borders as one MultiLineString, each shared edge drawn once; `topojson.merge` unions regions; `topojson.neighbors` gives adjacency.
-- **`d3-geo-projection`** (not in the bundle; load after `d3`, it adds to the `d3` global): `https://cdn.jsdelivr.net/npm/d3-geo-projection@4.0.0/dist/d3-geo-projection.min.js`. Adds `geoRobinson`, `geoWinkel3`, `geoMollweide`, `geoEckert4`, `geoInterruptedHomolosine`, `geoBertin1953` and many other projections, plus `geoProject(object, projection)` and `geoStitch(object)`. Needed only when the core projections do not suffice; `geoEqualEarth` covers equal-area world maps without it.
+- **`topojson-client`** (not in the bundle; global `topojson`): `topojson.feature(topology, topology.objects.x)` returns a GeoJSON FeatureCollection; `topojson.mesh(topology, object, (a, b) => a !== b)` returns interior borders as one MultiLineString, each shared edge drawn once; `topojson.merge` unions regions; `topojson.neighbors` gives adjacency.
+- **`d3-geo-projection`** (not in the bundle; load after `d3`, it adds to the `d3` global): adds `geoRobinson`, `geoWinkel3`, `geoMollweide`, `geoEckert4`, `geoInterruptedHomolosine`, `geoBertin1953` and many other projections, plus `geoProject(object, projection)` and `geoStitch(object)`. Needed only when the core projections do not suffice; `geoEqualEarth` covers equal-area world maps without it.
 
-Pinned boundary files (TopoJSON, fetched with `d3.json(url)`; all verified HTTP 200):
-
-| File | Objects | Size | Notes |
-|---|---|---|---|
-| `https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json` | `countries` (177), `land` | 108 kB | Natural Earth 4.1.0, unprojected longitude/latitude; the scale for a whole-world view |
-| `https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json` | `countries` (241), `land` | 756 kB | Adds small states and islands; for continent-level views |
-| `https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json` | `countries` (255), `land` | 3.7 MB | Country-level zoom only |
-| `https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json` (also `land-50m`, `land-10m`) | `land` | 55 kB | Background landmass with no borders |
-| `https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-10m.json` | `counties` (3231), `states` (56), `nation` | 842 kB | US Census 2017, unprojected, includes territories; pair with `d3.geoAlbersUsa()` |
-| `https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json` | `states` (56), `nation` | 115 kB | As above without counties; `nation-10m.json` has the outline only |
-| `https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-albers-10m.json` | `counties` (3142), `states` (51), `nation` | 795 kB | Pre-projected with `geoAlbersUsa` to a 975×610 viewport; draw with `d3.geoPath()` and no projection |
-| `https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json` | `states` (51), `nation` | 82 kB | Pre-projected, as above; `nation-albers-10m.json` likewise |
+Boundary files: the `world-atlas` package (`countries` and `land` TopoJSON at 110m, 50m and 10m; 110m for a whole-world view, 10m for country zoom only) and the `us-atlas` package (`counties`, `states` and `nation`; unprojected, or pre-projected with `geoAlbersUsa` to a 975×610 viewport, drawn with `d3.geoPath()` and no projection). Fetch with `d3.json`.
 
 Gotchas that apply to every map below:
 
@@ -70,7 +59,7 @@ Gotchas that apply to every map below:
 - **Mark and channels:** one point mark per item at its position; hue or shape carries a category; no magnitude channel.
 - **Shows well:** where each item is, relative to recognisable geography and to the other items.
 - **Breaks when:** items are numerous or clustered: overplotting hides how many items sit at one place, and several items at one coordinate look like one.
-- **D3:** core. `projection([lon, lat])` returns pixel coordinates, or `null` when the point is clipped; for nearest-point hover use `d3.Delaunay.from(points).find(x, y)`. D3 has no basemap: context is a `land` outline from world-atlas, or raster tiles via `d3-tile` (`https://cdn.jsdelivr.net/npm/d3-tile@1.0.0/dist/d3-tile.min.js`, verified), which only computes which tiles to show and needs a tile server URL.
+- **D3:** core. `projection([lon, lat])` returns pixel coordinates, or `null` when the point is clipped; for nearest-point hover use `d3.Delaunay.from(points).find(x, y)`. D3 has no basemap: context is a `land` outline from world-atlas, or raster tiles via `d3-tile`, which only computes which tiles to show and needs a tile server URL.
 - **Instead:** hexbin map or density contours when the count per area is the question (trades away the individual item); proportional symbols when items aggregate to places.
 
 ## Hexbin map (binned point map, 2D histogram on a map)
@@ -80,7 +69,7 @@ Gotchas that apply to every map below:
 - **Mark and channels:** one hexagonal area mark per non-empty cell on a regular grid; colour luminance carries the count (or mean); alternatively hexagon area carries the count and colour a second attribute.
 - **Shows well:** density where a pin map would overplot; equal-area cells remove the region-size bias of administrative units.
 - **Breaks when:** the cell size is wrong for the pattern (too large hides hotspots, too small leaves noise), and the result depends on that choice; raw counts again mostly show where people are; cells straddle meaningful boundaries such as coastlines.
-- **D3:** `d3-hexbin` (not in the bundle; adds `d3.hexbin` to the global): `https://cdn.jsdelivr.net/npm/d3-hexbin@0.2.2/build/d3-hexbin.min.js`. Project the points to pixels first, then `d3.hexbin().extent([[0, 0], [w, h]]).radius(r)(points)`; each bin is an array of its points with `x` and `y`, drawn with `hexbin.hexagon()` and a `translate`. Binning in pixel space means cells are equal-area on the ground only under an equal-area projection.
+- **D3:** `d3-hexbin` (not in the bundle; adds `d3.hexbin` to the global): project the points to pixels first, then `d3.hexbin().extent([[0, 0], [w, h]]).radius(r)(points)`; each bin is an array of its points with `x` and `y`, drawn with `hexbin.hexagon()` and a `translate`. Binning in pixel space means cells are equal-area on the ground only under an equal-area projection.
 - **Instead:** density heat map (smooth, no cell artefacts, but no countable unit); choropleth when the reader must act per administrative region.
 
 ## Tile grid map (equalised cartogram, grid cartogram, hex tile map)
@@ -100,7 +89,7 @@ Gotchas that apply to every map below:
 - **Mark and channels:** one area mark per region; area (2D size) carries the value; shape and position are distorted but borders with neighbours are kept; colour is free for a second attribute.
 - **Shows well:** the size bias of a choropleth removed while topology is preserved; in a controlled study contiguous cartograms had the lowest error for compare, find-top-k and detect-change tasks among four cartogram types (Nusrat, Alam & Kobourov 2018).
 - **Breaks when:** distortion is strong enough that regions are unrecognisable; reading requires comparing each shape with a memory of the original; area judgement of irregular shapes gives rough ratios only, and anamorphic methods do not guarantee exact areas.
-- **D3:** not in core and no maintained d3 v7 module. `cartogram-chart` (`https://cdn.jsdelivr.net/npm/cartogram-chart@1.4.4/dist/cartogram-chart.min.js`, verified; global `Cartogram`) renders an iterative contiguous cartogram from TopoJSON as a self-contained component (it draws its own SVG, so it does not compose with other D3 layers). Otherwise precompute the distorted geometry offline and ship it as TopoJSON.
+- **D3:** not in core and no maintained d3 v7 module. `cartogram-chart` (global `Cartogram`) renders an iterative contiguous cartogram from TopoJSON as a self-contained component (it draws its own SVG, so it does not compose with other D3 layers). Otherwise precompute the distorted geometry offline and ship it as TopoJSON.
 - **Instead:** Dorling cartogram (computable in core, sizes easier to compare, shape lost); proportional symbol map (true geography kept, symbols overlap); show the undistorted map alongside either.
 
 ## Dorling cartogram (circle cartogram; Demers cartogram with squares)

@@ -116,7 +116,7 @@ root.sum(d => d.value).sort((a, b) => b.value - a.value);
 - **Mark and channels:** leaf = area mark (convex polygon), area ≈ size; containment by nested polygons; hue = group.
 - **Shows well:** group boundaries, because edges of different levels meet at varied angles and do not line up into long shared lines as rectangle edges do; fits any convex clip shape such as a circle.
 - **Breaks when:** values must be compared (irregular polygons are harder to judge than rectangles, and areas are approximate up to the convergence ratio); the layout must be reproducible or stable across updates, since it starts from random seeds.
-- **D3:** not in the core bundle. Load in order after `d3`: `https://cdn.jsdelivr.net/npm/d3-weighted-voronoi@1.1.3/build/d3-weighted-voronoi.min.js`, `https://cdn.jsdelivr.net/npm/d3-voronoi-map@2.1.1/build/d3-voronoi-map.min.js`, `https://cdn.jsdelivr.net/npm/d3-voronoi-treemap@1.1.2/build/d3-voronoi-treemap.min.js` (all 200). `d3.voronoiTreemap().clip(polygon).prng(seeded)(root)` writes `node.polygon`; draw with `"M" + polygon.join("L") + "Z"`. Gotchas: the README lists D3 v4–v6 only (v7 not confirmed here); pass a seeded `prng` or every load differs.
+- **D3:** not in the core bundle. Load in order after `d3`: `d3-weighted-voronoi`, `d3-voronoi-map`, `d3-voronoi-treemap`. `d3.voronoiTreemap().clip(polygon).prng(seeded)(root)` writes `node.polygon`; draw with `"M" + polygon.join("L") + "Z"`. Gotchas: the README lists D3 v4–v6 only (v7 not confirmed here); pass a seeded `prng` or every load differs.
 - **Instead:** a rectangular treemap (deterministic, in the core bundle, more accurate area reading; straight edges make levels harder to separate).
 
 ## Also in this family

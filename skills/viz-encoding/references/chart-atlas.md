@@ -14,7 +14,7 @@ What charts exist, and for each the data it takes, the task it serves, its marks
 
 ## Reading an entry
 
-Each family file describes its charts by the same seven lines: **Data** (with the derivation from a flat table), **Task**, **Mark and channels**, **Shows well**, **Breaks when**, **D3** (core functions, or a module with its pinned URL) and **Instead**; rarer variants close the file as table rows. [flow](atlas/flow.md), [hierarchy](atlas/hierarchy.md) and [networks](atlas/networks.md) open with the code that derives links, a tree or a node list from a flat table; [spatial](atlas/spatial.md) opens with where map geometry comes from.
+Each family file describes its charts by the same seven lines: **Data** (with the derivation from a flat table), **Task**, **Mark and channels**, **Shows well**, **Breaks when**, **D3** (core functions, or the module's name) and **Instead**; rarer variants close the file as table rows. [flow](atlas/flow.md), [hierarchy](atlas/hierarchy.md) and [networks](atlas/networks.md) open with the code that derives links, a tree or a node list from a flat table; [spatial](atlas/spatial.md) opens with where map geometry comes from.
 
 A chart a lookup returns fits the task when it passes the **fit check** — three tests against the full entry:
 - **Data**: the task's attributes, their types and their counts satisfy it, directly or through the derivation it gives.
@@ -96,4 +96,4 @@ Count derived shapes too: the row says what to look for on the data card, and th
 | [tables-values](atlas/tables-values.md) | table, heat table, table with in-cell bars, KPI card, sparkline, gauge, progress bar and progress ring; 11 more as table rows |
 | [domain-conceptual](atlas/domain-conceptual.md) | the charts of finance, statistics and ML, quality control, science, biology and medicine, project management; UML, ER, architecture, business and thinking diagrams |
 
-Adapted from *The Data Visualization Atlas* (generated with Claude). Each family file's claims are attributed inline; the references behind them, per family, are in [atlas/SOURCES.md](atlas/SOURCES.md) — reach for it to verify or update a claim, not while choosing a chart.
+The atlas is a memory aid for ideating: it names the chart types and how they fit data and tasks. It carries no links and sends you nowhere; when an entry leaves you unsure, use your own knowledge or look it up yourself.

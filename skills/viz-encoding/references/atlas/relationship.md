@@ -2,7 +2,7 @@
 
 A flat table with two or more quantitative attributes per item, and a task whose target is **correlation**, **dependency**, **outliers** or clusters across those attributes (discover or present; summarize, then identify the items that do not fit). The split in this family is **one mark per item versus one mark per aggregate**: item charts (scatter, bubble, connected scatter, SPLOM) keep every item identifiable and fail by occlusion, aggregate charts (hexbin, density contours, correlation matrix) survive any item count and give up the single item.
 
-All D3 lines assume the core bundle `https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js` unless a module is named.
+All D3 lines assume the core bundle (`d3`) unless a module is named.
 
 ## Scatter plot (scatterplot, XY plot)
 
@@ -21,7 +21,7 @@ All D3 lines assume the core bundle `https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/
 - **Mark and channels:** points as in the scatter; one line mark for the fitted values (position); an area mark for the interval band.
 - **Shows well:** slope and curvature that a noisy cloud hides; departure of single items from the model.
 - **Breaks when:** the model form is wrong (a straight line through a curved or clustered cloud states a relationship the data do not have: Anscombe-type cases), one high-leverage point sets the slope, or the line is extrapolated beyond the x range. A line without the points hides the scatter around it.
-- **D3:** module `d3-regression` (not in the bundle), `https://cdn.jsdelivr.net/npm/d3-regression@2.2.0/dist/d3-regression.min.js` (verified 200): `d3.regressionLinear().x(..).y(..)(data)` returns `[x, y]` pairs in data space plus `a`, `b`, `rSquared`, `predict`; `regressionLoess().bandwidth(0.3)` for a smoother. Draw with `d3.line` through the scales. Use 2.x: the 1.3.10 UMD build assigns `d3 = {}` and wipes the core bundle if loaded after it. By hand: slope `= Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²` with `d3.mean` and `d3.sum`. The module returns no interval; a band has to be computed by hand and drawn with `d3.area`.
+- **D3:** module `d3-regression` (not in the bundle): `d3.regressionLinear().x(..).y(..)(data)` returns `[x, y]` pairs in data space plus `a`, `b`, `rSquared`, `predict`; `regressionLoess().bandwidth(0.3)` for a smoother. Draw with `d3.line` through the scales. Use 2.x: the 1.3.10 UMD build assigns `d3 = {}` and wipes the core bundle if loaded after it. By hand: slope `= Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²` with `d3.mean` and `d3.sum`. The module returns no interval; a band has to be computed by hand and drawn with `d3.area`.
 - **Instead:** plain scatter when no model is defensible; a residual plot (residual on y against x or fitted value) when the task is checking the fit, which trades away the original y scale.
 
 ## Bubble chart (bubble plot)
@@ -51,7 +51,7 @@ All D3 lines assume the core bundle `https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/
 - **Mark and channels:** area mark per bin (hexagon or square) at a grid position; colour luminance carries the count. A hexagon's area can carry it instead (area-encoded hexbin).
 - **Shows well:** where the mass of the data lies, including structure hidden under an overplotted scatter; scales to any item count because the mark count is fixed by the grid.
 - **Breaks when:** the sample is small enough for a scatter (the binning only loses information), or the bin size is badly chosen: results are sensitive to it, too coarse hides structure and too fine returns to noise. Counts are read from colour, so only a few levels are distinguishable, and a skewed count distribution leaves most bins in one colour unless the colour scale is log or quantile.
-- **D3:** hexbin needs module `d3-hexbin` (not in the bundle), `https://cdn.jsdelivr.net/npm/d3-hexbin@0.2.2/build/d3-hexbin.min.js` (verified 200), loaded after d3: `d3.hexbin().x(d => x(d.a)).y(d => y(d.b)).radius(r).extent([[0,0],[w,h]])(data)` returns non-empty bins, each an array with `.x`, `.y` and `.length`; draw `path` with `hexbin.hexagon()` and a `translate`. It bins pixel coordinates, so pass scaled values. Square bins from core: nest two `d3.bin()` generators and fix the inner `domain` and `thresholds`, otherwise each column gets its own y edges.
+- **D3:** hexbin needs module `d3-hexbin` (not in the bundle), loaded after d3: `d3.hexbin().x(d => x(d.a)).y(d => y(d.b)).radius(r).extent([[0,0],[w,h]])(data)` returns non-empty bins, each an array with `.x`, `.y` and `.length`; draw `path` with `hexbin.hexagon()` and a `translate`. It bins pixel coordinates, so pass scaled values. Square bins from core: nest two `d3.bin()` generators and fix the inner `domain` and `thresholds`, otherwise each column gets its own y edges.
 - **Instead:** density contours for a smooth read of shape (trade: a bandwidth instead of a bin size, and no countable cells); scatter with low opacity or a random sample when outlying single items must stay visible.
 
 ## Density contour plot (2D density plot, contour plot)

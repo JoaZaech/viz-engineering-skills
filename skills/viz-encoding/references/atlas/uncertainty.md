@@ -59,7 +59,7 @@ A designer comes here when a value is an estimate, a forecast or a model output:
 - **Mark and channels:** One point mark (circle) per quantile, binned along the value axis and stacked as a Wilkinson dot plot; horizontal position = value, stack height = density; each dot is one equally likely outcome.
 - **Shows well:** Probabilities as countable frequencies. Probability estimates varied about 1.15 times less than with a density plot (Kay et al.), and incentivised decisions with 50 dots reached 97% of the optimal payoff (Fernandes et al.).
 - **Breaks when:** There are too many dots to count in the tails (100) or too few to resolve the shape (20): the dot count trades counting against shape (Kay et al.). Reads as raw observations unless the chart says each dot is a 1/n chance. Many items each need their own plot.
-- **D3:** Core, by hand: `d3.quantile(draws, (i + 0.5) / n)` for i = 0…n−1, then bin to dot-diameter-wide bins and stack circles. A parametric distribution needs an inverse CDF, which D3 lacks: `jStat.normal.inv` from `https://cdn.jsdelivr.net/npm/jstat@1.9.6/dist/jstat.min.js` (HTTP 200). Choose the dot diameter so the tallest stack fits the height.
+- **D3:** Core, by hand: `d3.quantile(draws, (i + 0.5) / n)` for i = 0…n−1, then bin to dot-diameter-wide bins and stack circles. A parametric distribution needs an inverse CDF, which D3 lacks: `jStat.normal.inv` from `jstat`. Choose the dot diameter so the tallest stack fits the height.
 - **Instead:** Cumulative distribution plot when thresholds vary continuously (performed nearly as well in Fernandes et al.; less familiar). Density slab when shape, not probability, is the question.
 
 ## Hypothetical outcome plots (HOPs)
