@@ -41,7 +41,7 @@ For each chart, write in `decisions.md` one line on **why it is needed**: which 
 
 **The app is one finished dashboard:** a header (product name, data source and last data date, the selection chips, Reset), a tab bar with one tab per view, and under each tab a grid of panels on React Grid Layout (the mechanics are in [app-stack §3](app-stack.md#3-project-layout)).
 
-**Design the layout for this persona.** No template fits every project. The best layout is the one that puts what this persona needs where they look first, at the moment they open it, on the screen they open it on. The tables below are starting points; the facts of the project override them. Work in four steps, and write each step in `decisions.md` section 2.
+**Design the layout for this persona.** No template fits every project. The best layout is the one that puts what this persona needs where they look first, at the moment they open it, on the screen they open it on. The tables below are starting points; the facts of the project override them. Work in four steps, and write each step in `decisions.md` section 2. The named page structures these steps choose among — single screenfit, tabbed, hierarchical drill, grouped and configurable canvas, narrative scroll — are catalogued in [dashboard-atlas §4](../../viz-encoding/references/dashboard-atlas.md#4-scaling-to-a-dashboard); the selection rules below are the source of truth for which one this persona gets.
 
 ### 3.1 The layout brief
 
@@ -56,7 +56,7 @@ Before placing anything, collect the facts that decide the layout into a short *
 | **Chart literacy** | the S row (or **assumed**, as in viz-encoding step 1) | how many panels a tab can carry, how large they are |
 | **Questions in story order, with the real need behind each** | the Q rows | which questions share a tab (the same moment) and which follow as the next tab |
 | **Task ranking** | `docs/task-abstraction.md` §3 | prominence: the rank-1 primary task's chart is the main chart and gets the most room |
-| **Links and idioms** | `docs/idioms.md`, `decisions.md` section 4 (idioms) and 9 (link), `prototypes/link.html` and its feedback | which panels must sit side by side or share an aligned axis, because a click in one refines the other |
+| **Links and idioms** | each `docs/encoding/q<n>.md` (Idioms), `decisions.md` section 4 (idioms) and 9 (link), `prototypes/link.html` and its feedback | which panels must sit side by side or share an aligned axis, because a click in one refines the other |
 | **The chosen designs** | each question's combined prototype (`index.html`) | each panel's shape: the aspect ratio the chart was built at (a trend banked to 45° wants width, a ranked bar list wants height) and the smallest size at which it still reads |
 
 A supporting stakeholder with a different moment of use (a manager who glances at the totals once a week) gets their own tab, laid out from their own brief. One who shares the primary persona's moment shares their tabs. Only make a second layout for a stakeholder when their moment differs.

@@ -77,4 +77,4 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 
 ## Related
 
-From [domain-situation.md](domain-situation.md), [data-abstraction.md](data-abstraction.md). Feeds [encoding.md](encoding.md), [idioms.md](idioms.md).
+From [domain-situation.md](domain-situation.md), [data-abstraction.md](data-abstraction.md). Feeds one [encoding/q<n>.md](encoding/) per question.

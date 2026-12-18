@@ -14,11 +14,11 @@ description: >-
 
 ## 1. Run the blocks
 
-One fresh subagent per block, in order, each following its skill with the mode above: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` run in full, for every primary task, deciding the visual encoding and the interaction idioms together as one combination and writing both `docs/encoding.md` and `docs/idioms.md` (plus `docs/colors.md`, and `docs/shared-encoding.md` first when there are two or more questions). Each writes its doc, marks every call **assumed**, runs its own upstream-fit check.
+One fresh subagent per block, in order, each following its skill with the mode above: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding`. Block 3 runs as several subagents, so each question is designed with no other question's design in its context: for two or more questions, one subagent first writes `docs/shared-encoding.md` (viz-encoding's contract section); then one fresh subagent per question that owns a primary task, all at once, runs `viz-encoding` steps 1–6 and 8 for that question only (leaving step 6's comparison with the other questions to the last subagent), deciding the visual encoding and the interaction idioms together and writing only its `docs/encoding/q<n>.md`; then one subagent runs step 7 over all the files to write `docs/colors.md`, and step 6's comparison across the questions, sending a question back to its subagent when an element it shares with another has no reason in its own task. Each subagent writes its doc, marks every call **assumed**, runs its own upstream-fit check.
 
 Between blocks, read the doc just written and check it is usable by the next: the persona is a specific person, the questions have real needs, every primary task names an action and a target. The abstraction gate of `viz-prototype` does **not** fire for you; the inferred persona and primary tasks are **assumed** rows for later review.
 
-Done when `docs/` holds the four block docs — including `encoding.md` and `idioms.md`, both written now — (plus `shared-encoding.md` for two or more questions and `colors.md`), each with its Upstream-fit section filled.
+Done when `docs/` holds the block docs — including one `encoding/q<n>.md` per question that owns a primary task — (plus `shared-encoding.md` for two or more questions and `colors.md`), each with its Upstream-fit section filled.
 
 ## 2. Prototype every primary question
 

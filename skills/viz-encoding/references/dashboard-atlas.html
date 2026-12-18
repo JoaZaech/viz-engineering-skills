@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Atlas</title>
+<style>
+  :root{
+    --bg:#f4f3f0; --card:#fff; --ink:#1c1b1a; --muted:#6b6862; --line:#e3e0da;
+    --accent:#4b3f8f; --accent2:#b5532c; --chip:#eceae5; --chipon:#1c1b1a;
+    --slot:#f0eee9; --slotline:#d8d4cc; --kpi:#e9e6f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.5}
+  header{padding:28px 32px 8px}
+  h1{font-size:22px;margin:0 0 4px;font-weight:600}
+  .lede{color:var(--muted);max-width:60ch;margin:0}
+  .lede a{color:var(--accent)}
+  .filters{position:sticky;top:0;background:var(--bg);padding:14px 32px;border-bottom:1px solid var(--line);
+    display:flex;gap:18px;flex-wrap:wrap;align-items:center;z-index:2}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{color:var(--muted);font-size:12px;margin-right:2px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;
+    padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--chipon);color:#fff;border-color:var(--chipon)}
+  main{padding:24px 32px 64px;display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .sec{grid-column:1/-1;margin:14px 0 -6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column}
+  .card.hide{display:none}
+  .mock{background:var(--slot);height:190px;padding:12px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);overflow:hidden}
+  .meta{padding:14px 16px 16px}
+  .name{font-weight:600;font-size:15px;margin:0 0 4px}
+  .suits{color:var(--muted);font-size:13px;margin:0 0 6px}
+  .idiom{color:var(--accent);font-size:11.5px;margin:0 0 8px;font-style:italic}
+  footer{padding:28px 32px 64px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;max-width:80ch}
+  footer h2{font-size:14px;color:var(--ink);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+  footer ol{margin:0 0 18px;padding-left:20px}
+  footer li{margin:0 0 6px}
+  footer .src{font-size:12px;line-height:1.7}
+  .tags{display:flex;gap:5px;flex-wrap:wrap}
+  .tag{font-size:11px;color:var(--muted);background:var(--chip);border-radius:4px;padding:1px 7px}
+  /* mock primitives */
+  .slot{background:var(--card);border:1px solid var(--slotline);border-radius:5px;display:flex;align-items:center;justify-content:center;color:#b3aea4;font-size:10px}
+  .hd{height:14px;background:transparent;color:var(--muted);font-size:10px;display:flex;align-items:center;border:none;justify-content:flex-start}
+  .kpi{background:var(--kpi);border:1px solid #d7d1ea;border-radius:5px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 8px;color:var(--accent);font-weight:600;font-size:13px}
+  .kpi small{color:var(--muted);font-weight:400;font-size:8px}
+  .row{display:flex;gap:8px}
+  .fill{flex:1}
+  svg{display:block;width:100%;height:100%}
+  .empty{grid-column:1/-1;color:var(--muted);padding:20px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dashboard Atlas</h1>
+  <p class="lede">The compositions a prototype can use — one main chart and its supporting parts arranged on the page — each suited to a purpose and a persona's moment of use. Pick by filtering below; read the full entry, build notes and when-it-breaks in <a href="dashboard-atlas.md">dashboard-atlas.md</a>. The last row is the page structures a whole dashboard uses (selection: <a href="../../viz-integrate/references/views-and-linking.md">views-and-linking §3</a>).</p>
+</header>
+
+<div class="filters">
+  <div class="fgroup"><span class="flabel">Purpose</span>
+    <button class="chip" data-f="purpose" data-v="monitor">Monitor</button>
+    <button class="chip" data-f="purpose" data-v="decide">Decide</button>
+    <button class="chip" data-f="purpose" data-v="explore">Explore</button>
+    <button class="chip" data-f="purpose" data-v="communicate">Communicate</button>
+    <button class="chip" data-f="purpose" data-v="learn">Learn</button>
+  </div>
+  <div class="fgroup"><span class="flabel">Moment</span>
+    <button class="chip" data-f="moment" data-v="glance">Glance</button>
+    <button class="chip" data-f="moment" data-v="study">Study</button>
+  </div>
+  <button class="chip" id="clear" style="margin-left:auto">Clear</button>
+</div>
+
+<main id="grid"></main>
+
+<footer>
+  <h2>How to choose</h2>
+  <ol>
+    <li><b>Parsimony first.</b> Default to one view; add a part only when it brings out a relation the main chart can't, or serves a genuinely different sub-task. Every part costs space and a context switch (Baldonado; Munzner).</li>
+    <li><b>Trade four things off.</b> Screenspace ↔ abstraction ↔ number of views ↔ interactivity — you can't minimise all. A glance spends abstraction (big numbers); a study spends interactivity (drill, readout) to keep detail (Bach et al.).</li>
+    <li><b>Reading order is designed, not automatic.</b> The eye goes to the largest / highest-contrast / most-isolated element first — build for a layer-cake scan and one accent for what needs action. F/Z only describe the path between equal-weight parts (NN/g; Few).</li>
+  </ol>
+  <h2>Sources</h2>
+  <div class="src">
+    Bach et al., <i>Dashboard Design Patterns</i> (TVCG 2023) · Sarikaya et al., <i>What Do We Talk About When We Talk About Dashboards?</i> (TVCG 2019) · Few, <i>Information Dashboard Design</i> · Munzner, <i>Visualization Analysis &amp; Design</i> ch. 12 · Baldonado et al., <i>Guidelines for Using Multiple Views</i> (AVI 2000) · Shneiderman, <i>The Eyes Have It</i> (1996) · Cockburn et al., <i>Overview+Detail, Zooming, Focus+Context</i> (CSUR 2008) · Javed et al. (InfoVis 2010) &amp; Robertson et al. (InfoVis 2008) · Tufte, <i>Envisioning Information</i> · Nielsen Norman Group reading-pattern research. Full notes in <a href="dashboard-atlas.md#sources">dashboard-atlas.md</a>.
+  </div>
+</footer>
+
+<script>
+// area sparkline, deterministic-ish pseudo-random by seed
+function spark(seed, color, h){
+  let s=seed, r=()=> (s=(s*9301+49297)%233280)/233280;
+  const n=24, w=100, pts=[]; let y=0.5;
+  for(let i=0;i<n;i++){ y=Math.max(.08,Math.min(.92,y+(r()-.45)*.3)); pts.push([i/(n-1)*w, (1-y)*(h-6)+3]); }
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area=line+` L${w} ${h} L0 ${h} Z`;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <path d="${area}" fill="${color}" opacity="0.14"/>
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="1.6"/></svg>`;
+}
+const AC='#4b3f8f', AC2='#b5532c';
+function chart(seed){return `<div class="slot fill" style="padding:0;overflow:hidden">${spark(seed,AC,170)}</div>`}
+
+// mock builders, keyed by archetype id
+const MOCK = {
+  lone: ()=>`<div class="hd">Q: question</div>${chart(7)}`,
+  readout: ()=>`<div class="hd">Q: question</div>
+    <div class="row fill">${chart(3)}
+      <div class="slot" style="width:34%;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:7px;gap:4px;color:var(--muted)">
+        <b style="color:var(--ink);font-size:11px">21 Mar</b><span>115 €</span><span>Coal 11.4</span><span>Gas 4.9</span></div></div>`,
+  kpi: ()=>`<div class="row" style="height:40px">
+      <div class="kpi fill">115€<small>today</small></div>
+      <div class="kpi fill">+12%<small>vs avg</small></div>
+      <div class="kpi fill">37–73<small>normal</small></div></div>${chart(11)}`,
+  strata: ()=>`<div class="hd">outcome</div><div class="slot" style="height:90px;padding:0;overflow:hidden">${spark(5,AC,86)}</div>
+      <div class="hd">driver (shared x)</div><div class="slot fill" style="padding:0;overflow:hidden">${spark(9,AC2,60)}</div>`,
+  overview: ()=>`<div class="hd">Q: detail of the window</div><div class="slot fill" style="padding:0;overflow:hidden">${spark(2,AC,120)}</div>
+      <div class="slot" style="height:30px;padding:0;position:relative;overflow:hidden">${spark(2,AC,28)}
+        <div style="position:absolute;top:0;left:38%;width:26%;height:100%;background:rgba(75,63,143,.16);border-left:1.5px solid ${AC};border-right:1.5px solid ${AC}"></div></div>`,
+  companion: ()=>`<div class="hd">Q: question</div>
+    <div class="row fill"><div class="slot" style="width:62%;padding:0;overflow:hidden">${spark(4,AC,160)}</div>
+      <div class="slot fill" style="flex-direction:column;gap:3px;padding:8px;justify-content:center">
+        ${[0,1,2,3].map(i=>`<div style="display:flex;align-items:center;gap:4px;width:100%"><div style="height:8px;background:${AC};opacity:${.9-i*.18};width:${70-i*14}%"></div></div>`).join('')}</div></div>`,
+  smallmult: ()=>`<div class="hd">Q: one chart per group</div>
+    <div class="fill" style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px">
+      ${[1,2,3,4,5,6].map(i=>`<div class="slot" style="padding:0;overflow:hidden">${spark(i*13,AC,52)}</div>`).join('')}</div>`,
+  // page structures
+  screenfit: ()=>`<div class="fill" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:6px">
+      <div class="kpi">KPI</div><div class="kpi">KPI</div>
+      <div class="slot" style="grid-column:1/3;padding:0;overflow:hidden">${spark(6,AC,60)}</div>
+      <div class="slot" style="padding:0;overflow:hidden">${spark(8,AC2,48)}</div><div class="slot">table</div></div>`,
+  tabbed: ()=>`<div class="row" style="gap:4px;height:18px">
+      <div class="slot" style="background:var(--kpi);border-color:#d7d1ea;color:var(--accent);padding:0 8px;font-weight:600">Tab A</div>
+      <div class="slot" style="padding:0 8px">Tab B</div><div class="slot" style="padding:0 8px">Tab C</div><div class="fill" style="border:none;background:none"></div></div>
+      ${chart(14)}`,
+  hierarchical: ()=>`<div class="slot" style="height:34px">overview level</div>
+      <div class="row fill"><div class="slot fill">detail</div><div class="slot fill">detail</div></div>
+      <div style="text-align:center;color:var(--muted);font-size:14px;margin-top:-4px">▾ drill</div>`,
+  grouped: ()=>`<div class="fill" style="display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:5px">
+      <div class="slot" style="padding:0;overflow:hidden">${spark(1,AC,70)}</div><div class="slot">A</div>
+      <div class="slot">B</div><div class="slot" style="padding:0;overflow:hidden">${spark(3,AC2,50)}</div></div>`,
+  config: ()=>`<div class="fill" style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:5px">
+      ${[1,2,3,4,5].map(i=>`<div class="slot" style="position:relative">${i===5?'<span style=\"font-size:16px;color:#b3aea4\">+</span>':'◳'}<span style="position:absolute;right:2px;bottom:1px;color:#cfc9bf">⇲</span></div>`).join('')}</div>`,
+  narrative: ()=>`<div class="fill" style="display:flex;flex-direction:column;gap:5px">
+      <div class="hd">A story, in sections</div>
+      <div class="slot" style="height:14px;justify-content:flex-start;padding:0 6px">text ……………</div>
+      <div class="slot fill" style="padding:0;overflow:hidden">${spark(10,AC,70)}</div>
+      <div class="slot" style="height:14px;justify-content:flex-start;padding:0 6px">text ……… ↓ scroll</div></div>`,
+};
+
+const VIEWS = [
+  {sec:'Single-view compositions (one prototype)'},
+  {id:'lone',name:'Lone focus',suits:'One chart fills the frame; the answer is its shape.',idiom:'Encode only · overlay = superimpose (local tasks)',purpose:['decide','communicate'],moment:['glance']},
+  {id:'readout',name:'Focus + readout',suits:'Chart plus a pinned panel of exact values for the selected item.',idiom:'Reduce → details-on-demand',purpose:['monitor','explore'],moment:['study']},
+  {id:'kpi',name:'KPI band + focus',suits:'Headline numbers on top, the chart for the shape behind them.',idiom:'Reduce → aggregate · Stratified layout (the default)',purpose:['monitor','decide'],moment:['glance']},
+  {id:'strata',name:'Stacked strata',suits:'Outcome above, driver below, one shared x-axis aligned.',idiom:'Facet → juxtapose, shared axis (eyes beat memory)',purpose:['learn','communicate'],moment:['study']},
+  {id:'overview',name:'Overview + detail',suits:'A context strip of the whole range drives a zoomed detail.',idiom:'Facet → coordinate (subset) · Shneiderman mantra',purpose:['explore'],moment:['study']},
+  {id:'companion',name:'Focus + companion',suits:'Main chart beside a different chart for a second facet, linked.',idiom:'Facet → linked highlighting (brushing)',purpose:['explore','learn'],moment:['study']},
+  {id:'smallmult',name:'Small-multiples grid',suits:'The same chart per group, shared scale — compare shapes.',idiom:'Facet → partition · global tasks, beats animation',purpose:['explore','learn'],moment:['study']},
+  {sec:'Page structures (a whole dashboard — select via views-and-linking §3)'},
+  {id:'screenfit',name:'Single screenfit',suits:'Every view on one fixed grid, all visible at a glance.',purpose:['monitor','decide'],moment:['glance']},
+  {id:'tabbed',name:'Tabbed (parallel)',suits:'One facet per tab, same level, navigated by tab.',purpose:['explore'],moment:['study']},
+  {id:'hierarchical',name:'Hierarchical drill',suits:'Abstract on top, drill down to detail (Shneiderman).',purpose:['decide','explore'],moment:['study']},
+  {id:'grouped',name:'Grouped canvas',suits:'Varied widgets grouped by whitespace, no fixed order.',purpose:['explore'],moment:['study']},
+  {id:'config',name:'Configurable canvas',suits:'The persona adds, resizes and reorders widgets themselves.',purpose:['explore'],moment:['study']},
+  {id:'narrative',name:'Narrative scroll',suits:'Sections in reading order, text interleaved — a told story.',purpose:['communicate'],moment:['study']},
+];
+
+const grid=document.getElementById('grid');
+VIEWS.forEach(v=>{
+  if(v.sec){const h=document.createElement('div');h.className='sec';h.textContent=v.sec;grid.appendChild(h);return;}
+  const c=document.createElement('article');c.className='card';c.dataset.purpose=v.purpose.join(' ');c.dataset.moment=v.moment.join(' ');
+  c.innerHTML=`<div class="mock">${MOCK[v.id]()}</div>
+    <div class="meta"><p class="name">${v.name}</p><p class="suits">${v.suits}</p>
+    ${v.idiom?`<p class="idiom">${v.idiom}</p>`:''}
+    <div class="tags">${v.purpose.map(p=>`<span class="tag">${p}</span>`).join('')}${v.moment.map(m=>`<span class="tag">${m}</span>`).join('')}</div></div>`;
+  grid.appendChild(c);
+});
+
+const active={purpose:new Set(),moment:new Set()};
+function apply(){
+  document.querySelectorAll('.card').forEach(c=>{
+    const okP=!active.purpose.size||[...active.purpose].some(v=>c.dataset.purpose.split(' ').includes(v));
+    const okM=!active.moment.size||[...active.moment].some(v=>c.dataset.moment.split(' ').includes(v));
+    c.classList.toggle('hide',!(okP&&okM));
+  });
+}
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{
+  const set=active[b.dataset.f],v=b.dataset.v,on=set.has(v);
+  if(on){set.delete(v);b.setAttribute('aria-pressed','false');}else{set.add(v);b.setAttribute('aria-pressed','true');}
+  apply();
+});
+document.getElementById('clear').onclick=()=>{
+  active.purpose.clear();active.moment.clear();
+  document.querySelectorAll('.chip[data-f]').forEach(b=>b.setAttribute('aria-pressed','false'));apply();
+};
+</script>
+</body>
+</html>

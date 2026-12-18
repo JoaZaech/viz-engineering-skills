@@ -1,6 +1,6 @@
 # Shared encoding contract: <project>
 
-The cross-view agreements every view honours, so the separate question views cohere and can later be linked. Decided before per-task encoding. Colour is **not** here — it lives once in `docs/colors.md`, and this file points to it. Source is **doc**, **assumed** or **user**, as elsewhere.
+The few reading rules that hold across questions, so a reader who moves between the views, or sees them linked later, reads a shared attribute the same way. It holds only the attributes that appear in more than one question, and only how each one reads: the axis it sits on, its direction, its unit and scale. Each question's chart, composition, idioms and layout are its own, decided in its own `docs/encoding/q<n>.md` from its own task. Colour lives once in `docs/colors.md`, and this file points to it. Source is **doc**, **assumed** or **user**, as elsewhere.
 
 | | |
 |---|---|
@@ -8,27 +8,27 @@ The cross-view agreements every view honours, so the separate question views coh
 
 ## Shared attributes
 
-Every attribute used by more than one question, with its one agreed encoding. Deviations are View overrides with a reason.
+Every attribute used by more than one question, with how it reads wherever a view shows it. A view that shows it on another channel, because its task calls for that, records a View override.
 
-| Attribute | Type | Questions | Channel | Axis / orientation | Scale domain | Source |
+| Attribute | Type | Questions | When on an axis | Direction | Unit and scale | Source |
 |---|---|---|---|---|---|---|
-| <time> | ordinal / quantitative | Q1, Q2 | position x | left→right, oldest→newest | shared, or "per view" with why | assumed |
+| <time> | ordinal / quantitative | Q1, Q2 | x | left→right, oldest→newest | <calendar months; shared domain only for views that will sit side by side> | assumed |
 
 Colour for any shared categorical, ordinal or quantitative attribute: see `docs/colors.md`.
 
 ## Linkable dimensions
 
-The attributes a selection, brush or filter travels on when the views are linked (the link round of `viz-prototype`, then `viz-integrate`). Every design that shows one of these makes it selectable.
+The attributes a selection, brush or filter could travel on when the views are linked later (the link step of `viz-prototype`, then `viz-integrate`). This list is input to that link step; each question's own idioms are decided from its own task, and the link step adds the coordination.
 
-| Dimension | Role | Carries from → to | Source |
+| Dimension | Role when linked | Carries from → to | Source |
 |---|---|---|---|
 | <time> | shared selection / brush | overview → detail | assumed |
 
 ## View overrides
 
-A view that deliberately departs from a shared agreement, so the next agent doesn't "fix" it.
+A view that deliberately departs from a shared reading rule, so the next agent doesn't "fix" it.
 
-| View | Agreement | What differs | Why |
+| View | Rule | What differs | Why |
 |---|---|---|---|
 
 ## Assumptions
@@ -38,4 +38,4 @@ A view that deliberately departs from a shared agreement, so the next agent does
 
 ## Related
 
-Under [encoding.md](encoding.md); colour in [colors.md](colors.md).
+Each question's combination in [encoding/](encoding/); colour in [colors.md](colors.md).

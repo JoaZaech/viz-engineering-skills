@@ -1,11 +1,11 @@
-# Visual encoding: <project name>
+# Visual encoding and idioms: Q<n>: <question>
 
-Terms are defined in the `viz-encoding` skill's marks-channels.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`. The interaction idioms that go with each encoding are decided together with it and recorded in `docs/idioms.md`.
+The block-3 doc for **one question**, written to `docs/encoding/q<n>.md`: the visual encoding (diagram, marks, channels, composition) and the interaction idioms that go with it, decided together as one combination. Every other question has its own file; this one is decided from this question's task and data alone. Terms are defined in the `viz-encoding` skill's marks-channels.md and handling-complexity.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`.
 
 | | |
 |---|---|
 | **Status** | <confirmed by user / draft: n open questions, the O rows below> |
-| **Scope** | The visual encoding (diagram, marks, channels, composition) per task; the idioms it goes with are in docs/idioms.md |
+| **Scope** | The primary task(s) of Q<n> and their combination; colours are in docs/colors.md, cross-question reading rules in docs/shared-encoding.md |
 
 ## T1: <action + target + data, copied from the task abstraction>
 
@@ -44,17 +44,37 @@ Shortlist and widening: target <…> → <families>; data <…> → <families>; 
 
 <One view, or a main chart with supporting parts.> Main chart: <chart>. Supporting parts: <part — what it adds, each through the mark/channel/fit/persona check / none: the main chart answers the task alone>.
 
+**Layout archetype:** <the dashboard-atlas archetype, e.g. KPI band + focus / Stacked strata / Lone focus; or own-layout, nearest archetypes: … and why kept>, chosen for <purpose + the persona's moment of use>. Fit check: <slots match the parts, no Breaks-when condition holds>.
+
+### Idioms
+
+**Idioms needed:** <none / the list below>. <If none: one line on why the still image answers the task on its own.>
+
+| Family | Idiom | Decision | Why the task needs it |
+|---|---|---|---|
+| **Manipulate** | change / select / navigate | <what, or not needed> | <the user action it serves> |
+| **Facet** | superimpose or juxtapose | <overlay / small multiples / one view> | <few groups & shared x → overlay; many groups or per-group shape → small multiples> |
+| **Facet** | coordinate | <shared selection / linked highlighting / shared navigation / overview+detail (context strip) / single view> | <which parts of this view link, and on what> |
+| **Reduce** | filter | <which attributes, or not needed> | <…> |
+| **Reduce** | aggregate on demand | <granularity switch, or fixed> | <…> |
+| **Reduce** | embed focus+context (one view) | <elide / superimpose layer / distort, or not needed> | <…> |
+| **Navigate** | slice / cut / project | <not needed unless spatial> | <…> |
+
+**Glance and controls** ([interaction-craft.md](interaction-craft.md)): the default state answers the task by <what the reader sees first> · **hover line:** `<mark name · value>` · **controls:** <idiom → gesture on the chart or widget + its option labels, at most three visible; or none>
+
 ### Decision
 
-**Chosen:** <the diagram and composition in one line>. <2–3 sentences referring to the task.>
+**Chosen:** <the diagram, composition and idioms in one line>. <2–3 sentences referring to the task.>
 
-**Weakness:** <one thing the design shows badly, and what an idiom or a supporting part covers — see docs/idioms.md>
+**Weakness:** <one thing the design shows badly, and which idiom or supporting part covers it>
+
+**Against the other questions** (multi-question projects): <the questions already encoded, and where this combination shares their chart, composition or idioms: the reason in this question's own task / differs throughout>
 
 ## Decisions
 
 | # | About | Question | Answer | Consequence |
 |---|---|---|---|---|
-| D1 | <T1 / attribute> | <question> | <answer> | <consequence> |
+| D1 | <T1 / attribute / idiom> | <question> | <answer> | <consequence> |
 
 ## Assumptions
 
@@ -75,4 +95,4 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 
 ## Related
 
-From [task-abstraction.md](task-abstraction.md), [data-abstraction.md](data-abstraction.md). Decided with [idioms.md](idioms.md); colours in [colors.md](colors.md); cross-view rules in [shared-encoding.md](shared-encoding.md).
+From [task-abstraction.md](../task-abstraction.md), [data-abstraction.md](../data-abstraction.md). Colours in [colors.md](../colors.md); cross-question reading rules in [shared-encoding.md](../shared-encoding.md).

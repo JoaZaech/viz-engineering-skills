@@ -29,7 +29,7 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves as one combination: visual encoding and interaction idiom together) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/colors.md`, `docs/idioms.md` (+ `docs/shared-encoding.md` for several questions) | `viz-prototype` |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves as one combination: visual encoding and interaction idiom together) | How is each view drawn, and how do you interact with it? | `docs/encoding/q<n>.md` per question, `docs/colors.md` (+ `docs/shared-encoding.md` for several questions) | `viz-prototype` |
 | [4. Algorithm](#4-algorithm) | `viz-algorithm` | How is it computed, and is it correct? | the model (pure, tested compute functions the view imports); promotes to `app/<name>/src/metrics.ts` | `viz-prototype` builds the view on it |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
@@ -63,10 +63,10 @@ project/
     domain-situation.md        # block 1             (viz-domain)
     data-abstraction.md        # block 2, data       (viz-data-abstract)
     task-abstraction.md        # block 2, task       (viz-task-abstract)
-    encoding.md                # block 3, encoding   (viz-encoding)
-    idioms.md                  # block 3, idiom      (viz-encoding, decided with the encoding)
+    encoding/                  # block 3 (viz-encoding): one file per question, each designed on its own
+      q<n>.md                  # that question's encoding and idioms, decided as one combination
     colors.md                  # project-wide colour source (viz-encoding step 7)
-    shared-encoding.md         # cross-question contract, multi-question only
+    shared-encoding.md         # how shared attributes read across questions, multi-question only
   prototypes/                # one combined prototype per question to react to (viz-prototype)
     data/                      # the data file(s), read once and shared across every question's prototype
     <question>/
@@ -156,7 +156,7 @@ This block later links tasks → data → design, so the result is useful, trust
 
 **Outcome:** design decisions on visual encoding and interaction.
 
-**One skill, one combined decision.** Munzner pairs visual encoding and interaction idiom as one level, so one skill runs the whole block: `viz-encoding` decides, per task, the visual encoding — the diagram, mark, channels and composition (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)) — **and** the interaction idioms that go with it (manipulate, facet, reduce; Reference: [handling-complexity.md](../../viz-encoding/references/handling-complexity.md)) **together**, because the chart you read at a glance and the way you manipulate it are one design, not a still image with interaction added later. It writes `docs/encoding.md` and `docs/idioms.md`. `viz-prototype` then builds one combined, interactive prototype per question from both, and `viz-integrate` combines the views (overview first, then drill-down and details on demand) and ships them into the application. Deciding the encoding without its idioms is **half** of block 3, not a finished block.
+**One skill, one combined decision.** Munzner pairs visual encoding and interaction idiom as one level, so one skill runs the whole block: `viz-encoding` decides, per task, the visual encoding — the diagram, mark, channels and composition (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)) — **and** the interaction idioms that go with it (manipulate, facet, reduce; Reference: [handling-complexity.md](../../viz-encoding/references/handling-complexity.md)) **together**, because the chart you read at a glance and the way you manipulate it are one design, not a still image with interaction added later. It writes one `docs/encoding/q<n>.md` per question, each designed from that question's own task, so a later question is never a copy of an earlier one. `viz-prototype` then builds one combined, interactive prototype per question from its file, and `viz-integrate` combines the views (overview first, then drill-down and details on demand) and ships them into the application. Deciding the encoding without its idioms is **half** of block 3, not a finished block.
 
 **Inside:** [Data/task abstraction](#2-datatask-abstraction) · **Feeds into:** [Algorithm](#4-algorithm)
 

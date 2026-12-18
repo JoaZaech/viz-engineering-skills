@@ -19,7 +19,7 @@ description: >-
 
 ## 1. List what the view needs computed
 
-Read `docs/encoding.md` and `docs/idioms.md` (the view and its interactions) and `docs/data-abstraction.md` (the attribute types and the derived-attribute definitions). Write the **compute list**: every number, series, bin, domain, layout and derived attribute the view draws or an idiom produces — the main chart's data, each supporting part's data, what a selection/filter/drill recomputes, every figure quoted in a label or KPI. Each entry names its inputs (which raw columns), its definition (cite the `docs/data-abstraction.md` row, or mark **assumed** and say what you chose) and, where it is known, the number it must produce (from the data-abstraction doc, the task doc, or your profiling of the data file).
+Read the question's `docs/encoding/q<n>.md` (the view and its interactions) and `docs/data-abstraction.md` (the attribute types and the derived-attribute definitions). Write the **compute list**: every number, series, bin, domain, layout and derived attribute the view draws or an idiom produces — the main chart's data, each supporting part's data, what a selection/filter/drill recomputes, every figure quoted in a label or KPI. Each entry names its inputs (which raw columns), its definition (cite the `docs/data-abstraction.md` row, or mark **assumed** and say what you chose) and, where it is known, the number it must produce (from the data-abstraction doc, the task doc, or your profiling of the data file).
 
 Done when every figure the view shows traces to one entry on the compute list, each with its definition and, where known, its expected number.
 

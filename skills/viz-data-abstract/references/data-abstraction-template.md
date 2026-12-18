@@ -110,4 +110,4 @@ The check from [visualization-blocks.md](../../viz-domain/references/visualizati
 
 ## Related
 
-From [domain-situation.md](domain-situation.md). Pairs with [task-abstraction.md](task-abstraction.md); feeds [encoding.md](encoding.md).
+From [domain-situation.md](domain-situation.md). Pairs with [task-abstraction.md](task-abstraction.md); feeds one [encoding/q<n>.md](encoding/) per question.

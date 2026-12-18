@@ -26,7 +26,7 @@ Bespoke D3 is code someone maintains forever. An existing tool carries the rende
 | Placement | a dashboard people go to | inside a specific product screen and flow |
 | What the team wants to own | YAML / SQL / a config | a rendering layer in their own stack |
 
-Tools worth naming, by shape: **Metabase / Looker** (point-and-click BI, internal), **Evidence / Observable Framework** (BI-as-code: Markdown or JS + SQL, git-friendly, data team owns it), **Rill** (YAML semantic layer over an OLAP engine, fast slice-and-dice), **Luzmo / Embeddable** (embedded analytics inside your app with per-tenant auth). If buy wins, hand the tool the task and encoding from `docs/task-abstraction.md` and `docs/encoding.md`, and the metric definitions from §3 — then stop; that *is* shipping it.
+Tools worth naming, by shape: **Metabase / Looker** (point-and-click BI, internal), **Evidence / Observable Framework** (BI-as-code: Markdown or JS + SQL, git-friendly, data team owns it), **Rill** (YAML semantic layer over an OLAP engine, fast slice-and-dice), **Luzmo / Embeddable** (embedded analytics inside your app with per-tenant auth). If buy wins, hand the tool the task and encoding from `docs/task-abstraction.md` and `docs/encoding/q<n>.md`, and the metric definitions from §3 — then stop; that *is* shipping it.
 
 ## 2. The data seam
 
