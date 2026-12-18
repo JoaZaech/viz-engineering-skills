@@ -35,7 +35,8 @@ decisions.md contract (see references/decisions-template.md): `# Prototype decis
 Issues |`; the current round from a Status table cell `| **Status** | round N ...` or a bold line `**Status:** round N` (without
 either, a warning is printed and the highest feedback round is used). compare.html shows only the current round's stars.
 feedback.md / feedback-*.md (written by the feedback pill, one file per page) are never read here: the agent copies their rows
-into section 7.
+into section 7. The pill's Assumptions panel is built here from the decisions.md next to each page (section 1's persona, need and
+task lines plus every row whose source is assumed) and inlined as JSON, so a builder never writes it.
 
 Page contract (index.html of each folder; interactive.html and link.html need only the header and the feedback hooks):
 - globals `D` (array of designs, each with a `short` name), `cur` (active index, 0-based, -1 = the All grid) and `show(i)`:
@@ -73,7 +74,8 @@ def markdown_mod():
 
 
 CDN_TAG = re.compile(r'<script\s+src="(https://cdn\.jsdelivr\.net/npm/([^"]+))"\s*>\s*</script>')
-MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>", re.S)
+MARK = re.compile(r"<script>/\* vi[sz]-feedback \*/.*?</script>|<script src=\"\.\./feedback\.js\"></script>"
+                  r"|<script type=\"application/json\" id=\"viz-assumptions\">.*?</script>", re.S)
 BLOCKS = [("1.", "Domain"), ("2.", "Data"), ("3.", "Task"), ("4.", "Encoding"), ("5.", "Build"),
           ("9.", "Interaction (idioms)"), ("10.", "Linked views")]
 SRCWORD = {"assumed": "assumed", "doc": "from docs", "data": "from data", "user": "confirmed"}
@@ -289,10 +291,24 @@ def inline_vendor(page):
         print(f"not vendored, still loads from the network: {url} ({page})")
 
 
+def assumptions_of(folder):
+    """What a question's prototype rests on, for the pill's Assumptions panel: the read-back's persona, need and task lines
+    from section 1, then every decision whose source is assumed (any section). [] when the folder has no decisions.md."""
+    f = folder / "decisions.md"
+    if not f.is_file():
+        return []
+    md = f.read_text()
+    out = [plain(l.lstrip("- "), 400) for l in block(sections(md), "1.").splitlines()
+           if re.match(r"- \*\*(Persona|Real need|Primary task)", l)]
+    return out + [f"{i}: {plain(t, 400)}" for i, t, src in decisions(md) if src == "assumed"]
+
+
 def inline_feedback(page):
-    """Replace the old <script src> or a previous inline copy with the current feedback.js, before </body>."""
+    """Replace the old <script src> or a previous inline copy with the current feedback.js, before </body>.
+    Also writes the page's assumptions as JSON (id viz-assumptions) for the pill to show next to the chart."""
     s = page.read_text()
-    tag = "<script>/* viz-feedback */\n" + FEEDBACK.read_text() + "</script>"
+    tag = ('<script type="application/json" id="viz-assumptions">' + json.dumps(assumptions_of(page.parent)).replace("</", "<\\/")
+           + "</script>\n<script>/* viz-feedback */\n" + FEEDBACK.read_text() + "</script>")
     s = MARK.sub("", s)
     i = s.rindex("</body>")
     page.write_text(s[:i] + tag + s[i:])

@@ -4,7 +4,7 @@ Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions an
 
 | | |
 |---|---|
-| **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
+| **Status** | <confirmed by user / draft: n open questions, the O rows below> |
 
 ## 1. Tasks per question
 

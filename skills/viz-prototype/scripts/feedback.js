@@ -1,5 +1,8 @@
 // Feedback pill for viz-prototype pages; build.py inlines this file into every prototype index.html. Needs the page globals D, cur and show(i).
-// Each design gets a 1–5 star closeness rating (how close it is to what the user imagined) and issue tags. Delete hides a design from the page —
+// Each design gets a 1–5 star closeness rating (how close it is to what the user imagined) and issue tags; one design per page can be marked
+// "Closest" (the pairwise signal: it beats every other design shown). Pin mode: click any mark, label or region and the pill records the design,
+// the element and its data value, so the user says "this one" without describing it; the words about it go in the chat. The page's assumptions
+// (build.py inlines them as JSON, id viz-assumptions) open in a panel beside the chart. Delete hides a design from the page —
 // its nav entry and All-grid card (both carry data-design="<n>", 1-based) and the active view — while keeping it in the record; "Show deleted" brings them back.
 // No server and no browser storage: the ratings live in memory for as long as the page is open. "Download" saves them as a file named after
 // the page (feedback.md for index.html, feedback-<page>.md for interactive.html, link.html, ...) that the user drops into prototypes/<folder>/
@@ -24,12 +27,14 @@
   let dirty = false; // ratings changed since the last Download or Copy
   const save = () => { dirty = true; };
   function table() {
-    const rows = Object.keys(st).sort((a, b) => a - b).filter(k => st[k].stars || st[k].deleted || (st[k].tags || []).length)
-      .map(k => `| ${k} ${st[k].name} | ${st[k].stars ? st[k].stars + "/5" : ""} | ${st[k].deleted ? "deleted" : ""} | ${(st[k].tags || []).join(", ")} |`);
-    return `| Design | Closeness | Status | Issues |\n|---|---|---|---|\n${rows.join("\n")}`;
+    const rows = Object.keys(st).sort((a, b) => a - b).filter(k => st[k].stars || st[k].deleted || st[k].closest || (st[k].tags || []).length)
+      .map(k => `| ${k} ${st[k].name} | ${st[k].stars ? st[k].stars + "/5" : ""} | ${st[k].deleted ? "deleted" : st[k].closest ? "closest" : ""} | ${(st[k].tags || []).join(", ")} |`);
+    const pinRows = pins.map((p, n) => `| ${n + 1} | ${p.design < 0 ? "All grid" : (p.design + 1) + " " + D2[p.design].short} | ${p.el} | ${p.data} |`);
+    return `| Design | Closeness | Status | Issues |\n|---|---|---|---|\n${rows.join("\n")}`
+      + (pinRows.length ? `\n\nPins (the user pointed at these):\n\n| Pin | Design | Element | Data |\n|---|---|---|---|\n${pinRows.join("\n")}` : "");
   }
   function fileText() {
-    return `# Feedback: ${WHO}\n\n${document.querySelector("h1")?.textContent || ""}\n\nWritten by the feedback pill, updated ${new Date().toISOString()}. Closeness is the user's 1–5 star rating of how close each design is to what they want; a "deleted" status means the user hid it as a wrong direction. The agent copies these into section 7 of decisions.md with the round number.\n\n${table()}\n`;
+    return `# Feedback: ${WHO}\n\n${document.querySelector("h1")?.textContent || ""}\n\nWritten by the feedback pill, updated ${new Date().toISOString()}. Closeness is the user's 1–5 star rating of how close each design is to what they want; a "deleted" status means the user hid it as a wrong direction, "closest" that it is the one closest to what they want. Pins name the element the user pointed at, with its data value. The agent copies these into section 7 of decisions.md with the round number.\n\n${table()}\n`;
   }
   function download() {
     const a = document.createElement("a");
@@ -39,7 +44,9 @@
     dirty = false; downloaded = true; render();
   }
   addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
-  let downloaded = false, copied = false, showDeleted = false, tagsOpen = false;
+  let downloaded = false, copied = false, showDeleted = false, tagsOpen = false, pinMode = false, assumeOpen = false;
+  const pins = []; // {design, el, data, x, y}: elements the user pointed at
+  let assumptions = []; try { assumptions = JSON.parse(document.getElementById("viz-assumptions")?.textContent || "[]"); } catch {}
   // A multi-design index.html defines the globals D (the design list) and cur (the active index); a single-design
   // interactive.html or link.html doesn't, so fall back to one design and index 0. typeof reads the lexical global without redeclaring it.
   const D2 = (typeof D !== "undefined" && Array.isArray(D)) ? D
@@ -60,6 +67,11 @@
   #fb .star{padding:4px 1px;font-size:16px;line-height:1;color:#d8a93a}
   #fb .star:hover,#fb .star[aria-pressed=true]{background:transparent;color:#d8a93a}
   #fb .lbl{align-self:center;color:#6b6b66;padding:0 6px}
+  #fb .row{flex-wrap:wrap;justify-content:flex-end;max-width:min(720px,92vw);border-radius:18px}
+  #fb .panel{max-width:min(420px,92vw);max-height:46vh;overflow:auto;padding:10px 14px;background:#fff;border:1px solid #e6e5e1;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);font-weight:400;color:#1c1c1a}
+  #fb .panel b{display:block;margin-bottom:4px}#fb .panel ul{margin:0;padding-left:16px}#fb .panel li{margin:3px 0}
+  .fb-pin{position:absolute;z-index:9;width:20px;height:20px;border-radius:50%;background:#c4314b;color:#fff;font:600 12px/20px system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 0 0 2px #fff}
+  body.fb-pinning,body.fb-pinning *{cursor:crosshair!important}
   @media (max-width:1100px){#fb{bottom:84px}}`;
   document.head.append(css);
   const hide = document.createElement("style"); hide.id = "fb-hide"; document.head.append(hide);
@@ -99,7 +111,11 @@
       const r = document.createElement("div"); r.className = "row";
       r.append(Object.assign(document.createElement("span"), { className: "lbl", textContent: `Design ${i + 1}` }));
       r.append(stars(i, d.stars || 0));
-      r.append(btn(d.deleted ? "Undo" : "Delete", d.deleted, () => { set(i, x => x.deleted = !x.deleted); if (deleted(i) && !showDeleted) window.show(i); }, "drop"));
+      if (D2.length > 1) r.append(btn("Closest", !!d.closest, () => {
+        Object.values(st).forEach(x => { x.closest = false; });
+        set(i, x => { x.closest = !d.closest; if (x.closest) x.deleted = false; });
+      }));
+      r.append(btn(d.deleted ? "Undo" : "Delete", d.deleted, () => { set(i, x => { x.deleted = !x.deleted; if (x.deleted) x.closest = false; }); if (deleted(i) && !showDeleted) window.show(i); }, "drop"));
       const t = document.createElement("div"); t.className = "row tags";
       TAGS.forEach(tag => t.append(btn(tag, tags.has(tag), () => set(i, x => {
         const s = new Set(x.tags || []); s.has(tag) ? s.delete(tag) : s.add(tag); x.tags = [...s];
@@ -109,13 +125,51 @@
       box.append(r);
     }
     const nDead = Object.values(st).filter(x => x.deleted).length;
-    const n = Object.values(st).filter(x => x.stars || x.deleted || (x.tags || []).length).length;
+    const n = Object.values(st).filter(x => x.stars || x.deleted || x.closest || (x.tags || []).length).length + pins.length;
     const e = document.createElement("div"); e.className = "row";
+    e.append(btn(pinMode ? "Pin: click the chart" : "Pin", pinMode, () => { pinMode = !pinMode; document.body.classList.toggle("fb-pinning", pinMode); render(); }));
+    if (pins.length) e.append(btn(`Unpin last (${pins.length})`, false, () => { pins.pop(); save(); render(); }));
+    if (assumptions.length) e.append(btn(`Assumptions (${assumptions.length})`, assumeOpen, () => { assumeOpen = !assumeOpen; render(); }));
     if (nDead) e.append(btn(showDeleted ? `Hide deleted (${nDead})` : `Show deleted (${nDead})`, showDeleted, () => { showDeleted = !showDeleted; applyHide(); render(); }));
     if (n) e.append(btn(downloaded && !dirty ? `Downloaded ✓ ${FILE}` : `Download ${FILE}`, false, download));
     e.append(btn(copied ? "Copied ✓" : "Copy", false, copyRows));
     if (i < 0) box.append(e); else box.lastChild.append(...e.childNodes);
+    if (assumeOpen && assumptions.length) {
+      const pn = document.createElement("div"); pn.className = "panel";
+      pn.innerHTML = "<b>This page rests on these calls. Tell me which is wrong.</b><ul></ul>";
+      assumptions.forEach(a => pn.querySelector("ul").append(Object.assign(document.createElement("li"), { textContent: a })));
+      box.prepend(pn);
+    }
+    document.querySelectorAll(".fb-pin").forEach(m => m.remove());
+    pins.forEach((p, k) => { // a pin shows only on the design it was dropped on
+      if (p.design !== curNow()) return;
+      const m = document.createElement("div"); m.className = "fb-pin"; m.textContent = k + 1;
+      m.style.left = p.x - 10 + "px"; m.style.top = p.y - 10 + "px"; document.body.append(m);
+    });
   }
+  const cell = (t, n = 120) => { t = String(t).replace(/\|/g, "/").replace(/\s+/g, " "); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+  function compact(d) { // a datum as "key=value, …": whole primitive fields only, so the row never ends mid-value
+    if (d === undefined) return "";
+    if (d === null || typeof d !== "object") return String(d);
+    return Object.keys(d).map(k => {
+      const v = d[k];
+      return v instanceof Date ? `${k}=${v.toISOString().slice(0, 10)}`
+        : typeof v === "number" ? `${k}=${+v.toPrecision(4)}`
+        : (typeof v === "string" || typeof v === "boolean") ? `${k}=${v}` : null;
+    }).filter(Boolean).join(", ");
+  }
+  function describe(t) { // the element under the click: nearest ancestor with a D3 datum, else the target itself
+    let el = t, datum;
+    for (let n = t; n && n !== document.body; n = n.parentNode) if (n.__data__ !== undefined) { datum = n.__data__; el = n; break; }
+    const label = (el.getAttribute && el.getAttribute("aria-label")) || el.querySelector?.("title")?.textContent || (el.textContent || "").trim();
+    return { el: cell(el.tagName.toLowerCase() + (label ? ` "${label.slice(0, 40)}"` : "")), data: cell(compact(datum), 260) };
+  }
+  addEventListener("click", e => { // capture phase: in pin mode a click records a pin instead of reaching the chart
+    if (!pinMode || e.target.closest("#fb")) return;
+    e.preventDefault(); e.stopPropagation();
+    pins.push({ design: curNow(), ...describe(e.target), x: e.pageX, y: e.pageY });
+    save(); render();
+  }, true);
   function copyRows() {
     const text = `Feedback for ${WHO}:\n${table()}`;
     const done = () => { dirty = false; copied = true; render(); setTimeout(() => { copied = false; render(); }, 1500); };

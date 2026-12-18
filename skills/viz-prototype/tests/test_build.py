@@ -120,6 +120,13 @@ def test_clean_build_and_hub():
     for page in ("q1-alpha/index.html", "q1-alpha/interactive.html", "link.html"):
         s = (proto / page).read_text()
         assert "viz-feedback" in s and f'data-src="{D3}"' in s and f'<script src="{D3}"' not in s, page
+    # the pill's assumptions are inlined as JSON, once per page even after a rebuild, and empty for link.html (no decisions.md beside it)
+    rc, out = run([proto]); assert rc == 0, out
+    for page, n in (("q1-alpha/index.html", 1), ("q1-alpha/interactive.html", 1), ("link.html", 1)):
+        assert (proto / page).read_text().count('id="viz-assumptions">') == n, page
+    blob = (proto / "q1-alpha/index.html").read_text().split('id="viz-assumptions">')[1].split("</script>")[0]
+    assert "P2: Tone is plain" in blob and "P4: " in blob, blob  # every assumed row, and only those
+    assert (proto / "link.html").read_text().split('id="viz-assumptions">')[1].startswith("[]")
     shutil.rmtree(root.parent)
 
 
@@ -220,7 +227,7 @@ def test_feedback_js_contract():
     js = (SCRIPTS / "feedback.js").read_text()
     for banned in ("localStorage", "showDirectoryPicker", "indexedDB", "sessionStorage"):
         assert banned not in js, f"feedback.js must not use {banned}"
-    for needed in ('"feedback.md"', '"feedback-"', "beforeunload", "download", "thumb", "| Design | Closeness | Status | Issues |"):
+    for needed in ('"feedback.md"', '"feedback-"', "beforeunload", "download", "thumb", "| Design | Closeness | Status | Issues |", "closest", "Pins", "viz-assumptions"):
         assert needed in js, needed
     # build.py's docstring documents none of the removed storage either
     assert "localStorage" not in BUILD.read_text() and "showDirectoryPicker" not in BUILD.read_text()

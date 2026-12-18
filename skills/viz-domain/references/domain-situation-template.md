@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | <confirmed by user / draft: n open questions, see docs/questions-for-user.md> |
+| **Status** | <confirmed by user / draft: n open questions, the O rows below> |
 
 ## 1. Overview
 

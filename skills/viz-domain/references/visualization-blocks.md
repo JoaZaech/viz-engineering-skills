@@ -41,15 +41,15 @@ A topic that belongs to an outer block, but was never settled, sends you back to
 
 The suite is **one pipeline** with **one dial** — how often it stops to ask the user. It is not three separate workflows; the entry points below are just preset positions of the same dial. The positions, from most to least human-in-the-loop:
 
-- **Pause every block (guided / "walk me through it")** — each block skill grills the user, waits, and confirms its summary before writing its doc. Reached by calling a block skill directly, or by asking to be walked through it. This is the full engineering mode: you drive block by block and the skill tells you what to run next at every stop.
-- **Pause once at the abstraction boundary (the default)** — for a request that names no mode (e.g. "here's `data.csv`, show me options"), the suite confirms the two outer, cheapest-to-correct levels **once** — the target user and the primary tasks — then runs autonomously through encoding, idiom and the designs. This is the default for `viz-prototype`: one short gate, not a full interview, so the human still owns *what matters* before any tokens go on the designs.
-- **Never pause (full auto)** — `viz-auto` runs the whole chain from data to a running application without asking anything; each judgement call is marked **assumed** for review afterwards, collected in `docs/questions-for-user.md`. The one question it may still ask is which dataset.
+- **Pause every block (guided, the default)** — each block skill grills the user, waits, and confirms its summary before writing its doc; show-and-pick for encoding and idiom (real sketches from the data, not abstract questions). Reached by calling a block skill directly. The user drives block by block, and each skill ends by naming what to run next. No skill starts another for the user.
+- **Prototype first** — for a request that names no mode (e.g. "here's `data.csv`, show me options"), `viz-prototype` confirms **who it is for and the one question to start with** in a short round, drafts any missing block doc as **assumed**, and builds a quick prototype of that question. The prototype lists the assumptions it rests on, so the user's reaction can be traced to a block and `viz-iterate` fixes that block. The user can ask to be grilled first instead.
+- **Never pause (full auto)** — only when the user explicitly runs `viz-auto`: it runs the whole chain from data to a running application without asking anything; each judgement call is marked **assumed** in its own doc and the most doubtful ones are put to the user in the final message. The one question it may still ask is which dataset.
 
 **Every skill works both ways.** Each skill is written to be run by a person, step by step, and to be run by a conductor with no one to answer: the steps, the "Done when" lines and the doc are the same, only who supplies the answers changes. So a user can run `viz-domain`, `viz-data-abstract`, … one at a time and steer each, or hand the whole chain to `viz-auto`, and can mix the two: whatever a block doc already holds stands, and a conductor resumes from the first block that has no doc.
 
 **Who does the work in an autonomous run.** The conductor stays thin: it runs each stage as a **fresh subagent** that reads only the docs on disk (the docs are the whole hand-off between stages, which also proves they are self-sufficient), checks the stage's "Done when" itself, and never writes a stage's output itself. Where the environment has no subagent tool, it runs the stage inline with the same steps. A person running a skill directly works inline in their own session, the interview and its doc in one agent, since the doc's job is to capture that interview; the [cold-read check](#the-cold-read-check) then gives the doc the same test a fresh subagent would, and the next block can start in a fresh session (`/clear`).
 
-The mechanics are one shared contract in [interview.md](interview.md): rounds, recommended answers, **D rows** vs **O rows**, and the draft fallback that any autonomous stretch uses. Whichever position is in force, carry it through every block; where the suite runs autonomously the user reviews the O rows afterwards instead of answering up front.
+The mechanics are one shared contract in [interview.md](interview.md): rounds, recommended answers, **D rows** vs **O rows**, and the draft fallback that any autonomous stretch uses. Whichever position is in force, carry it through every block; where the suite runs autonomously the user answers the doubtful rows in chat afterwards, and `viz-iterate` records the answers.
 
 ## Files on disk
 
@@ -60,7 +60,6 @@ One project, one tree. Every skill writes into this layout; none invents its own
 ```
 project/
   docs/                      # the specs: one per block, plus the shared contracts
-    questions-for-user.md      # every assumed row a person could answer differently (autonomous runs)
     domain-situation.md        # block 1             (viz-domain)
     data-abstraction.md        # block 2, data       (viz-data-abstract)
     task-abstraction.md        # block 2, task       (viz-task-abstract)

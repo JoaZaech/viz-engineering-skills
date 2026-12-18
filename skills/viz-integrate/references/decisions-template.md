@@ -12,6 +12,6 @@ Start it with `# Application decisions: <product name>`, then number every decis
 5. **Build** — build-vs-buy and why; the data seam and how it refreshes; each metric's single definition and what imports it; the detected stack and each chart's component; the states handled, the permission model, and the row-count budget.
 6. **Action** — per critical-path view, the action, the system it writes to, and the permission check.
 7. **Deploy and instrument** — where it's deployed, how the persona reaches it, the usage events, and the one success metric.
-8. **Open** — every **assumed** decision as a checklist (`- [ ] A<n> …`; copy each into `docs/questions-for-user.md` too when the run was autonomous, keyed `app A<n>`), then the **Upstream-fit** answers (domain, persona, task, data; the check in [visualization-blocks.md](../../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)) for the placed views.
+8. **Open** — every **assumed** decision as a checklist (`- [ ] A<n> …`), then the **Upstream-fit** answers (domain, persona, task, data; the check in [visualization-blocks.md](../../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)) for the placed views.
 9. **Feedback.**
 10. **Outcome.**
