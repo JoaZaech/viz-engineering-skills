@@ -57,7 +57,7 @@ Done when every missing block's doc is in `docs/`, the shared cross-question cho
 Each design is a different answer to the main task, not a restyle of the same chart. Start from the Candidates table of this task in `docs/encoding.md`: its kept charts beyond the three sketched are the first source of further designs, each built from its entry in the [chart atlas](../viz-encoding/references/chart-atlas.md) family file. When the kept candidates that clear the persona gate come from two or more atlas families, the designs span at least two. Vary at least one of:
 - **chart family and mark**: a different atlas family reads the data as a different shape (a table as flows, as a tree, as a distribution), with its own mark
 - **the attribute on the strongest channel**: whatever sits on the shared position axis is what readers compare best ([marks-channels.md](../viz-encoding/references/marks-channels.md))
-- **arrangement**: one view, small multiples, sorted or grouped; with several series, overlay versus small multiples is a deliberate choice, made by the rule in [viz-encoding's facet step](../viz-encoding/SKILL.md#10-facet)
+- **composition and arrangement**: one view, small multiples, a main chart with a context strip or a companion chart, sorted or grouped; with several series, overlay versus small multiples is a deliberate choice, made by the rule in [viz-encoding's facet step](../viz-encoding/SKILL.md#10-facet)
 - **what is derived**: raw values, differences, ranks, shares
 
 Write down the task each design serves best and the trade-off it makes, and check that its answer to the question is readable at a glance by the persona. If two designs answer the same task the same way, replace one of them.

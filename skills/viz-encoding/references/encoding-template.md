@@ -40,7 +40,7 @@ Widening: target <…> → <families>; data <…> → <families>; by encoding: r
 |---|---|---|---|
 | <chart> | <family> | <kept / dropped> | <…> |
 
-| # | Design | Atlas family | Mark | Channel of the top attribute | Other channels | Shows well | Shows badly |
+| # | Design (main chart + supporting parts, each with what it adds) | Atlas family | Mark | Channel of the top attribute | Other channels | Shows well | Shows badly |
 |---|---|---|---|---|---|---|---|
 | A | <the step-3 encoding> | <family / own> | <…> | <…> | <…> | <…> | <…> |
 | B | <name> | <family / own> | <…> | <…> | <…> | <…> | <…> |
