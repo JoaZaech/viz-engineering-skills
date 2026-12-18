@@ -63,7 +63,7 @@ def check_file(path):
 def main():
     if not ROOT.exists():
         print(f"benchmark target not found: {ROOT}"); return 2
-    htmls = sorted(ROOT.rglob("*.html"))
+    htmls = sorted(p for p in ROOT.rglob("*.html") if "node_modules" not in p.parts)
     if not htmls:
         print(f"no .html output under {ROOT}"); return 2
 

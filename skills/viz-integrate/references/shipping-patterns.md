@@ -7,7 +7,7 @@ How to turn a disposable D3 prototype into software that runs in a product. Each
 1. [Build vs buy](#1-build-vs-buy): when bespoke D3 earns its keep, and when a tool wins
 2. [The data seam](#2-the-data-seam): replace inlined data with a live source
 3. [Metrics as code](#3-metrics-as-code): define each metric once so charts can't disagree
-4. [Framework handoff](#4-framework-handoff): the chart as a component in React, Vue, Svelte, plain JS, or a BI tool
+4. [Framework handoff](#4-framework-handoff): the chart as a component in Vue, Svelte, Angular, plain JS, or a BI tool, when the team isn't on React
 5. [States and scale](#5-states-and-scale): the states a product chart must survive, and the row-count budget
 6. [Wiring the action](#6-wiring-the-action): turn the stubbed action into a real write
 7. [Deploy and instrument](#7-deploy-and-instrument): put it where the persona is, and measure adoption
@@ -30,7 +30,7 @@ Tools worth naming, by shape: **Metabase / Looker** (point-and-click BI, interna
 
 ## 2. The data seam
 
-The prototype inlines its rows into the page. A product's data changes, so the rows must arrive from a source. Keep the chart's contract identical — the same `draw(el, data)` and the same row shape it already expects — and change only where `data` comes from. That way the encoding you validated is untouched; only its supply changes.
+The app bundles its rows at build time through `src/data.ts` ([app-stack §3](app-stack.md#3-project-layout)). A product's data changes, so the rows must arrive from a source. Keep the chart's contract identical — the same props and the same row shape it already expects — and change only the body of `loadRows()`. That way the encoding you validated is untouched; only its supply changes.
 
 Three shapes, pick by the stack and how fresh the data must be:
 
@@ -52,15 +52,15 @@ The block docs already state these definitions in prose (`docs/data-abstraction.
 
 ## 4. Framework handoff
 
-Emit the chart as a component in the framework the repo already uses. The division of labour is constant: **D3 owns the math — scales, shapes, axes, layout — and the framework owns the DOM and the component lifecycle.** Don't let both write to the same nodes; either let the framework render the SVG from D3-computed values, or hand D3 one empty container ref and let it own the inside. Pass the data in as props/inputs, pull colours from the product's design tokens (reuse `docs/colors.md`), and keep the prototype's `draw` logic.
+The app is already React components on the default stack ([app-stack.md](app-stack.md)); this section is for a team on another framework, where each chart becomes a component in theirs. The division of labour is constant: **D3 owns the math — scales, shapes, axes, layout — and the framework owns the DOM and the component lifecycle.** Don't let both write to the same nodes; either let the framework render the SVG from D3-computed values, or hand D3 one empty container ref and let it own the inside. Pass the data in as props/inputs, pull colours from the product's design tokens (reuse `docs/colors.md`), and keep the prototype's `draw` logic.
 
-- **React.** A function component with a `useRef` to an empty `<svg>`/`<div>` and a `useEffect` that runs `draw(ref.current, data)` on data change and cleans up on unmount; or compute scales with D3 and render the marks as JSX (better for small charts, React keeps control). Props: `data`, `width`, and an `onSelect` callback for drill-across. If the repo already uses Recharts/visx/Nivo and the encoding is standard, prefer that over raw D3.
+- **React.** As built: [app-stack §2](app-stack.md#2-d3-inside-react). If an existing repo already uses Recharts/visx/Nivo and the encoding is standard, prefer that over raw D3.
 - **Vue / Svelte.** Same split: a template element bound by `ref`/`bind:this`, draw in `onMounted`/`$effect` (Svelte 5 runes) or `watch`, redraw on prop change, tear down on destroy. Svelte's reactivity makes the "recompute scale domain from current data" rule cheap.
 - **Angular.** A component with `@Input() data`, draw in `ngAfterViewInit`, redraw in `ngOnChanges`, clean up in `ngOnDestroy`.
 - **Plain JS / web component.** Wrap `draw` in a custom element (`<trend-chart>`) that reads a `data` property and redraws on change; drops into any page or framework with no build.
 - **Config in a BI tool** (§1 chose buy): there is no component — translate the encoding into the tool's chart config and the metric into its semantic layer, and version that config in the repo so it is reviewable like code.
 
-Keep one `draw(el, data, {width, onSelect})` and one place that owns selection state, so drill-across (a click in one chart filtering another) works the same way the connected views and screens link, now across real components.
+Keep one place that owns selection state (`useSelection()` on the default stack), so drill-across (a click in one chart filtering another) works the same way the connected views and screens link, now across real components.
 
 ## 5. States and scale
 

@@ -32,17 +32,17 @@ Done when `docs/idioms.md` covers every primary task, each task that needs an id
 
 ## 4. Integrate
 
-Run `viz-integrate` steps 1–6 on the chosen designs. Its app interview is answered from the repo: an existing app's stack if there is one, otherwise a greenfield app in `app/<name>/`.
+Run `viz-integrate` steps 1–6 on the chosen designs. Its app interview is answered from the repo: an existing app's stack if there is one, otherwise a greenfield React + D3 app in `app/<name>/` on the stack in [app-stack.md](../viz-integrate/references/app-stack.md).
 
-**Connect, place, and spec the ship — don't build it.** `viz-integrate` connects the chosen designs into linked views, places them on the persona's surfaces, and writes the shipping spec (data seam, metrics, states, the action, where it deploys and the success metric) into `app/<name>/decisions.md`. It does **not** hand-build the production app or deploy it — that is ordinary frontend work left to the user's build. The connected, placed views open from disk against the real data so the user can walk the flow; everything the build must do is a decision under the spec, and the riskiest calls are **assumed** in Open.
+**Build the views, spec the ship.** `viz-integrate` builds the chosen designs into linked views on the persona's surfaces as a real app, and writes the shipping spec (data seam, metrics, states, the action, where it deploys and the success metric) into `app/<name>/decisions.md`. Live data, the wired action and deploying stay with the user's build. The app's single-file build opens from disk against the real data so the user can walk the flow; everything the build must still do is a decision under the spec, and the riskiest calls are **assumed** in Open.
 
-Done when the connected, placed views open (checked in a headless browser, every view and one drill-down), and `app/<name>/decisions.md` has every section filled, with the shipping spec and its **assumed** calls in Open.
+Done when `npm run build` is clean and `app/<name>/dist/index.html` opens from disk (checked in a headless browser, every view and one drill-down), and `app/<name>/decisions.md` has every section filled, with the shipping spec and its **assumed** calls in Open.
 
 ## 5. Hand back
 
 Open the prototype hub and the app, then tell the user, in this order:
-1. what to open: the app and `prototypes/index.html`, by absolute path;
+1. what to open: `app/<name>/dist/index.html` and `prototypes/index.html`, by absolute path;
 2. per question, the chosen design in one line;
 3. the **assumed** calls most likely to be wrong — the O rows that, if answered differently, change a block (persona, a derived attribute's definition, the primary tasks, the chosen design) — and that all of them are in `docs/questions-for-user.md`;
-4. what was left for them: building and deploying the app from the shipping spec (step 4);
+4. what was left for them: live data, the wired action and deploying, from the shipping spec (step 4);
 5. the next move: rate the designs with the feedback pill and run `viz-iterate`, which re-runs from the earliest block an answer changes.

@@ -4,3 +4,4 @@ __pycache__/
 prototypes/
 !examples/*/prototypes/
 viz-prototype-workspace/
+node_modules/

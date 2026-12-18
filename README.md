@@ -77,7 +77,7 @@ Each skill runs one block of Munzner's model, interviews you in short rounds (nu
 | [`viz-task-abstract`](skills/viz-task-abstract) | Rewrites each question as action + target + data and picks the 2–3 primary tasks. |
 | [`viz-encoding`](skills/viz-encoding) | Runs all of Munzner's block 3 in two phases: first picks the mark and channels per task against three sketched alternatives and fixes one colour per value, then decides the interaction idioms — manipulate, facet (overlay vs small multiples, linking), reduce — and writes `docs/idioms.md`. |
 | [`viz-prototype`](skills/viz-prototype) | Runs the blocks on its own in rounds: **a few static D3.js designs per question** (up to five, each a real contender) to pick from, then an interactive prototype of the chosen design (drill-down, filter), then a linked prototype across questions — plus a `decisions.md`. |
-| [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one app — linked views, live data, your framework — and ships it. |
+| [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one React + D3 app (or your own framework) — linked views on real screens — and writes the spec to ship it. |
 | [`viz-iterate`](skills/viz-iterate) | Reworks a chart: finds the earliest block a problem touches and re-runs from there. |
 
 Why it iterates by block: a mistake at an outer level (wrong task, mistyped attribute) can't be fixed at an inner one, so a chart that "looks wrong" is often not a colour problem. `viz-iterate` doesn't restyle — it fixes the earliest wrong block and re-runs every block after it.
