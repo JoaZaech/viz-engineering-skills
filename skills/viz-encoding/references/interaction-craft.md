@@ -4,7 +4,7 @@ How an interactive visualization reads and feels: its tooltips, labels and contr
 
 Three layers, each earning the next:
 
-1. **Glance** (5 seconds, no hover, no click): the default view alone gives the persona the answer. Title, direct labels and the sorted, filled default state carry it.
+1. **Glance** (5 seconds, no hover, no click): the default view alone gives the persona the answer. Title, direct labels and the sorted, filled default state carry it. **Every title and direct label is a short phrase — a noun phrase or fragment naming what the mark is — never a full sentence.** The label reads `renewables' share`, not `share rises as the conventional line falls below renewables`; the chart itself shows the rise and the crossing, so the words only have to name what is plotted.
 2. **Hover**: one line naming the mark and its value. Nothing a reader must study.
 3. **Drill** (click, brush, switch): everything deeper (breakdowns, definitions, the underlying records) arrives by an action the reader chose.
 
@@ -14,7 +14,8 @@ A fact that needs more than a line goes to layer 3, never into a tooltip.
 
 - **One line, at most two values:** `<mark name> · <value + unit>`, optionally one comparison (`7+ days left · 13 days (9%)`). Same number format as the axis.
 - **Words from the axis.** Name the mark as the chart does; skip sentences, definitions, rankings and inner lists.
-- **A breakdown is a drill.** Clicking the mark pins it and opens the breakdown in a side panel, a highlighted second view or an expanded row.
+- **No sentence, anywhere in the tooltip or the drill panel — never ever.** Every row is `label · value`; there is no footer, caption or summary line stating the finding in words (not `share rises as the conventional line falls below renewables`). The numbers make the point; a conclusion in prose is never added.
+- **A breakdown is a drill.** Clicking the mark pins it and opens the breakdown in a side panel, a highlighted second view or an expanded row — still `label · value` rows, with no summary sentence.
 - **Definitions live on the label**: a KPI or derived measure explains itself in a tooltip on its *label*, not on the data marks.
 
 Before: four-line paragraph with "13 of 137 cancelled days have 7 or more rainy days left (9%). What is inside 7+: …". After: `7+ days left · 13 of 137 days (9%)`, and a click on the bar shows what is inside 7+.
@@ -47,6 +48,7 @@ Then apply:
 Look at the default-state screenshot for five seconds as the persona would, then check:
 
 - the default state answers the question with no hover and no click;
+- every title and direct label is a short phrase, never a full sentence (no subject–verb headline);
 - every tooltip is one line, two values at most, and its numbers match the axis;
 - every control has the widget the table gives for its attribute, a label of two words or fewer per option, a visible state and a reset, and there are at most three per view;
 - anything deeper than one line is reachable by a drill, and the drill is by a gesture the reader would try (click, brush) or a control labelled for it.
