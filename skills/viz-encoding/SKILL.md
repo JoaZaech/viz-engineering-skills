@@ -182,4 +182,6 @@ Done when `docs/idioms.md` names each primary task's idioms (or **none**, with a
 
 ---
 
+**Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on the encoding and idioms: do they still serve the outer blocks — the domain question and the real need, the persona and their chart literacy, the primary task, the data? Record the answers in `docs/encoding.md`. If any fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
+
 **You are here → what to do next.** Block 3 is complete: `docs/encoding.md`, `docs/colors.md` and `docs/idioms.md` are written (plus `docs/shared-encoding.md` for a multi-question project). Next: run **`viz-prototype`** to build the chosen designs out and react to them (it builds the static designs in round 1, these idioms in round 2, and links questions in round 3), then **`viz-integrate`** to connect them into linked views and ship. (In full-auto mode the conductor proceeds to `viz-prototype` on its own — don't print this.)

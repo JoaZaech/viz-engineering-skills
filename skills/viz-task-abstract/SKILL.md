@@ -62,4 +62,6 @@ Fill [task-abstraction-template.md](references/task-abstraction-template.md) int
 
 Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer.
 
+**Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: do the abstract tasks still serve the outer blocks that exist — the domain question and the real need, the persona, the data? Record the answers in the doc. If any fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
+
 **You are here → what to do next.** The task abstraction is written to `docs/task-abstraction.md`. Next: run **`viz-encoding`** to design block 3 for each primary task — its encoding phase first, then its idiom phase — or say "keep going" to continue the workflow. (In full-auto mode the conductor continues on its own — don't print this.)

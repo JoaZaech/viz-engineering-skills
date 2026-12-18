@@ -31,7 +31,7 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
 | [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves, in two phases: visual encoding first, then interaction idiom) | How is each view drawn, and how do you interact with it? | `docs/encoding.md`, `docs/encoding-sketches.html`, `docs/colors.md`, `docs/idioms.md` | `viz-prototype` |
 | [4. Algorithm](#4-algorithm) | **deferred** — not yet handled | How to render? | | |
-| [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/index.html` + `decisions.md` | |
+| [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
 The last row runs **inside-out**: once the idioms exist (block 3), `viz-integrate` carries them back to the block-1 domain situation — the persona's moment of use, the decision that follows, the application they already work in — and places them on real screens in a flow. This is the domain situation's **downstream validation** (does the design fit the workflow and get adopted?), which can only be checked once the inner blocks are built.
 
@@ -71,10 +71,12 @@ project/
       feedback.md              # the user's ratings, written by the feedback pill
     compare.html               # generated cross-question overview
     index.html                 # generated hub
-    link.html                  # round 3: linked across questions
-  app/                       # the shipped application (viz-integrate)
+    link/                      # round 3's React source (several charts → app stack)
+    link.html                  # round 3: linked across questions, link/'s single-file build
+  app/                       # the shipped application (viz-integrate), React + D3
     <name>/
-      index.html
+      src/                     # data seam, metrics, colours, selection, charts, views
+      dist/index.html          # single-file build, opens from disk
       decisions.md
 ```
 
@@ -82,10 +84,21 @@ project/
 
 ## Validating a block
 
-Each block can be analyzed separately, in two ways:
+Each block can be validated two ways:
 
-- **Immediate validation**: validate as soon as the decision is made.
-- **Downstream validation**: requires the remaining inner levels to be built first.
+- **Immediate validation**: check the decision as soon as it's made.
+- **Downstream validation**: needs the inner levels built first — `viz-integrate` validating the domain fit (the last table row) is the suite's one downstream check.
+
+### The upstream-fit check
+
+A block nests inside the ones around it, so its output is only right while it still serves them — and a wrong outer choice propagates inward unseen unless each block re-checks the outer ones it depends on. So **before you write any block's doc — and before `viz-prototype` shows a design or `viz-integrate` ships a view — hold the output against the outer blocks** and answer, in one line each (only the blocks that exist upstream of yours):
+
+- **Domain** — does this still answer the domain question *and the real need behind it* (`docs/domain-situation.md`), not a neighbouring question it drifted toward?
+- **Persona** — can *this* user read and use it in their moment of use, at the chart literacy the domain doc records? A design the persona can't read is wrong here, however elegant.
+- **Task** — does it serve the primary task, the right action on the right target (`docs/task-abstraction.md`)?
+- **Data** — does the data actually support it (`docs/data-abstraction.md`): the attribute types, the real counts, the aggregate's integrity?
+
+Record the four answers where the block records its decisions, so the self-check is visible, not assumed. If any answer is **no**, the design is wrong at *that outer block*, not at yours: re-open it with `viz-iterate` (it re-runs from the earliest wrong block) rather than patching inward. This is the nested model's core discipline — each block earns its place by re-passing the ones around it.
 
 ---
 

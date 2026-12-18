@@ -61,4 +61,6 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 
 Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the open questions.
 
+**Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: does it still serve the outer block that exists — the domain question, the real need and the persona (`docs/domain-situation.md`)? Record the answer in the doc. If it fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
+
 **You are here → what to do next.** The data abstraction is written to `docs/data-abstraction.md`. Next: run **`viz-task-abstract`**, the other half of this block, or say "keep going" to continue the workflow. (In full-auto mode the conductor continues on its own — don't print this.)
