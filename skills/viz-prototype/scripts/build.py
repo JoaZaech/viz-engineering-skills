@@ -34,10 +34,13 @@ decisions.md contract (see references/decisions-template.md): `# Prototype decis
 `| P<n> | decision | source |` with source doc/data/assumed/user; section 4 (The visualization) its decision rows plus one
 `**Principles:** Name: how; …` line.
 
-Page contract (index.html of each folder; link.html needs only the header):
-- an `<h1>` or `<header>` with the page's title: the page name comes from it;
-- `?thumb` in the URL: the page renders the visualization only (it hides its own header, nav, .cap and .sub),
-  because compare.html embeds each prototype as `<folder>/index.html?thumb`.
+Page contract (index.html of each folder):
+- the page carries the visualization and no question headline or caption: the Q<n> label and the full-question
+  tooltip in the hub come from decisions.md's H1, not from the page. Keep the question in the <title> element
+  (the browser tab) for a bookmarked or standalone page;
+- `?thumb` in the URL: the page renders the visualization only (it hides any page chrome that is not the
+  visualization — interactive controls, a filter bar), because compare.html embeds each prototype as
+  `<folder>/index.html?thumb`.
 """
 import argparse, html, json, re, sys
 from pathlib import Path

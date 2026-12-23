@@ -125,7 +125,7 @@ Drill-down means the persona goes from the whole range to a year, a month, a wee
 
 ## 6. Craft
 
-Follow the craft and encoding rules of [viz-prototype step 3](../../viz-prototype/SKILL.md#3-build-one-file) (font, colours from `docs/colors.md`, gridlines, labels on marks, no clipping), but not its titles — the question header and headline titles belong to prototypes, not here.
+Follow the craft and encoding rules of [viz-prototype step 3](../../viz-prototype/SKILL.md#3-build-one-file) (font, colours from `docs/colors.md`, gridlines, labels on marks, no clipping). Like a prototype, a view carries no question headline or caption: its identity comes from its tab in the tab bar and the product header (§1, §3), and each panel names itself through its axes, legend and direct labels — a short phrase, never a sentence stating the finding.
 
 - **Layout.** Cards on a light neutral page, generous white space, consistent padding and corner radius, one type scale (KPI numbers largest, panel titles small and bold, axis text smallest — but never below 12px, so nothing is too small to read). Numbers with thousands separators and a sensible precision. Panels in the same row share their height.
 - **Colour.** Mostly neutral — greys for context, axes and less important series. Strong colour is reserved for what matters: the highlighted series, the selection, an alert, a value outside its target.
