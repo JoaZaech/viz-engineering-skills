@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="viz-engineering-skills logo: Munzner's four nested blocks around a bar chart">
   <title>viz-engineering-skills</title>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="#1c1c1a"/>
-  <rect x="16" y="16" width="96" height="96" rx="20" fill="none" stroke="#3f9a5b" stroke-width="5"/>
-  <rect x="27" y="27" width="74" height="74" rx="14" fill="none" stroke="#4a7fb5" stroke-width="5"/>
-  <rect x="38" y="38" width="52" height="52" rx="9" fill="none" stroke="#e0a526" stroke-width="5"/>
-  <rect x="49" y="66" width="7" height="14" rx="2" fill="#fafaf9"/>
-  <rect x="60.5" y="56" width="7" height="24" rx="2" fill="#fafaf9"/>
-  <rect x="72" y="49" width="7" height="31" rx="2" fill="#e0892b"/>
+  <rect width="128" height="128" fill="#f7f6f2"/>
+  <g transform="translate(8 8) scale(0.875)"><rect x="3.5" y="3.5" width="121.0" height="121.0" fill="none" stroke="#3f9a5b" stroke-width="7"/><rect x="17.5" y="17.5" width="93.0" height="93.0" fill="none" stroke="#2f6690" stroke-width="7"/><rect x="31.5" y="31.5" width="65.0" height="65.0" fill="none" stroke="#e0a526" stroke-width="7"/><rect x="45" y="66" width="9" height="18" fill="#1c1c1a"/><rect x="59.5" y="55" width="9" height="29" fill="#1c1c1a"/><rect x="74" y="44" width="9" height="40" fill="#b45309"/></g>
 </svg>

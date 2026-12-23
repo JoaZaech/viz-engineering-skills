@@ -1,108 +1,101 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="viz-engineering-skills: agent skills that design charts the way a visualization researcher would" width="100%">
+  <img src=".github/assets/banner.svg" alt="viz-engineering-skills: agent skills for charts that answer a real question" width="100%">
 </p>
+
+Agent skills that take a data file and a question and build an interactive D3.js page that answers it, following the steps of Tamara Munzner's nested model in *Visualization Analysis and Design*: who it is for, what they need to do, what the data is, then how to draw it.
+
+They are plain [`SKILL.md`](https://agentskills.io) folders, for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and other agents that read Agent Skills.
+
+## Before and after review
+
+The question: which cars give good fuel economy without being weak?
+
+First build, made by one agent from the skills:
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1c1c1a"></a>
-  <a href=".claude-plugin/plugin.json"><img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-4a7fb5"></a>
-  <a href="https://d3js.org"><img alt="Built with D3.js v7" src="https://img.shields.io/badge/built%20with-D3.js%20v7-f9a03c?logo=d3dotjs&logoColor=white"></a>
-  <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-3f9a5b"></a>
-  <a href="https://www.cs.ubc.ca/~tmm/vadbook/"><img alt="Method: Munzner's nested model" src="https://img.shields.io/badge/method-Munzner%20nested%20model-e0a526"></a>
+  <img src="benchmark/results/general-cars.png" alt="First build: a ranking of economical cars, a scatterplot of all cars and a horsepower slider in the header" width="100%">
 </p>
+
+The same page after a few rounds of review, edited by hand:
 
 <p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#use">Use</a> ·
-  <a href="#the-skills">Skills</a> ·
-  <a href="#example">Example</a>
+  <img src=".github/assets/hero.png" alt="After review: the same ranking and scatterplot with a draggable horsepower line, and a bordered block placing the picked car's weight and acceleration among all cars" width="100%">
 </p>
 
----
+What the review changed:
 
-Most AI-made charts start with "which chart type?". **viz-engineering-skills** starts where a visualization researcher starts: **who is the chart for, what do they need to find out, and what kind of data is this?** Only then does it choose marks, channels and colours — and then it builds **a handful of genuinely different, near-finished D3.js designs** (up to five, each a real contender a reader like yours can take in at a glance — never filler to hit a number) for you to react to, instead of one guess. Once you pick one, it keeps going down Munzner's "How?" block: it makes the chosen design interactive (drill-down, filter, details-on-demand) and links several questions into one coordinated view — real behaviour to react to, not just a static picture, before any of it is shipped.
+- The slider for the horsepower floor became the line in the chart, which you drag.
+- A dot could not say whether a car is quick or heavy, so a picked car now shows where it sits among all cars.
+- Figures that were scattered and joined with dots became one bordered block, each in a fixed place.
+- Zooming one chart cut off the bars in the other, so this page no longer zooms.
 
-The skills are plain [`SKILL.md`](https://agentskills.io) folders, so they work in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and any agent that reads Agent Skills. The method is Tamara Munzner's nested model from *Visualization Analysis and Design*.
+## How it works
 
 <p align="center">
-  <img src=".github/assets/hero.png" alt="A viz-prototype page: design 2 of 5, a stacked bar chart headed 'July loses more days to heat than to rain', with a feedback pill recording a rating" width="100%">
-  <br><sub>One of several D3.js designs for one question. You rate each design in the page — it's a plain HTML file, no server.</sub>
+  <img src=".github/assets/workflow.svg" alt="Five steps: you ask a question with a data file; the agent works out who it is for and what they need; it designs and builds one page per question; you review it in chat until it is right; the agent ships it as an app with a spec; optionally viz-benchmark scores the page" width="100%">
 </p>
+
+The agent asks short numbered questions, each with a recommended answer, so you only correct what is wrong. It writes what it learned to `docs/` and its design choices to `decisions.md`, with its own guesses marked as assumed. When you review, say what is wrong in plain words: it finds the earliest step that caused it and rebuilds from there.
+
+## How these rules were made
+
+The method comes from Munzner's book. Many of the rules came from one person looking at screenshots and saying what was wrong. A complaint became a rule only as far as its reason reaches. For example:
+
+- Brackets and tier labels drawn around today's data are wrong once the data changes, so nothing is laid over the marks to interpret them.
+- A sentence on a chart has to be read before the chart can be, so pages carry names and values.
+- Comparing picked items suited one page and not the next, so what a click does now depends on the task.
+
+The skills were also [benchmarked](benchmark/TEST_REPORT.md): ten setups, including no skills at all, on one weather dataset with simulated readers. The readers answered almost everything correctly, even on pages full of text and verdicts, so the scores missed what the reviewer saw.
+
+Where it still falls short:
+
+- Expect to review. A first build looks more like the first picture than the second.
+- The newest rules have not been tried on a fresh build.
+- The rules reflect one reviewer and a few public datasets.
+- It asks for five questions even if you have one, its checks by fresh readers need an agent that can start subagents, and axis labels can collide in very narrow columns.
 
 ## Install
 
-**Any agent** — with the [skills](https://github.com/vercel-labs/skills) CLI (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode and more):
+With any agent, using the [skills](https://github.com/vercel-labs/skills) CLI:
 
 ```bash
 npx skills add JoaZaech/viz-engineering-skills
 ```
 
-**Claude Code plugin:**
+As a Claude Code plugin:
 
 ```
 /plugin marketplace add JoaZaech/viz-engineering-skills
 /plugin install viz-engineering-skills@viz-engineering-skills
 ```
 
-Install **all the skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
-
-## Use
-
-Ask in plain language; the agent picks the skill from its description. Or call one by name, e.g. `/viz-prototype`.
-
-| You say | Skill |
-|---|---|
-| "Here's `data.csv`, build me the dashboard, don't ask me anything" | `viz-auto` |
-| "Who is this chart for and what should it answer?" | `viz-domain` |
-| "What kind of data is `data.csv`?" | `viz-data-abstract` |
-| "What do the planners actually need to do with this data?" | `viz-task-abstract` |
-| "Which marks and channels fit the task?" | `viz-encoding` |
-| "Does this chart need filtering, linked views or drill-down?" | `viz-encoding` (idiom phase) |
-| "Show me some options for visualizing Q2" | `viz-prototype` |
-| "Combine Q1 and Q2 into a dashboard and ship it" | `viz-integrate` |
-| "Design 3 is close but too busy, improve it" | `viz-iterate` |
-| "How well does the Q1 prototype fit our dispatcher? Give me numbers" | `viz-benchmark` |
-
-**Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check (each stage runs as a fresh subagent that reads only the docs on disk, so the docs are the whole hand-off).
-
-**Or steer it yourself.** Every skill is also a standalone, human-in-the-loop step: run `viz-domain`, `viz-data-abstract`, … one at a time, answer their short rounds of numbered questions, and edit the docs. Before a block ends, a fresh subagent reads its doc cold and lists what the next block would have to guess, so you can `/clear` between blocks without losing anything. The two mix: whatever doc, prototype or rating already exists stands, and `viz-auto` (or `viz-prototype`) runs only what is missing.
-
-**The usual path:** jump straight to `viz-prototype` to see three options for your first question (after a short confirm of who it is for), react in chat (the page's pill adds stars · Closest · Delete · issue tags · Pin, and lists the assumptions it rests on), then run `viz-iterate` until it's right. You call every skill yourself; each one reads the project's state first and ends by naming what to run next. Once a design lands, the same skill makes it interactive (round 2) and links several questions into one coordinated prototype (round 3); `viz-integrate` then ships it. Or walk the blocks in order — `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding` (encoding then idiom) → `viz-prototype` → `viz-integrate` — when you want every decision written down first.
+Install all of the skills: they link to each other's reference files. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
 
 ## The skills
 
-Each skill runs one block of Munzner's model, interviews you in short rounds (numbered questions with a recommended answer, so you only correct what's wrong), and writes its doc into `docs/` for the next skill to read.
+Ask in plain words and the agent picks the skill, or call one by name, such as `/viz-prototype`.
 
-| Skill | What it does |
-|---|---|
-| [`viz-auto`](skills/viz-auto) | The full-auto entry point: runs every skill below in order without asking, from the data to a running app, and marks each judgement call **assumed** for you to review afterwards. |
-| [`viz-domain`](skills/viz-domain) | Finds the target user and at least 5 questions in their words, with the real need behind each. |
-| [`viz-data-abstract`](skills/viz-data-abstract) | Types every attribute (categorical / ordinal / quantitative), plus keys and derived data. |
-| [`viz-task-abstract`](skills/viz-task-abstract) | Rewrites each question as action + target + data and picks the 2–3 primary tasks. |
-| [`viz-encoding`](skills/viz-encoding) | Runs all of Munzner's block 3 per question, each designed on its own: the chart, mark, channels, composition and interaction idioms (manipulate, facet, reduce) decided as one combination and written to `docs/encoding/q<n>.md`; a narrow `docs/shared-encoding.md` keeps shared attributes reading the same across questions, and `docs/colors.md` fixes one colour per value. |
-| [`viz-prototype`](skills/viz-prototype) | Runs the blocks on its own in rounds: **a few static D3.js designs per question** (up to five, each a real contender) to pick from, then an interactive prototype of the chosen design (drill-down, filter), then a linked prototype across questions — plus a `decisions.md`. |
-| [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one React + D3 app (or your own framework) — linked views on real screens — and writes the spec to ship it. |
-| [`viz-iterate`](skills/viz-iterate) | Reworks a chart: finds the earliest block a problem touches and re-runs from there. |
-| [`viz-benchmark`](skills/viz-benchmark) | Scores a prototype from 0 to 100 at each level of Munzner's model. The test is written from the persona, question and tasks; simulated readers answer it by operating the page, and a probe measures labels, interactions and motion on the live page. Shows what lost the points and compares versions. Finds problems early; doesn't replace testing with real users. |
-
-Why it iterates by block: a mistake at an outer level (wrong task, mistyped attribute) can't be fixed at an inner one, so a chart that "looks wrong" is often not a colour problem. `viz-iterate` doesn't restyle — it fixes the earliest wrong block and re-runs every block after it.
-
-## Test report
-
-Ten versions of the skills (no skills, two older commits, HEAD, the working tree and lean variants) built the same questions on Seattle weather; see [`benchmark/TEST_REPORT.md`](benchmark/TEST_REPORT.md). In short:
-
-- Pages built from HEAD had the fewest words and no stale text when the data changed. Nothing in the two older versions tested was worth bringing back.
-- Simulated readers answered almost every page correctly, wordy or not. Too much text and chart overlays were caught by a person looking at screenshots, so those are now rules and probe checks: names and values only, no overlays, fits a 1024 px window.
-
-![A page built from the updated skills](benchmark/results/updated-skills-q3.png)
+| Skill | You might say | What it does |
+|---|---|---|
+| [`viz-auto`](skills/viz-auto) | "Build the dashboard, don't ask me" | Runs everything unattended and lists what it assumed |
+| [`viz-domain`](skills/viz-domain) | "Who is this chart for?" | The user, their questions and the need behind each |
+| [`viz-data-abstract`](skills/viz-data-abstract) | "What kind of data is this?" | Attribute types, keys and derived data |
+| [`viz-task-abstract`](skills/viz-task-abstract) | "What do they need to do with it?" | Each question as action, target and data |
+| [`viz-encoding`](skills/viz-encoding) | "Which chart fits this?" | Marks, channels, layout and interaction, decided together |
+| [`viz-prototype`](skills/viz-prototype) | "Build me a page for Q2" | One interactive page per question, running any missing step first |
+| [`viz-iterate`](skills/viz-iterate) | "The right chart is confusing" | Fixes the earliest step behind your feedback |
+| [`viz-integrate`](skills/viz-integrate) | "Combine Q1 and Q2 and ship it" | One linked React and D3 app, or your framework, with a spec |
+| [`viz-benchmark`](skills/viz-benchmark) | "How good is this page?" | Scores it 0 to 100 at each level of the model and compares versions |
 
 ## Requirements
 
-- **No server.** Every page is a self-contained HTML file you open from disk; your data stays inlined in it. `build.py` inlines a vendored copy of D3.js into every page, so they open offline; only the web font is loaded from the network and falls back to the system font without it.
-- The agent uses **Python 3** with the [`markdown`](https://pypi.org/project/Markdown/) package to build `viz-prototype`'s overview pages (`pip install markdown`), and a headless Chrome, Chromium, Brave or Edge to look at what it builds. `viz-integrate` and `viz-auto` also need **Node 20+ and npm** (with network) to build the app. `python skills/viz-auto/scripts/preflight.py` reports what a machine has; a missing tool degrades one step and is recorded in the run, it doesn't stop it.
+- **Node 20+ and npm** (with network) for `viz-prototype`, `viz-integrate` and `viz-auto`, which build with TypeScript, Vite and D3.
+- **Python 3** with the [`markdown`](https://pypi.org/project/Markdown/) package for the overview pages (`pip install markdown`), and a headless Chrome, Chromium, Brave or Edge so the agent can look at what it builds. `python skills/viz-auto/scripts/preflight.py` reports what your machine has.
+- **No server.** Each prototype is a single HTML file with your data inlined, opened from disk.
 
 ## Credits
 
-Method and vocabulary follow Tamara Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press, 2014). Figures in `skills/*/assets/` are taken or adapted from that book and other visualization literature and remain their authors' property — included for reference, not under this repo's license; see the [book's page](https://www.cs.ubc.ca/~tmm/vadbook/). The example uses Seattle weather from NOAA via [vega-datasets](https://github.com/vega/vega-datasets); the cycling club is made up.
+Method and vocabulary follow Tamara Munzner, *Visualization Analysis and Design* (A K Peters/CRC Press, 2014). Figures in `skills/*/assets/` are taken or adapted from that book and other visualization literature and remain their authors' property — included for reference, not under this repo's license; see the [book's page](https://www.cs.ubc.ca/~tmm/vadbook/). The screenshots and the test report use public data from [vega-datasets](https://github.com/vega/vega-datasets); the personas and the cycling club are made up.
 
 ## License
 
