@@ -1,5 +1,7 @@
 # Benchmark
 
+The example run this page describes, `examples/seattle-rides`, was removed in `47d9a17`; give `check.py` a path. Comparison of skill versions: [TEST_REPORT.md](TEST_REPORT.md).
+
 The visualizations these skills produce **are** the benchmark. The full example run in
 [`../examples/seattle-rides`](../examples/seattle-rides) — real NOAA data, two questions,
 four contender designs each, an interactive and a linked prototype, a connected app — is the fixed visual reference. When a skill changes,
