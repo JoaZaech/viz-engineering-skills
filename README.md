@@ -32,10 +32,16 @@ What the review changed:
 ## How it works
 
 <p align="center">
-  <img src=".github/assets/workflow.svg" alt="Five steps: you ask a question with a data file; the agent works out who it is for and what they need; it designs and builds one page per question; you review it in chat until it is right; the agent ships it as an app with a spec; optionally viz-benchmark scores the page" width="100%">
+  <img src=".github/assets/workflow.svg" alt="Two ways to run the skills. Human in the loop: you take part in every step, from asking to understanding, designing, reviewing until it is right, and shipping. Autonomous: viz-auto runs every step alone and you review the finished app and its guesses. In either mode, viz-benchmark can score the page, viz-iterate fixes what lost points, and it is scored again." width="100%">
 </p>
 
-The agent asks short numbered questions, each with a recommended answer, so you only correct what is wrong. It writes what it learned to `docs/` and its design choices to `decisions.md`, with its own guesses marked as assumed. When you review, say what is wrong in plain words: it finds the earliest step that caused it and rebuilds from there.
+There are two ways to run it.
+
+**Human in the loop.** Run the skills one at a time, or start with `viz-prototype`, which runs the missing steps with you. The agent asks short numbered questions, each with a recommended answer, so you only correct what is wrong. When you review, say what is wrong in plain words: it finds the earliest step that caused it and rebuilds from there.
+
+**Autonomous (AFK).** Ask for `viz-auto` and leave it. It runs every step without asking and comes back with an app and the list of what it assumed. You review at the end, and `viz-iterate` changes what you disagree with.
+
+Either way, what it learned is in `docs/` and each design choice is in `decisions.md`. In either mode you can also ask `viz-benchmark` to score a page.
 
 ## How these rules were made
 
