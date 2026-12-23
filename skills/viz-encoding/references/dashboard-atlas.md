@@ -45,7 +45,7 @@ The task's purpose — what the persona does with the answer — is the first fi
 | **Monitor** (operational, now / near-past) | see the current state at a glance and catch what's off, act immediately | [KPI band + focus](#kpi-band--focus), [Focus + readout](#focus--readout) |
 | **Decide** (strategic, longer horizon) | reach one headline judgement from a few high-level metrics, little drilling | [Lone focus](#lone-focus), [KPI band + focus](#kpi-band--focus) |
 | **Explore** (analytical) | range over the data, drill, compare facets | [Overview + detail](#overview--detail), [Focus + companion](#focus--companion), [Small-multiples grid](#small-multiples-grid) |
-| **Communicate** (present, explain to a reader) | be walked to a conclusion, or shown the data plainly to judge it themselves | [Lone focus](#lone-focus) (annotated), [Stacked strata](#stacked-strata) |
+| **Communicate** (present, explain to a reader) | be walked to a conclusion, or shown the data plainly to judge it themselves | [Lone focus](#lone-focus), [Stacked strata](#stacked-strata) |
 | **Learn** (understand a mechanism) | see how one quantity relates to or drives another | [Stacked strata](#stacked-strata), [Focus + companion](#focus--companion) |
 
 When a task mixes decision levels (strategic *and* operational at once), the arrangement tends to **overview + detail** — the high-level metric on top, the drill beneath (Sarikaya).
@@ -67,23 +67,23 @@ The same purpose lays out differently for a glance on a shared screen than for a
 
 ## 3. The archetypes
 
-Each is one main chart plus **at most two** supporting parts (the step-4 rule and the parsimony gate above). A part earns its slot only by answering something the main chart cannot; a number read as a figure (a KPI, a total, a share) earns a slot off the plot so the chart stays uncluttered. The *Reading order* line names the dominant cue, not a bare F/Z.
+Each is shown as one main chart plus a supporting chart; a question with more parts adds further cells to the same grid, one per part. KPIs are optional and go where the archetype gives them a slot, or nowhere ([KPIs](interaction-craft.md#kpis)). A part earns its slot only by answering something the main chart cannot; a number read as a figure (a KPI, a total, a share) earns a slot off the plot so the chart stays uncluttered. The *Reading order* line names the dominant cue, not a bare F/Z.
 
 ### Lone focus
 
-- **Layout** — one chart fills the frame; header top-left; optional annotations, reference bands or direct labels *on* the plot, not in a side slot.
+- **Layout** — one chart fills the frame; header top-left; direct labels *on* the plot, not in a side slot.
   ```
   ┌──────────────────────────────┐
-  │ Q: question                   │
-  │        ╱╲      ← annotation    │
+  │ Measure by category           │
+  │        ╱╲                      │
   │   ╱╲ ╱   ╲╱╲                   │
   │  the one chart, full frame     │
   └──────────────────────────────┘
   ```
 - **Suits** — decide / communicate; a glance; one clear task the chart answers on its own. The most common right answer: a single clean chart beats a crowded one (parsimony). The *screenfit / static* dashboard in miniature (Bach: screenfit is the standard for a concise static display).
 - **Realizes** — Encode only; no facet or reduce idiom. When it carries several series overlaid, that is *superimpose* — right for a **local** task (read one series' value), per Javed et al.
-- **Reading order** — the single dominant mark or the annotation carries the most weight, so the eye lands there first; everything else is quiet. One accent on an otherwise muted field (Few).
-- **Parts** — none off-plot. Everything is the chart and its labels; annotations carry the "what happened" in a short phrase.
+- **Reading order** — the single dominant mark carries the most weight, so the eye lands there first; everything else is quiet. One accent on an otherwise muted field (Few).
+- **Parts** — none off-plot. Everything is the chart and its labels.
 - **Build** — `display:grid; grid-template-rows:auto 1fr;` header then chart; the SVG fills the `1fr` row and resizes with it.
 - **Breaks when** — the persona also needs exact current values as figures (→ a readout), or the task has two facets one chart can't carry, or many series tangle when overlaid (→ small multiples, a *global* task).
 - **Instead** — [Focus + readout](#focus--readout), [Focus + companion](#focus--companion), [Small-multiples grid](#small-multiples-grid).
@@ -121,14 +121,14 @@ Each is one main chart plus **at most two** supporting parts (the step-4 rule an
 - **Suits** — monitor / decide; a glance; the persona reads one or three headline numbers *first* (today's value, the change, whether it's in range) and the chart for the shape behind them. This is the single-view form of Bach's **Stratified** layout — the most common dashboard layout (49% of the corpus): general at the top, detail below.
 - **Realizes** — *reduce → aggregate* (each tile is a single or derived value, a summary mark; Bach's *single value* + *derived values*). A tile against a *threshold* becomes a benchmark (good/bad), the operational signal (Sarikaya).
 - **Reading order** — the band carries the most weight by size and position, so it is read first (left-most = most important); then the eye drops into the chart. The designed top-down hierarchy, which matches a report's scan.
-- **Parts** — one KPI band of **1–4 tiles**; each tile is one number with a short label and, if it helps, a trend arrow or a signature sparkline. No tile duplicates what the chart already says at a glance.
+- **Parts** — one group of up to four KPIs, each a figure the chart doesn't label, and the chart that holds the evidence for them.
 - **Build** — outer `grid-template-rows:auto 1fr;` band then chart. Band: `grid-template-columns:repeat(var(--n),1fr); gap:…`. Keep tiles equal width; the number large but ≤ the headline, the label 12–14px.
-- **Breaks when** — more than four tiles (the band becomes its own cluttered dashboard — move to a real dashboard, §4); or the number is only legible as a shape (→ put it in the chart, not a tile).
+- **Breaks when** — more than four figures (the band becomes its own cluttered dashboard — move to a real dashboard, §4); or the number is only legible as a shape (→ put it in the chart, not a tile).
 - **Instead** — [Lone focus](#lone-focus) if no figure leads, §4 if the figures multiply.
 
 ### Stacked strata
 
-- **Layout** — two (rarely three) charts stacked vertically, sharing one x-axis, the outcome on top and the driver(s) beneath, x-axes aligned to the pixel.
+- **Layout** — two charts stacked vertically, sharing one x-axis, the outcome on top and the driver(s) beneath, x-axes aligned to the pixel.
   ```
   ┌──────────────────────────────┐
   │ outcome (e.g. price)   ╱╲     │
@@ -141,9 +141,9 @@ Each is one main chart plus **at most two** supporting parts (the step-4 rule an
 - **Suits** — learn / communicate; a study; two or three quantities read *against the same x* where the task asks how one relates to or drives another (price above, fuel generation below; sales above, spend below).
 - **Realizes** — *facet → juxtapose*, coordinated by a **shared axis**. The shared x is the perceptual cue that makes the comparison cheap — Baldonado's *self-evidence* and *complementarity* (their Fig. 4 is exactly stacked stock series on a shared time axis); comparing by eye beats comparing from memory (Munzner).
 - **Reading order** — top chart (the outcome) has primacy, so it is read first; the eye then drops straight down the shared x to read the driver at the same moment. The pixel-aligned axis is what makes that drop legible.
-- **Parts** — one or two companion charts beneath the main one, **sharing the x-scale and its gridlines**; each answers "what moved with / under the outcome". Not for unrelated charts that merely share time.
+- **Parts** — one companion chart beneath the main one, **sharing the x-scale and its gridlines**; each answers "what moved with / under the outcome". Not for unrelated charts that merely share time.
 - **Build** — `grid-template-rows:1fr 0.6fr(…);` with the **same left margin and x-scale** in every chart so ticks line up; draw the x-axis once (bottom) or faintly repeated. A brush/zoom on one strip drives all (keep states consistent — Baldonado's *consistency*).
-- **Breaks when** — the charts don't share an x (→ companion side by side); or more than three strata (none gets enough height).
+- **Breaks when** — the charts don't share an x (→ companion side by side); or more than two strata (none gets enough height).
 - **Instead** — [Focus + companion](#focus--companion) for a different x, [Overview + detail](#overview--detail) when the lower strip is a context range of the same series.
 
 ### Overview + detail
@@ -167,7 +167,7 @@ Each is one main chart plus **at most two** supporting parts (the step-4 rule an
 
 ### Focus + companion
 
-- **Layout** — the main chart beside a second, *different* chart that answers another facet of the same question; linked by a shared selection.
+- **Layout** — the main chart beside a second, *different* chart that answers another facet of the same question; linked by a shared selection when both show the same items.
   ```
   ┌─────────────────┬────────────┐
   │ Q: question      │            │
@@ -179,7 +179,7 @@ Each is one main chart plus **at most two** supporting parts (the step-4 rule an
 - **Suits** — explore / learn; a study; a question with two facets one chart can't carry (a trend *and* its breakdown, a map *and* a ranking, a distribution *and* a time series). Warranted by Baldonado's *complementarity* — two views bring out a relation otherwise hidden — which is the compelling reason the parsimony gate asks for.
 - **Realizes** — *facet → coordinate* with **linked highlighting (brushing)**: a selection in one lights up the same items in the other (Munzner's "powerful and pervasive" idiom). The two use *different* encodings of shared data — Munzner's *multiform*.
 - **Reading order** — the main chart (rank-1 task) is larger, so it holds the weight and is read first; the companion second; the brush link ties them. Keep their shared colours identical so the eye connects them (Baldonado's *consistency*).
-- **Parts** — one companion chart, through the same mark/channel/fit/persona check as any chart, sharing the main chart's encoding for shared attributes. Two companions only if each clearly earns it against the parsimony gate.
+- **Parts** — one companion chart, through the same mark/channel/fit/persona check as any chart, sharing the main chart's encoding for shared attributes.
 - **Build** — `grid-template-columns:1.6fr 1fr;` (main wider) or stack on a narrow screen. Align a shared axis if they share one; colours from `docs/colors.md` identical across both; make the link a visible perceptual cue, and avoid miscuing (Baldonado's *self-evidence*).
 - **Breaks when** — the two share an x and should align vertically (→ stacked strata); or the "companion" is only values (→ readout); or there are many groups of one shape (→ small multiples).
 - **Instead** — [Stacked strata](#stacked-strata), [Focus + readout](#focus--readout), [Small-multiples grid](#small-multiples-grid).

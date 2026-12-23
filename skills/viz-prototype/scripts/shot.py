@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Screenshot a page headlessly, with whatever browser is on the machine.
 
-    python shot.py <url-or-file> <out.png> [--width 1000 --height 620 --wait-ms 600 --scroll --full --click SELECTOR ...]
+    python shot.py <url-or-file> <out.png> [--width 1000 --height 620 --wait-ms 600 --scroll --full --click SELECTOR ... --do ACTION ...]
 
 - <url-or-file>: an http(s)/file URL, or a local path (turned into a file:// URL). No server is needed or started.
 - Browser: env VIZ_BROWSER, then Chrome/Chromium/Brave/Edge at their standard paths, then `which` (see browser.py).
 - Preferred driver: python playwright (launched with the browser found, or playwright's own chromium when none is found). It waits for
   fonts, supports --scroll / --full / --click and reports console and page errors. Without playwright for this interpreter it falls back to
   `<browser> --headless=new --screenshot=...` with a throw-away profile (never your own running browser's) and a hard kill after 60 s;
-  that fallback takes a single viewport shot at the load event with remote fonts disabled and ignores --scroll/--full/--click (it says so).
+  that fallback takes a single viewport shot at the load event with remote fonts disabled and ignores --scroll/--full/--click/--do (it says so).
 - --scroll: scrolls the whole page in viewport steps, pausing at each, so lazy-loaded content (compare.html's thumbnails) renders; then
   returns to the top before the shot. --full: capture the whole page height, not just the viewport. --click SELECTOR (repeatable):
   click the element, in order, before the shot (e.g. the nav button of design 3).
+- --do ACTION (repeatable): act on the page like a person, at viewport pixels, in order, after --click and before the shot:
+  "hover X,Y", "click X,Y", "doubleclick X,Y", "drag X,Y X2,Y2" or "scroll X,Y DY" (wheel at that point, positive is down).
+  Every call starts from a fresh page, so repeat the earlier actions to go one step further.
 - Prints the console errors and uncaught page errors it saw. Exit codes: 0 shot taken; 1 the page threw an uncaught error (shot still
   saved); 2 no shot could be taken (no browser, bad input, browser failed or timed out). A failed remote font is reported as a note,
   not an error, so an offline run isn't failed for it.
@@ -38,6 +41,34 @@ def to_url(arg):
     if not p.exists():
         die(f"shot.py: no such file: {arg}")
     return p.resolve().as_uri()
+
+
+def parse_action(text):
+    """'drag 10,20 30,40' -> ('drag', [10, 20, 30, 40])"""
+    name, *rest = text.replace(",", " ").split() or [""]
+    want = {"hover": 2, "click": 2, "doubleclick": 2, "drag": 4, "scroll": 3}
+    try:
+        nums = [float(n) for n in rest]
+    except ValueError:
+        nums = []
+    if len(nums) != want.get(name):
+        raise argparse.ArgumentTypeError(f"'{text}' is not hover|click|doubleclick X,Y, drag X,Y X2,Y2 or scroll X,Y DY")
+    return name, nums
+
+
+def act(page, name, n):
+    page.mouse.move(n[0], n[1], steps=5)
+    if name == "click":
+        page.mouse.click(n[0], n[1])
+    elif name == "doubleclick":
+        page.mouse.dblclick(n[0], n[1])
+    elif name == "drag":
+        page.mouse.down()
+        page.mouse.move(n[2], n[3], steps=12)
+        page.mouse.up()
+    elif name == "scroll":
+        page.mouse.wheel(0, n[2])
+    page.wait_for_timeout(200)
 
 
 def shot_playwright(url, out, a, browser):
@@ -79,6 +110,8 @@ def shot_playwright(url, out, a, browser):
             for sel in a.click or []:
                 page.click(sel, timeout=5000)
                 page.wait_for_timeout(200)
+            for name, nums in a.do or []:
+                act(page, name, nums)
             page.wait_for_timeout(a.wait_ms)
             page.screenshot(path=out, full_page=a.full)
         finally:
@@ -88,7 +121,7 @@ def shot_playwright(url, out, a, browser):
 
 def shot_cli(url, out, a, browser):
     notes = []
-    for flag, on in (("--scroll", a.scroll), ("--full", a.full), ("--click", a.click)):
+    for flag, on in (("--scroll", a.scroll), ("--full", a.full), ("--click", a.click), ("--do", a.do)):
         if on:
             notes.append(f"{flag} ignored: it needs python playwright (this interpreter has none); single viewport shot only")
     notes.append("cli fallback: remote web fonts are disabled (pages that draw after fonts load come out blank otherwise) and the shot "
@@ -144,6 +177,8 @@ def main():
     ap.add_argument("--scroll", action="store_true", help="scroll the full page first so lazy content renders")
     ap.add_argument("--full", action="store_true", help="capture the full page height")
     ap.add_argument("--click", action="append", metavar="SELECTOR", help="click this selector before the shot (repeatable, in order)")
+    ap.add_argument("--do", action="append", type=parse_action, metavar="ACTION",
+                    help='act at viewport pixels before the shot, e.g. "hover 500,300" (repeatable, in order)')
     a = ap.parse_args()
     url = to_url(a.url)
     out = str(Path(a.out).expanduser())

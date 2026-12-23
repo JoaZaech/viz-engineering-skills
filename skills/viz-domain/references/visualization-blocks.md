@@ -33,6 +33,8 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [4. Algorithm](#4-algorithm) | `viz-algorithm` | How is it computed, and is it correct? | the model (pure, tested compute functions the view imports); promotes to `app/<name>/src/metrics.ts` | `viz-prototype` builds the view on it |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
+**Across all blocks:** `viz-benchmark` scores a built prototype or app view against the blocks around it and names the earliest one that needs work. It writes `prototypes/<question>/benchmark/` and changes nothing else.
+
 The last row runs **inside-out**: once the idioms exist (block 3), `viz-integrate` carries them back to the block-1 domain situation — the persona's moment of use, the decision that follows, the application they already work in — and places them on real screens in a flow. This is the domain situation's **downstream validation** (does the design fit the workflow and get adopted?), which can only be checked once the inner blocks are built.
 
 A topic that belongs to an outer block, but was never settled, sends you back to that block's skill. A topic that belongs to an inner block is deferred: record it, don't decide it.
@@ -77,6 +79,7 @@ project/
       index.html               # the combined, interactive prototype, built from src/
       decisions.md             # the record for this question
       decisions.html           # generated from decisions.md
+      benchmark/               # optional: the test, its runs, the live-page probes and the generated report.md (viz-benchmark)
     compare.html               # generated cross-question overview
     index.html                 # generated hub (build.py writes it; never by hand)
     link.html                  # optional: the prototypes linked across questions
@@ -94,7 +97,7 @@ project/
 Each block can be validated two ways:
 
 - **Immediate validation**: check the decision as soon as it's made.
-- **Downstream validation**: needs the inner levels built first — `viz-integrate` validating the domain fit (the last table row) is the suite's one downstream check.
+- **Downstream validation**: needs the inner levels built first — `viz-benchmark` runs the test tasks on the built page with simulated readers, and `viz-integrate` validates the domain fit (the last table row).
 
 ### The upstream-fit check
 

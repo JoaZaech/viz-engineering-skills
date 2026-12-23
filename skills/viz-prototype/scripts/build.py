@@ -35,7 +35,9 @@ decisions.md contract (see references/decisions-template.md): `# Prototype decis
 `**Principles:** Name: how; …` line.
 
 Page contract (index.html of each folder):
-- the page carries the visualization and no question headline or caption: the Q<n> label and the full-question
+- the page is drawn by the shared page kit (../kit, copied to <prototypes>/kit): a question's src/ imports it and has no
+  button, input, heading, axis, arrow glyph, font or font size of its own (warned about, by check_kit);
+- the page carries a short title with its unit, and no question headline or caption: the Q<n> label and the full-question
   tooltip in the hub come from decisions.md's H1, not from the page. Keep the question in the <title> element
   (the browser tab) for a bookmarked or standalone page;
 - `?thumb` in the URL: the page renders the visualization only (it hides any page chrome that is not the
@@ -458,6 +460,33 @@ def check_decisions(f):
         print(f"{f.name}/decisions.md: section headings must be '## N. Name' for N=1..{len(SECTION_NAMES)} ({'; '.join(why)})")
 
 
+KIT_IMPORT = re.compile(r"""from\s*["'][./]+/kit/kit(?:\.ts)?["']""")
+OWN_CHROME = [
+    ("control", re.compile(r"""<(?:button|select|input|fieldset)\b|(?:createElement|append|insert|join)\(\s*["'](?:xhtml:)?(?:button|select|input|fieldset)["']""")),
+    ("heading", re.compile(r"""<h[1-6]\b|(?:createElement|append|insert|join)\(\s*["'](?:xhtml:)?h[1-6]["']""")),
+    ("axis", re.compile(r"""\baxis(?:Left|Right|Top|Bottom)\(""")),
+    ("arrow glyph", re.compile("[\u2190-\u2193\u25b2\u25bc]|\\\\u(?:219[0-3]|25[bB][2cC])")),
+    ("font or font size", re.compile(r"""font-(?:size|family)|fontSize|fontFamily|@font-face|\bfont\s*:""")),
+]
+
+
+def check_kit(f):
+    """Warn when a question's source skips the shared page kit or draws page furniture the kit owns."""
+    if not (f / "src").is_dir():
+        return
+    files = [p for p in sorted(f.glob("src/**/*")) if p.suffix in (".ts", ".js", ".css") and ".test." not in p.name]
+    files += [f / "app.html"] if (f / "app.html").exists() else []
+    texts = {p: p.read_text() for p in files}
+    if not any(KIT_IMPORT.search(t) for t in texts.values()):
+        print(f"{f.name}: does not use the page kit (import {{ page }} from \"../../kit/kit\")")
+    elif not any(".axis(" in t for t in texts.values()):
+        print(f"{f.name}: no axis (ui.axis); a quantitative chart needs one")
+    for p, t in texts.items():
+        own = [name for name, rx in OWN_CHROME if rx.search(t)]
+        if own:
+            print(f"{p.relative_to(f.parent)}: own {', '.join(own)}; the page kit provides these")
+
+
 def main(root=None, title=None):
     global ROOT
     ROOT = Path(root).resolve() if root else ROOT
@@ -467,6 +496,7 @@ def main(root=None, title=None):
     markdown_mod()  # fail before touching any page when the package is missing
     for f in folders:
         check_decisions(f)
+        check_kit(f)
     pages = [p for f in folders if (p := f / "index.html").exists()]
     if (ROOT / "link.html").exists():
         pages.append(ROOT / "link.html")

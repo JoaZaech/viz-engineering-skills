@@ -10,11 +10,22 @@ The few reading rules that hold across questions, so a reader who moves between 
 
 Every attribute used by more than one question, with how it reads wherever a view shows it. A view that shows it on another channel, because its task calls for that, records a View override.
 
-| Attribute | Type | Questions | When on an axis | Direction | Unit and scale | Source |
-|---|---|---|---|---|---|---|
-| <time> | ordinal / quantitative | Q1, Q2 | x | left→right, oldest→newest | <calendar months; shared domain only for views that will sit side by side> | assumed |
+| Attribute | Name on the page | Type | Questions | When on an axis | Direction | Unit and scale | Source |
+|---|---|---|---|---|---|---|---|
+| <time> | <none, or a short noun phrase> | ordinal / quantitative | Q1, Q2 | x | left→right, oldest→newest | <calendar months; shared domain only for views that will sit side by side> | assumed |
+
+The builders write this table, the shared controls and the colours once into `prototypes/shared.ts`, which every page imports.
 
 Colour for any shared categorical, ordinal or quantitative attribute: see `docs/colors.md`.
+
+## Shared controls
+
+The options of each standard control ([interaction-craft.md](interaction-craft.md#controls)), so a control means the same on every page. A question uses the ones its own task needs, usually none, with exactly these options. Leave out rows no question could use.
+
+| Control | Options | Default | Source |
+|---|---|---|---|
+| Period | <2021 · 2022 · … · All> | <All> | assumed |
+| Interval | <Month · Year> | <Year> | assumed |
 
 ## Linkable dimensions
 

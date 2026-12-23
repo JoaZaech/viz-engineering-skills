@@ -144,6 +144,20 @@ def test_heading_problems_warn():
     shutil.rmtree(root.parent)
 
 
+def test_kit_use_is_checked():
+    root = tmp() / "proj"
+    proto = make_project(root)
+    for folder, code in (("q1-alpha", 'import { page } from "../../kit/kit";\nui.axis(svg, a);\nsvg.append("text").attr("class", "tick");'),
+                         ("q2-beta", 'const b = document.createElement("button");\nd3.axisLeft(y);\nconst kpi = `1 → 2`;\nd3.select(x).style("font-size", "9px");')):
+        (proto / folder / "src").mkdir()
+        (proto / folder / "src" / "main.ts").write_text(code)
+    rc, out = run([proto])
+    assert rc == 0, out
+    assert "q1-alpha" not in out.split("built")[0], out
+    assert "q2-beta: does not use the page kit" in out and "q2-beta/src/main.ts: own control, axis, arrow glyph, font or font size" in out, out
+    shutil.rmtree(root.parent)
+
+
 def test_vendor_without_markdown():
     root = tmp() / "proj"
     proto = make_project(root)

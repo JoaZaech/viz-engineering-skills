@@ -60,7 +60,29 @@ Shortlist and widening: target <…> → <families>; data <…> → <families>; 
 | **Reduce** | embed focus+context (one view) | <elide / superimpose layer / distort, or not needed> | <…> |
 | **Navigate** | slice / cut / project | <not needed unless spatial> | <…> |
 
-**Glance and controls** ([interaction-craft.md](interaction-craft.md)): the default state answers the task by <what the reader sees first> · **hover line:** `<mark name · value>` · **controls:** <idiom → gesture on the chart or widget + its option labels, at most three visible; or none>
+**Glance and controls** ([interaction-craft.md](interaction-craft.md)): the default state answers the task by <what the reader sees first> · **hover line:** `<columns: name, value with unit>` · **controls:** <none, or Period / Interval / Show / Limit with options as in docs/shared-encoding.md, at most two, each with the part of the question that needs it> · **click:** <what selecting a mark does, or nothing> · **legend:** <each entry, and what is recalculated when it is off; or none, because the axis names every mark>
+
+### Answer, evidence, cut
+
+Made after everything above, before the decision ([step 6](../SKILL.md#6-present-the-combination-and-decide)). The attribute table and the charts considered keep the reasoning; Composition, Idioms and Decision state only what is left. The page shows only what this section leaves.
+
+**Answer sentence:** <what the persona says after reading the page, with the numbers>
+
+| Part of the question | Evidence: chart, mark, what it is compared with | Figure: label on the mark, or KPI because no mark can carry it |
+|---|---|---|
+| <every part, one row each> | <…> | <label / KPI: label, value, unit, comparison in words> |
+
+| Removed | Why the question is answered without it | Where it went |
+|---|---|---|
+| <panel, series, line, label, control> | <…> | <hover line / this doc / gone> |
+
+**Budget:** charts <n>, each naming its part of the question · KPIs <n>/4, usually 0 · mark types per panel <n>/2 · meaningful colours <n>/6 · kinds of reference line per panel <n>/1 · extra labels per panel <n>/3 · controls <n>/2 · sentences and overlays 0
+
+**On the page:** title `<noun phrase>` · unit `<unit>` · <what is left, in one or two lines; the builder builds this and nothing else>
+
+**Layout:** <this question's own grid as the kit takes it: `areas`, `columns`, `rows`, with `kpis` and `legend` where they belong, and one line on why it suits this question>
+
+**Axes:** <each axis: attribute, unit, starts at zero or free, and which charts share it>
 
 ### Decision
 

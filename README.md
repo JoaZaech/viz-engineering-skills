@@ -43,7 +43,7 @@ npx skills add JoaZaech/viz-engineering-skills
 /plugin install viz-engineering-skills@viz-engineering-skills
 ```
 
-Install **all eight skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
+Install **all the skills** — they link to each other's reference files, so one on its own has broken links. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
 
 ## Use
 
@@ -60,6 +60,7 @@ Ask in plain language; the agent picks the skill from its description. Or call o
 | "Show me some options for visualizing Q2" | `viz-prototype` |
 | "Combine Q1 and Q2 into a dashboard and ship it" | `viz-integrate` |
 | "Design 3 is close but too busy, improve it" | `viz-iterate` |
+| "How well does the Q1 prototype fit our dispatcher? Give me numbers" | `viz-benchmark` |
 
 **Full auto:** `viz-auto` takes a dataset to a running application in one go and hands you the assumptions to check (each stage runs as a fresh subagent that reads only the docs on disk, so the docs are the whole hand-off).
 
@@ -81,17 +82,18 @@ Each skill runs one block of Munzner's model, interviews you in short rounds (nu
 | [`viz-prototype`](skills/viz-prototype) | Runs the blocks on its own in rounds: **a few static D3.js designs per question** (up to five, each a real contender) to pick from, then an interactive prototype of the chosen design (drill-down, filter), then a linked prototype across questions — plus a `decisions.md`. |
 | [`viz-integrate`](skills/viz-integrate) | Pulls the chosen designs into one React + D3 app (or your own framework) — linked views on real screens — and writes the spec to ship it. |
 | [`viz-iterate`](skills/viz-iterate) | Reworks a chart: finds the earliest block a problem touches and re-runs from there. |
+| [`viz-benchmark`](skills/viz-benchmark) | Scores a prototype from 0 to 100 at each level of Munzner's model. The test is written from the persona, question and tasks; simulated readers answer it by operating the page, and a probe measures labels, interactions and motion on the live page. Shows what lost the points and compares versions. Finds problems early; doesn't replace testing with real users. |
 
 Why it iterates by block: a mistake at an outer level (wrong task, mistyped attribute) can't be fixed at an inner one, so a chart that "looks wrong" is often not a colour problem. `viz-iterate` doesn't restyle — it fixes the earliest wrong block and re-runs every block after it.
 
-## Example
+## Test report
 
-A full run lives in [`examples/seattle-rides`](examples/seattle-rides), on real data (NOAA daily weather for Seattle, 2012–2015). The scenario: a volunteer planning a cycling club's weekend rides asks *"which months give the most good riding days, and when rain cancels a ride, how long does it last?"* — and the skills take it from the question to a set of rated D3.js designs. No server or install needed to open it:
+Ten versions of the skills (no skills, two older commits, HEAD, the working tree and lean variants) built the same questions on Seattle weather; see [`benchmark/TEST_REPORT.md`](benchmark/TEST_REPORT.md). In short:
 
-```bash
-git clone https://github.com/JoaZaech/viz-engineering-skills
-open viz-engineering-skills/examples/seattle-rides/prototypes/index.html   # xdg-open on Linux, start on Windows
-```
+- Pages built from HEAD had the fewest words and no stale text when the data changed. Nothing in the two older versions tested was worth bringing back.
+- Simulated readers answered almost every page correctly, wordy or not. Too much text and chart overlays were caught by a person looking at screenshots, so those are now rules and probe checks: names and values only, no overlays, fits a 1024 px window.
+
+![A page built from the updated skills](benchmark/results/updated-skills-q3.png)
 
 ## Requirements
 
