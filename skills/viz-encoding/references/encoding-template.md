@@ -68,7 +68,7 @@ Shortlist and widening: target <…> → <families>; data <…> → <families>; 
 
 **Weakness:** <one thing the design shows badly, and which idiom or supporting part covers it>
 
-**Against the other questions** (multi-question projects): <the questions already encoded, and where this combination shares their chart, composition or idioms: the reason in this question's own task / differs throughout>
+**Contract check** (multi-question projects): <each shared attribute from docs/shared-encoding.md reads as the contract says here (axis, direction, unit, scale); or View override: `<attribute>` on `<channel>` because `<task reason>`. No other question's encoding is read.>
 
 ## Decisions
 
