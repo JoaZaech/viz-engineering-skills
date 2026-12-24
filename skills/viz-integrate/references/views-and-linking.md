@@ -1,147 +1,153 @@
 # Connected Views and Linking
 
-How to pull the chosen charts together into focused, linked views with KPIs and drill-down — the *connect* craft of [viz-integrate](../SKILL.md). A view answers one domain question deeply: the KPIs it needs (up to 4), the charts that explain it, as many as it needs and no more, laid out the way that question needs, and linked so a click in one refines the others. This is **block-3 idiom work** — Munzner ch. 11–13 (manipulate, facet, reduce), the interaction half of the visual-encoding/interaction block, not a production concern. It is executed here, in the integrate stage, only because it needs the finished charts: the encodings already exist; here you combine and link them.
+How to turn the chosen designs into one application, the **workspace**: a frame with a **view** per design, a **context** the views share, and clear ways between them. This is block-3 idiom work (Munzner ch. 11–13), done in [viz-integrate](../SKILL.md) because it needs the finished charts.
 
 ## Contents
 
-1. [Principles](#1-principles): simple beats complete, questions are input not content, the three kinds
-2. [The answer path](#2-the-answer-path): KPIs → shape → explanation
-3. [Layout](#3-layout): the dashboard's tabs, grid and panels, designed for the persona from the layout brief and walked as them
-4. [Juxtapose or superimpose](#4-juxtapose-or-superimpose): several series in one chart or small multiples
-5. [Drill-down and linking](#5-drill-down-and-linking): zoom, granularity, filter, shared state
-6. [Craft](#6-craft): the visual rules a finished view follows
-7. [Faults to catch](#7-faults-to-catch): what to screenshot and fix before showing it
+1. [Principles](#1-principles)
+2. [The answer path](#2-the-answer-path)
+3. [The workspace](#3-the-workspace): views, context, navigation, naming, layout, walk
+4. [Juxtapose or superimpose](#4-juxtapose-or-superimpose)
+5. [Drill-down and linking](#5-drill-down-and-linking)
+6. [Craft](#6-craft)
+7. [Faults to catch](#7-faults-to-catch)
 
 ---
 
 ## 1. Principles
 
-**Simple beats complete, and read it as the persona.** The persona should grasp a view in about five seconds: the main number first, the shape of it next, with the fewest words on the page. Every added chart costs attention, and a wall of equal panels gets none of them read. Every chart in a view must earn its place by answering a part of the question the others can't. There is no fixed number: two charts that show the same thing are one too many, and detail the reader needs only sometimes opens from a mark instead of taking a panel. The same holds for KPIs: one to three per view, each a number the question asks for.
+**Simple beats complete.** The persona grasps the screen in about five seconds: the main number, then its shape. Every chart and number earns its place by answering what the others can't; a headline figure the persona would act no differently on is cut.
 
-**Questions are design input, never page content.** The domain questions decide which views, KPIs and charts exist, but the page never shows them: no question as title, no `Q1`/`Q2` labels, no headline sentences with findings. Tabs and panels get short topic names ("Renewables", "Day-ahead price"). Why each chart is there, and how it connects, is written in `decisions.md` and told to the user in the walkthrough, not printed on the page. Findings change with every filter, so the page shows the data and lets the persona read it.
+**Questions are design input.** The page shows topic names ("Prices", "Trade") and data. The question text, `Q1` labels and finding sentences stay in the docs: findings change with every context.
 
-**Know what kind it is.** Before designing, write one sentence from the persona's moment of use in `docs/visualization/domain-situation.md`: who it is for, what decision it supports, and which kind it is. Mixing kinds makes a page that does none well:
-- **Strategic:** leadership tracking a few KPIs over months or years. Fewest charts, coarse default granularity (month, quarter, year), comparisons against targets or the prior year, little interaction.
-- **Analytical:** exploring why something happened. Filters, linked charts and the full drill-down of §5 earn their place here.
-- **Operational:** monitoring a live process. The current state and its deviation from normal first, alerts in strong colour, the finest granularity by default, little history.
+**Every element works.** Each thing outside the data changes what is shown or says what is shown. Product, data source and last data date share one quiet line. Undoing belongs to the control that did it, and the address bar shares the screen, so a button appears when the persona's flow names its move.
 
-Record the kind and the sentence as a decision; if the domain doc doesn't say, mark it **assumed**.
+**Know the kind**, and record one sentence from the persona's moment of use (**assumed** if the domain doc is silent):
+- **Strategic:** few measures over months or years, coarse grain, targets, little interaction.
+- **Analytical:** why something happened; a rich context, linked views, full drill-down.
+- **Operational:** a live process; current state and deviation first, finest grain, little history.
 
 ## 2. The answer path
 
-Before choosing any chart for a view, write its answer path in three steps:
+For each question, before drawing:
+1. **View:** where the answer is, and the context it needs.
+2. **Number:** the figure that answers it, labelled on its mark, or else beside the chart or in the view's navigation entry.
+3. **Shape:** the chart that shows how the number comes about.
+4. **Follow-up:** what the persona asks next, which view answers it, and what selection goes with them.
 
-1. **The answer:** which number(s) answer the question for the selected period? Label them on the marks; the ones no mark can carry are the view's KPIs (up to 4). Keep a KPI only if the persona would do something differently when it changed; a number that moves nobody is a vanity metric, so cut it. The most important KPI goes top left.
-2. **The shape:** which chart shows how that answer comes about (over time, across categories, between two measures)? This is the view's main chart — the chosen prototype design.
-3. **The explanation:** what would the persona ask next on seeing the main chart ("why is this month so high?", "which source made the difference?")? Supporting charts answer that, one per follow-up, linked to it as far as the task needs ([Links between views](../../viz-encoding/references/interaction-craft.md#links-between-views)).
+Each chart gets one line in the record: which part of which answer path only it carries.
 
-For each chart, write in `decisions.md` one line on **why it is needed**: which part of the question it answers, and what it shows the others don't. Two charts that answer the same part: keep the clearer one. A chart no step needs: cut it. If two questions end up with the same charts, merge them into one view.
+## 3. The workspace
 
-## 3. Layout
-
-**The app is one finished dashboard:** a header (product name, data source and last data date, the selection chips, Reset), a tab bar with one tab per view, and under each tab a grid of panels on React Grid Layout (the mechanics are in [app-stack §3](app-stack.md#3-project-layout)).
-
-**Design the layout for this persona.** No template fits every project. The best layout is the one that puts what this persona needs where they look first, at the moment they open it, on the screen they open it on. The tables below are starting points; the facts of the project override them. Work in four steps, and write each step in `decisions.md` section 2. The named page structures these steps choose among — single screenfit, tabbed, hierarchical drill, grouped and configurable canvas, narrative scroll — are catalogued in [dashboard-atlas §4](../../viz-encoding/references/dashboard-atlas.md#4-scaling-to-a-dashboard); the selection rules below are the source of truth for which one this persona gets.
+Plan it in the order below, and write each step in section 2 of the record.
 
 ### 3.1 The layout brief
 
-Before placing anything, collect the facts that decide the layout into a short **layout brief**, one block per stakeholder (the primary persona first). Give each fact the place it was read from, and mark a fact no doc gives **assumed**:
+Collect the facts that decide the app, one block per stakeholder (the primary persona first). Give each fact the place it was read from, and mark a fact no doc gives **assumed**:
 
 | Fact | Read from | What it decides |
 |---|---|---|
-| **User story:** the trigger, the moment they consult it, what they read, the decision, where they go next | the flow from SKILL.md step 2 | the first tab, the tab order, where the drill-across goes |
-| **Moment of use:** when, where, which device, how much time, alone or with others | the persona's S row in `docs/visualization/domain-situation.md` | the designed breakpoint, how much fits on one screen, panel density, text size for a shared or wall screen |
-| **Day-to-day work and today without it:** the routine this has to fit, the tool they use now | the same S row | familiar arrangements to keep (the order of their spreadsheet's columns, the report they already read top to bottom); fixed or editable |
-| **Goal and decision** | the S row and the T rows | which number is the answer (the top-left KPI) and where the action sits |
-| **Chart literacy** | the S row (or **assumed**, as in viz-encoding step 1) | how many panels a tab can carry, how large they are |
-| **Questions in story order, with the real need behind each** | the Q rows | which questions share a tab (the same moment) and which follow as the next tab |
-| **Task ranking** | `docs/visualization/task-abstraction.md` §3 | prominence: the rank-1 primary task's chart is the main chart and gets the most room |
-| **Links and idioms** | each `docs/visualization/encoding/q<n>.md` (Idioms), `decisions.md` section 4 (idioms) and 9 (link), `prototypes/link.html` and its feedback | which panels must sit side by side or share an aligned axis, because a click in one refines the other |
-| **The chosen designs** | each question's combined prototype (`index.html`) | each panel's shape: the aspect ratio the chart was built at (a trend banked to 45° wants width, a ranked bar list wants height) and the smallest size at which it still reads |
+| **User story:** trigger, moment, what they read, decision, where next | the flow from SKILL.md step 2 | the opening view, the order of views |
+| **Moment of use:** when, where, which device, how much time | the persona's S row in `domain-situation.md` | the designed breakpoint, text size |
+| **Day-to-day work, today without it** | the same S row | familiar arrangements and words to keep; whether they arrange panels themselves (§3.5) |
+| **Goal and decision** | the S row and the T rows | which number leads and where the action sits |
+| **Chart literacy** | the S row, or **assumed** | how much a view can carry, how plain its controls are |
+| **Task ranking** | `task-abstraction.md` §3 | which view comes first after the start page |
 
-A supporting stakeholder with a different moment of use (a manager who glances at the totals once a week) gets their own tab, laid out from their own brief. One who shares the primary persona's moment shares their tabs. Only make a second layout for a stakeholder when their moment differs.
+A stakeholder with a different moment of use (a manager who glances weekly) gets their own screen from their own brief.
 
-### 3.2 Tabs from the user story
+### 3.2 The view inventory
 
-Each view is one tab. Order the tabs by the **story order** of the questions, so the persona's next question is the next tab. The first tab is the one the trigger lands on: the Overview when there is one (below), otherwise the first question in story order. Questions the persona explores in the same moment share a tab. A question reached at a later moment gets its own tab, and a drill-across switches tab and carries the selection. A supporting stakeholder's tab goes after the primary persona's tabs. Tab names are short topic names (§1).
+One row per chosen design: its view, what it shows (seen in your screenshots), the key it runs over (time, item, category), **what can be selected on it**, **which context it can obey**, and its smallest readable size.
 
-**Overview tab (optional).** With three or more views, a first "Overview" tab can show one headline KPI per view, each with a small sparkline, plus at most one chart. Clicking a KPI opens its tab with the same period. Skip it when the views' own KPIs already give the overview.
+Each design is **one view, whole**: its charts, their arrangement and its own controls, as the persona saw them in the prototype. Two views may show the same measure when each needs it for its own question. Merge or cut charts only when the user asks. Two views stand side by side only where the flow relates them and both stay at readable size.
 
-### 3.3 The grid from the persona
+Done when every chosen design has a row and none lost a chart.
 
-The persona sets how each tab's grid behaves. Start from the kind (§1), then let the brief's facts override it:
+### 3.3 Set the context
 
-| Starting point | Grid decision |
-|---|---|
-| **Strategic** | Few large panels and a prominent KPI row. The layout is **fixed**. |
-| **Analytical** | A large main chart with its supporting panels. The layout is **editable**: the persona drags panels by their header, resizes them, and Reset layout restores the designed one. |
-| **Operational** | The current state and alerts sit top left, sized for the screen it runs on. The layout is **fixed**. |
+The **context** is the selection that means the same in more than one view: usually a period, sometimes an item or category. It is what makes separate views one app.
 
-- **Designed breakpoint:** lay out the screen from the moment of use first and in full, then derive the others from it. A desk laptop means about 1440 × 900. A wall monitor read from across the room means fewer, larger panels and larger text.
-- **Fixed or editable:** follows the day-to-day work. A persona who builds their own reports gets an editable grid. One who opens the same screen every morning, or reads it with others, gets a fixed grid, so everyone sees the same arrangement.
-- **Density:** follows literacy and time. A lay persona, or one with a minute between tasks, gets fewer and larger panels with the KPIs as big numbers.
+- **Any view writes it, every view reads it.** A year, month, day or item picked on a chart is still picked in the next view, at the closest grain that view has. On a view that cannot obey it, the context control shows as inactive.
+- **One place shows it**, with its clear control, in the same spot on every view.
+- **Its options come from the data** (the years that are loaded) and its control suits the key's shape: a segmented control or timeline for time, a map or ranked list for places and items.
+- **Links inside a view** (hover, selection, filter, shared zoom) follow [Links between views](../../viz-encoding/references/interaction-craft.md#links-between-views).
+- **A view's own settings stay in the view** (a threshold, an interval, a legend).
+- **One state in the address:** view, context and settings, so Back works and a link restores the screen.
 
-### 3.4 Panels from the question and the prototypes
+### 3.4 The frame and navigation
 
-Within a tab, the question's shape gives the starting arrangement on the 12-column grid. The brief then adjusts it: the rank-1 task's chart gets the most room, linked panels sit next to each other with their shared axis aligned, and each panel takes the shape its prototype was built at. When `link.html` already arranged these charts and the feedback liked it, start from that arrangement. Each tab gets the arrangement that fits its question, so tabs look different. A grid of equal tiles is the shape of no question.
+One frame holds still while views change, so the persona learns it once. Above every view sit the same two rows:
 
-| Question shape | Layout | Grid (12 columns, at the designed breakpoint) | Charts and how they connect |
-|---|---|---|---|
-| How did X change, is it higher than before? | **Trend + comparison** | the trend 12 wide, the comparison below it 6–12 wide | The trend shows the path; the comparison (period vs reference, before vs after) shows the size of the change. Brushing the trend sets the period the comparison uses. |
-| What is X made of, what drives the change? | **Part-to-whole** | the composition 8 wide beside the breakdown 4 wide | The composition shows how the mix shifts; the breakdown ranks the parts for the selected period. Clicking a category highlights it over time; brushing time updates the breakdown. |
-| Where or who is highest? | **Ranking + detail** | the ranking 5 wide beside the detail 7 wide | The ranking finds the top items; the detail shows how the selected one behaved. The top item is pre-selected. |
-| Does A go with B? | **Relation** | the scatter 6 wide beside A and B stacked, each 6 wide and half its height | The scatter shows the relationship; the time series show when it holds. Brushing points in either highlights the same days in the other. |
-| When do extremes happen? | **Events** | the chart 12 wide above the event table 12 wide | The chart shows when events cluster; the table gives the exact values of the selected ones. |
+- **App bar:** the view's title, the context and the app's actions. All of them are on every view, greyed where one does not apply, so none appears, moves or vanishes. What comes and goes with a selection (the clear control) is added at the far end, where it pushes nothing.
+- **View bar:** this view's settings on the left, its legend on the right. A design's own toolbar is re-laid into it: the controls are the design's, their place and component are the app's.
 
-KPIs, when the view needs any, form one group with the most important first, next to the chart they sum up. The main chart goes where the eye starts (top or left) and gets the most room. The tab's KPIs and its main chart fit in the first screen at the designed breakpoint. Combine or adapt the patterns when a question needs it. For every panel, record its span and the fact from the brief that put it there.
+One job, one component everywhere: one for picking among a few options, one for a legend, one for clearing a selection.
 
-### 3.5 Walk it as the persona
+- **Navigation is a menu of views** (a side bar on a desk screen, a bar below on a phone), in story order under short topic names. Each entry carries its view's headline figure for the current context, and the menu says which context that is, so a selection is seen to reach the other views.
+- **A start page**, when the persona needs a first glance across questions: one entry per view with its figure and a chart read at that size (labelled scale, the context marked). A shape with no scale tells them nothing: show the number alone.
+- **Ways across:** where the flow goes from a mark to another view, that mark offers it, and arrives with the selection.
 
-Before building, test the layout against the user story by walking it as the persona, in their moment of use, on their device. The layout passes when:
+### 3.5 Name things and lay out
 
-- the trigger lands on the first tab, and the first thing their eye meets there is the number that answers their question;
-- each next question in the story is either on the same tab, in the next panel the eye reaches, or one tab to the right;
-- every linked pair is visible together without scrolling, so the persona can see the click in one refine the other;
-- the action or decision the story ends on is reachable from the panel that prompts it;
-- a supporting stakeholder finds their own answer on their tab without passing through the primary persona's detail.
+**Name for the work, not the rows.** Menu entries, buttons and titles name topics, actions and kinds of data. Options and dates come from the loaded rows. The test: load another year of data, and every label and control is still true. So a preset named after something found in the data ("the crisis") stays out; an event the domain docs name may title its topic.
 
-When a step fails, change the layout and walk it again. Record the walk and its result in `decisions.md` section 2.
+**Layout.** Each view fills the frame at the designed breakpoint (about 1440 × 900 for a desk laptop), its lead chart visible without scrolling; a view with more below scrolls within itself. Panels stay where designed. They become draggable and resizable (React Grid Layout, with a visible grip) only when the brief says the persona arranges their own. Derive narrower breakpoints from the designed one.
+
+### 3.6 Walk it as the persona
+
+Walk the user story in one session, without reloading, before building and again on the built app:
+
+- it opens on a first number with the comparison it is read against;
+- each next question is one menu entry away;
+- a period or item picked in one view holds in the next, and the menu figures follow;
+- every control's name says what it does to someone who has never seen the app;
+- the action or decision the story ends on is in reach;
+- a supporting stakeholder finds their answer on their own screen.
+
+When a step fails, change the plan and walk it again. Record the walk and its result.
 
 ## 4. Juxtapose or superimpose
 
-Wherever a chart shows several series or groups, decide with the rule in [viz-encoding's idiom step (step 5)](../../viz-encoding/SKILL.md#5-idioms--what-the-persona-manipulates): **superimpose** (one chart, one line per group) when there are few groups and the task compares them at the same x; **juxtapose** (small multiples) when there are many groups, lines tangle, or the task is each group's own shape. Small multiples share their axes unless only the shape matters (then say so on the chart). Which attribute splits the multiples, and in which order, follows the attribute ranking of the task. Small multiples count as one chart toward the limit of three.
+Decide several series or groups with [viz-encoding step 5](../../viz-encoding/SKILL.md#5-idioms--what-the-persona-manipulates): **superimpose** when few groups are compared at the same x, **juxtapose** (small multiples, shared axes) when groups are many, lines tangle, or each group's own shape is the task.
 
 ## 5. Drill-down and linking
 
-Drill-down means the persona goes from the whole range to a year, a month, a week and a single day, and from all categories to one, with the charts redrawn at that level — not greyed out.
+Drill-down redraws the marks at the new level, from the whole range to a single day and from all categories to one.
 
-- **Zoom into time, don't grey it out.** Selecting a period (a preset, or brushing a time chart) rescales the time axes to that period and recomputes every scale domain, so a month fills the chart. A slim context strip under the main time chart shows the whole range with the selected window marked; drag it to move, double-click or Reset to zoom out. Keep the full range greyed in the background only where comparing with the rest is the point.
-- **Time granularity.** Offer a granularity switch (Day · Week · Month · Quarter · Year — only the levels the data supports and that suit the period) on every view with a time axis (a dataset with no time axis has no granularity switch; its drill-down is by category or item). Keep the finest data available and aggregate up: **sum** quantities (energy, counts), **average** rates and prices (volume-weighted where the domain does so), and recompute **shares** as sum-of-part over sum-of-whole, never as a mean of shares. Default to the level giving roughly 30–120 points for the period, step down automatically on zoom (five years → month, one year → week, one month → day), and let a click override. Label the axis and tooltip with the level ("week of 3 Jul 2023").
-- **Filter by category.** Clicking a category filters the view's other charts and KPIs to it; clicking again clears it. Selected items stay full colour, the rest grey out; in the main chart, unselected items only fade (lower opacity, same hue) so context stays readable. Record that as a View override in `docs/visualization/colors.md`.
-- **One state, shown and resettable.** One selection (view, period, granularity, category) for the whole thing, shown as chips in the header ("Jul 2023 ×", "Week", "Wind ×") with a reset. Period and granularity carry across views; category filters stay with their view.
-- **KPIs compare meaningfully.** Each KPI shows its value for the selected period and a delta against a reference the domain names (a baseline year, a target) or, by default, the previous period of the same length. When the selection *is* the reference, compare with the previous period; never show a delta of a period against itself.
-- **Details on demand.** Hover gives exact values at the current granularity; clicking a point or bar zooms into it (a month opens its weeks or days) or opens its records in a side panel or table.
-- **Default state is useful.** Before any click, each view shows the most relevant period at a readable granularity (for example the latest full year by month, deltas against the year before), and every chart is filled.
+- **Zoom** when the task asks what happens inside a period: selecting it (the context control, a brush, a click on a mark) rescales the time axes, recomputes every domain and offers the way back out; with a comparison, the axis spans both periods and marks each. **Keep the whole range** and mark the periods when the answer is the trend.
+- **Granularity** is a view's own switch, offering the levels the data supports. **Sum** quantities, **average** rates and prices (volume-weighted where the domain does), recompute **shares** as sum of part over sum of whole. Default to roughly 30–120 points per axis, step down on zoom, let a click override, and name the level in the tooltip.
+- **Category** clicks join the context when other views have that category. The chart clicked fades the unselected items (same hue), and views that receive the pick draw it. Record the fade as a View override in `docs/visualization/colors.md`.
+- **Comparison:** each headline figure shows its change against a reference the domain names, else the previous period of equal length. A period compared with itself shows none.
+- **Details on demand:** hover gives exact values; a click zooms in or lists the records.
+- **Opening state:** the most relevant period at a readable grain, every chart filled, before any click.
 
 ## 6. Craft
 
-Follow the craft and encoding rules of [viz-prototype step 2](../../viz-prototype/SKILL.md#2-build-the-one-combined-prototype) (font, colours from `docs/visualization/colors.md`, gridlines, labels on marks, no clipping). Like a prototype, a view carries no question headline or caption: its identity comes from its tab in the tab bar and the product header (§1, §3), and each panel names itself through its axes, legend and direct labels — a short phrase, never a sentence stating the finding.
+Follow [viz-prototype step 2](../../viz-prototype/SKILL.md#2-build-the-one-combined-prototype) for font, colours (`docs/visualization/colors.md`), gridlines and labels, and [interaction-craft.md](../../viz-encoding/references/interaction-craft.md) for controls and tooltips (at most two controls per view).
 
-- **Layout.** Cards on a light neutral page, generous white space, consistent padding and corner radius, one type scale (KPI numbers largest, panel titles small and bold, axis text smallest — but never below 12px, so nothing is too small to read). Numbers with thousands separators and a sensible precision. Panels in the same row share their height.
-- **Colour.** Mostly neutral — greys for context, axes and less important series. Strong colour is reserved for what matters: the highlighted series, the selection, an alert, a value outside its target.
-- **Marks.** Prefer position and length (bars, lines, dots) over angle, area or colour intensity: no pie charts or gauges for KPIs, no 3D, no dual y-axes. Keep the same scale for the same measure wherever charts are compared.
-- **Text on the page:** only what reading the data needs — one short panel title (2–6 words) with the unit, axis labels, direct labels or a compact legend, tooltips. No question text, no numbering, no narrative subtitles, no finding sentences, no "Drag across a chart to…" hints; a brush cursor, a hover state and the context strip teach the interaction. Event markers (a rule with a one- or two-word label like "Nuclear exit") are fine only for an event `docs/visualization/` or the user named, never one found in the data.
-- **Glance, hover, drill.** The default state of each view answers its question with no hover and no click; a tooltip is one line or a small table; anything longer opens on click. Controls follow [interaction-craft.md](../../viz-encoding/references/interaction-craft.md): the widget its attribute calls for, gestures on the chart first, at most three visible per view.
-- **Trust.** Show the data source and the date of the last data point; give every KPI and derived measure a precise definition in a tooltip on its label (what counts, which formula, which reference). One number that disagrees with another report makes people distrust the whole thing — so every figure must match what the prototypes and the metric definitions (see [metrics as code](shipping-patterns.md#3-metrics-as-code)) produce for the same period.
+- **Design system first.** Controls, cards and type come from shadcn/ui, or from the host app's own library ([app-stack](app-stack.md)). Hand-rolled styling is for marks only.
+- **Quiet frame.** The current view shows in the menu by surface and ink; charts that share an axis share their margins, so a date sits at the same x.
+- **Calm marks.** Keep the design's marks; give adjoining fills a hairline of surface. Position and length carry values; one y axis per chart.
+- **Thumbnails read or go.** A sparkline stays only if its shape tells the persona something at that size; otherwise the number stands alone.
+- **Washes mark a narrowing.** With everything selected, nothing is shaded.
+- **Legible ink.** Values and titles in the primary ink, secondary text at 4.5:1 contrast or better, nothing under 12px.
+- **Full height.** The stage takes the height left over, so no region sits half empty beside a squeezed one.
+- **Colour is scarce.** Greys for context; strong colour for the series that matter, the selection and alerts.
+- **Words:** panel titles of 2–6 words with the unit, axis labels, direct labels or a compact legend. Event marks ("Nuclear exit") come from the docs or the user.
+- **Trust:** each derived figure has its definition on hover, and matches the prototypes and [metrics as code](shipping-patterns.md#3-metrics-as-code) for the same period.
 
 ## 7. Faults to catch
 
-Screenshot every view in its default state, then with one selection made (when the data has a time axis: zoomed into one period at its finest granularity; always: one category or item selected); look at each, and fix:
+Screenshot the start page, every view and one selection made on a chart then carried to the next view, at the designed size and one smaller. Look at each as the persona would, then check:
 
-- **wordy interaction:** a tooltip that is neither one line nor a small table, a list or sentence inside a tooltip, more than two visible controls on a view, a control that is not one of the standard four or has other options than `docs/visualization/shared-encoding.md` gives it, option labels over two words;
-- **too much:** more than four KPIs on a view, or a chart whose "why needed" line you can't write;
-- **text that belongs to a prototype:** any question, `Q<n>` or finding sentence on the page;
-- **wrong drill-down:** a period selection that only greys out instead of zooming, a granularity switch that doesn't change the marks, totals that differ between granularities (the yearly sum must equal the sum of its months), shares averaged instead of recomputed, a KPI compared with itself;
-- **clipped marks:** a bar, dot or line past its axis or panel. Compute every scale domain from the data the chart currently shows (`d3.max`, recomputed on update), never a hard-coded number; confirm the largest value fits at each granularity;
-- **wrong layout:** tabs out of story order, a tab of equal tiles, KPIs and main chart below the first screen at the designed breakpoint, a chart that clips or overflows at its panel's minimum size or at a narrower breakpoint, overlapping panels, or (on an editable grid) a brush drag that moves the panel;
-- clipped or overlapping labels (especially daily time-axis ticks), panels of uneven height in a row, empty charts after a filter, and charts that don't react.
+- **shifting:** stack the top two rows of every view's screenshot: a control that moved, vanished or changed its look for the same job;
+- **isolated:** a selection lost on switching views; a view or menu figure unmoved by the context without saying why;
+- **recut:** a design's chart missing, merged or squeezed below readable size;
+- **overfit:** a label, preset or button that another year of data would falsify;
+- **idle:** a banner, button or control that neither changes nor names anything;
+- **ugly:** heavy borders, faint text, hundreds of slivers, an unreadable thumbnail, a wash over everything, a wide empty region;
+- **wrong:** totals that differ between granularities, averaged shares, a period compared with itself, a period that only greys out when zoom was due;
+- **broken:** clipped or overlapping labels and marks (domains come from the rows shown), empty charts after a filter, page scroll at the designed size, a drag that moves a panel instead of brushing.
+
+Done when a full pass over fresh screenshots finds none.

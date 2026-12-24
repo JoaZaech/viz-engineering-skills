@@ -7,7 +7,7 @@ Prints a table, then the exact screenshot / build commands to use (with the inte
 line `READY` or `DEGRADED: <what will be skipped>`. Always exits 0: a missing tool is information for the run, not a failure.
 Checks: python version, python `markdown` (needed by build.py for decisions.html / compare.html / the hub), `node` and `npm` (the app
 build), the npm registry (3 s timeout; offline is a valid answer), a Chromium-family browser (shared finder: viz-prototype/scripts/browser.py)
-and python `playwright` (screenshots with scroll/click and error capture).
+python `playwright` (screenshots with scroll/click and error capture) and the shadcn skill (the controls around the charts).
 """
 import socket, subprocess, sys
 from pathlib import Path
@@ -34,6 +34,16 @@ def online(host="registry.npmjs.org", port=443, timeout=3):
         return False
 
 
+def shadcn_skill():
+    """Where shadcn's skill is installed, for this user or this project; None when it is not."""
+    for root in (Path.home(), Path.cwd()):
+        for agent in (".claude", ".agents"):
+            found = root / agent / "skills" / "shadcn" / "SKILL.md"
+            if found.is_file():
+                return str(found.parent)
+    return None
+
+
 def main():
     pys = browser.candidate_pythons()
     with_md = [p for p in pys if browser.python_has(p, "markdown")]
@@ -42,6 +52,7 @@ def main():
     node, npm = run(["node", "-v"]), run(["npm", "-v"])
     net = online()
     py_ok = sys.version_info >= (3, 9)
+    shadcn = shadcn_skill()
     # the interpreter to use: markdown for build.py, playwright for shots; prefer one that has both
     both = [p for p in with_md if p in with_pw]
     build_py = (both or with_md or [None])[0]
@@ -55,6 +66,7 @@ def main():
         ("network (registry.npmjs.org)", "reachable" if net else "unreachable", "ok" if net else "OFFLINE", "no npm installs: app skipped unless node_modules already exist; web fonts and CDN-only libraries won't load"),
         ("browser", br or "-", "ok" if br else "MISSING", "headless screenshots only via playwright's own chromium, if installed; otherwise not visually checked"),
         ("python `playwright`", ", ".join(with_pw) or "-", "ok" if with_pw else "MISSING", "shot.py falls back to the bare browser CLI: one viewport shot, no --scroll/--click/error capture"),
+        ("shadcn skill", shadcn or "- (install: npx skills add shadcn/ui -g)", "ok" if shadcn else "MISSING", "no shadcn skill for the pages and the app: ask the user to run `npx skills add shadcn/ui -g`"),
     ]
     w = max(len(r[0]) for r in rows)
     print(f"{'check'.ljust(w)}  status   detail")

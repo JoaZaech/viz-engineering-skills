@@ -1,9 +1,37 @@
-/* Project values: copy them from docs/colors.md once, here. Nothing below this block changes per project or question. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Project values: copy them from docs/visualization/colors.md once, here. Nothing below this block changes per project or question. */
 :root {
-  --bg: #f7f6f3; --surface: #fff; --head: #222; --text: #555; --muted: #6b6b6b;
+  --bg: #f7f6f3; --surface: #fff; --head: #222; --text: #555; --faint: #6b6b6b;
   --grid: #e3ddd8; --line: #cfc8c2; --band: #efe7e3; --strong: #333;
 }
 
+/* shadcn's theme, read from the project values, so controls and charts share one palette */
+:root {
+  --background: var(--bg); --foreground: var(--head);
+  --card: var(--surface); --card-foreground: var(--head);
+  --popover: var(--surface); --popover-foreground: var(--head);
+  --primary: var(--strong); --primary-foreground: #fff;
+  --secondary: var(--band); --secondary-foreground: var(--head);
+  --muted: var(--band); --muted-foreground: var(--faint);
+  --accent: var(--band); --accent-foreground: var(--head);
+  --destructive: #b3261e; --border: var(--line); --input: var(--line); --ring: var(--strong); --radius: 0.5rem;
+}
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px); --radius-md: calc(var(--radius) - 2px); --radius-lg: var(--radius);
+}
+
+/* The page, the panels and the charts. Controls are shadcn's: rules here would override its classes, so there are none. */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { background: var(--bg); color: var(--text); font: 13px/1.4 "IBM Plex Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
@@ -14,42 +42,20 @@ body { background: var(--bg); color: var(--text); font: 13px/1.4 "IBM Plex Sans"
 .k-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 h1 { margin: 0; font-size: 18px; font-weight: 600; color: var(--head); }
 h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--head); }
-.k-unit { font-size: 13px; font-weight: 400; color: var(--muted); }
+.k-unit { font-size: 13px; font-weight: 400; color: var(--faint); }
 h2 .k-unit { margin-left: 8px; }
 
 .k-tools { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 8px 20px; }
-.k-tools :is(button, select, input) { font: inherit; }
-.k-control { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.k-name { float: left; padding: 0; color: var(--muted); }
-.k-options { display: flex; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); overflow: hidden; }
-.k-options label { position: relative; cursor: pointer; }
-.k-options label + label { border-left: 1px solid var(--line); }
-.k-options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.k-options span { display: block; min-width: 56px; padding: 5px 12px; text-align: center; white-space: nowrap; }
-.k-options label:hover span { background: var(--band); }
-.k-options input:checked + span { background: var(--strong); color: #fff; }
-.k-options input:focus-visible + span { outline: 2px solid var(--strong); outline-offset: -4px; }
-.k-options input:checked:focus-visible + span { outline-color: #fff; }
-.k-control select { height: 32px; padding: 0 8px; color: var(--head); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
-.k-control select:focus-visible { outline: 2px solid var(--strong); outline-offset: -1px; }
-.k-control input[type="range"] { width: 140px; accent-color: var(--strong); }
+.k-control { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.k-name { float: left; padding: 0; color: var(--faint); }
 .k-value { min-width: 48px; color: var(--head); }
-.k-chip { height: 32px; padding: 0 12px; color: var(--head); background: var(--band); border: 1px solid var(--line); border-radius: 16px; cursor: pointer; }
-.k-reset { height: 32px; padding: 0 4px; color: var(--text); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.k-reset.off { visibility: hidden; }
-:is(.k-chip, .k-reset, .k-item, .k-control input[type="range"]):focus-visible { outline: 2px solid var(--strong); outline-offset: 2px; }
+.k-name { color: var(--faint); }
 
 .k-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.k-item { display: inline-flex; align-items: center; gap: 7px; padding: 3px 8px; margin-left: -8px; font: inherit; color: var(--text); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.k-item { display: inline-flex; align-items: center; gap: 7px; padding: 3px 8px; margin-left: -8px; border-radius: 6px; cursor: pointer; }
 .k-item:hover { background: var(--band); }
-.k-item[aria-pressed="false"] { text-decoration: line-through; }
-.k-item[aria-pressed="false"] .k-key { visibility: hidden; }
-/* A ticked box says: this can be switched off */
-.k-check { position: relative; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: 3px; background: currentColor; }
-.k-check::after { content: ""; position: absolute; left: 3.5px; top: .5px; width: 3px; height: 7px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-.k-item[aria-pressed="false"] .k-check { background: var(--surface); }
-.k-item[aria-pressed="false"] .k-check::after { display: none; }
-.k-key { opacity: .25; }
+.k-item.off { text-decoration: line-through; }
+.k-item.off .k-key { visibility: hidden; }
 .k-key { display: inline-block; width: 12px; height: 12px; border-radius: 2px; background: currentColor; }
 .k-key.dot { width: 9px; height: 9px; border-radius: 50%; }
 .k-key:is(.line, .dash) { width: 20px; height: 0; border-radius: 0; background: none; border-top: 2px solid currentColor; }
@@ -63,10 +69,13 @@ h2 .k-unit { margin-left: 8px; }
 
 /* The question's layout arrives in --areas, --columns and --rows. */
 .k-stage { flex: 1; min-height: 0; display: grid; gap: 12px; grid-template-areas: var(--areas); grid-template-columns: var(--columns); grid-template-rows: var(--rows); }
-.k-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 12px 18px 8px; background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; }
+.k-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 0; padding: 12px 18px 8px; background: var(--surface); border-radius: 8px; }
+.k-root { height: 100%; }
+.k-host, .k-host .k-stage { height: 100%; }
+.k-frame { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .k-body { position: relative; flex: 1; min-height: 0; overflow: hidden; }
 .k-body svg { display: block; position: absolute; inset: 0; }
-.k-note { font-size: 12px; color: var(--muted); }
+.k-note { font-size: 12px; color: var(--faint); }
 .k-limit { cursor: ew-resize; outline: none; touch-action: none; }
 .k-limit.flat { cursor: ns-resize; }
 .k-limit .hit { stroke: transparent; stroke-width: 18; }
@@ -74,14 +83,14 @@ h2 .k-unit { margin-left: 8px; }
 .k-limit:is(:hover, :focus-visible) .mark { stroke-width: 3; }
 .k-body .k-limit text { font-weight: 600; fill: var(--head); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .k-body [tabindex].k-limit:focus-visible { outline: none; } /* the thicker line shows focus */
-.k-unzoom { position: absolute; top: 0; right: 4px; z-index: 1; padding: 3px 10px; font: inherit; font-size: 12px; color: var(--head); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.k-frame > .k-unzoom { position: absolute; top: 0; right: 4px; z-index: 1; }
 .k-tip { position: fixed; z-index: 9; pointer-events: none; padding: 4px 9px; border-radius: 4px; background: var(--surface); color: var(--head); font-size: 12px; white-space: nowrap; box-shadow: 0 1px 6px rgb(0 0 0 / .28); }
 .k-tip td + td { padding-left: 14px; text-align: right; font-variant-numeric: tabular-nums; }
-.k-tip tr:first-child:not(:only-child) { color: var(--muted); }
+.k-tip tr:first-child:not(:only-child) { color: var(--faint); }
 
 /* Text and lines inside the charts */
 .k-body text { font-size: 13px; fill: var(--text); }
-.k-body text.tick, .k-body .tick text { font-size: 12px; fill: var(--muted); }
+.k-body text.tick, .k-body .tick text { font-size: 12px; fill: var(--faint); }
 .k-body text.value { font-weight: 600; fill: var(--head); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .k-body .picked { fill: var(--strong); fill-opacity: .08; }
 .k-body circle.echo { stroke: var(--strong); stroke-width: 2.5; r: 7px; }
@@ -93,7 +102,7 @@ h2 .k-unit { margin-left: 8px; }
 .k-axis .strip.h { cursor: ew-resize; }
 .k-axis .strip:hover, .k-axis .strip:active { fill: var(--strong); fill-opacity: .07; }
 .k-axis .strip:focus-visible { stroke: var(--strong); stroke-width: 2; }
-.k-axis .grip { fill: none; stroke: var(--muted); stroke-width: 1.2; pointer-events: none; }
+.k-axis .grip { fill: none; stroke: var(--faint); stroke-width: 1.2; pointer-events: none; }
 .k-axis .brush { fill: var(--strong); fill-opacity: .1; pointer-events: none; }
 .k-body [role="button"] { cursor: pointer; }
 .k-body [tabindex] { outline: none; }
@@ -107,5 +116,5 @@ h2 .k-unit { margin-left: 8px; }
   .k-page { height: auto; padding: 14px 16px; }
   .k-stage { grid-template: none; }
   .k-stage > * { grid-area: auto !important; }
-  .k-body { flex: none; height: 380px; }
+  .k-frame { flex: none; height: 380px; }
 }

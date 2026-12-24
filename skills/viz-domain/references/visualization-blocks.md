@@ -73,6 +73,7 @@ project/
       q<n>.md                  # that question's encoding and idioms, decided as one combination
     colors.md                  # project-wide colour source (viz-encoding step 7)
     shared-encoding.md         # how shared attributes read across questions, multi-question only
+    application.md             # the app's plan, research, agreed answers and decisions (viz-integrate)
   prototypes/                # one combined prototype per question to react to (viz-prototype)
     data/                      # the data file(s), read once and shared across every question's prototype
     <question>/
@@ -91,7 +92,6 @@ project/
     <name>/
       src/                     # data seam, metrics, colours, selection, charts, views
       dist/index.html          # single-file build, opens from disk
-      decisions.md
 ```
 
 **Authored vs generated.** `decisions.html`, `compare.html` and `prototypes/index.html` (the hub) are rebuilt by `build.py` from the `decisions.md` files — never hand-edit them. Everything else is authored. A question's whole record (its `src/` prototype and `decisions.md`) sits in its own folder, so it can be reused without the conversation.
@@ -101,7 +101,7 @@ project/
 A request to build again what is already built ("rebuild", "redo", "start over", or a build of q1 when a `q1-*` folder exists) is a **rebuild**, and the old version must not shape the new one. Only a request to continue an unfinished run, or to change the current page (`viz-iterate`), reads it.
 
 - **Keep and read** what is given: the data, `docs/visualization/domain-situation.md` (the persona and q1, q2, …), `docs/visualization/data-abstraction.md` and `docs/visualization/task-abstraction.md`.
-- **Delete without opening**, for each question being rebuilt: `prototypes/q<n>-*/` and `docs/visualization/encoding/q<n>.md`. When every question is rebuilt, also `docs/visualization/colors.md`, `docs/visualization/shared-encoding.md`, everything else in `prototypes/` except `data/`, and `app/<name>/`; otherwise those shared files stay and are read. Find them by name only. Delete only what the suite wrote: an app placed in the user's own codebase stays.
+- **Delete without opening**, for each question being rebuilt: `prototypes/q<n>-*/` and `docs/visualization/encoding/q<n>.md`. When every question is rebuilt, also `docs/visualization/colors.md`, `docs/visualization/shared-encoding.md`, `docs/visualization/application.md`, everything else in `prototypes/` except `data/`, and `app/<name>/`; otherwise those shared files stay and are read. Find them by name only. Delete only what the suite wrote: an app placed in the user's own codebase stays.
 - **Never fetch an old version** (git history, another branch, a backup or a copy elsewhere) for its style, code or wording. If this session has already read one, build in a fresh subagent that gets only the kept docs.
 - **Say what is deleted** before building: the paths, and that the feedback recorded in them goes too, recoverable only if it was committed.
 

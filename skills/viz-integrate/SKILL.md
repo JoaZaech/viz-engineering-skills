@@ -1,126 +1,116 @@
 ---
 name: viz-integrate
 description: >-
-  Connect the chosen visualizations into one linked application, place it in the persona's workflow and write the shipping spec (connect → place → hand off; Munzner's downstream validation). Use after viz-prototype has a chosen design, or when the user wants a dashboard with KPIs and drill-down, charts linked together, a chart placed in their product, or a build-vs-buy call (Metabase, Evidence, Rill). Specifies live data, states, the action, deployment and the success metric for the team's build. Not for exploring chart options (viz-prototype) or the unattended end-to-end run (viz-auto).
+  Build the chosen visualizations into one application for the persona (a view per design, one shared context), place it where they work and spec how to ship it. Use after viz-prototype has a chosen design; when the user wants a dashboard or app from their charts; when an app reads as separate pages or unrelated tabs; to place a chart inside their product; or for a build-vs-buy call (Metabase, Evidence, Rill). Not for exploring chart options (viz-prototype) or the unattended end-to-end run (viz-auto).
 ---
 
-**The outcome:** the visualizations you chose, pulled together into connected views and placed in the persona's workflow, with a clear hand-off to the team's build for the parts that are ordinary production engineering. Not a chart per question sitting on disk, but KPIs and linked charts the persona reads together and drills into, placed on the screens of the product where their work already happens — and a specification of what it takes to ship them (live data, real states, the action, deployment, a success metric) handed to the build rather than hand-coded here. This is the last stage of the suite: everything before it produced finished charts to react to; this turns them into one coordinated tool and says exactly what shipping it requires.
+# Integrate
 
-It does three things, in order:
-- **Connect** — combine the chosen charts into focused views: a few KPIs and the charts that explain them, linked so a click in one refines the others, with drill-down by period, granularity and category. Where `viz-prototype`'s combined prototype (`index.html`) and optional linked prototype (`link.html`) already prototyped the drill-down and the cross-view coordination, carry those decisions in — don't re-invent the interaction here. Links and drill-down go only where the question's `docs/visualization/encoding/q<n>.md` names them for that task; an extra one needs its own decision row saying why (the default for a task is no idiom).
-- **Place** — put those views on the surfaces and screens the persona's flow actually takes them to, and connect the screens into one experience.
-- **Hand off** — name what it takes to make it real software (the data seam, single-definition metrics, framework components, the real states, the wired action, the deployment and the success metric), and hand the chosen `app/` to the team's build. The views themselves are built here as a real application in the team's framework (React + D3 by default); live data, the wired action, deploying and instrumenting are ordinary production work that this skill specifies and points at the patterns for, but does not own.
+Turn the chosen charts into one application, the **workspace**: each design stays whole in its own **view**, and the views share a **context** (what the persona has selected) so that moving between them feels like one tool. It is built for the persona's work, so it still reads true when the rows change. What production needs beyond that (live data, states, action, deployment, a success metric) is specified for the team's build.
 
-This closes Munzner's loop. The earlier blocks ran **outside-in** (domain → data/task → encoding); here you run **inside-out**, carrying the finished idioms from **block 3** (interaction: manipulate, facet, reduce — Munzner ch. 11–13) back to the **block 1** domain situation: the persona's moment of use, the decision that follows, the application they already work in. In Munzner's terms this stage is the domain situation's **downstream validation** — does the design fit the workflow, get adopted, and change a decision — which is why it doesn't end at a picture but at placed views with a shipping spec. (See [visualization-blocks.md](../viz-domain/references/visualization-blocks.md).)
+This is Munzner's downstream validation: does the design fit the persona's flow, get used and change a decision ([visualization-blocks.md](../viz-domain/references/visualization-blocks.md)).
 
-Detail lives in three references, and this file points into them at each step:
-- [views-and-linking.md](references/views-and-linking.md): the **connect** craft — KPIs, the answer path, the dashboard layout (tabs, grid and panels, derived from the persona and the question), drill-down and aggregation, and the visual rules a finished view follows.
-- [app-stack.md](references/app-stack.md): the **build** of `app/<name>/` — the React + D3 stack on React Grid Layout, how D3 sits inside React, the project layout, the grid and the single-file build that opens from disk.
-- [shipping-patterns.md](references/shipping-patterns.md): the **hand-off** mechanics the build team needs — build-vs-buy, the data seam, metrics-as-code, framework components, states and scale, the action, deploy and instrument.
+**The record** is `docs/visualization/application.md`, beside the other block docs. Open it before step 1 from [application-template.md](references/application-template.md) and write each result into it the moment you have it, so a reader without this conversation learns what the application is and why.
 
-**The test:** walk the persona's flow through the placed views, in their moment of use, from the trigger to the decision.
-- Within about five seconds on a view, without clicking, is the most important number the first thing you see, and do the KPIs answer that view's question? Can you get from a surprising number to the period, category or day behind it in at most two interactions?
-- Does each chart earn its place — can you say in one sentence why it's there, and would anyone miss it if it were gone?
-- Does the view appear at the moment the flow calls for it, on a surface sized for what the persona does there (glance, explore, decide), reached without going looking?
-- Does it read today's data, and survive the real world — loading, no rows, a failed query, a user who may not see this data?
-- Can they take the action right there, and does it actually do something?
-- Would an engineer on this team merge the code, and can you point at a number showing someone used it?
+## 1. Study everything
 
-If any answer is no, that is the work — and a wrong-fit or over-full view is a placement or question problem for an earlier block, not a styling one.
+Read, before deciding anything:
+- `docs/visualization/`: domain situation, data abstraction, task abstraction, every `encoding/q<n>.md`, `shared-encoding.md`, `colors.md`;
+- every `prototypes/<name>/decisions.md` (a settled question's sections 1, 3, 4 and 7 are its **ticket**; section 4 holds the idioms, section 8 the link);
+- `prototypes/link.html`, as evidence of which coordination the user liked. The layout is planned fresh.
 
-**Know what kind it is, and keep the questions off the page.** Before designing any view, decide whether the thing is strategic, analytical or operational, and remember that the domain questions decide what exists but never appear as text on the page. Both rules, and the full view craft, are in [views-and-linking.md §1](references/views-and-linking.md#1-principles).
+Then **look at every prototype**: screenshot its `index.html` at the persona's screen size, work one of its controls and screenshot again, and read the pictures. The docs say what was decided; only the page shows what it needs in space, what can be selected on it and what it shares with the others.
 
-## 1. Gather, select the chosen designs, and read the app
+Each prototype's model (`src/model/`) moves unchanged into `app/<name>/src/metrics.ts` ([metrics as code](references/shipping-patterns.md#3-metrics-as-code)), with its `data.ts` seam. Its charts [move unchanged](references/app-stack.md#2-d3-inside-react); the frame around them is built.
 
-Read the block docs in `docs/visualization/` (including each question's `docs/visualization/encoding/q<n>.md` and, for a multi-question project, the `docs/visualization/shared-encoding.md` contract), every `prototypes/<name>/decisions.md` (a settled question's sections 1, 3, 4 and 7 are its **ticket**; the idioms live in section 4, the optional link in section 8), the combined prototype `index.html` and any `prototypes/link.html` already built, any views already built, and `docs/visualization/colors.md`. The combined prototype and the optional linked prototype, where they exist, are your starting point for the drill-down and coordination — productionize them rather than specifying the interaction afresh. Each prototype is a small `src/` project whose **model** (`src/model/`) promotes to `app/<name>/src/metrics.ts` ([metrics-as-code](references/shipping-patterns.md#3-metrics-as-code)): adopt the model and the `data.ts` seam as they are, and rebuild the view as components of `app/<name>/` on the app stack. Per question, take the **chosen design** — the first of these that exists, marking everything after the first as **assumed**:
+Per question take the **chosen design**, the first that exists, marking all but the first **assumed**:
 1. the combination settled in section 7 (Outcome) of its `decisions.md`;
-2. with no recorded outcome, the design whose section-4 combination matches the question's main task (section 3) most directly; break ties by the persona's moment of use, and name the runner-up under Open;
-3. with no prototype at all, run `viz-prototype` for it first, or build the chart from its `docs/visualization/encoding/q<n>.md`.
+2. the section-4 combination that matches its main task (section 3) most directly; the persona's moment of use breaks a tie, and the runner-up goes under Open;
+3. none yet: run `viz-prototype` for the question, or build from its `encoding/q<n>.md`.
 
-From `docs/visualization/domain-situation.md` pull, per persona, the three things this skill turns into a product: the **moment of use** (what they're doing when they need the answer), the **decision or action that follows**, and the **story order** of the questions (answering one leads to the next).
+Then learn the target in one interview round, in the two modes of [interview.md](../viz-domain/references/interview.md) (attended, the user answers; unattended, your recommended answers stand as **assumed**):
+- an existing app (framework, chart library, design tokens, sections; read `package.json` first) or greenfield;
+- what else is on the screens where a chart would live;
+- where the persona comes from just before;
+- a place they **go to**, or an answer that **comes to them** mid-task.
 
-Then read the target application, in one short interview round (numbered questions, a recommended answer each, in the style of [interview.md](../viz-domain/references/interview.md) — attended, the user answers; unattended, you take your own recommended answer and mark it **assumed**, per its two modes):
-- **Is there an existing app**, or is it greenfield? If it exists: its framework, charting library if any, design system/tokens, and its main sections — so the charts match it. Detect what you can from `package.json` and the repo before asking. Greenfield takes the stack in [app-stack.md](references/app-stack.md).
-- **What else is on the screens** where a chart would live — a chart never has the screen to itself in a real product.
-- **The entry point:** where does the persona come from just before they'd see this — a home screen, a search, an email alert, a link from a colleague?
-- **Go-to or comes-to:** do they want a place they *go to* (a dashboard, a report) or an answer that *comes to them* mid-task (a card, an alert, an inline panel)?
+A missing doc is no stop: without `task-abstraction.md`, take tasks from section 3 of each `decisions.md` and list the gap under Open; without `colors.md`, write it with `viz-encoding` step 7 from the colours in use.
 
-Record answers as decisions (**user**); mark what you infer **assumed**. Missing block docs don't stop you: for a missing `docs/visualization/task-abstraction.md`, take each question's tasks from section 3 of its `decisions.md` (assumed) and list the real work under Open; for a missing `docs/visualization/colors.md`, write it with `viz-encoding` step 6 from the colours the prototypes already use (assumed).
+Done when you have seen every chosen design on screen and noted for each what it shows, what can be selected on it and the smallest size it reads at; each persona's moment of use, decision and story order are quoted from `domain-situation.md`; and stack and entry point are recorded.
 
-Done when every question has a chosen design, each persona's moment-of-use, following decision and story order are pulled from the domain doc, and the target app's stack and entry point are recorded or marked **assumed**.
+### Research what the persona works in
 
-## 2. Trace the user flow
+A "normal application" means, to the persona, what they already work in. Name it from the persona up, from the domain doc and the interview:
 
-Before choosing any screen, write the **job** for each persona as a flow, because placement follows the flow, not the other way round:
+- **their tools**: what they open on a workday, starting with where their data comes from
+- **their product**: what they make with it (an article, a report, a shift handover), and a published example of one
+- **the neighbours**: other applications people in their job use on the same subject
 
-**trigger → steps the persona takes → the moment they consult the visualization → what they read → the decision or action → where they go next**
+Search the web for all three, open three to five that cover them, **screenshot and look**, working one control so the screen holds real content. From the tools, note the frame: navigation and its grouping, the controls above a chart, how time or items are picked, how one moves between charts and compares. From the product, note how a figure is stated (unit, comparison, date, source credit) and what has to leave the app to get there. Keep search terms generic: no names, project text or data from the user. Skip a site that blocks automated browsers or opens only after you accept terms or cookies, and name it in the record. Without network, say so and mark the conventions **assumed**.
 
-Take the trigger, the moment and the action from the domain doc; fill the steps from the interview. Chain the questions: the domain situation already orders them as one story (find the empty stations, then when, then compare with nearby), so the flow moves from the view that answers one question to the one that answers the next. One persona, one flow; a second persona gets its own, and where they cross is a shared screen. Keep to the **critical path** — the one sequence that matters most — not every branch. Write each flow in `decisions.md`.
+Done when the record lists the tools, product example and neighbours looked at, and each convention to take or reject with its reason.
 
-Done when each persona has one critical-path flow written, trigger to next step.
+## 2. Trace the flow
 
-## 3. Connect the charts into views, and place them on surfaces
+Write one flow per persona:
 
-Now decide, per question, how the charts combine and where they live. Two moves, both driven by the flow of step 2.
+**trigger → steps → the moment they consult the visualization → what they read → decision or action → where next**
 
-**Connect into views.** Group the questions the persona explores *together in the same moment* into one **linked view**: the KPIs it needs, its main chart (the chosen design) and the supporting charts it needs, linked so a click in one refines the others, with drill-down by period, granularity and category. Write each view's **answer path** (which numbers answer it → which chart shows the shape → what the persona asks next). Then design the dashboard's layout for the persona ([views-and-linking §3](references/views-and-linking.md#3-layout)). Collect a **layout brief** per stakeholder from the user story, the domain situation, the questions, the task ranking, the idioms and the chosen prototypes. Derive the tabs, each tab's grid and its panels from that brief, then **walk** the layout as the persona until their story runs through it without a detour. Then set the links and drill-down. The full craft — answer path, layout patterns, juxtapose vs small multiples, the drill-down and aggregation rules, and the visual rules a finished view follows — is in [views-and-linking.md](references/views-and-linking.md). Keep each chosen encoding (mark, channels, colours), adapting only what the panel and linking need (a shared scale, a highlight state), and record each change.
+Keep to the critical path. The domain doc orders the questions as one story; that order becomes the order of the views.
 
-**Place on surfaces.** A visualization is not automatically a dashboard. Match each view or chart to the persona's moment and to whether the task there is to **glance** (is anything wrong?), **explore** (why?) or **decide** (do this now). The wrong surface wastes a good chart — a deep view where they wanted a glance goes unread; a tiny card where they needed to explore sends them to export the data elsewhere.
+Done when each persona's flow runs from trigger to next step and every primary question is on it.
 
-| Surface | Lives where | Task | Size / interaction | Use when |
-|---|---|---|---|---|
-| **Overview / dashboard** | a home or monitoring screen the persona goes to | glance, then explore | full screen, linked views, drill-down | they track several things and start their day here — build it as a linked view (above) and treat it as one tab of the app |
-| **Entity detail** | the page of one item (a customer, a station, an order) | explore one thing | a panel among other facts about that item | the answer is about a specific record they've navigated to |
-| **Embedded card / widget** | inside a list, a feed, a summary row | glance | small, one message, a sparkline or a KPI with trend; click opens the full view | the chart is one signal among many on a crowded screen |
-| **In-context panel** | inside a form, a modal, a decision step | decide | shown exactly where the number changes the choice | the persona must act and the chart is the evidence for that one action |
-| **Report / export** | a generated page, a PDF, a scheduled email | review, share | static, self-explaining, no interaction | the answer is passed to someone who won't open the app |
-| **Alert** | a notification, a banner, an inbox | notice | minimal, the deviation and its recent shape | interrupt the persona only when a value crosses a line |
+## 3. Plan, agree, build
 
-Questions explored *together* share one tab as linked views; questions the persona reaches at *different moments* go on **separate tabs linked by drill-across** (click a row in the overview, its detail tab opens filtered to it). Rule of thumb: questions in the same step of the flow share a tab; questions in consecutive steps are consecutive tabs. The connection engine is the same either way — one shared selection.
+**Plan first.** Name the [kind](references/views-and-linking.md#1-principles), then follow [views-and-linking §2–3](references/views-and-linking.md#2-the-answer-path) in order. The plan opens with the application's goal in one sentence: what the persona gets done across all the questions together. Its menu, controls and ways of working follow the conventions taken in step 1.
 
-For each view or chart, write in `decisions.md`: its surface, why it fits this persona's moment and task, and what the surface constrains (size, interactivity, load time). A chart whose surface you can't name has no home yet — that's a flow or question gap for `viz-iterate`, not a screen to force it onto.
+**Agree before building.** Attended, show the plan in a short form (goal, menu, what each view holds, what is shared, what changes from today) and grill the user on it in [interview.md](../viz-domain/references/interview.md)'s rounds, asking only what the docs and prototypes leave open. Code starts once they confirm the plan; their answers become **user** rows.
 
-**Connect the screens into one product** through four connections, each recorded:
-- **Information architecture** — the dashboard's tabs, in the story order of the questions, so the flow becomes something the persona can walk; name each tab and the question(s) it serves.
-- **Drill-across** — a selection on one screen carries to another; the single most important thing that makes separate charts feel like one tool. Say what selection carries from where to where.
-- **Progressive disclosure** — overview → detail → single record, so the persona goes deeper by moving forward, not by cramming every level onto one page.
-- **Consistent visual language** — the same attribute keeps the same colour (from `docs/visualization/colors.md`, defined in `viz-encoding` step 7), mark and scale on every screen; a category blue in the overview is blue on the detail page.
+A design keeps its charts, their arrangement, its marks, channels, colours and the idioms of its `encoding/q<n>.md`. The app owns the frame: titles, navigation, the shared context, and the place and component of every control. The context needs no per-question warrant; any other added link or idiom gets its own decision row.
 
-**Decide build-vs-buy before you build** ([build vs buy](references/shipping-patterns.md#1-build-vs-buy)): buy or configure a tool when the charts are standard and the value is the data (hand it the specs and stop, as in step 4); otherwise build bespoke. An unattended run always builds the default app and records the buy alternative as an **assumed** note in `decisions.md`, so there is always a `dist/index.html` to walk.
+**Place.** Match the workspace, and anything that lives outside it, to the persona's moment:
 
-**Build the views as an app** in `app/<name>/`, on the stack and layout of [app-stack.md](references/app-stack.md): a finished dashboard where each tab is a view component, its KPI and chart panels placed on its grid from `layouts.ts`. The tab bar is the information architecture, one URL state carries the tab and the selection across a drill-across, and `colors.ts` is the shared visual language.
+| Surface | Task | Shape | Use when |
+|---|---|---|---|
+| **Workspace** | glance, then explore | full screen, linked views | they investigate things that share a time, item or category |
+| **Entity detail** | explore one thing | a panel among facts about that item | the answer is about one record they navigated to |
+| **Card** | glance | one message; click opens the full view | one signal among many on a crowded screen |
+| **In-context panel** | decide | beside the choice it changes | the chart is the evidence for one action |
+| **Report** | review, share | static, self-explaining | the reader will never open the app |
+| **Alert** | notice | the deviation and its recent shape | a value crossing a line should interrupt them |
 
-**Every chart fits any data.** It shows its title, names, values with units and dates, nothing else. A label on a mark is `value unit`, on marks set before the rows are read (every bar, highest, lowest, latest, selected). A highlighted area or threshold start is a rule on the loaded rows (a percentile) or a number from outside the data, never a range read off today's rows. Full rule: [interaction-craft.md](../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own).
+One screen is the default. A second screen holds what shares no key with the workspace or is met at a different moment; a drill-across carries the context there, and each attribute keeps its colour, mark and scale. Record each screen's surface, why it fits, and what it constrains. A chart with no nameable surface goes to `viz-iterate`.
 
-Done when every view has its charts, links and drill-down set, every panel's place is traced to a fact in the layout brief and the persona walk passes, every view or chart has a named surface it fits, the screens are connected by nav, drill-across, progressive disclosure and shared encoding, and the app passes the build-and-check of [app-stack.md §4](references/app-stack.md#4-build-and-check).
+**Build.** First decide [build vs buy](references/shipping-patterns.md#1-build-vs-buy): when the charts are standard and the value is the data, hand the tool the specs, record that, and stop. Otherwise build `app/<name>/` with shadcn/ui on [app-stack.md](references/app-stack.md); inside an existing app with its own component library, use theirs. If your skills list has no `shadcn` skill, ask the user to run `npx skills add shadcn/ui -g` before you build; unattended, build with the shadcn CLI alone and list the missing skill under Open. An unattended run always builds, and records the buy option as **assumed**. Every chart holds for [any data](../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own): names, values, units and dates only.
 
-## 4. Hand off to the build
+Done (a lone card, panel or alert skips the first two) when every chosen design is whole in its view, a selection made in one view still holds in the next, the [walk](references/views-and-linking.md#36-walk-it-as-the-persona) passes, and the [build and check](references/app-stack.md#4-build-and-check) passes.
 
-The views, screens and placement are now specified — that is this skill's output. What remains is ordinary production engineering, which the team's build owns; this skill's job is to **specify** it clearly and hand it over, not to hand-code it. Decide build-vs-buy, then write the shipping spec as decisions in `app/<name>/decisions.md`, each pointing at the pattern that implements it in [shipping-patterns.md](references/shipping-patterns.md):
+## 4. Hand off
 
-- **Build vs buy** — decided in step 3 before the build; write its reason here: why bespoke earns its keep, since the most productive move is often *not* to hand-build a chart ([build vs buy](references/shipping-patterns.md#1-build-vs-buy)). **Buy or configure** a tool (Metabase, Evidence, Rill, an embeddable) when the chart is fairly standard over tabular data and the value is the data, not the picture — hand it the task, encoding and metric specs, and stop. **Build bespoke** when the visualization is part of the product's own value, the encoding is something no template does well, or it must live inside a specific screen and interaction.
-- **The shipping spec** (on the build path) — name each of these so the build can implement it; the app bundles its data at build time, so each is new work:
-  - **Live data** — the [data seam](references/shipping-patterns.md#2-the-data-seam): the charts keep their props and row shape, only `src/data.ts` changes, rows arrive from a scheduled file, an API or a query, and period/granularity/category become parameters.
-  - **Metrics once** — each derived attribute defined a single time as a [SQL view, dbt/semantic model or shared module](references/shipping-patterns.md#3-metrics-as-code) the charts import, so it can't drift or fail to reconcile across granularity.
-  - **Components in the stack** — on the default stack the app's components are the hand-off; for a team on another framework, name the [port of each chart](references/shipping-patterns.md#4-framework-handoff), D3 still doing the math and the framework owning the DOM, the step-3 links one shared selection.
-  - **Real states and scale** — the [states](references/shipping-patterns.md#5-states-and-scale) the prototype never had (loading, empty, filtered-to-empty, error, stale, access-denied), and a row-count budget per chart (SVG to ~10k marks; aggregate or move to canvas beyond that).
-  - **The action** — every view leads to an action, the last mile where dashboards die; specify the one critical-path action end to end — trigger, server-side permission check, write to the operational system, a countable trace ([wiring the action](references/shipping-patterns.md#6-wiring-the-action)).
-  - **Deploy and instrument** — where the persona actually reaches it (a URL, an embed, the alert/report channel), behind the product's auth; the usage events to emit; and the **one success metric** that would show the thing changed a decision, not just that a chart rendered ([deploy and instrument](references/shipping-patterns.md#7-deploy-and-instrument)). That metric is the real downstream validation, and the signal `viz-iterate` reads when a view goes unused.
+Write the shipping spec as decision rows in the record:
 
-A view whose action or home you still can't name is a flow or question gap, not a build task: hand it to `viz-iterate`, don't ship a dead end.
+- **Build vs buy**, with its reason.
+- **Live data** through the [data seam](references/shipping-patterns.md#2-the-data-seam): props and row shape stay, `src/data.ts` changes.
+- **Metrics once**: each derived attribute [defined in one place](references/shipping-patterns.md#3-metrics-as-code).
+- **Components**: on the default stack they are the hand-off; on another framework, the [port of each chart](references/shipping-patterns.md#4-framework-handoff).
+- **States and scale**: the [states the prototypes lack](references/shipping-patterns.md#5-states-and-scale) and a row budget per chart.
+- **Action**: the one critical-path [action end to end](references/shipping-patterns.md#6-wiring-the-action). An action taken outside the software is named and needs no button.
+- **Deploy and instrument**: where the persona reaches it, the usage events, and the **one success metric** that shows a decision changed ([pattern](references/shipping-patterns.md#7-deploy-and-instrument)).
 
-Done when build-vs-buy is decided with a reason, and the shipping spec — data seam, single-definition metrics, framework components, real states, the critical-path action and where it deploys with its one success metric — is written as decisions the build can follow.
+Done when each bullet has its row. A view whose action or home stays unnamed goes to `viz-iterate`.
 
-## 5. Record the decisions
+## 5. Close the record
 
-Write `app/<name>/decisions.md`, following [decisions-template.md](references/decisions-template.md): `# Application decisions: <product name>`, then decisions as `| A<n> | decision | source |` rows across its sections 0–10 (Purpose, Flows, Views, KPIs and drill-down, Surfaces and screens, Build, Action, Deploy and instrument, Open, Feedback, Outcome).
-
-Done when every section of the template is filled or marked none, and every **assumed** decision appears in Open.
+Done when every section of the template is filled or marked none, Outcome says what was built, checked and left unchecked, and every **assumed** row appears in Open.
 
 ## 6. Let the user react
 
-**Unattended** (`viz-auto` runs you): there is no one to walk through it. Skip the walk-through, run only the upstream-fit check below, and let the conductor's hand-back stand in for the reaction; every call you would have confirmed is already an **assumed** row in Open. **Attended:** walk the user through the **flow**, not the screens in isolation: here's where the persona starts, the view they reach and what its KPIs say, why each chart is there and how a click refines the others, and — from the shipping spec — where it would read live data, the states it must survive, the action it writes, and the event that would tell us they used it. Ask, per flow: does each view answer its question within five seconds; could any chart or KPI go without being missed; does the chart appear where they'd be looking, at the right size; is the placement and the shipping spec right for how your team builds. When it's built and used for real, the warning signs are concrete: nobody opens a view, people export the data to answer elsewhere, the persona can't reach it, or the usage events stay flat. An unused view or a flat metric is a flow or question problem, not a code one — hand off to `viz-iterate` (`viz-domain` or `viz-data-abstract`) instead of adding a chart. Revise the views and `decisions.md` each round, and stop when the placement and the shipping spec are right.
+**Unattended** (`viz-auto` runs you): run the upstream-fit check below; the conductor's hand-back stands in for the reaction.
 
-**Before you ship, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on the placed views: do they still serve the outer blocks — the domain question and the real need, the persona and their moment of use, the primary tasks, the data? Record the answers in the app's `decisions.md` section 8 (Open), under the assumed rows. If any fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here. (This is the immediate check before shipping; the downstream check — is it actually used? — comes after, below.)
+**Attended:** walk the user through the flow: the opening numbers, each view, why each chart is there, what a selection carries to the next view, then from the spec the live data, states, action and usage event. Ask: does each view answer within five seconds; could anything go unmissed; is it where they would look, at the right size; does the spec fit how the team builds? Revise and ask again until they accept placement and spec.
 
-**You are here → what to do next.** This is the last block of the suite, so there is no next skill to run (print this note only when the user called this skill directly). The connected, placed views and their shipping spec are in `app/<name>/`; hand that to your build to make it real software, put it in front of the real persona, and watch the one success metric. When a view goes unused or the metric stays flat, that's a question or data problem — take it back through `viz-iterate`, not another chart.
+In real use, an unopened view, exports to answer elsewhere or a flat metric point to the question or the data: send them to `viz-iterate` rather than adding a chart.
+
+**Upstream-fit:** run the [check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check) on the placed views and record the answers in section 8 (Open). A failure belongs to that outer block: re-open it with `viz-iterate`.
+
+**You are here → what to do next** (print only when the user called this skill directly). The workspace is in `app/<name>/`, its shipping spec in the record. Hand both to your build, put it in front of the persona and watch the success metric.

@@ -41,7 +41,7 @@ There are two ways to run it.
 
 **Autonomous (AFK).** Ask for `viz-auto` and leave it. It runs every step without asking and comes back with an app and the list of what it assumed. You review at the end, and `viz-iterate` changes what you disagree with.
 
-Either way, what it learned is in `docs/visualization/` and each design choice is in `decisions.md`. In either mode you can also ask `viz-benchmark` to score a page.
+Either way, what it learned is in `docs/visualization/` and each design choice is in `decisions.md`. `viz-auto` scores its own prototypes with `viz-benchmark`; working step by step, you ask for it.
 
 ## How these rules were made
 
@@ -75,6 +75,12 @@ As a Claude Code plugin:
 /plugin install viz-engineering-skills@viz-engineering-skills
 ```
 
+Then add shadcn's official skill, which `viz-prototype` and `viz-integrate` use for the controls around the charts (it is a separate project, so the commands above do not bring it):
+
+```bash
+npx skills add shadcn/ui -g
+```
+
 Install all of the skills: they link to each other's reference files. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
 
 ## The skills
@@ -90,13 +96,14 @@ Ask in plain words and the agent picks the skill, or call one by name, such as `
 | [`viz-encoding`](skills/viz-encoding) | "Which chart fits this?" | Marks, channels, layout and interaction, decided together |
 | [`viz-prototype`](skills/viz-prototype) | "Build me a page for Q2" | One interactive page per question, running any missing step first |
 | [`viz-iterate`](skills/viz-iterate) | "The right chart is confusing" | Fixes the earliest step behind your feedback |
-| [`viz-integrate`](skills/viz-integrate) | "Combine Q1 and Q2 and ship it" | One linked React and D3 app, or your framework, with a spec |
+| [`viz-integrate`](skills/viz-integrate) | "Combine Q1 and Q2 and ship it" | One app where a shared selection drives every view, in React and D3 or your framework, with a spec |
 | [`viz-benchmark`](skills/viz-benchmark) | "How good is this page?" | Scores it 0 to 100 at each level of the model and compares versions |
 
 ## Requirements
 
 - **Node 20+ and npm** (with network) for `viz-prototype`, `viz-integrate` and `viz-auto`, which build with TypeScript, Vite and D3.
 - **Python 3** with the [`markdown`](https://pypi.org/project/Markdown/) package for the overview pages (`pip install markdown`), and a headless Chrome, Chromium, Brave or Edge so the agent can look at what it builds. `python skills/viz-auto/scripts/preflight.py` reports what your machine has.
+- **[shadcn/ui](https://ui.shadcn.com/)** around every chart `viz-prototype` and `viz-integrate` build (the charts themselves stay plain D3): the CLI installs the components into the project, and its [skill](https://ui.shadcn.com/docs/skills) teaches the agent to use them. The preflight says when the skill is missing.
 - **No server.** Each prototype is a single HTML file with your data inlined, opened from disk.
 
 ## Credits

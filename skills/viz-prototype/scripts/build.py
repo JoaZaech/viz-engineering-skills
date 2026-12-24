@@ -628,7 +628,7 @@ def check_decisions(f):
         print(f"{f.name}/decisions.md: section headings must be '## N. Name' for N=1..{len(SECTION_NAMES)} ({'; '.join(why)})")
 
 
-KIT_IMPORT = re.compile(r"""from\s*["'][./]+/kit/kit(?:\.ts)?["']""")
+KIT_IMPORT = re.compile(r"""from\s*["'][./]+/kit/kit(?:\.tsx?)?["']""")
 OWN_CHROME = [
     ("control", re.compile(r"""<(?:button|select|input|fieldset)\b|(?:createElement|append|insert|join)\(\s*["'](?:xhtml:)?(?:button|select|input|fieldset)["']""")),
     ("heading", re.compile(r"""<h[1-6]\b|(?:createElement|append|insert|join)\(\s*["'](?:xhtml:)?h[1-6]["']""")),

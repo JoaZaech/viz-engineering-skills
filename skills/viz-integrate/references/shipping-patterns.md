@@ -85,14 +85,14 @@ The guiding move is almost always to **aggregate upstream**: a chart shows a sha
 
 ## 6. Wiring the action
 
-The persona looks at the chart to *do* something; that action is the product's value and the last mile where dashboards fail, because the insight never reaches the system that acts. Wire the one action on the critical path all the way through:
+The persona looks at the chart to *do* something; that action is the product's value and the last mile where dashboards fail, because the insight never reaches the system that acts. Wire the one action on the critical path all the way through. An action the persona takes outside the software (writing the article, briefing a team) needs no button here: name it, and measure it where it happens.
 
 1. **Trigger** — the control the persona uses because of what they saw (a button, a row action, a filter hand-off to another screen, "create task", "adjust budget", "notify").
 2. **Permission check** — can this user take this action, enforced on the server.
 3. **The write** — call the operational system (your API, a ticketing tool, a workflow). Optimistic UI is fine, but confirm, and roll back visibly on failure.
 4. **Record** — leave a trace (an audit row, an event) so the action is auditable and countable in §7.
 
-If you genuinely cannot make the action real yet (the operational system isn't there), say so and ship the chart read-only *with the gap named in `decisions.md`*, rather than dressing a stub as done. A permanent dead-end chart is a block-1 problem for `viz-iterate`, not a styling fix.
+If you genuinely cannot make the action real yet (the operational system isn't there), say so and ship the chart read-only *with the gap named in the app's record (`docs/visualization/application.md`)*, rather than dressing a stub as done. A permanent dead-end chart is a block-1 problem for `viz-iterate`, not a styling fix.
 
 ## 7. Deploy and instrument
 

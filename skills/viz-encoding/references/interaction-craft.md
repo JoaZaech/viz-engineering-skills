@@ -46,7 +46,7 @@ Pages belong together because the same thing means and does the same everywhere.
 | **Interactions**: hover, click to select, the legend switch, the controls and their options | this file, the Shared controls table | the [page kit](../../viz-prototype/kit/README.md) |
 | **Scales**: the same variable on the same kind of axis, rescaled by the same gestures | [Scales](#scales) | the page kit |
 
-**Each question decides its own page**: which charts, how large, side by side or stacked, whether there are KPIs and where they sit, where the legend goes. Work it out from the question; two questions with the same page skeleton need a reason. Three things hold wherever the parts sit:
+**Each question decides its own prototype page** (the app keeps each whole and adds what they share, in [views-and-linking §3](../../viz-integrate/references/views-and-linking.md#3-the-workspace)): which charts, how large, side by side or stacked, whether there are KPIs and where they sit, where the legend goes. Work it out from the question; two questions with the same page skeleton need a reason. Three things hold wherever the parts sit:
 
 - **The title is top left** and names the subject and unit (`Bike trips per day by station`), with the controls at its right. When two charts have different units, each chart title carries its own. A fixed comparison window belongs in the chart title.
 - **Parts share edges.** Every part is a cell of the page's grid.

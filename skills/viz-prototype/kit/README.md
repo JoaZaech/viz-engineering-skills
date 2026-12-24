@@ -2,12 +2,28 @@
 
 The parts, axes and interactions every prototype in a project shares. **Each question decides its own page: which charts, how they are laid out, whether there are KPIs and where they sit.** The rules behind it are in [interaction-craft.md](../../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own).
 
-**Set up once per project, before any question is built:** copy the `.ts` files and `kit.css` to `prototypes/kit/`, run `npm i @fontsource/ibm-plex-sans` and `npm i -D @types/node`, and put the values of `docs/visualization/colors.md` into the `:root` block of `prototypes/kit/kit.css`. In `tsconfig.json` add `"kit"` to `include` and `"node"` to `types`. Install `d3` and, as dev dependencies, `typescript vite vite-plugin-singlefile @types/d3`, and write `prototypes/vite.config.ts`, which builds one question's page at a time:
+The kit is React with [shadcn/ui](https://ui.shadcn.com/) around the charts: controls, legend, chip, buttons and panel cards. A question writes D3 into the panels and nothing else, so its charts carry to any app.
+
+**Set up once per project, before any question is built:** copy the `.ts` and `.tsx` files and `kit.css` to `prototypes/kit/` and `components.json` to `prototypes/`, then put the values of `docs/visualization/colors.md` into the first `:root` block of `prototypes/kit/kit.css`. In `prototypes/`:
+
+```bash
+npm i d3@7 react react-dom radix-ui class-variance-authority lucide-react @fontsource/ibm-plex-sans   # the CLI below does not install what its components import
+npm i -D typescript vite vite-plugin-singlefile @vitejs/plugin-react tailwindcss @tailwindcss/vite tw-animate-css shadcn @types/d3 @types/react @types/react-dom @types/node
+npx shadcn@latest add button card checkbox select slider toggle-group --yes   # after tsconfig.json exists; writes kit/ui/
+```
+
+`tsconfig.json` needs `"jsx": "react-jsx"`, `"paths": { "@/*": ["./*"] }`, `"node"` in `types` and `"kit"` in `include`. `vite.config.ts` builds one question's page at a time:
 
 ```ts
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
 import { viteSingleFile } from "vite-plugin-singlefile";
 const q = process.env.Q!; // the question's folder
-export default { plugins: [viteSingleFile()], build: { outDir: `${q}/dist`, rollupOptions: { input: `${q}/app.html` } } };
+export default {
+  plugins: [react(), tailwindcss(), viteSingleFile()],
+  resolve: { alias: { "@": import.meta.dirname } },
+  build: { outDir: `${q}/dist`, rollupOptions: { input: `${q}/app.html` } },
+};
 ```
 
 The `build` script runs, for each folder: `Q=<folder> vite build && mv <folder>/dist/<folder>/app.html <folder>/index.html && rm -r <folder>/dist`.
@@ -97,3 +113,7 @@ On a narrow screen everything stacks in the order of `areas`.
 - Chart text uses the kit's classes: `tick` on axis text, `value` on emphasised numbers, `gridline` and `zero` on lines. Set no font size in a question.
 - `page` throws on a third control, a fifth KPI, an unknown control, or a layout that leaves a panel out. Change the design, not the kit.
 - `app.html` needs only an empty `<body>` and the script tag. `?thumb` is handled.
+
+## In an app
+
+An app shows a question's charts unchanged, inside its own frame: export the question's `PageSpec` from its `src/`, and call `page(spec, { into: element, onState })`. The kit then draws the panels alone, with no title, controls or legend. The app's controls call `ui.set({ … })`, `onState` reports what was picked on a chart, and `ui.close()` takes it down when the view goes.
