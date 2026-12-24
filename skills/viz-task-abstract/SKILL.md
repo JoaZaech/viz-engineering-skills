@@ -6,13 +6,13 @@ description: >-
 
 Translate each domain question into one or more **abstract tasks**: an *action* on a *target* in named *data*. Abstract tasks are domain-independent, so the encoding can be chosen and judged against them; a question still in domain words ("which stations run empty?") can't be checked against a chart, an abstract task ("locate + extremes + bike count per station and hour") can.
 
-You are in **block 2, Data/task abstraction** (the task part, "Why?") of [visualization-blocks.md](../viz-domain/references/visualization-blocks.md). It needs block 1 (`docs/domain-situation.md`, from `viz-domain`) and the data part (`docs/data-abstraction.md`, from `viz-data-abstract`); if either is missing, run that skill first. Charts, marks and colours are deferred to `viz-encoding`.
+You are in **block 2, Data/task abstraction** (the task part, "Why?") of [visualization-blocks.md](../viz-domain/references/visualization-blocks.md). It needs block 1 (`docs/visualization/domain-situation.md`, from `viz-domain`) and the data part (`docs/visualization/data-abstraction.md`, from `viz-data-abstract`); if either is missing, run that skill first. Charts, marks and colours are deferred to `viz-encoding`.
 
 Vocabulary (actions at three levels, targets, chained tasks), worked examples and what makes an abstraction good: [task-types.md](references/task-types.md). The vocabulary is a starting point, not a form to fill in: a good abstraction is **precise**, **shared with the domain expert** and **testable**, whichever words it uses. If Munzner's terms are too coarse for the data (graph or spatio-temporal tasks), borrow from the taxonomies listed there and say so; if nothing fits, describe the task in plain words rather than forcing a label. Output format: [task-abstraction-template.md](references/task-abstraction-template.md).
 
 ## 1. Ground
 
-Read the domain questions, each with its **real need** (what the user will do with the answer) and source, from `docs/domain-situation.md`, and the attribute card from `docs/data-abstraction.md`.
+Read the domain questions, each with its **real need** (what the user will do with the answer) and source, from `docs/visualization/domain-situation.md`, and the attribute card from `docs/visualization/data-abstraction.md`.
 
 Done when every domain question and every kept, derived and dropped attribute is known.
 
@@ -41,7 +41,7 @@ Done when the primaries are confirmed and every doubt is confirmed by the user (
 
 ## 4. Consistency check
 
-Data and task abstraction must fit each other. Go through this list and fix the tasks, or `docs/data-abstraction.md`, until every item holds:
+Data and task abstraction must fit each other. Go through this list and fix the tasks, or `docs/visualization/data-abstraction.md`, until every item holds:
 
 - Every attribute in a primary task appears on the data card, as raw or derived attribute.
 - Every derived attribute is needed by at least one task.
@@ -52,13 +52,13 @@ Data and task abstraction must fit each other. Go through this list and fix the 
 - Each primary task can be answered with the data; if only partly, say which part cannot.
 - The visualized dataset type fits the primary tasks (a task about paths or neighbours needs a network, even if the file is a table).
 
-When a fix touches the data card, edit `docs/data-abstraction.md` in place, so both docs stay true. Only add to the card (a derived attribute a task needs, a row marked assumed if the user hasn't confirmed it); changing or removing what the card already says is a revision, left to `viz-iterate`.
+When a fix touches the data card, edit `docs/visualization/data-abstraction.md` in place, so both docs stay true. Only add to the card (a derived attribute a task needs, a row marked assumed if the user hasn't confirmed it); changing or removing what the card already says is a revision, left to `viz-iterate`.
 
 Done when every item is ticked or carries a stated exception.
 
 ## 5. Write
 
-Fill [task-abstraction-template.md](references/task-abstraction-template.md) into `docs/task-abstraction.md`: one block per question, the summary table, the ranking with primaries, the consistency checklist, decisions (D1, D2, …) and assumptions (O1, O2, …).
+Fill [task-abstraction-template.md](references/task-abstraction-template.md) into `docs/visualization/task-abstraction.md`: one block per question, the summary table, the ranking with primaries, the consistency checklist, decisions (D1, D2, …) and assumptions (O1, O2, …).
 
 Finish with the primary tasks as one line each, what changed after the real-need checks, and any question the data cannot answer.
 
@@ -66,4 +66,4 @@ Finish with the primary tasks as one line each, what changed after the real-need
 
 **If the user called this skill directly, run the [cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check)** with `viz-encoding` as the next block.
 
-**You are here → what to do next.** The task abstraction is written to `docs/task-abstraction.md`. Next: run **`viz-encoding`** to design block 3 for each primary task — its visual encoding and interaction idioms together, as one combination — in a fresh session if you like (`/clear`: the docs carry everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)
+**You are here → what to do next.** The task abstraction is written to `docs/visualization/task-abstraction.md`. Next: run **`viz-encoding`** to design block 3 for each primary task — its visual encoding and interaction idioms together, as one combination — in a fresh session if you like (`/clear`: the docs carry everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)

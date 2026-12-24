@@ -39,7 +39,7 @@ Hold the parts as commented sections within one file (`// Q1`, `// Q3`, …) whi
 A model is done when its numbers are **pinned** — asserted against a value known from outside the code. Without this the algorithm block has not done its job, because a finished-looking chart is trusted and a wrong figure on it misleads more than any rough sketch would.
 
 What to pin:
-- **The documented totals and shares.** Reload the real data file in the test and reproduce the figures in `docs/data-abstraction.md` and `docs/task-abstraction.md` exactly: the row count, each documented total, each rounded share. These come from the block docs or your own profiling of the data, never from the model's own output (that would pin a bug to itself).
+- **The documented totals and shares.** Reload the real data file in the test and reproduce the figures in `docs/visualization/data-abstraction.md` and `docs/visualization/task-abstraction.md` exactly: the row count, each documented total, each rounded share. These come from the block docs or your own profiling of the data, never from the model's own output (that would pin a bug to itself).
 - **The edge cases**, each hand-checked: the empty group (a share over `n = 0` is 0, not `NaN`), the single-item bin, the last row with no "next" neighbour (a `null` the view must then handle), the tie in a sort, the thin-evidence group (`n` below the threshold).
 - **The joins between parts**, when parts must reconcile: when one part is a filtered or re-grouped view of another, assert the two agree, so a change to one can't silently drift from the other.
 

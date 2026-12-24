@@ -26,10 +26,10 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 
 | Block | Skill | Answers | Output | Next |
 |---|---|---|---|---|
-| [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/domain-situation.md` | `viz-data-abstract` |
-| [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/data-abstraction.md` | `viz-task-abstract` |
-| [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/task-abstraction.md` | `viz-encoding` |
-| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves as one combination: visual encoding and interaction idiom together) | How is each view drawn, and how do you interact with it? | `docs/encoding/q<n>.md` per question, `docs/colors.md` (+ `docs/shared-encoding.md` for several questions) | `viz-prototype` |
+| [1. Domain situation](#1-domain-situation) | `viz-domain` | Who? What do they need? | `docs/visualization/domain-situation.md` | `viz-data-abstract` |
+| [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/visualization/data-abstraction.md` | `viz-task-abstract` |
+| [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/visualization/task-abstraction.md` | `viz-encoding` |
+| [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves as one combination: visual encoding and interaction idiom together) | How is each view drawn, and how do you interact with it? | `docs/visualization/encoding/q<n>.md` per question, `docs/visualization/colors.md` (+ `docs/visualization/shared-encoding.md` for several questions) | `viz-prototype` |
 | [4. Algorithm](#4-algorithm) | `viz-algorithm` | How is it computed, and is it correct? | the model (pure, tested compute functions the view imports); promotes to `app/<name>/src/metrics.ts` | `viz-prototype` builds the view on it |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
@@ -57,11 +57,15 @@ The mechanics are one shared contract in [interview.md](interview.md): rounds, r
 
 One project, one tree. Every skill writes into this layout; none invents its own paths.
 
-**The project root** is the folder that holds `docs/`, `prototypes/` and `app/`. It is the cwd when the cwd already has `docs/` or `prototypes/`; otherwise it is the dataset's own folder (a dataset in `examples/rides/data.csv` gives the root `examples/rides/`). Work from it (`cd` there) and say which folder it is. `<name>` for `app/<name>/` is a short kebab-case product name, the same everywhere it is written. A prototype folder is `q<n>-<slug>` (the domain question's number and a one- or two-word slug, `q1-months`), one per domain question that owns a primary task.
+**The project root** is the folder that holds `docs/visualization/`, `prototypes/` and `app/`. It is the cwd when the cwd already has `docs/visualization/` or `prototypes/`; otherwise it is the dataset's own folder (a dataset in `examples/rides/data.csv` gives the root `examples/rides/`). Work from it (`cd` there) and say which folder it is. `<name>` for `app/<name>/` is a short kebab-case product name, the same everywhere it is written. A prototype folder is `q<n>-<slug>` (the domain question's number and a one- or two-word slug, `q1-months`), one per domain question that owns a primary task.
+
+The rest of `docs/` belongs to the project and other tools; the suite writes only in `docs/visualization/`.
+
+**An older project** keeps the suite's files directly in `docs/`. Before reading or writing any of them, move them into `docs/visualization/` (`git mv` when tracked) and say so: exactly the names in the tree below, plus `.previous/`, and only those whose content is the suite's (a `domain-situation.md` with its Q rows, not a same-named file from another tool).
 
 ```
 project/
-  docs/                      # the specs: one per block, plus the shared contracts
+  docs/visualization/        # the suite's own folder: one spec per block, plus the shared contracts
     domain-situation.md        # block 1             (viz-domain)
     data-abstraction.md        # block 2, data       (viz-data-abstract)
     task-abstraction.md        # block 2, task       (viz-task-abstract)
@@ -96,8 +100,8 @@ project/
 
 A request to build again what is already built ("rebuild", "redo", "start over", or a build of q1 when a `q1-*` folder exists) is a **rebuild**, and the old version must not shape the new one. Only a request to continue an unfinished run, or to change the current page (`viz-iterate`), reads it.
 
-- **Keep and read** what is given: the data, `docs/domain-situation.md` (the persona and q1, q2, …), `docs/data-abstraction.md` and `docs/task-abstraction.md`.
-- **Delete without opening**, for each question being rebuilt: `prototypes/q<n>-*/` and `docs/encoding/q<n>.md`. When every question is rebuilt, also `docs/colors.md`, `docs/shared-encoding.md`, everything else in `prototypes/` except `data/`, and `app/<name>/`; otherwise those shared files stay and are read. Find them by name only. Delete only what the suite wrote: an app placed in the user's own codebase stays.
+- **Keep and read** what is given: the data, `docs/visualization/domain-situation.md` (the persona and q1, q2, …), `docs/visualization/data-abstraction.md` and `docs/visualization/task-abstraction.md`.
+- **Delete without opening**, for each question being rebuilt: `prototypes/q<n>-*/` and `docs/visualization/encoding/q<n>.md`. When every question is rebuilt, also `docs/visualization/colors.md`, `docs/visualization/shared-encoding.md`, everything else in `prototypes/` except `data/`, and `app/<name>/`; otherwise those shared files stay and are read. Find them by name only. Delete only what the suite wrote: an app placed in the user's own codebase stays.
 - **Never fetch an old version** (git history, another branch, a backup or a copy elsewhere) for its style, code or wording. If this session has already read one, build in a fresh subagent that gets only the kept docs.
 - **Say what is deleted** before building: the paths, and that the feedback recorded in them goes too, recoverable only if it was committed.
 
@@ -112,10 +116,10 @@ Each block can be validated two ways:
 
 A block nests inside the ones around it, so its output is only right while it still serves them — and a wrong outer choice propagates inward unseen unless each block re-checks the outer ones it depends on. So **before you write any block's doc — and before `viz-prototype` shows a design or `viz-integrate` ships a view — hold the output against the outer blocks** and answer, in one line each (only the blocks that exist upstream of yours):
 
-- **Domain** — does this still answer the domain question *and the real need behind it* (`docs/domain-situation.md`), not a neighbouring question it drifted toward?
+- **Domain** — does this still answer the domain question *and the real need behind it* (`docs/visualization/domain-situation.md`), not a neighbouring question it drifted toward?
 - **Persona** — can *this* user read and use it in their moment of use, at the chart literacy the domain doc records? A design the persona can't read is wrong here, however elegant.
-- **Task** — does it serve the primary task, the right action on the right target (`docs/task-abstraction.md`)?
-- **Data** — does the data actually support it (`docs/data-abstraction.md`): the attribute types, the real counts, the aggregate's integrity?
+- **Task** — does it serve the primary task, the right action on the right target (`docs/visualization/task-abstraction.md`)?
+- **Data** — does the data actually support it (`docs/visualization/data-abstraction.md`): the attribute types, the real counts, the aggregate's integrity?
 
 Record the four answers in the block's own **Upstream-fit** section (every block doc template has one; the prototype's is in `decisions.md` section 4, the app's in its Open section), so the self-check is visible, not assumed. If any answer is **no**, the design is wrong at *that outer block*, not at yours: re-open it with `viz-iterate` (it re-runs from the earliest wrong block) rather than patching inward. This is the nested model's core discipline — each block earns its place by re-passing the ones around it.
 
@@ -123,7 +127,7 @@ Record the four answers in the block's own **Upstream-fit** section (every block
 
 The docs are the only hand-off between blocks, so a doc is done only when a reader who never saw your conversation can run the next block from it. When a person drives a block, the interview lives in the chat, and whatever the doc leaves out is lost once the session ends or the next block starts in a fresh one. So **after the block writes its doc and its upstream-fit check, have the doc read cold** while the conversation that can fill its gaps is still here:
 
-1. Launch one fresh subagent (the Agent tool). Brief it with the project root, every doc in `docs/` so far, and the next block's `SKILL.md` (the skill names it), and nothing from the chat. Its job: read only those files, walk the next block's steps as far as the docs take it, and list every point where it would have to guess: a term used but never defined, a decision referred to but not recorded, a question without its real need or source, a number without its origin, two docs that disagree. Each item cites its doc and line. It edits nothing.
+1. Launch one fresh subagent (the Agent tool). Brief it with the project root, every doc in `docs/visualization/` so far, and the next block's `SKILL.md` (the skill names it), and nothing from the chat. Its job: read only those files, walk the next block's steps as far as the docs take it, and list every point where it would have to guess: a term used but never defined, a decision referred to but not recorded, a question without its real need or source, a number without its origin, two docs that disagree. Each item cites its doc and line. It edits nothing.
 2. Resolve each item in the doc: what the conversation settled goes in as a D row, a definition or the missing field; what nobody settled goes to the user, or in as an O row.
 
 Done when every item on the reader's list is in the doc. Run it when a person called the block directly; when `viz-auto` or `viz-prototype` runs the block as a step, the next stage's fresh subagent is already the cold reader. Without a subagent tool, say the check was skipped.
@@ -168,7 +172,7 @@ This block later links tasks → data → design, so the result is useful, trust
 
 **Outcome:** design decisions on visual encoding and interaction.
 
-**One skill, one combined decision.** Munzner pairs visual encoding and interaction idiom as one level, so one skill runs the whole block: `viz-encoding` decides, per task, the visual encoding — the diagram, mark, channels and composition (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)) — **and** the interaction idioms that go with it (manipulate, facet, reduce; Reference: [handling-complexity.md](../../viz-encoding/references/handling-complexity.md)) **together**, because the chart you read at a glance and the way you manipulate it are one design, not a still image with interaction added later. It writes one `docs/encoding/q<n>.md` per question, each designed from that question's own task, so a later question is never a copy of an earlier one. `viz-prototype` then builds one combined, interactive prototype per question from its file, and `viz-integrate` combines the views (overview first, then drill-down and details on demand) and ships them into the application. Deciding the encoding without its idioms is **half** of block 3, not a finished block.
+**One skill, one combined decision.** Munzner pairs visual encoding and interaction idiom as one level, so one skill runs the whole block: `viz-encoding` decides, per task, the visual encoding — the diagram, mark, channels and composition (Reference: [marks-channels.md](../../viz-encoding/references/marks-channels.md)) — **and** the interaction idioms that go with it (manipulate, facet, reduce; Reference: [handling-complexity.md](../../viz-encoding/references/handling-complexity.md)) **together**, because the chart you read at a glance and the way you manipulate it are one design, not a still image with interaction added later. It writes one `docs/visualization/encoding/q<n>.md` per question, each designed from that question's own task, so a later question is never a copy of an earlier one. `viz-prototype` then builds one combined, interactive prototype per question from its file, and `viz-integrate` combines the views (overview first, then drill-down and details on demand) and ships them into the application. Deciding the encoding without its idioms is **half** of block 3, not a finished block.
 
 **Inside:** [Data/task abstraction](#2-datatask-abstraction) · **Feeds into:** [Algorithm](#4-algorithm)
 
@@ -179,6 +183,6 @@ This block later links tasks → data → design, so the result is useful, trust
 - Keep idiom design separate from implementation: block 3 decides *what* is drawn and *how* you interact; this block decides *how it is computed*, in code the view merely imports.
 - Some idioms may not be feasible at the algorithm level (an interaction too slow, a mark count too high at this N); if so, revisit [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) rather than weakening the idiom in the implementation.
 
-**Skill:** `viz-algorithm` · Reference: [algorithm-layer.md](../../viz-algorithm/references/algorithm-layer.md). Its output is the **model**: one module of pure, render-agnostic functions that turn the raw rows into exactly what the view draws, with every non-trivial calculation pinned by a test against a known number. This is the one block whose hand-off is **code, not a `docs/` spec** — the view (`viz-prototype`) imports the model directly, and it promotes into `viz-integrate`'s `src/metrics.ts` unchanged. It keeps the computation out of the view, so the view can scale across iterations and the math can be verified on its own. At the modest data sizes the other blocks assume, step 4's large-N strategy is skipped and D3/SVG draws directly; the block's work is then purely the clean, verified model.
+**Skill:** `viz-algorithm` · Reference: [algorithm-layer.md](../../viz-algorithm/references/algorithm-layer.md). Its output is the **model**: one module of pure, render-agnostic functions that turn the raw rows into exactly what the view draws, with every non-trivial calculation pinned by a test against a known number. This is the one block whose hand-off is **code, not a `docs/visualization/` spec** — the view (`viz-prototype`) imports the model directly, and it promotes into `viz-integrate`'s `src/metrics.ts` unchanged. It keeps the computation out of the view, so the view can scale across iterations and the math can be verified on its own. At the modest data sizes the other blocks assume, step 4's large-N strategy is skipped and D3/SVG draws directly; the block's work is then purely the clean, verified model.
 
 **Inside:** [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom)

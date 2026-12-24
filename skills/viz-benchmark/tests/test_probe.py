@@ -15,6 +15,7 @@ PAGE = """<!doctype html><body style="margin:0;background:#fff;font:14px sans-se
   <text x="300" y="306">Cut off</text><text x="300" y="40" style="font-size:8px">Tiny</text><text x="400" y="40" fill="#ccc">Faint</text><text x="480" y="40">Fine</text><text x="100" y="80">This is a whole sentence.</text>
 </svg>
 <button id="glide" style="position:absolute;left:0;top:320px;width:80px;height:30px">Glide</button>
+<button id="chip" hidden style="position:absolute;left:300px;top:320px;width:80px;height:30px">Chip</button>
 <div id="jump" style="position:absolute;left:100px;top:320px;width:80px;height:12px;cursor:pointer">Jump</div>
 <button id="slow" style="position:absolute;left:200px;top:320px;width:80px;height:30px">Slow</button>
 <script>
@@ -22,15 +23,17 @@ PAGE = """<!doctype html><body style="margin:0;background:#fff;font:14px sans-se
   const put = x => { at = x; a.setAttribute('x', x); };
   const to = (x, ms) => { cancelAnimationFrame(raf); const from = at, t0 = performance.now(); if (!ms || calm) return put(x);
     const f = t => { const k = Math.min(1, (t - t0) / ms); put(from + (x - from) * k); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
-  glide.onclick = () => to(at > 100 ? 20 : 400, 500);
+  glide.onclick = () => { chip.hidden = !chip.hidden; to(at > 100 ? 20 : 400, 500); };
   jump.onclick = () => b.setAttribute('x', 400);
+  document.querySelector('svg').onmousemove = e => { if (e.clientX > 250 && e.clientY < 250) e.currentTarget.dataset.x = e.clientX; };
   slow.onclick = () => setTimeout(() => { slow.textContent = slow.textContent === 'Slow' ? 'Done' : 'Slow'; }, 1300);
 </script>"""
 GESTURES = {"viewport": [800, 400], "gestures": [
     {"id": "G1", "name": "glide", "keeps_items": True, "do": ["click 40,335"], "undo": ["click 40,335"]},
     {"id": "G2", "name": "jump", "keeps_items": True, "do": ["click 110,326"]},
     {"id": "G3", "name": "slow", "keeps_items": False, "do": ["click 240,335"], "undo": ["click 240,335"]},
-    {"id": "G4", "name": "dead", "keeps_items": False, "do": ["hover 700,200"]}]}
+    {"id": "G4", "name": "dead", "keeps_items": False, "do": ["hover 700,200"]},
+    {"id": "G5", "name": "unseen", "keeps_items": False, "do": ["hover 300,200"]}]}
 
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
@@ -45,7 +48,10 @@ with tempfile.TemporaryDirectory() as d:
         assert not c["ok"] and c["detail"].startswith("1: ") and only in c["detail"], c
         assert ok("G1", what), "an old fault was counted again"
     assert ok("start", "fits a 1024 px window")
+    assert {"Fine", "This is a whole sentence.", "Glide"} <= set(out["strings"])
     assert probe.prose("Is it wet?") and not probe.prose("Good weekend days by month") and probe.prose("55 · 40%") and not probe.prose("55 %")
+    assert not ok("G4", "the page responds") and not ok("G5", "the page responds")
+    assert ok("G1", "controls stay where they were")
     assert ok("G1", "marks travel instead of jumping") and ok("G1", "stops when the system asks for reduced motion") and ok("G1", "can be undone")
     assert 450 <= out["raw"]["G1"]["motion"]["ms"] <= 650, out["raw"]["G1"]
     assert not ok("G2", "marks travel instead of jumping") and not ok("G2", "can be undone")

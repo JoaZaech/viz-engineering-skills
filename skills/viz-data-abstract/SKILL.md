@@ -12,7 +12,7 @@ Vocabulary and allowed values: [data-types.md](references/data-types.md), with v
 
 ## 1. Ground
 
-Read the domain situation (stakeholders, questions, data) from `docs/domain-situation.md`; if absent, run `viz-domain` first. Identify the dataset it concerns, which may be several files, looking in the project root (the cwd if it holds `docs/`, otherwise the folder the data file sits in) if the user didn't name it.
+Read the domain situation (stakeholders, questions, data) from `docs/visualization/domain-situation.md`; if absent, run `viz-domain` first. Identify the dataset it concerns, which may be several files, looking in the project root (the cwd if it holds `docs/visualization/`, otherwise the folder the data file sits in) if the user didn't name it.
 
 Done when the file(s) are named and the stakeholders' questions are known.
 
@@ -50,7 +50,7 @@ Done when every attribute and issue is **clear**, **confirmed** by the user (att
 
 ## 4. Write
 
-Fill [data-abstraction-template.md](references/data-abstraction-template.md) into `docs/data-abstraction.md`:
+Fill [data-abstraction-template.md](references/data-abstraction-template.md) into `docs/visualization/data-abstraction.md`:
 
 - **Size** covers raw and kept items × attributes and the size as loaded in the browser, after the transformation and in the shipped format. If it is above ~10 MB, say what aggregation or format change brings it down.
 - The **Attributes** table lists kept attributes only, raw and derived. Attribute type is exactly one of categorical, ordinal or quantitative; nuance goes in Meaning. Ordering direction is `—` for categorical.
@@ -61,8 +61,8 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 
 Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the assumptions.
 
-**Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: does it still serve the outer block that exists — the domain question, the real need and the persona (`docs/domain-situation.md`)? Record the answer in the doc's **Upstream-fit** section. If it fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
+**Before you leave this block, run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check)** on what you wrote: does it still serve the outer block that exists — the domain question, the real need and the persona (`docs/visualization/domain-situation.md`)? Record the answer in the doc's **Upstream-fit** section. If it fails, the fault is in that outer block: re-open it with `viz-iterate`, don't patch it here.
 
 **If the user called this skill directly, run the [cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check)** with `viz-task-abstract` as the next block.
 
-**You are here → what to do next.** The data abstraction is written to `docs/data-abstraction.md`. Next: run **`viz-task-abstract`**, the other half of this block, in a fresh session if you like (`/clear`: the docs carry everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)
+**You are here → what to do next.** The data abstraction is written to `docs/visualization/data-abstraction.md`. Next: run **`viz-task-abstract`**, the other half of this block, in a fresh session if you like (`/clear`: the docs carry everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)

@@ -26,7 +26,7 @@ Bespoke D3 is code someone maintains forever. An existing tool carries the rende
 | Placement | a dashboard people go to | inside a specific product screen and flow |
 | What the team wants to own | YAML / SQL / a config | a rendering layer in their own stack |
 
-Tools worth naming, by shape: **Metabase / Looker** (point-and-click BI, internal), **Evidence / Observable Framework** (BI-as-code: Markdown or JS + SQL, git-friendly, data team owns it), **Rill** (YAML semantic layer over an OLAP engine, fast slice-and-dice), **Luzmo / Embeddable** (embedded analytics inside your app with per-tenant auth). If buy wins, hand the tool the task and encoding from `docs/task-abstraction.md` and `docs/encoding/q<n>.md`, and the metric definitions from §3 — then stop; that *is* shipping it.
+Tools worth naming, by shape: **Metabase / Looker** (point-and-click BI, internal), **Evidence / Observable Framework** (BI-as-code: Markdown or JS + SQL, git-friendly, data team owns it), **Rill** (YAML semantic layer over an OLAP engine, fast slice-and-dice), **Luzmo / Embeddable** (embedded analytics inside your app with per-tenant auth). If buy wins, hand the tool the task and encoding from `docs/visualization/task-abstraction.md` and `docs/visualization/encoding/q<n>.md`, and the metric definitions from §3 — then stop; that *is* shipping it.
 
 ## 2. The data seam
 
@@ -48,11 +48,11 @@ Each prototype re-implements its derived attributes in its own JavaScript, so "r
 - **A semantic layer** (Rill YAML, Cube, dbt's semantic models) when several tools need the same measure with correct roll-ups: you define `measure`, `dimension` and time grains once, and aggregation across day/week/month/year is handled by the layer. That is exactly the "yearly sum must equal the sum of its months" guarantee the view-linking craft otherwise asks you to check by hand (see [views-and-linking.md](views-and-linking.md#5-drill-down-and-linking)).
 - **One shared module** (a `metrics.ts`) when it is a front-end-only app with no warehouse: both the chart and any KPI import `goodRidingDay(row)` and `wetSpells(rows)` from it; nothing redefines them inline.
 
-The block docs already state these definitions in prose (`docs/data-abstraction.md`). This step makes that prose the executable single source of truth.
+The block docs already state these definitions in prose (`docs/visualization/data-abstraction.md`). This step makes that prose the executable single source of truth.
 
 ## 4. Framework handoff
 
-The app is already React components on the default stack ([app-stack.md](app-stack.md)); this section is for a team on another framework, where each chart becomes a component in theirs. The division of labour is constant: **D3 owns the math — scales, shapes, axes, layout — and the framework owns the DOM and the component lifecycle.** Don't let both write to the same nodes; either let the framework render the SVG from D3-computed values, or hand D3 one empty container ref and let it own the inside. Pass the data in as props/inputs, pull colours from the product's design tokens (reuse `docs/colors.md`), and keep the prototype's `draw` logic.
+The app is already React components on the default stack ([app-stack.md](app-stack.md)); this section is for a team on another framework, where each chart becomes a component in theirs. The division of labour is constant: **D3 owns the math — scales, shapes, axes, layout — and the framework owns the DOM and the component lifecycle.** Don't let both write to the same nodes; either let the framework render the SVG from D3-computed values, or hand D3 one empty container ref and let it own the inside. Pass the data in as props/inputs, pull colours from the product's design tokens (reuse `docs/visualization/colors.md`), and keep the prototype's `draw` logic.
 
 - **React.** As built: [app-stack §2](app-stack.md#2-d3-inside-react). If an existing repo already uses Recharts/visx/Nivo and the encoding is standard, prefer that over raw D3.
 - **Vue / Svelte.** Same split: a template element bound by `ref`/`bind:this`, draw in `onMounted`/`$effect` (Svelte 5 runes) or `watch`, redraw on prop change, tear down on destroy. Svelte's reactivity makes the "recompute scale domain from current data" rule cheap.
@@ -96,7 +96,7 @@ If you genuinely cannot make the action real yet (the operational system isn't t
 
 ## 7. Deploy and instrument
 
-**Deploy where the persona is.** From `docs/domain-situation.md`, the persona's moment of use decides the surface:
+**Deploy where the persona is.** From `docs/visualization/domain-situation.md`, the persona's moment of use decides the surface:
 
 - a place they **go to** → a deployed URL (a static host for the file-rebuilt-on-schedule shape; the app's own routes for a component; the BI tool's share link for the buy path);
 - an answer that **comes to them** → embedded inside the product screen they already open, or pushed as the alert/report/email their operational moment lives in.

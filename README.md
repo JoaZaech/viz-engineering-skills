@@ -41,7 +41,7 @@ There are two ways to run it.
 
 **Autonomous (AFK).** Ask for `viz-auto` and leave it. It runs every step without asking and comes back with an app and the list of what it assumed. You review at the end, and `viz-iterate` changes what you disagree with.
 
-Either way, what it learned is in `docs/` and each design choice is in `decisions.md`. In either mode you can also ask `viz-benchmark` to score a page.
+Either way, what it learned is in `docs/visualization/` and each design choice is in `decisions.md`. In either mode you can also ask `viz-benchmark` to score a page.
 
 ## How these rules were made
 

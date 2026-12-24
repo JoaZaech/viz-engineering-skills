@@ -1,7 +1,7 @@
 ---
 name: viz-benchmark
 description: >-
-  Benchmark a built visualization against its own domain situation, persona and task abstraction, and give numbers: one 0-100 score per level of Munzner's nested model, plus what lost the points and which block to fix. Builds a test from the docs (questions with answers computed from the raw data, needs quoted from the persona), has fresh readers answer it by operating the page, has personas check their needs, and probes the live page for label placement, interaction (response, undo, discoverability) and motion (transitions filmed and timed). Use when the user asks how good a chart or prototype is, how well it fits the persona, question or task, wants it scored, evaluated, validated or tested, wants its labels, interactions or animations checked, wants two versions compared, or wants to know whether a viz-iterate change helped. Not for changing the design (viz-iterate).
+  Benchmark a built visualization against its own domain situation, persona and task abstraction, and give numbers: one 0-100 score per level of Munzner's nested model, plus what lost the points and which block to fix. Builds a test from the docs (questions with answers computed from the raw data, needs quoted from the persona), has fresh readers answer it and persona users work their own goals by operating the page like computer use (look, click, hover, type, look again), and probes the live page for label placement, interaction (response, undo, discoverability, linked views and shared scales) and motion (transitions filmed and timed). Use when the user asks how good a chart or prototype is, how well it fits the persona, question or task, wants it scored, evaluated, validated or tested, wants its labels, interactions or animations checked, wants two versions compared, or wants to know whether a viz-iterate change helped. Not for changing the design (viz-iterate).
 ---
 
 **The outcome:** a score per nested-model level for one question's prototype, each traceable to an item someone can check, and the earliest block that needs work.
@@ -19,14 +19,14 @@ Each level can fail in its own way, so each gets its own test ([evidence.md](ref
 **Three rules keep the numbers honest.** They exist because a model asked to "be Maria and rate this chart" gives a flattering number that says nothing:
 
 - **Nobody rates.** Readers answer questions that have a right answer; judges say met or not met and point at the evidence. `score.py` does the arithmetic.
-- **A persona supplies needs and conditions, never reading ability.** Told to have low chart literacy, a model still reads as well as an expert. So the persona decides *what* is asked, on which screen and with how much patience, and its known charts and terms are compared with the page's. Accuracy comes from plain readers.
+- **A persona supplies needs and conditions, never reading ability.** Told to have low chart literacy, a model still reads as well as an expert. So the persona decides *what* is asked and pursued, on which screen, with what input and how much patience, and its known charts and terms are compared with the page's. Accuracy comes from plain readers; what persona users find is reported beside the scores.
 - **The test is written before anyone looks at the design,** from the docs and the raw data only. A test written from the prototype asks what the prototype happens to answer.
 
 Simulated readers find problems early and compare versions. They do not show that real users succeed: say so once in the hand-back, without turning it into a task for the user.
 
 ## 1. Ground
 
-Read the state as in [interview.md](../viz-domain/references/interview.md#interviewing-the-user). Settle which question and which page (the built `prototypes/<q>/index.html`, or a view of the app). It needs `docs/domain-situation.md` and `docs/task-abstraction.md`; if one is missing, name its skill and stop, because there is nothing to score against. Run `python <viz-auto skill folder>/scripts/preflight.py` for the interpreter and the screenshot command. Without playwright nobody can operate the page: readers see the default state only, step 4 is skipped, and you say so.
+Read the state as in [interview.md](../viz-domain/references/interview.md#interviewing-the-user). Settle which question, which page (the built `prototypes/<q>/index.html`, or a view of the app) and which personas use it (every one in the test unless the user names some; the primary always). It needs `docs/visualization/domain-situation.md` and `docs/visualization/task-abstraction.md`; if one is missing, name its skill and stop, because there is nothing to score against. Run `python <viz-auto skill folder>/scripts/preflight.py` for the interpreter and the screenshot command. Without playwright nobody can operate the page: everyone sees one screenshot of the default state, step 4 is skipped, and you say so.
 
 If `prototypes/<q>/benchmark/test.json` exists, **reuse it unchanged** and go to step 3: only the same test makes two runs comparable. Rewrite it only when the docs it quotes have changed, and then move the old folder aside (`benchmark-<date>/`).
 
@@ -36,7 +36,7 @@ Done when the question, the page, and new test or rerun are settled.
 
 ## 2. Write the test
 
-Launch one fresh subagent as the **test author**. Give it `docs/domain-situation.md`, `docs/data-abstraction.md`, `docs/task-abstraction.md`, the raw data file, the question number and [formats.md](references/formats.md). Tell it not to open `docs/encoding/`, `prototypes/` or `app/`, and to pass over any chart idea in the other docs: those describe the design under test. It writes into `prototypes/<q>/benchmark/`:
+Launch one fresh subagent as the **test author**. Give it `docs/visualization/domain-situation.md`, `docs/visualization/data-abstraction.md`, `docs/visualization/task-abstraction.md`, the raw data file, the question number and [formats.md](references/formats.md). Tell it not to open `docs/visualization/encoding/`, `prototypes/` or `app/`, and to pass over any chart idea in the other docs: those describe the design under test. It writes into `prototypes/<q>/benchmark/`:
 
 - **Personas**: one card per S row that has this question, primary first. Every field quotes the domain doc; a field the doc doesn't cover stays empty. Add one **contrast persona** when the docs mention someone else the result reaches (the article's readers, the manager who gets the export), marked `assumed`; more when the user wants them. They vary what they need, when and on which device; age or character changes nothing measurable. They are scored on their own rows and never move the headline.
 - **Items**, 6 to 10, covering every abstract task of the question: what the persona must be able to read off, in the persona's words, from the task's "Testable as" and the real need. Ask each thing once: four questions about one trend measure one thing. Prefer answers that can't be guessed: a value for one odd month, a date, a set of names, not yes/no. The first item is the **glance** item: "what is the main message?", with the conclusion the real need calls for.
@@ -45,18 +45,32 @@ Launch one fresh subagent as the **test author**. Give it `docs/domain-situation
 
 Then launch the **blind reader**: a fresh subagent that gets only the questions, no page and no docs, and gives its best guess for every one. What it gets right is common knowledge (public data often is), so it says nothing about the chart. Send those items back to the author, who still hasn't seen the design, to replace with ones a guess can't hit; do this once or twice, until what the guess missed adds up to about 5 questions (a set half guessed counts half). What works: sets of odd months or names, the exception instead of the trend, a tighter tolerance if the persona's use needs it. Keep the task's central question even when it can be guessed; it just weighs less in `score.py`. Keep the last answers for the run file.
 
-Don't open the page or `docs/encoding/` yourself until the test is frozen, or your advice to the author carries the design into the test.
+Don't open the page or `docs/visualization/encoding/` yourself until the test is frozen, or your advice to the author carries the design into the test.
 
 Then check it yourself: every abstract task has an item, every item has a computed truth, every need quotes a line that is really in the doc. **Show the user the items and needs in a compact list and ask whether this is what the persona must be able to do**; the test defines what the score means, so it is theirs to correct. Skip the question when they asked you to run without them, and mark the test `assumed`.
 
 Done when `test.json` and `truth.py` exist, `truth.py` runs, and the user confirmed the test or handed it over.
 
-## 3. Run it
+## 3. Use the page
 
-Save the page as `benchmark/pages/<n>.html` and copy it into an empty temporary folder, so a reader has nothing but the page. Take the viewport from the persona's device. Launch these fresh subagents together, and have each return its answers as JSON in the run file's format, so nothing is retyped:
+Save the page as `benchmark/pages/<n>.html`. Take the viewport from the persona's device.
 
-- **3 readers.** Each gets the temporary page, the screenshot command and the item questions, without truths, docs or persona role-play. Its first message holds only two things to answer from one screenshot of the untouched page: the glance item, and "what can you do on this page, and where?" (for `found`). Send the other questions in a second message to the same reader. It answers them by operating the page only as a person could: `shot.py <page> <out.png> --do "hover 500,300"` (also `click`, `drag`, `scroll`; see its docstring), judging from the picture where to point. They never open the HTML or run code on the data. About 12 screenshots per viewport and no enlarged crops, since a person gives up too. An answer they can't read is `null`; guessing hides a failure. They return each answer, the actions it took and where they saw it.
-- **1 judge per persona, plus 1 neutral judge**: the page, the screenshot command, and the needs. A persona judge gets that persona's card; the neutral one gets all needs and no card. The same limit on screenshots holds. Each returns, per need, met / not met / can't tell with what on the page shows it. A need counts only when both agree, because simulated users lean towards praise.
+**Everyone here operates the page, as in computer use.** Give each subagent its own empty temporary folder with a copy of the page, so it has nothing but the page, and this command:
+
+`python <viz-prototype skill folder>/scripts/shot.py <page> <out.png> --width <w> --height <h> --session <log.json> --do "click 500,300"`
+
+`<w>` and `<h>` are the viewport. Each call goes on from where the last one stopped. The agent looks at the picture, picks one action from what it sees, acts and looks again; the actions are in the script's docstring. It points from the picture only, and never opens the HTML or runs code on the data.
+
+Launch these fresh subagents together, and have each return JSON in the run file's format, so nothing is retyped:
+
+- **3 readers.** Each gets the page, the command and the item questions, without truths, docs or persona role-play. Its first message holds only two things to answer from the untouched page: the glance item, and "what can you do on this page, and where?" (for `found`). Send the other questions in a second message to the same reader. About 15 actions per viewport and no enlarged crops, since a person gives up too. An answer they can't read is `null`; guessing hides a failure. They return each answer, how many actions it took and where they saw it.
+- **1 user per persona**: the page, the command and that persona's card, told to be this person. Three messages to the same agent, each sent after the one before is answered:
+  1. The card alone: get what you came for. It works the page until it has something it would act on, or gives up, and returns that conclusion and every dead end as one sentence: what it did, what it expected, what happened. Looking for one item across panels or views after picking it in one counts.
+  2. The item questions, answered by using the page further.
+  3. The persona's needs: met / not met / can't tell, with what on the page shows it and after which action.
+
+  The card sets the conditions: a glance or a couple of minutes is about 10 actions, a working session about 30, and a touch device has no hover.
+- **1 neutral judge**: the page, the command, all needs and no card, with a reader's budget of actions. It tries the page before its verdicts. A need counts only when it and the persona's user agree, because simulated users lean towards praise.
 
 Without a subagent tool the test can't be run blind: you have seen the docs and the design. Say so and offer the needs check only, marked as your own judgement.
 
@@ -65,26 +79,28 @@ Then do two things yourself:
 - For every item most readers missed, find out whether the page shows the answer **in any state**, and where. Not anywhere: the wrong thing is shown (abstraction). There but missed: the way it is shown fails (encoding or idiom).
 - Pick 6 to 10 values the page claims and recompute each from the raw data in `truth.py`: printed numbers, and what a line or bar shows under its label. Take at least half of them **after** a filter, zoom or toggle, where a label can stop being true. Note page errors.
 
-Done when every reader has an answer or `null` for every item, and every need has its verdicts.
+Done when every reader and user has an answer or `null` for every item, and every need has its verdicts.
 
 ## 4. Probe the live page
 
 A picture can't show a delay, a jump or a control nobody finds, so measure the page while it is used.
 
-**List the gestures** in `probes/<n>/gestures.json` ([format](references/formats.md#gesturesjson)): every idiom the question's `docs/encoding/q<n>.md` promises (now is the time to open it) and every one the page announces, usually 3 to 6. A promised gesture that does nothing is a finding, so list it too. Then run
+**List the gestures** in `probes/<n>/gestures.json` ([format](references/formats.md#gesturesjson)): every idiom the question's `docs/visualization/encoding/q<n>.md` promises (now is the time to open it) and every one the page announces, usually 3 to 6. With more than one view or panel, that includes every link between them that `q<n>.md` or `docs/visualization/shared-encoding.md` promises (shared hover, selection, filter, zoom), started from two different views where both can start it. A still shows one state, so give combined states their own gesture: where a click keeps a selection, keep it and then point at something else; in a first run, also replay each dead end a persona user hit in a promised idiom. A promised gesture that does nothing is a finding, so list it too. Then run
 
 `python <this skill folder>/scripts/probe.py <page> prototypes/<q>/benchmark/probes/<n>/gestures.json prototypes/<q>/benchmark/probes/<n>`
 
 For the start and for the state after each gesture it checks labels (overlap, cut off, size, contrast). For each gesture: does the page respond, how fast, do the controls stay put, can it be undone, is the target big enough and reachable by keyboard. When marks move: do the same items travel or jump, how long, does it stutter, does it respect reduced motion. **Look at the PNG before you trust a failure you can see** (overlap, cut-off, no response, jump); a wrong coordinate looks like a dead control. Fix the gesture file and rerun, never the result.
 
-**Have the rest judged.** Two fresh judges, neutral and craft, answer met / not met with evidence from the PNGs, once per place it applies to:
+**Have the rest judged.** Two fresh judges, neutral and craft, answer met / not met with evidence from the PNGs, once per place it applies to. They also get step 3's command, for what a still picture can't settle:
 
 | Part | Statement | Look at |
 |---|---|---|
 | Layout | Every mark can be identified without going back and forth to a legend | `start.png` |
 | Layout | The marks that answer the question stand out most | `start.png` |
 | Layout | Hover text and readouts don't cover the marks being compared | each hover's PNG |
+| Layout | Views read against each other use the same colour, position and size for the same thing, and a scale that differs says so | `start.png`, when the page has several views or panels |
 | Interaction | The page shows what is now selected or filtered; for a zoom or pan, the changed axis is enough | each gesture's PNG |
+| Interaction | What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not (an overview keeps its full range) | each gesture's PNG, when the page has several views or panels |
 | Motion | In every frame the marks agree with the axis they are read against | each film with in-between frames |
 | Motion | Every item can be followed; none is covered on the way | the same, if `keeps_items` |
 | Motion | What moves is the same item, and it moves because its data or order changed | each film with in-between frames |
@@ -109,6 +125,6 @@ Look at each lost point before you report it. A question two readers understood 
 
 ## 6. Hand back
 
-In this order, short: for a rerun, whether it got better and through what; the scores and the weakest one; what lost the points, each with the evidence (say when several lost points are one fault) and the block it belongs to; what held up well; where persona and neutral judge disagreed; what the run could not test. If the persona is `assumed` in the domain doc, say that the domain score is only as good as that guess.
+In this order, short: for a rerun, whether it got better and through what; the scores and the weakest one; what lost the points, each with the evidence (say when several lost points are one fault) and the block it belongs to; what the personas got out of the page and where they got stuck; what held up well; where persona and neutral judge disagreed; what the run could not test. If the persona is `assumed` in the domain doc, say that the domain score is only as good as that guess.
 
 Then name the next step: **`viz-iterate`** with the failed items as its evidence, starting at the earliest block that lost points, and after it `viz-benchmark` again on the same test to see whether it helped. You never start it yourself and never change the prototype or the docs here: a benchmark that edits what it measures can't be trusted.

@@ -62,7 +62,11 @@ prototypes/<q>/benchmark/
     "r2": {"I1": "…", "I2": 4, "I3": ["Hafen", "Theater", "Neckar"], "I4": null},
     "r3": {"I1": "…", "I2": 3, "I3": ["Hafen", "Theater", "Neckar"], "I4": null}
   },
-  "claims": {"I1": {"r1": true, "r2": true, "r3": false}},
+  "claims": {"I1": {"r1": true, "r2": true, "r3": false, "S1": true}},
+  "users": {
+    "S1": {"answers": {"I1": "…", "I2": 3, "I3": ["Hafen"], "I4": null}, "actions": 9,
+           "stuck": ["Hovered Hafen's panel expecting the same hour marked in the others; only its own tooltip showed"]}
+  },
   "blind": {"I1": false, "I2": 10, "I3": ["Bahnhof"], "I4": "2024-08"},
   "shown": {"I4": {"shown": false, "where": "no state shows months"}},
   "steps": {"I3": {"r1": 1, "r2": 2, "r3": 2}},
@@ -91,6 +95,7 @@ prototypes/<q>/benchmark/
 - `met`: `true`, `false`, or `null` for can't tell, which counts as not met.
 - `numbers` holds printed values and values read off a drawn mark under its own label. `tolerance` is the rounding of a printed number (57 % shown → 0.5), or what the axis lets you read for a mark. Their truths come from a second function in `truth.py`, added during the run. A label that stopped being true counts here: enter what the page shows under that label against what the label promises; for a mark that left the chart, the axis limit it crossed.
 
+- `users`: one per persona that ran, under its id, with a key for every item (a claim item needs the id in `claims` too). `actions` is what its session log holds at the end. `stuck` is its dead ends, `[]` for none. Reported, never scored. The persona's verdicts go in `judges`.
 - `steps`: how many actions each reader needed for the answer, 0 when the untouched page gave it. Not scored, but reported: an answer everyone gets after three hidden clicks is not a good sign.
 - `found`: did the reader name this gesture from the untouched page, before trying anything? A guess counts, a wrong idea of what it does doesn't.
 - `craft`: one entry per judged statement of SKILL.md step 4, `where` being `start` or a gesture's id. Two judges each. `found` and `craft` are needed when the run has a probe.
@@ -107,7 +112,7 @@ prototypes/<q>/benchmark/
 }
 ```
 
-- `do` and `undo` use the actions of `shot.py --do`. The last `do` action is the one that is timed and filmed; earlier ones only set the scene.
+- `do` and `undo` use the actions of `shot.py --do`, `type` included. The last `do` action is the one that is timed and filmed; earlier ones only set the scene.
 - `keeps_items`: does the gesture show **the same items** in a new place or size (sort, filter, zoom, rescale)? Then they should travel there. `false` when other data takes their place (another country, another measure): there a jump is right, and a morph would suggest a link that isn't in the data.
 - `undo` is the way back a person would find. Leave it out only when there is none; that counts as a fault.
 
@@ -115,7 +120,7 @@ prototypes/<q>/benchmark/
 
 | Score | Formula |
 |---|---|
-| Domain, per persona | needs both judges call met ÷ all needs of the persona |
+| Domain, per persona | needs both judges call met ÷ all needs of the persona; n/a for a persona left out of the run |
 | Abstraction | per abstract task, items shown ÷ items; averaged over the tasks |
 | Encoding | mean credit of the readers over the shown items, each weighted by what the blind reader did *not* get. Below 3 questions' worth of weight there is no score |
 | Labels and layout | checks that hold in every state ÷ checks. A fault present at the start counts once, not again per state |

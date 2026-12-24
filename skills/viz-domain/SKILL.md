@@ -16,7 +16,7 @@ When the user drifts, return to the domain and record the drift under Deferred i
 
 ## 1. Ground
 
-Fix the **project root** first ([Files on disk](references/visualization-blocks.md#files-on-disk): the cwd if it already holds `docs/`, otherwise the dataset's folder), work from it and say which folder it is. Then read what the user already said, plus README and docs if present. List the data files and look at them as far as it helps you ask better questions (the columns, the period, a few rows). What a field *means to the users* still comes from them: turn what you read into questions ("is `weather` something you trust, or do you go by the rain amount?"), not into answers. The full profile belongs to `viz-data-abstract`. Fill the template with what is settled; list the rest as gaps.
+Fix the **project root** first ([Files on disk](references/visualization-blocks.md#files-on-disk): the cwd if it already holds `docs/visualization/`, otherwise the dataset's folder), work from it and say which folder it is. Then read what the user already said, plus README and docs if present. List the data files and look at them as far as it helps you ask better questions (the columns, the period, a few rows). What a field *means to the users* still comes from them: turn what you read into questions ("is `weather` something you trust, or do you go by the rain amount?"), not into answers. The full profile belongs to `viz-data-abstract`. Fill the template with what is settled; list the rest as gaps.
 
 Done when every template field is filled or listed as a gap.
 
@@ -49,7 +49,7 @@ Done when the user confirms; wait for that before writing. If the user can't ans
 
 ## 4. Write
 
-Fill the template into `docs/domain-situation.md`:
+Fill the template into `docs/visualization/domain-situation.md`:
 
 - One S row for the primary target users (plus supporting rows if any) each with its persona, one T row per task, one Q row per question with its real need, source and the data needed (or marked missing), in story order.
 - Every answer the user gave or confirmed is a D row (D1, D2, ...: about, question, answer, consequence); an O row under Assumptions exists only for an unattended run or a question the user deferred, never for something an attended run could have asked, as defined in [interview.md](references/interview.md).
@@ -61,4 +61,4 @@ Finish with the primary persona in one sentence, the questions as the story they
 
 **If the user called this skill directly, run the [cold-read check](references/visualization-blocks.md#the-cold-read-check)** with `viz-data-abstract` as the next block.
 
-**You are here → what to do next.** The domain situation is written to `docs/domain-situation.md`. Next: run **`viz-data-abstract`** to type the data, in a fresh session if you like (`/clear`: the doc carries everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)
+**You are here → what to do next.** The domain situation is written to `docs/visualization/domain-situation.md`. Next: run **`viz-data-abstract`** to type the data, in a fresh session if you like (`/clear`: the doc carries everything), or say "keep going" to continue here. (Print this note only when the user called this skill directly; when a conductor or another skill runs it as a step, skip it.)

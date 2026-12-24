@@ -20,23 +20,21 @@ def decisions_md(n, name, status):
 {status}
 
 ## 1. Domain situation
-| P1 | The persona decides on weekends | doc |
-| P2 | Tone is plain | assumed |
+| P1 | The persona decides on weekends | Task: the page must read in one glance | - | doc |
+| P2 | Tone is plain | Task: no terms the persona lacks | - | assumed |
 
 ## 2. Data abstraction
-| P3 | One row per day | data |
+| P3 | One row per day | Integrity: a month is a sum of its days | - | data |
 
 ## 3. Task abstraction
-| P4 | The main task is {{compare, month}} | assumed |
+| P4 | The main task is {{compare, month}} | Task: the question names months | - | assumed |
 
 ## 4. The visualization
-| P5 | Line of trips by month, one blue series | doc |
-| P6 | Brush on month to filter the companion | doc |
-
-**Principles:** Effectiveness: trips on aligned position; Gestalt connection: the line
+| P5 | Line of trips by month, one blue series | Effectiveness: trips on aligned position. Gestalt continuity: one path. | Pie per month. Stevens: angles read worse | doc |
+| P6 | Brush on month to filter the companion | Gestalt connection: both read the same months. Cost: hidden until tried | A dropdown | user |
 
 ## 5. Build
-| P7 | D3 v7 | doc |
+| P7 | D3 v7 | Task: nothing to read here | - | doc |
 
 ## 6. Open
 - [ ] P2 Tone is plain: confirm
@@ -127,8 +125,29 @@ def test_principles_and_thumbnail_in_compare_and_decisions():
     assert 'style="--n:2"' in cmp_
     assert 'class="r"' not in cmp_, "no closeness badge now that feedback is gone"
     dec = (proto / "q1-alpha" / "decisions.html").read_text()
-    assert "Why these choices" in dec, "section-4 principles missing from decisions.html"
+    assert "Why it works" in dec and "Pie per month" in dec and "Trips on aligned position" in dec, "why / instead of missing"
+    assert 'class="cost">hidden until tried' in dec, "trade-off not set apart"
+    for name in ("Effectiveness", "Gestalt continuity", "Stevens"):
+        assert f"<summary>{name}</summary>" in dec, name  # several per cell, the alternative too
+    assert "The principles behind this design" in dec and "Used in P5" in dec
+    assert dec.index("Needs your answer") < dec.index('data-copy="Q1 P2:') < dec.index("What you see"), "open row not on top"
+    assert dec.count('class="copy"') == 7, "one copy button per decision, none twice"
+    assert 'data-copy="Q1 P2: Tone is plain"' in dec
+    assert "<textarea id" not in dec and "/viz-iterate" not in dec, "the page is read-only"
     assert "Your feedback" not in dec, "no feedback section now that it is removed"
+    shutil.rmtree(root.parent)
+
+
+def test_row_without_why_warns_and_still_builds():
+    root = tmp() / "proj"
+    proto = make_project(root)
+    p = proto / "q1-alpha" / "decisions.md"
+    p.write_text(p.read_text().replace("| P7 | D3 v7 | Task: nothing to read here | - | doc |", "| P7 | D3 v7 | doc |")
+                 + "\n**Principles:** Effectiveness: trips on position\n")
+    rc, out = run([proto])
+    assert rc == 0, out
+    assert "q1-alpha/decisions.md: no principle in the why of P7" in out and "q2-beta/decisions.md: no principle" not in out, out
+    assert "No reason recorded" in (proto / "q1-alpha" / "decisions.html").read_text()
     shutil.rmtree(root.parent)
 
 

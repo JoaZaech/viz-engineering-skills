@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Screenshot a page headlessly, with whatever browser is on the machine.
 
-    python shot.py <url-or-file> <out.png> [--width 1000 --height 620 --wait-ms 600 --scroll --full --click SELECTOR ... --do ACTION ...]
+    python shot.py <url-or-file> <out.png> [--width 1000 --height 620 --wait-ms 600 --scroll --full --click SELECTOR ... --do ACTION ... --session LOG]
 
 - <url-or-file>: an http(s)/file URL, or a local path (turned into a file:// URL). No server is needed or started.
 - Browser: env VIZ_BROWSER, then Chrome/Chromium/Brave/Edge at their standard paths, then `which` (see browser.py).
@@ -13,14 +13,17 @@
   returns to the top before the shot. --full: capture the whole page height, not just the viewport. --click SELECTOR (repeatable):
   click the element, in order, before the shot (e.g. the nav button of design 3).
 - --do ACTION (repeatable): act on the page like a person, at viewport pixels, in order, after --click and before the shot:
-  "hover X,Y", "click X,Y", "doubleclick X,Y", "drag X,Y X2,Y2" or "scroll X,Y DY" (wheel at that point, positive is down).
-  Every call starts from a fresh page, so repeat the earlier actions to go one step further.
+  "hover X,Y", "click X,Y", "doubleclick X,Y", "drag X,Y X2,Y2", "scroll X,Y DY" (wheel at that point, positive is down) or
+  "type X,Y some text" (click there, replace what it holds, press Enter: search boxes, and native dropdowns by option name).
+  Every call starts from a fresh page, so repeat the earlier actions to go one step further, or use --session.
+- --session LOG: use the page across calls. Replays the actions recorded in LOG, does the new --do ones, takes the shot and records
+  them, so each call goes on where the last one stopped. No --do: look again. Delete LOG to start over. Needs python playwright.
 - Prints the console errors and uncaught page errors it saw. Exit codes: 0 shot taken; 1 the page threw an uncaught error (shot still
   saved); 2 no shot could be taken (no browser, bad input, browser failed or timed out). A failed remote font is reported as a note,
   not an error, so an offline run isn't failed for it.
 - Only ever stops the processes it started itself.
 """
-import argparse, os, shutil, signal, subprocess, sys, tempfile, time
+import argparse, json, os, shutil, signal, subprocess, sys, tempfile, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,7 +47,14 @@ def to_url(arg):
 
 
 def parse_action(text):
-    """'drag 10,20 30,40' -> ('drag', [10, 20, 30, 40])"""
+    """'drag 10,20 30,40' -> ('drag', [10, 20, 30, 40]); 'type 10,20 Old Town' -> ('type', [10, 20, 'Old Town'])"""
+    words = text.split(None, 2)
+    if words[:1] == ["type"] and len(words) == 3:
+        try:
+            x, y = map(float, words[1].split(","))
+            return "type", [x, y, words[2]]
+        except ValueError:
+            pass
     name, *rest = text.replace(",", " ").split() or [""]
     want = {"hover": 2, "click": 2, "doubleclick": 2, "drag": 4, "scroll": 3}
     try:
@@ -52,7 +62,7 @@ def parse_action(text):
     except ValueError:
         nums = []
     if len(nums) != want.get(name):
-        raise argparse.ArgumentTypeError(f"'{text}' is not hover|click|doubleclick X,Y, drag X,Y X2,Y2 or scroll X,Y DY")
+        raise argparse.ArgumentTypeError(f"'{text}' is not hover|click|doubleclick X,Y, drag X,Y X2,Y2, scroll X,Y DY or type X,Y TEXT")
     return name, nums
 
 
@@ -68,6 +78,11 @@ def act(page, name, n):
         page.mouse.up()
     elif name == "scroll":
         page.mouse.wheel(0, n[2])
+    elif name == "type":
+        page.mouse.click(n[0], n[1])
+        page.keyboard.press("ControlOrMeta+a")
+        page.keyboard.type(n[2])
+        page.keyboard.press("Enter")
     page.wait_for_timeout(200)
 
 
@@ -110,8 +125,12 @@ def shot_playwright(url, out, a, browser):
             for sel in a.click or []:
                 page.click(sel, timeout=5000)
                 page.wait_for_timeout(200)
+            if a.session:  # each action was chosen from a settled picture, so replay it onto a settled page
+                page.wait_for_timeout(a.wait_ms)
             for name, nums in a.do or []:
                 act(page, name, nums)
+                if a.session:
+                    page.wait_for_timeout(a.wait_ms)
             page.wait_for_timeout(a.wait_ms)
             page.screenshot(path=out, full_page=a.full)
         finally:
@@ -179,7 +198,14 @@ def main():
     ap.add_argument("--click", action="append", metavar="SELECTOR", help="click this selector before the shot (repeatable, in order)")
     ap.add_argument("--do", action="append", type=parse_action, metavar="ACTION",
                     help='act at viewport pixels before the shot, e.g. "hover 500,300" (repeatable, in order)')
+    ap.add_argument("--session", metavar="LOG", help="keep the page's state across calls: replay LOG, then --do, and record them")
     a = ap.parse_args()
+    log = Path(a.session).expanduser() if a.session else None
+    if log and log.exists():
+        try:
+            a.do = json.loads(log.read_text(encoding="utf-8")) + (a.do or [])
+        except ValueError:
+            die(f"shot.py: {log} is not a session log")
     url = to_url(a.url)
     out = str(Path(a.out).expanduser())
     Path(out).parent.mkdir(parents=True, exist_ok=True)
@@ -189,13 +215,15 @@ def main():
         have_pw = True
     except ImportError:
         have_pw = False
+    if log and not have_pw:
+        die("shot.py: --session needs python playwright; see viz-auto/scripts/preflight.py")
     if not have_pw and not browser:
         die("shot.py: no browser found and python playwright is not installed here. Set VIZ_BROWSER to a Chrome/Chromium/Brave/Edge "
                  "executable, or use an interpreter with playwright (see viz-auto/scripts/preflight.py).")
     try:
         errors, notes = shot_playwright(url, out, a, browser) if have_pw else shot_cli(url, out, a, browser)
     except Exception as e:  # noqa: BLE001 - report any driver failure as "no shot"
-        if have_pw and browser:
+        if have_pw and browser and not log:
             print(f"shot.py: playwright failed ({str(e).splitlines()[0]}); trying the browser directly", file=sys.stderr)
             try:
                 errors, notes = shot_cli(url, out, a, browser)
@@ -205,6 +233,9 @@ def main():
             die(f"shot.py: {str(e).splitlines()[0] if str(e) else e}")
     if not Path(out).is_file() or Path(out).stat().st_size == 0:
         die(f"shot.py: the browser exited but wrote no screenshot to {out}")
+    if log:
+        log.write_text(json.dumps(a.do or []), encoding="utf-8")
+        print(f"session: {len(a.do or [])} action(s) so far")
     for n in notes:
         print("note:", n)
     for e in errors:

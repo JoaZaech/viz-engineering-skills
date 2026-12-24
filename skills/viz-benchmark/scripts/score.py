@@ -134,6 +134,9 @@ def score(test, run, probe=None):
 
     judges, domain, split = run["judges"], {}, []
     for p in test["personas"]:
+        if not p.get("primary") and p["id"] not in judges:  # this persona was left out of the run
+            domain[p["id"]] = None
+            continue
         verdicts = []
         for n in (n for n in test["needs"] if n["persona"] == p["id"]):
             for j in (p["id"], "neutral"):
@@ -148,6 +151,14 @@ def score(test, run, probe=None):
                 why = a if a["met"] is not True else b
                 lost.append(("Domain", n["id"], f"{n['id']} ({n['value']}): \"{n['need']}\" {word(why).capitalize()}: {why['evidence']}"))
         domain[p["id"]] = mean(verdicts)
+
+    users = {}  # what each persona got out of using the page: reported, never part of a score
+    for pid, u in run.get("users", {}).items():
+        missing = [it["id"] for it in test["items"] if it["id"] not in u["answers"]]
+        if missing:
+            raise BadInput(f"user {pid} has no answer for {missing[0]}")
+        users[pid] = {"right": sum(credit(it, u["answers"][it["id"]], run.get("claims", {}).get(it["id"], {}).get(pid)) for it in test["items"]),
+                      "actions": u["actions"], "stuck": u["stuck"]}
 
     checks = [(c, near(c["shown"], c["truth"], c["tolerance"])) for c in run["numbers"]]
     lost += [("Algorithm", c["what"], f"{c['what']}: page says {c['shown']}, data says {c['truth']}") for c, ok in checks if not ok]
@@ -165,7 +176,7 @@ def score(test, run, probe=None):
         lost += more
     noise = max(1 / evidence, max(per_reader) - min(per_reader)) if per_reader else None
     return {"levels": levels, "domain": domain, "noise": noise, "credits": credits, "basis": basis, "rules": probe.get("rules") if probe else None, "probed": bool(probe), "shown": shown, "weight": weight, "evidence": evidence,
-            "lost": sorted(lost, key=lambda x: LEVELS.index(x[0])), "split": split}
+            "lost": sorted(lost, key=lambda x: LEVELS.index(x[0])), "split": split, "users": users}
 
 
 def word(v):
@@ -238,8 +249,14 @@ def report(test, runs, probe=None):
         truth = ", ".join(map(str, truth)) if isinstance(truth, list) else truth
         out.append(f"| {i} | {cell(it['task'])} | {cell(it['ask'])} | {cell(truth)} | " + " | ".join(pts(c) for c in last["credits"][i].values())
                    + f" | {'yes' if last['shown'][i] else 'no'} | {pts(last['weight'][i])} | {actions(run, i)} |")
-    out += ["", "## Personas", "", "| Persona | Source | Needs met |", "|---|---|---|"]
-    out += [f"| {cell(p['name'])}{' (primary)' if p.get('primary') else ''} | {cell(p['source'])} | {pts(last['domain'][p['id']])} |" for p in test["personas"]]
+    out += ["", "## Personas", "", "| Persona | Source | Needs met | Found out by using the page | Actions |", "|---|---|---|---|---|"]
+    for p in test["personas"]:
+        u = last["users"].get(p["id"])
+        used = f"{u['right']:.1f} of {len(test['items'])} | {u['actions']}" if u else "not run | "
+        out.append(f"| {cell(p['name'])}{' (primary)' if p.get('primary') else ''} | {cell(p['source'])} | {pts(last['domain'][p['id']])} | {used} |")
+    stuck = [f"- {p['name']}: {s}" for p in test["personas"] for s in last["users"].get(p["id"], {}).get("stuck", [])]
+    if stuck:
+        out += ["", "## What the personas ran into", "", "Dead ends while using the page. Not scored:", ""] + stuck
     if probe and probe["leads"]:
         out += ["", "## Leads", "", "Measured but not scored, because a number alone can't tell whether it is a fault:", ""] + [f"- {x}" for x in probe["leads"]]
     if last["split"]:

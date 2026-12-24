@@ -1,6 +1,6 @@
 # Shared encoding contract: <project>
 
-The few reading rules that hold across questions, so a reader who moves between the views, or sees them linked later, reads a shared attribute the same way. It holds only the attributes that appear in more than one question, and only how each one reads: the axis it sits on, its direction, its unit and scale. Each question's chart, composition, idioms and layout are its own, decided in its own `docs/encoding/q<n>.md` from its own task. Colour lives once in `docs/colors.md`, and this file points to it. Source is **doc**, **assumed** or **user**, as elsewhere.
+The few reading rules that hold across questions, so a reader who moves between the views, or sees them linked later, reads a shared attribute the same way. It holds only the attributes that appear in more than one question, and only how each one reads: the axis it sits on, its direction, its unit and scale. Each question's chart, composition, idioms and layout are its own, decided in its own `docs/visualization/encoding/q<n>.md` from its own task. Colour lives once in `docs/visualization/colors.md`, and this file points to it. Source is **doc**, **assumed** or **user**, as elsewhere.
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ Every attribute used by more than one question, with how it reads wherever a vie
 
 The builders write this table, the shared controls and the colours once into `prototypes/shared.ts`, which every page imports.
 
-Colour for any shared categorical, ordinal or quantitative attribute: see `docs/colors.md`.
+Colour for any shared categorical, ordinal or quantitative attribute: see `docs/visualization/colors.md`.
 
 ## Shared controls
 

@@ -1,11 +1,11 @@
 # Visual encoding and idioms: Q<n>: <question>
 
-The block-3 doc for **one question**, written to `docs/encoding/q<n>.md`: the visual encoding (diagram, marks, channels, composition) and the interaction idioms that go with it, decided together as one combination. Every other question has its own file; this one is decided from this question's task and data alone. Terms are defined in the `viz-encoding` skill's marks-channels.md and handling-complexity.md. Tasks come from `docs/task-abstraction.md`, attribute types from `docs/data-abstraction.md`.
+The block-3 doc for **one question**, written to `docs/visualization/encoding/q<n>.md`: the visual encoding (diagram, marks, channels, composition) and the interaction idioms that go with it, decided together as one combination. Every other question has its own file; this one is decided from this question's task and data alone. Terms are defined in the `viz-encoding` skill's marks-channels.md and handling-complexity.md. Tasks come from `docs/visualization/task-abstraction.md`, attribute types from `docs/visualization/data-abstraction.md`.
 
 | | |
 |---|---|
 | **Status** | <confirmed by user / draft: n open questions, the O rows below> |
-| **Scope** | The primary task(s) of Q<n> and their combination; colours are in docs/colors.md, cross-question reading rules in docs/shared-encoding.md |
+| **Scope** | The primary task(s) of Q<n> and their combination; colours are in docs/visualization/colors.md, cross-question reading rules in docs/visualization/shared-encoding.md |
 
 ## T1: <action + target + data, copied from the task abstraction>
 
@@ -28,7 +28,7 @@ The block-3 doc for **one question**, written to `docs/encoding/q<n>.md`: the vi
 
 **Atlas match:** <match: chart (family) / near match: chart (family), differs in <channel>, kept or adopted because … / combination: chart + chart on <shared axis> / own design, nearest rows: …>. Scale and Breaks when, checked against the counts: <the entry's limit vs our count → holds or not>.
 
-**Reference marks and layout:** <mean tick, threshold rule, offset to separate ties, …: purpose of each / none>
+**Reference marks and layout:** <threshold rule, offset to separate ties, …: purpose of each / none>
 
 **Effectiveness checklist:** <result of each check in viz-effectiveness.md §4, one line each>
 
@@ -60,7 +60,7 @@ Shortlist and widening: target <…> → <families>; data <…> → <families>; 
 | **Reduce** | embed focus+context (one view) | <elide / superimpose layer / distort, or not needed> | <…> |
 | **Navigate** | slice / cut / project | <not needed unless spatial> | <…> |
 
-**Glance and controls** ([interaction-craft.md](interaction-craft.md)): the default state answers the task by <what the reader sees first> · **hover line:** `<columns: name, value with unit>` · **controls:** <none, or Period / Interval / Show / Limit with options as in docs/shared-encoding.md, at most two, each with the part of the question that needs it> · **click:** <what selecting a mark does, or nothing> · **legend:** <each entry, and what is recalculated when it is off; or none, because the axis names every mark>
+**Glance and controls** ([interaction-craft.md](interaction-craft.md)): the default state answers the task by <what the reader sees first> · **hover line:** `<columns: name, value with unit>` · **controls:** <none, or Period / Interval / Show / Limit with options as in docs/visualization/shared-encoding.md, at most two, each with the part of the question that needs it> · **click:** <what selecting a mark does, or nothing> · **legend:** <each entry, and what is recalculated when it is off; or none, because the axis names every mark>
 
 ### Answer, evidence, cut
 
@@ -68,15 +68,15 @@ Made after everything above, before the decision ([step 6](../SKILL.md#6-present
 
 **Answer sentence:** <what the persona says after reading the page, with the numbers>
 
-| Part of the question | Evidence: chart, mark, what it is compared with | Figure: label on the mark, or KPI because no mark can carry it |
+| Part of the question | Evidence: chart, mark, what it is compared with | Figure read from: axis, hover, value label, or KPI because no mark can carry it |
 |---|---|---|
-| <every part, one row each> | <…> | <label / KPI: label, value, unit, comparison in words> |
+| <every part, one row each> | <…> | <axis / hover / value label / KPI: name, value, unit> |
 
 | Removed | Why the question is answered without it | Where it went |
 |---|---|---|
 | <panel, series, line, label, control> | <…> | <hover line / this doc / gone> |
 
-**Budget:** charts <n>, each naming its part of the question · KPIs <n>/4, usually 0 · mark types per panel <n>/2 · meaningful colours <n>/6 · kinds of reference line per panel <n>/1 · extra labels per panel <n>/3 · controls <n>/2 · sentences and overlays 0
+**Budget:** charts <n>, each naming its part of the question · KPIs <n>/4, usually 0 · mark types per panel <n>/2 · meaningful colours <n>/6 · reference lines or areas per panel <n>/1 · values on single points per panel <n>/2 · controls <n>/2 · other strings and fixed ranges 0 · summary lines over dots 0
 
 **On the page:** title `<noun phrase>` · unit `<unit>` · <what is left, in one or two lines; the builder builds this and nothing else>
 
@@ -90,7 +90,7 @@ Made after everything above, before the decision ([step 6](../SKILL.md#6-present
 
 **Weakness:** <one thing the design shows badly, and which idiom or supporting part covers it>
 
-**Contract check** (multi-question projects, filled by step 9 after every question is encoded): <each shared attribute from docs/shared-encoding.md reads as the contract says here (axis, direction, unit, scale); or View override: `<attribute>` on `<channel>` because `<task reason>`.>
+**Contract check** (multi-question projects, filled by step 9 after every question is encoded): <each shared attribute from docs/visualization/shared-encoding.md reads as the contract says here (axis, direction, unit, scale); or View override: `<attribute>` on `<channel>` because `<task reason>`.>
 
 ## Decisions
 

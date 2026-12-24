@@ -1,6 +1,6 @@
 # Task abstraction: <project name>
 
-Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions and real needs come from `docs/domain-situation.md`; attributes from `docs/data-abstraction.md`.
+Terms are defined in the `viz-task-abstract` skill's task-types.md. Questions and real needs come from `docs/visualization/domain-situation.md`; attributes from `docs/visualization/data-abstraction.md`.
 
 | | |
 |---|---|

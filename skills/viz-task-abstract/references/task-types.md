@@ -36,7 +36,7 @@ A task contains an action at **all three levels**: why the user looks at all (an
 | Action | Meaning | Example |
 |---|---|---|
 | **Consume: discover** | Find something new. *Generate* a new hypothesis, or *verify* (confirm or disconfirm) an existing one. Message unknown beforehand: often many views, no annotation | "Is there a correlation between heat and bike rentals?" |
-| **Consume: present** | Communicate something the presenter already understands, typically after the analysis. Message known: one view, a headline, a callout | "Rentals drop when there is a heatwave" |
+| **Consume: present** | Communicate something the presenter already understands, typically after the analysis. Message known: one view whose marks show it, with no headline or callout | "Rentals drop when there is a heatwave" |
 | **Consume: enjoy** | Casual, curiosity-driven use, often not aligned with the designer's goals | A research tool on name popularity, used by parents-to-be to pick a baby name |
 | **Produce: annotate** | Add text or graphics to the view. Associated with items, an annotation becomes a new attribute; it is not persistent by itself | Labels for clusters in a network |
 | **Produce: record** | Store a persistent artefact: a screenshot, view parameters, a list of items. Can make annotations persistent | Saving the filter settings that reproduce a view |

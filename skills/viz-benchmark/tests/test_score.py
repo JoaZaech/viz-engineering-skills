@@ -60,6 +60,14 @@ run = copy.deepcopy(RUN); del run["shown"]["I4"]; fails(run, "'shown' must say")
 run = copy.deepcopy(RUN); del run["claims"]["I1"]["r2"]; fails(run, "true or false per reader")
 run = copy.deepcopy(RUN); del run["judges"]["neutral"]["N1"]; fails(run, "no verdict on N1")
 
+u = s.score(TEST, RUN)["users"]["S1"]        # the persona's own answers: claim right, number right, one of three names, nothing
+close(u["right"], 1 + 1 + 0.5); assert u["actions"] == 9 and len(u["stuck"]) == 1
+run = copy.deepcopy(RUN); del run["users"]["S1"]["answers"]["I2"]; fails(run, "user S1 has no answer for I2")
+two = copy.deepcopy(TEST); two["personas"].append({"id": "S2", "name": "Reader", "source": "assumed"})
+assert s.score(two, RUN)["domain"]["S2"] is None   # left out of the run: no score, no error
+assert "| Reader | assumed | n/a | not run |" in s.report(two, [("1", RUN, s.score(two, RUN))])
+
+
 def check(part, where, what, ok):
     return {"part": part, "where": where, "check": what, "ok": ok, "detail": ""}
 
@@ -93,6 +101,7 @@ with tempfile.TemporaryDirectory() as d:
     md = (d / "report.md").read_text()
     assert md.index("Run 1: v1") < md.index("Run 2: v2") < md.index("Run 10: v10")
     assert "not probed in the last run" in md and "One need is worth 100.0 points" in md
+    assert "2.5 of 4 | 9 |" in md and "## What the personas ran into" in md
     (d / "probes/10").mkdir(parents=True); (d / "probes/10/probe.json").write_text(json.dumps(PROBE))
     assert s.main(d) == 0
     md = (d / "report.md").read_text()

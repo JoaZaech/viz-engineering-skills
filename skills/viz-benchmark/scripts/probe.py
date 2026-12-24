@@ -5,7 +5,7 @@
 
 gestures.json (example: ../references/formats.md): {"viewport": [w, h], "gestures": [{"id", "name", "keeps_items", "do": [...], "undo": [...]}]}
 with the actions of viz-prototype's `shot.py --do`. For each gesture, on a fresh page, it records what changed, how fast, how the marks
-moved and whether "undo" brings the start back. It writes out_dir/probe.json (checks for score.py, plus unscored leads),
+moved and whether "undo" brings the start back. It writes out_dir/probe.json (checks for score.py, unscored leads, every string on the start page),
 one <state>.png per state, and <id>-film.png (frames from before to after) for each gesture that moves marks.
 Limits: HTML and SVG only (a canvas is one picture to it); timings are this machine's; motion is what follows a click or the release of a
 drag, since during a drag or scroll the view should follow the hand. Exit 0: written; 2: could not run.
@@ -17,12 +17,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz-prototype/scri
 from browser import find_browser  # noqa: E402
 from shot import act, parse_action, to_url  # noqa: E402
 
-RULES = 2  # raise it when a check here or a judged statement in SKILL.md step 4 changes: score.py compares only equal rules
+RULES = 4  # raise it when a check here or a judged statement in SKILL.md step 4 changes: score.py compares only equal rules
 MIN_FONT = 11                                     # viz-prototype's floor
 CONTRAST, CONTRAST_LARGE, MARK_CONTRAST = 4.5, 3.0, 3.0   # WCAG 1.4.3, 1.4.11
 MIN_TARGET = 24                                   # WCAG 2.5.8
 MAX_WORDS, NARROW = 6, 1024                       # a label names; a page fits a small laptop window
-RESPOND = {"hover": 100, "drag": 100, "scroll": 100, "click": 1000, "doubleclick": 1000}  # viz-encoding step 5
+RESPOND = {"hover": 100, "drag": 100, "scroll": 100, "click": 1000, "doubleclick": 1000, "type": 1000}  # viz-encoding step 5
 FRAME = 17                                        # a response is only seen at the next frame
 MAX_MOTION, MAX_GAP = 2000, 100                   # longest tested animation (Heer & Robertson 2007); a visible stutter
 WATCH, QUIET = 2600, 500                          # ms observed after a gesture: at most, and without any change
@@ -160,7 +160,7 @@ class Probe:
         self.browser, self.url, self.out = browser, url, out
         self.size = {"width": viewport[0], "height": viewport[1]}
         self.blank = browser.new_page()
-        self.checks, self.leads, self.errors = [], [], []
+        self.checks, self.leads, self.errors, self.strings = [], [], [], []
         self.known, self.normal = set(), {}  # faults and label opacity at the start: a gesture's state answers only for what it adds
 
     def open(self, reduced=False, clock=False):
@@ -189,6 +189,7 @@ class Probe:
         tc, mc = self.blank.evaluate(PIXELS, [base64.b64encode(png).decode(), inside, marks])
         if where == "start":
             self.normal = {t["text"]: t["alpha"] for t in texts}
+            self.strings = list(dict.fromkeys(t["full"] for t in texts))
         dimmed = {t["text"] for t in texts if t["alpha"] < self.normal.get(t["text"], 0)}  # faded by the gesture, on purpose
         faint = [f"\"{t['text']}\" {c}:1" for t, c in zip(inside, tc)
                  if c is not None and t["text"] not in dimmed and c < (CONTRAST_LARGE if t["px"] >= 24 or (t["bold"] and t["px"] >= 18.66) else CONTRAST)]
@@ -222,16 +223,17 @@ class Probe:
         page = self.open()
         page.mouse.move(1, 1)
         page.wait_for_timeout(300)
-        start, before = page.evaluate("__probe.print()"), page.screenshot()
+        start = page.evaluate("__probe.print()")
         self.play(page, do[:-1])
         target = page.evaluate("([x, y]) => __probe.target(x, y)", nums[:2])
-        controls = page.evaluate("Object.fromEntries([...__probe.snap()].filter(([, v]) => v.ctl).map(([k, v]) => [k, v.b]))")
+        controls = page.evaluate("Object.fromEntries([...__probe.snap()].filter(([, v]) => v.ctl && v.b[2] > v.b[0]).map(([k, v]) => [k, v.b]))")
+        armed = page.screenshot()
         page.evaluate("__probe.watch()")
         self.play(page, do[-1:])
         self.settle(page, True)
         r = page.evaluate("([x, y]) => __probe.result(x, y)", nums[-2:] if last == "drag" else nums[:2])
         moved_controls = page.evaluate("""old => { const now = __probe.snap(); return Object.entries(old).filter(([k, b]) => { const n = now.get(+k); return n && n.b.some((v, i) => Math.abs(v - b[i]) > 2); }).length; }""", controls)
-        responds = r["mutated"] or page.screenshot() != before
+        responds = page.screenshot() != armed  # a DOM write nobody can see is no response
         self.check("Interaction", where, "the page responds", responds)
         self.layout(page, where, g["id"])
         if responds:
@@ -327,7 +329,7 @@ def main(page, gestures, out):
     except (OSError, ValueError, KeyError, Bad, PWError) as e:
         print(f"probe.py: {'missing field ' if isinstance(e, KeyError) else ''}{str(e).splitlines()[0]}", file=sys.stderr)
         return 2
-    result = {"rules": RULES, "gestures": [{"id": g["id"], "name": g["name"]} for g in spec["gestures"]], "checks": p.checks,
+    result = {"rules": RULES, "gestures": [{"id": g["id"], "name": g["name"]} for g in spec["gestures"]], "checks": p.checks, "strings": p.strings,
               "leads": list(dict.fromkeys(p.leads)), "page_errors": sorted(set(p.errors)), "raw": raw}
     (out / "probe.json").write_text(json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
     for c in p.checks:

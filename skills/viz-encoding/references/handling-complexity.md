@@ -2,7 +2,7 @@
 
 The full space of idioms for answering **"How?"** — Munzner's design-space diagram (below). The first family, **Encode** (which marks, which channels), is the encoding steps of this skill ([marks-channels.md](marks-channels.md)); this file — the reference for the idiom decision of [viz-encoding](../SKILL.md) (step 5) — maps the other four, the interaction and multiple-view idioms you reach for when one still image can't carry a task. They are not alternatives to a good encoding but additions to it, and a single design often uses several at once.
 
-All of these belong to the **same block 3** as visual encoding: Munzner's "How?" pairs *visual encoding* with *interaction idiom*, so faceting into multiple views and linking them are block-3 idiom decisions, not production concerns. `viz-encoding` decides the encoding and these idioms TOGETHER, as one combination (step 5): the encoding must work as a view and the idioms it needs are chosen with it, then written to the question's `docs/encoding/q<n>.md`. The decision is made there; the suite **builds it out later**, once finished charts exist, in [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md). Read this file when a task won't fit one chart and you need to know which lever to pull.
+All of these belong to the **same block 3** as visual encoding: Munzner's "How?" pairs *visual encoding* with *interaction idiom*, so faceting into multiple views and linking them are block-3 idiom decisions, not production concerns. `viz-encoding` decides the encoding and these idioms TOGETHER, as one combination (step 5): the encoding must work as a view and the idioms it needs are chosen with it, then written to the question's `docs/visualization/encoding/q<n>.md`. The decision is made there; the suite **builds it out later**, once finished charts exist, in [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md). Read this file when a task won't fit one chart and you need to know which lever to pull.
 
 > **Read the three PNGs below with your Read tool as you use this file.** The text transcribes each idiom family, but open the figures too: the small sketches of each idiom are easy to misread from words alone.
 
@@ -22,7 +22,7 @@ All of these belong to the **same block 3** as visual encoding: Munzner's "How?"
 
 The cheapest way to handle a hard task is often to **change the data, not the picture**: compute a new attribute that answers the task directly. A task about growth wants a year-over-year *change* column; a task about mix wants a *share of total*; a task about "unusual" wants a *deviation from a baseline*. Encoding one derived attribute on position beats encoding three raw ones and asking the viewer to do the arithmetic by eye.
 
-Deriving is part of the data abstraction, so a new attribute belongs in `docs/data-abstraction.md` with its formula, not invented silently inside a chart — see the derived-attributes guidance in [data-types.md](../../viz-data-abstract/references/data-types.md). If a task keeps needing data you don't have, that's a signal to hand back to `viz-data-abstract` rather than force the encoding.
+Deriving is part of the data abstraction, so a new attribute belongs in `docs/visualization/data-abstraction.md` with its formula, not invented silently inside a chart — see the derived-attributes guidance in [data-types.md](../../viz-data-abstract/references/data-types.md). If a task keeps needing data you don't have, that's a signal to hand back to `viz-data-abstract` rather than force the encoding.
 
 ## 2. Manipulate
 
@@ -85,4 +85,4 @@ Special navigation idioms for reducing a dimension of 3D or spatial data — vol
 - **Cut** — show only the items on one side of a plane, revealing the interior.
 - **Project** — drop a dimension entirely, collapsing all its values into one view (a max-intensity projection, a 2D map of 3D terrain).
 
-These rarely apply to the tabular, time-and-category data this suite usually handles; they matter when the data abstraction in `docs/data-abstraction.md` is genuinely spatial.
+These rarely apply to the tabular, time-and-category data this suite usually handles; they matter when the data abstraction in `docs/visualization/data-abstraction.md` is genuinely spatial.

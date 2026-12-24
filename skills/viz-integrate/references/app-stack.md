@@ -34,7 +34,7 @@ Svelte fits D3 just as well; choose it only when the team already writes Svelte.
   src/
     data.ts            # the data seam: the only place rows come from
     metrics.ts         # every derived attribute, defined once
-    colors.ts          # docs/colors.md as constants; charts, chips and legends read it
+    colors.ts          # docs/visualization/colors.md as constants; charts, chips and legends read it
     selection.ts       # useSelection(): the active tab and the one shared selection, kept in the URL
     layouts.ts         # per tab: its grid layout at each breakpoint, and fixed or editable
     charts/            # one component per chosen design

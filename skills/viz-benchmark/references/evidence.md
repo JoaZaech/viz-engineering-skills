@@ -8,7 +8,7 @@ From the nested model (Munzner 2009; *Visualization Analysis and Design*, ch. 4)
 |---|---|---|---|---|
 | Domain situation | wrong problem: the users don't have it | observe and interview target users | adoption rates | checks the page against the needs the domain doc recorded. Whether those needs are real stays open |
 | Data/task abstraction | wrong abstraction: showing them the wrong thing | (none) | target users try it on their own work; field study | checks that each task's answer is on the page at all |
-| Encoding/idiom | the way it is shown doesn't work | justify against perceptual principles (done in `viz-encoding`) | lab study with time and errors; discussing or measuring result images | readers do the tasks from the picture; errors are counted |
+| Encoding/idiom | the way it is shown doesn't work | justify against perceptual principles (done in `viz-encoding`) | lab study with time and errors; discussing or measuring result images | readers do the tasks by operating the page; errors are counted |
 | Algorithm | too slow, or incorrect | complexity analysis | time and memory; result images | recomputes the printed numbers |
 
 Two consequences she draws:

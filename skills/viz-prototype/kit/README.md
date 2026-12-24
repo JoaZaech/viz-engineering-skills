@@ -2,7 +2,7 @@
 
 The parts, axes and interactions every prototype in a project shares. **Each question decides its own page: which charts, how they are laid out, whether there are KPIs and where they sit.** The rules behind it are in [interaction-craft.md](../../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own).
 
-**Set up once per project, before any question is built:** copy the `.ts` files and `kit.css` to `prototypes/kit/`, run `npm i @fontsource/ibm-plex-sans` and `npm i -D @types/node`, and put the values of `docs/colors.md` into the `:root` block of `prototypes/kit/kit.css`. In `tsconfig.json` add `"kit"` to `include` and `"node"` to `types`. Install `d3` and, as dev dependencies, `typescript vite vite-plugin-singlefile @types/d3`, and write `prototypes/vite.config.ts`, which builds one question's page at a time:
+**Set up once per project, before any question is built:** copy the `.ts` files and `kit.css` to `prototypes/kit/`, run `npm i @fontsource/ibm-plex-sans` and `npm i -D @types/node`, and put the values of `docs/visualization/colors.md` into the `:root` block of `prototypes/kit/kit.css`. In `tsconfig.json` add `"kit"` to `include` and `"node"` to `types`. Install `d3` and, as dev dependencies, `typescript vite vite-plugin-singlefile @types/d3`, and write `prototypes/vite.config.ts`, which builds one question's page at a time:
 
 ```ts
 import { viteSingleFile } from "vite-plugin-singlefile";
@@ -12,7 +12,7 @@ export default { plugins: [viteSingleFile()], build: { outDir: `${q}/dist`, roll
 
 The `build` script runs, for each folder: `Q=<folder> vite build && mv <folder>/dist/<folder>/app.html <folder>/index.html && rm -r <folder>/dist`.
 
-Then write `prototypes/shared.ts` from `docs/shared-encoding.md` and `docs/colors.md`, and add it to `include`:
+Then write `prototypes/shared.ts` from `docs/visualization/shared-encoding.md` and `docs/visualization/colors.md`, and add it to `include`:
 
 ```ts
 export const VARS = {

@@ -10,7 +10,7 @@ Three layers, each earning the next:
 
 A fact that needs more than a small table goes to layer 3, never into a tooltip.
 
-**The drill follows the task, never another page.** Read the query of the task behind the click in `docs/task-abstraction.md`, and offer only what that query needs:
+**The drill follows the task, never another page.** Read the query of the task behind the click in `docs/visualization/task-abstraction.md`, and offer only what that query needs:
 
 | The task behind the click | What the click does |
 |---|---|
@@ -42,7 +42,7 @@ Pages belong together because the same thing means and does the same everywhere.
 
 | Shared by every page | Written in | Built in |
 |---|---|---|
-| **Variables**: name, unit, colour, sign, and the range of a common axis | `docs/shared-encoding.md`, `docs/colors.md` | `prototypes/shared.ts` |
+| **Variables**: name, unit, colour, sign, and the range of a common axis | `docs/visualization/shared-encoding.md`, `docs/visualization/colors.md` | `prototypes/shared.ts` |
 | **Interactions**: hover, click to select, the legend switch, the controls and their options | this file, the Shared controls table | the [page kit](../../viz-prototype/kit/README.md) |
 | **Scales**: the same variable on the same kind of axis, rescaled by the same gestures | [Scales](#scales) | the page kit |
 
@@ -51,9 +51,11 @@ Pages belong together because the same thing means and does the same everywhere.
 - **The title is top left** and names the subject and unit (`Bike trips per day by station`), with the controls at its right. When two charts have different units, each chart title carries its own. A fixed comparison window belongs in the chart title.
 - **Parts share edges.** Every part is a cell of the page's grid.
 - **The page carries names and values only**: a title naming the measure or subject, axis, series and category names, values, units, each at most 6 words. The reader works out the answer and how to get at it from the marks. No sentence and no question anywhere: heading, caption, note, legend, hover, empty state or instruction. The note, when there is one, is a source name (`Source: SMARD`).
-- **No layer of interpretation over the marks**: no bracket, band, shaded range, span label, grouping into tiers, "best/worst" tag, takeaway or verdict, even one computed from the rows: its cut-offs were picked while looking at this data. A limit, group or target that `docs/` or the user defined is shown as what it is (the categories themselves, or one reference line named by its definition).
+- **A highlighted area is a rule applied to the loaded rows**, such as the `10th–90th percentile` or the `top 10 %`, named by that rule, so new data moves it. Draw one where the task asks what is typical, unusual or extreme. A fixed number on a chart comes from outside the data (a legal limit, a capacity, a target the user set for themselves); a range, cut-off or date window read off today's rows is never one. Brackets, tiers, "best/worst" tags, takeaways and verdicts stay off.
+- **A panel shows the items or their summary**, and the question picks which: the typical level per group is one mark per group (a bar, or a dot at the average); spread and outliers per group are a box plot (a range bar for a general audience); which items, and how many, are the dots alone. A question that needs both shows the summary, and a click on a group opens its items. The one line that crosses dots is a threshold the reader can drag.
+- **A label on a mark is `value unit`** (`€699/MWh`, `55 %`), plus its date or name where no axis or legend gives it. Which marks carry one is set before the rows are read: every bar, or the highest, lowest, latest or selected point, so any dataset gets the same labels. Whatever else a reader asks of a mark (when it came back, how long that took) they read from the axis or the hover.
 - **No separator-joined strings**: facts are never chained with a middle dot, pipe or dash into one line (`datsun 510 · 4 cyl · Japan`); it reads as generated filler and hides which figure is which. Each value has its own place: on its mark, or in a column under its heading.
-- **A threshold can always be dragged.** A line that splits the data into the two sides the question asks about (a floor, a cut-off, break-even) starts where the domain puts it and is dragged in the chart; everything counted against it recalculates. A line that states a computed figure, such as an average, is not a threshold and stays put.
+- **A threshold can always be dragged.** A line that splits the data into the two sides the question asks about (a floor, a cut-off, break-even) starts at a number from outside the data, or else at a rule on the loaded rows (the median, the 90th percentile), and is dragged in the chart; everything counted against it recalculates. A line that states a computed figure, such as an average, is not a threshold, stays put and never crosses the dots it summarises.
 - **The two sides of a threshold read as two places**: each in its own bordered box with its name (square corners: a rounded one cuts into the bars and baseline), the draggable line between them.
 - **A figure about a chart belongs to that chart**: at its mark when the mark stays put. A figure that changes with the selection has a fixed place in the chart's heading, keyed to its mark by colour, so the eye finds it where it was last time. The part a share counts is shaded.
 - **The reader draws the conclusion**: a number carries its unit and nothing that judges or compares it (`55 %`, not `quicker than 55 %`); the position or shading says what it counts.
@@ -127,7 +129,7 @@ Then apply:
 
 - **None by default, two at most** (the legend is not counted). Add a control only when the question has two answers the reader must switch between. Clicking a mark comes before a control.
 - **An uncertain definition is never a control.** When you doubt a time window or a grouping, choose one, record it as **assumed**, and write in `decisions.md` whether the finding holds under the alternatives. A slider for your own doubt hands the reader your work. A cut-off drawn on the chart is the exception: it can be dragged, because the reader's own may differ. Limit exists for a threshold the *question* leaves open; a definition a block doc calls tunable is tuned in the model, not on the page.
-- **The same control has the same options on every page that uses it.** They are written once, in the Shared controls table of `docs/shared-encoding.md`.
+- **The same control has the same options on every page that uses it.** They are written once, in the Shared controls table of `docs/visualization/shared-encoding.md`.
 - **Leave out what helps the author, not the reader**: a log/linear switch, a re-sort, a "compare all periods" overlay. If the default scale hides the answer, the default is wrong.
 - **Labels in the reader's words, two words or fewer per option** (`Winter`, not `Dec–Feb`), followed by what it covers where the word leaves that open.
 - **The default is the answer.** The reader never has to touch a control to understand the chart.
@@ -139,7 +141,9 @@ Then apply:
 Look at the default-state screenshot for five seconds as the persona would, then check:
 
 - the default state answers the question with no hover and no click;
-- every title and direct label is a short phrase, never a full sentence (no subject–verb headline);
+- every string drawn on a chart is the title, a name from the data or `docs/visualization/`, a value with its unit, or a date: list them all, and the count of any other string is zero;
+- no panel holds both dots and a line or segment summarising them;
+- every highlighted area and threshold start is a rule on the loaded rows or a number from outside the data;
 - every tooltip says something the page doesn't already show, in one line (two values at most) or the small breakdown table of [Tooltips](#tooltips), and its numbers match the axis;
 - every KPI shows a figure no labelled mark shows, and the group sits with what it sums up;
 - every variable has the name, unit and colour it has on the other pages;

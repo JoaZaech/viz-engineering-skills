@@ -31,8 +31,12 @@ Hub title: --title, default "<Project folder> — prototypes" where the project 
 
 decisions.md contract (see references/decisions-template.md): `# Prototype decisions: Q<n>: <question>` H1; sections headed
 `## N. Name` for N = 1..8 (a missing or mis-numbered one is warned about, and that block is left out of the pages); decision rows
-`| P<n> | decision | source |` with source doc/data/assumed/user; section 4 (The visualization) its decision rows plus one
-`**Principles:** Name: how; …` line.
+`| P<n> | decision | why | instead of | source |` with source doc/data/assumed/user; a why is one or more
+`Principle: reason.` sentences (the names in GLOSSARY), optionally ending `Cost: …` (a why naming no principle is warned
+about); instead of reads `alternative. Principle: what it breaks`; section 6 lists open calls as `- [ ] P<n> question`.
+
+decisions.html is one table per question (needs your answer first, then what you see, data, task, build), each row with
+its why and the alternative. The page is read-only; each row's "Copy" puts `Q<n> P<n>: decision` on the clipboard.
 
 Page contract (index.html of each folder):
 - the page is drawn by the shared page kit (../kit, copied to <prototypes>/kit): a question's src/ imports it and has no
@@ -76,26 +80,14 @@ CSS = """
 :root{--ink:#1c1c1a;--muted:#6b6b66;--line:#e6e5e1;--doc:#c9c7c0;--data:#7a9cc6;--assumed:#e0a526;--user:#3f9a5b}
 *{box-sizing:border-box}body{margin:0;background:#fafaf9;color:var(--ink);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif}
 main{padding:20px 24px 48px}
-.one{max-width:880px;margin:0 auto}
 h1{font-size:22px;font-weight:600;margin:0 0 16px;line-height:1.3}h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
 ul{list-style:none;margin:0;padding:0}li{padding:3px 0 3px 14px;position:relative}
 li:before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--doc)}
 li.data:before{background:var(--data)}li.assumed:before{background:var(--assumed)}li.user:before{background:var(--user)}li.assumed{background:#fdf6e6}
 .n{color:var(--muted);font-size:12px;margin-right:4px}.p{display:block;color:var(--muted);font-size:12px}
-.check{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.check li{padding:9px 13px;background:#fdf6e6;border:1px solid #f0e2bd;border-left:3px solid var(--assumed);border-radius:8px}
-.check li:before{display:none}.check li strong:first-child{color:#8a6400}
 .key{color:var(--muted);font-size:12px;margin:0 0 12px}
 .key i{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 0 10px}
 code{font-size:12px;background:#f1f0ed;padding:0 3px;border-radius:3px}a{color:inherit}
-table.dtab{width:100%;border-collapse:collapse;margin:4px 0 2px;font-size:13px}
-table.dtab td{padding:8px 10px 8px 0;border-top:1px solid #eeede9;vertical-align:top}
-table.dtab tr:first-child td{border-top:0}
-table.dtab td:first-child{padding-left:12px}
-table.dtab td.src{width:84px;white-space:nowrap;padding-top:9px}
-table.dtab td.pid{width:40px;white-space:nowrap;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-table.dtab tr.assumed td{background:#fdf6e6;border-top-color:#f6eccf}
-table.dtab tr.assumed td:first-child{border-left:3px solid var(--assumed);padding-left:9px}
 .srcpill{display:inline-block;font-size:12px;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;font-weight:500}
 .srcpill.assumed{background:var(--assumed)}.srcpill.doc{background:#d9d7d1;color:var(--muted)}.srcpill.data{background:var(--data)}.srcpill.user{background:var(--user)}
 ul.why{list-style:none;margin:5px 0 8px;padding:0}ul.why li{padding:2px 0 2px 13px;position:relative}
@@ -135,37 +127,131 @@ def source(cell):
 
 
 def decisions(text):
-    """Rows like | P5 | decision | source | -> (id, text, source)."""
-    return [(r[0], r[1], source(r[-1])) for r in rows(text) if re.fullmatch(r"P\d+", r[0]) and len(r) >= 3]
+    """Rows like | P5 | decision | why | instead of | source | -> (id, text, source, why, instead).
+
+    A three-column row (an older record) has an empty why.
+    """
+    out = []
+    for r in rows(text):
+        if re.fullmatch(r"P\d+", r[0]) and len(r) >= 3:
+            why, instead = (r[2:-1] + ["", ""])[:2]
+            out.append((r[0], r[1], source(r[-1]), why, instead if instead not in ("-", "–", "—") else ""))
+    return out
 
 
-# Why each principle is a rule, from skills/viz-encoding/references/ (perceptual-principles.md, marks-channels.md, viz-effectiveness.md).
+def inline(s):
+    s = re.sub(r"~~(.+?)~~", r"<del>\1</del>", s)  # python-markdown has no strikethrough; viz-iterate strikes first versions
+    return markdown_mod().markdown(s).removeprefix("<p>").removesuffix("</p>")
+
+
+def source(cell):
+    m = re.match(r"^\**(doc|data|assumed|user)\b", cell, re.I)
+    return m.group(1).lower() if m else "assumed"  # an unknown label is a claim nobody checked
+
+
+def decisions(text):
+    """Rows like | P5 | decision | why | instead of | source | -> (id, text, source, why, instead).
+
+    A three-column row (an older record) has an empty why.
+    """
+    out = []
+    for r in rows(text):
+        if re.fullmatch(r"P\d+", r[0]) and len(r) >= 3:
+            why, instead = (r[2:-1] + ["", ""])[:2]
+            out.append((r[0], r[1], source(r[-1]), why, instead if instead not in ("-", "–", "—") else ""))
+    return out
+
+
+def why_parts(why):
+    """'Effectiveness: reason. Cost: x' -> ('Effectiveness', 'reason.', 'x'); each part may be empty."""
+    why, _, cost = why.partition("Cost:")
+    m = re.match(r"\s*([A-Z][^:.]{2,30}):\s*(.*)", why, re.S)
+    return (m.group(1), m.group(2).strip(), cost.strip()) if m else ("", why.strip(), cost.strip())
+
+
+# The rule, why the eye works that way, and what goes wrong otherwise
+# (from skills/viz-encoding/references/: marks-channels.md, perceptual-principles.md, viz-effectiveness.md).
 GLOSSARY = {
-    "effectiveness": "Put the most important attribute on the most accurate channel — position and length are judged most precisely, area/angle/colour much less.",
-    "expressiveness": "Match the channel to the data type: ordered data needs an ordered channel, categories an identity channel (hue/shape), so the chart shows all the data and no order that isn't there.",
-    "weber": "We judge differences relative to size — a gap is easy to see between short bars, hard between long ones. A common baseline keeps every comparison small and precise.",
-    "stevens": "Perceived size follows a power law: area and brightness are underestimated, so magnitudes that must be compared belong on length or position (n≈1), not area.",
-    "pop-out": "An item differing in a single channel (colour, size, tilt) is seen instantly, before any search — use it to point the eye at what the task needs.",
-    "popout": "An item differing in a single channel (colour, size, tilt) is seen instantly, before any search — use it to point the eye at what the task needs.",
-    "separab": "Two channels on one mark can interfere; a separable pair (e.g. position + hue) is read independently, an integral pair isn't.",
-    "gestalt": "The eye groups marks before reading any value; make the groups it sees match the groups in the data.",
+    "Effectiveness": ("The most important value goes on the channel the eye reads most precisely.",
+                      "Position on a shared scale is judged best, then length, then angle and area; colour shade comes near last.",
+                      "On area or shade, real differences look smaller than they are or cannot be told apart."),
+    "Expressiveness": ("The picture shows what the data is and nothing more: order for ordered values, identity for categories.",
+                       "Height and lightness read as more or less, hue reads as which one, without anyone being told.",
+                       "Ordered data in different hues loses its order; categories on a ramp gain an order that does not exist."),
+    "Stevens": ("Perceived size is not true size.",
+                "Length is read almost truly; area (about 0.7 power) and brightness (about 0.5) are underestimated.",
+                "Bubbles or shades make real differences look smaller."),
+    "Weber": ("Differences are seen relative to size, not in absolute terms.",
+              "The smallest visible difference is a fixed share of the magnitude, so a common baseline or reference line helps.",
+              "A small gap between two big shapes disappears."),
+    "Pop-out": ("A mark that differs in one channel is seen before any search.",
+                "Colour, size or tilt are picked up across the whole view at once.",
+                "A target defined by two channels together has to be searched mark by mark."),
+    "Separability": ("Two values on one mark are read apart only if their channels do not interfere.",
+                     "Position and hue stay independent; width and height fuse into one shape.",
+                     "The reader cannot answer about one value without the other getting in the way."),
+    "Gestalt proximity": ("Things close together read as one group.",
+                          "The eye groups marks before it reads any value, and distance is a first cue.",
+                          "Items to compare look unrelated, or strangers look related."),
+    "Gestalt similarity": ("The same colour or shape reads as the same kind.",
+                           "The eye collects look-alikes even when they are far apart.",
+                           "One colour meaning two things joins what does not belong together."),
+    "Gestalt enclosure": ("A shared box or band marks its contents as one set.",
+                          "A boundary usually wins over closeness and colour.",
+                          "A figure with no frame of its own is read as part of its neighbour."),
+    "Gestalt continuity": ("Points along a smooth path read as one thing.",
+                           "The eye follows the direction a line is already going.",
+                           "Loose points must be joined in the head, and crossing series swap."),
+    "Gestalt connection": ("A line joining two marks groups them more strongly than colour or closeness.",
+                           "A drawn link is read as a relation without any legend.",
+                           "The reader matches by colour or position, which is slower and can go wrong."),
+    "Gestalt closure": ("The eye completes a partial outline.",
+                        "It fills small gaps, so dashed and light guides are enough.",
+                        "Full boxes and heavy grids compete with the data."),
+    "Gestalt": ("The eye groups marks before reading any value.",
+                "Grouping comes from closeness, likeness, frames and connecting lines.",
+                "The groups that are seen do not match the groups in the data."),
+    "Eyes over memory": ("Compare things that are visible together, not one against a memory of the other.",
+                         "Moving the eyes is cheap; visual working memory holds very little.",
+                         "Switching views or carrying a value across the page loses it."),
+    "Linked views": ("What is picked in one view shows in the others.",
+                     "The page does the matching, so the reader does not.",
+                     "A date or name is held in mind while searching the second view."),
+    "Superimpose": ("A few series that are compared at the same x share one frame.",
+                    "On one axis the gap and the crossing are seen directly.",
+                    "Many layers tangle; separate panels make the same-date comparison a long eye movement."),
+    "Overview": ("Overview first, zoom and filter, then details on demand.",
+                 "Seeing the whole tells the reader where to look closer.",
+                 "Starting in the detail hides the pattern."),
+    "Details on demand": ("Exact figures appear when asked for.",
+                          "Text competes with marks for the same attention.",
+                          "Labels everywhere hide the shape they describe."),
+    "Semantic zoom": ("Zooming changes what a mark stands for, not only its size.",
+                      "The number of marks stays within what the eye can tell apart.",
+                      "Thousands of fine marks become noise, or zooming in shows nothing new."),
+    "Integrity": ("A drawn number means what the reader takes it to mean: aggregation, unit, window, gaps.",
+                  "A finished chart is trusted, and nobody recomputes it.",
+                  "A clean picture states something false."),
+    "Task": ("Every mark and control serves what the reader has to do: compare, locate, follow a trend.",
+             "Each extra element costs attention that the answer needs.",
+             "The answer is on the page but has to be hunted for."),
 }
-GESTALT = {
-    "proximity": "Marks placed close together read as one group — put items to compare next to each other.",
-    "similarity": "Marks of the same colour or shape read as one group — same hue = same category.",
-    "enclosure": "A shared band, box or shaded region marks a subset as one group.",
-    "closure": "A partial or dashed outline still reads as one shape, so gridlines and axes can stay light.",
-    "continuity": "Marks along a smooth path read as connected — line charts, ordered axes.",
-    "connection": "A line joining marks is the strongest grouping, stronger than colour or proximity.",
-}
+PRINCIPLE = re.compile(r"(?:^|(?<=[.;?] ))(" + "|".join(sorted(GLOSSARY, key=len, reverse=True)) + r"):\s*")
 
 
 def principle_why(name):
-    """One-line rationale for a principle name, e.g. 'Gestalt proximity' or 'Pop-out'."""
+    """The rule behind a principle name; '' when the glossary has none."""
     n = name.strip().lower()
-    if n.startswith("gestalt"):
-        return next((t for s, t in GESTALT.items() if s in n), GLOSSARY["gestalt"])
-    return next((t for k, t in GLOSSARY.items() if n.startswith(k)), "")
+    n = {"position": "effectiveness", "linked": "linked views"}.get(n.split(" ")[0], n)  # names older records use
+    return next((v[0] for k, v in GLOSSARY.items() if n == k.lower()), "")
+
+
+def why_parts(why):
+    """'Intro. Weber: a. Task: b. Cost: c' -> ([('', 'Intro.'), ('Weber', 'a.'), ('Task', 'b.')], 'c')."""
+    why, _, cost = why.partition("Cost:")
+    bits = PRINCIPLE.split(why.strip())
+    parts = [("", bits[0].strip())] + [(n, t.strip()) for n, t in zip(bits[1::2], bits[2::2])]
+    return [p for p in parts if any(p)], cost.strip()
 
 
 def principles_of(text):
@@ -192,40 +278,118 @@ def principle_lines(prins):
     return f'<ul class="why">{"".join(out)}</ul>' if out else ""
 
 
-PILL = {"assumed": "assumed", "doc": "docs", "data": "data", "user": "you"}
 SRC_ORDER = {"assumed": 0, "doc": 1, "data": 2, "user": 3}  # assumed first: what to check rises to the top
 
 
-def decision_table(decs):
-    """One block's decisions as a scannable Source | ID | Decision table, assumed rows first and tinted."""
-    rows_html = "".join(
-        f'<tr class="{s}"><td class="src"><span class="srcpill {s}">{PILL[s]}</span></td>'
-        f'<td class="pid">{i}</td><td>{inline(t)}</td></tr>'
-        for i, t, s in sorted(decs, key=lambda r: SRC_ORDER.get(r[2], 9)))  # stable: keeps doc order within a source
-    return f'<table class="dtab"><tbody>{rows_html}</tbody></table>'
+DEC_CSS = """
+.dec{max-width:1240px;margin:0 auto}
+.top{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}.top>div:first-child{flex:1 1 320px}
+.top .th{flex:0 1 520px;width:520px}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.tally span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12px;color:var(--muted)}
+.tally b{display:block;font-size:22px;color:var(--ink);font-weight:600}
+table.why{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);table-layout:fixed}
+table.why th,table.why td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line);overflow-wrap:break-word}
+table.why thead th{font-size:12px;color:var(--muted);font-weight:500;border-top:0}
+table.why tr.grp th{background:#f1f0ed;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px}
+table.why tr.open td{background:#fdf6e6}
+.meta{display:flex;gap:6px;align-items:center;margin-top:5px;color:var(--muted);font-size:12px}
+.ask{display:block;margin-top:6px;font-weight:600;color:#8a6400}
+.pt{margin-bottom:8px}
+.pr summary{display:inline-block;list-style:none;font-size:12px;font-weight:600;background:#e8eef7;border-radius:999px;padding:1px 9px;margin-bottom:3px;cursor:pointer}
+.pr summary::-webkit-details-marker{display:none}.pr summary:after{content:" +";color:var(--muted)}.pr[open] summary:after{content:" –"}
+.pr dl{margin:2px 0 6px;padding:8px 10px;background:#f2f5fa;border-radius:8px;color:var(--ink)}.pr dt:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:6px 0 16px}
+.cards>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px}
+.cards h3{font-size:14px;margin:0 0 4px}.cards p{margin:4px 0}.cards p:last-child{font-size:12px;color:var(--muted)}
+.cost{display:block;margin-top:5px;color:#8a6400}.cost:before{content:"Trade-off: ";font-weight:600}
+.none{color:#a33}.alt{color:var(--muted)}
+.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;width:100%;padding:2px 0;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+dl{font-size:12px}dt{font-weight:600;margin-top:6px}dd{margin:0}
+@media(max-width:800px){table.why{table-layout:auto}table.why thead{display:none}table.why td{display:block;border-top:0}table.why tr{display:block;border-top:1px solid var(--line)}table.why tr.grp th{display:block}}
+"""
+# execCommand, not navigator.clipboard: the page opens from disk and inside the hub's frame
+COPY_JS = """
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+  const t=document.createElement('textarea'); t.value=b.dataset.copy; document.body.append(t); t.select();
+  const ok=document.execCommand('copy'); t.remove();
+  b.textContent=ok?'Copied':'Copy failed'; setTimeout(()=>b.textContent='Copy',1500);
+});
+"""
+GROUPS = [("4.", "What you see, and why"), ("2.", "The numbers behind it"), ("1.", "Who and what question"),
+          ("3.", "Who and what question"), ("5.", "Build"), ("8.", "Linked views")]
+PILL = {"assumed": "assumed", "doc": "docs", "data": "data", "user": "you asked"}
 
 
-def overview(folder, link=False):
+def chip(name):
+    """A principle chip that opens to the rule, its reason and what breaks without it."""
+    rule, reason, otherwise = GLOSSARY[name]
+    return (f'<details class="pr"><summary>{name}</summary><dl><dt>The rule</dt><dd>{rule}</dd>'
+            f'<dt>Why</dt><dd>{reason}</dd><dt>Otherwise</dt><dd>{otherwise}</dd></dl></details>')
+
+
+def why_cell(why):
+    parts, cost = why_parts(why)
+    if not (parts or cost):
+        return '<span class="none">No reason recorded</span>'
+    return ("".join(f'<div class="pt">{chip(n) if n else ""}{inline(t[:1].upper() + t[1:])}</div>' for n, t in parts)
+            + (f'<span class="cost">{inline(cost)}</span>' if cost else ""))
+
+
+def decision_row(d, ask, qid):
+    i, text, src, why, instead = d
+    ref = html_attr(f"{qid} {i}: {plain(text, 10_000)}")
+    return (f'<tr class="{"open" if ask else ""}"><td>{inline(text)}'
+            + (f'<span class="ask">{inline(ask)}</span>' if ask else "")
+            + f'<span class="meta"><span class="srcpill {src}">{PILL[src]}</span>{i}</span></td>'
+            f'<td>{why_cell(why)}</td><td class="alt">{why_cell(instead) if instead else "–"}</td>'
+            f'<td><button type="button" class="copy" data-copy="{ref}" aria-label="Copy {i}">Copy</button></td></tr>')
+
+
+def decisions_page(folder):
     md = (folder / "decisions.md").read_text()
     secs = sections(md)
     title = re.search(r"^# (.+)", md, re.M).group(1).replace("Prototype decisions: ", "")
-    h = f'<a href="{folder.name}/decisions.html">{title}</a>' if link else title
-    out = [f"<section><h1>{h}</h1>"]
-    todo = [re.sub(r"^P\d+\s+", "", l[6:]) for l in block(secs, "6.").splitlines() if l.startswith("- [ ]")]
-    if todo:
-        out.append('<h2>Check first</h2><ul class="check">' + "".join(f"<li>{inline(t)}</li>" for t in todo) + "</ul>")
-    for pre, name in BLOCKS:
-        text = block(secs, pre)
-        decs = decisions(text)
-        prins = principle_lines(principles_of(text)) if pre == "4." else ""
-        if not (decs or prins):
-            continue
-        out.append(f"<h2>{name}</h2>")
-        if decs:
-            out.append(decision_table(decs))
-        if prins:
-            out.append("<p class=\"prin\">Why these choices</p>" + prins)
-    return "".join(out) + "</section>"
+    asks = dict(re.findall(r"^- \[ \] (P\d+)\s+(.*)", block(secs, "6."), re.M))
+    groups = {}
+    for pre, name in GROUPS:
+        groups.setdefault(name, []).extend(decisions(block(secs, pre)))
+    every = [d for ds in groups.values() for d in ds]
+    waiting = [d for d in every if d[0] in asks]
+    groups = {"Needs your answer": waiting, **{n: [d for d in ds if d[0] not in asks] for n, ds in groups.items()}}
+
+    costs = sum(bool(why_parts(d[3])[1]) for d in every)
+    tally = [(len(waiting), "need your answer"), (costs, "have a trade-off"),
+             (sum(d[2] == "user" for d in every), "you asked for"),
+             (sum(d[2] == "assumed" for d in every), "Claude assumed")]
+    thumb = (f'<a class="th" target="_top" href="../index.html#{title.split(":")[0].lower()}" title="Open the prototype">'
+             '<div class="fr"><iframe tabindex="-1" src="index.html?thumb"></iframe></div></a>'
+             if (folder / "index.html").exists() else "")
+    out = [f'<div class="dec"><div class="top"><div><h1>{inline(title)}</h1><div class="tally">'
+           + "".join(f"<span><b>{n}</b>{t}</span>" for n, t in tally) + f"</div></div>{thumb}</div>",
+           '<table class="why"><colgroup><col style="width:26%"><col style="width:41%"><col><col style="width:96px"></colgroup>'
+           "<thead><tr><th>Decision</th><th>Why it works for the reader</th><th>Why not the other way</th><th>Copy</th></tr></thead><tbody>"]
+    for name, ds in groups.items():
+        if ds:
+            out.append(f'<tr class="grp"><th colspan="4">{name}</th></tr>')
+            out += [decision_row(d, asks.get(d[0], ""), title.split(":")[0]) for d in sorted(ds, key=lambda d: SRC_ORDER[d[2]])]
+    out.append("</tbody></table>")
+    used = {}
+    for d in every:
+        for n in {n for cell in d[3:5] for n, _ in why_parts(cell)[0] if n}:
+            used.setdefault(n, []).append(d[0])
+    if used:
+        out.append('<h2>The principles behind this design</h2><div class="cards">'
+                   + "".join(f"<div><h3>{n}</h3><p>{GLOSSARY[n][0]}</p><p>{GLOSSARY[n][1]}</p>"
+                             f"<p><b>Otherwise:</b> {GLOSSARY[n][2]}</p><p>Used in {', '.join(ids)}</p></div>"
+                             for n, ids in sorted(used.items(), key=lambda kv: -len(kv[1]))) + "</div>")
+    prins = principle_lines(principles_of(block(secs, "4.")))  # older records keep their reasons in this one line
+    if prins:
+        out.append("<h2>Principles</h2>" + prins)
+    out.append('</div><script>function fit(){document.querySelectorAll(".fr").forEach(d=>d.firstChild.style.transform=`scale(${d.clientWidth/1440})`)}'
+               f'addEventListener("resize",fit);fit();{COPY_JS}</script>')
+    return "".join(out)
 
 
 def vendorize(page):
@@ -286,8 +450,8 @@ def plain(s, n=110):
 
 def counts_bar(text):
     c = {"assumed": 0, "doc": 0, "data": 0, "user": 0}
-    for _, _, src in decisions(text):
-        c[src] += 1
+    for d in decisions(text):
+        c[d[2]] += 1
     tot = sum(c.values()) or 1
     bar = "".join(f'<span style="width:{100 * v / tot:.0f}%;background:var(--{k})"></span>' for k, v in c.items() if v)
     return f'<div class="bar">{bar}</div><div class="cnt">' + " · ".join(f"{v} {SRCWORD[k]}" for k, v in c.items() if v) + "</div>"
@@ -295,7 +459,7 @@ def counts_bar(text):
 
 def decision_list(text):
     items = decisions(text)
-    return "<ul>" + "".join(f'<li class="{s}" title="{html_attr(t)}">{plain(t)}</li>' for _, t, s in items) + "</ul>" if items else ""
+    return "<ul>" + "".join(f'<li class="{s}" title="{html_attr(t)}">{plain(t)}</li>' for _, t, s, *_ in items) + "</ul>" if items else ""
 
 
 def html_attr(s):
@@ -330,7 +494,8 @@ def compare(folders):
            '<section class="blk"><h2>3 · The visualization</h2><p class="sub">One prototype per question — the combined diagram, composition and idioms. Chips name the principles applied; click to open it.</p>']
     for f, secs, q, qid, md in data:
         prins = principles_of(block(secs, "4."))
-        chips = sorted({name.split(" ")[0] for name, _ in prins})
+        names = [name for name, _ in prins] + [n for d in decisions(block(secs, "4.")) for n, _ in why_parts(d[3])[0]]
+        chips = sorted({name for name in names if name})
         thumb = (f'<a class="th" target="_top" href="index.html#{qid}" title="{html_attr(q)}">'
                  f'<div class="fr"><iframe loading="lazy" tabindex="-1" src="{f.name}/index.html?thumb"></iframe></div></a>')
         lab = (f'<div class="lab"><b><a href="{f.name}/decisions.html">{q}</a></b>'
@@ -443,8 +608,11 @@ render();
 
 
 def check_decisions(f):
-    """Warn about section headings build.py relies on."""
+    """Warn about section headings build.py relies on, and about decisions that argue from no principle."""
     md = (f / "decisions.md").read_text()
+    bare = [d[0] for d in decisions(md) if not any(n for n, _ in why_parts(d[3])[0])]
+    if bare:
+        print(f"{f.name}/decisions.md: no principle in the why of {', '.join(bare)}")
     heads = re.findall(r"^## (.*)$", md, re.M)
     nums = [int(m.group(1)) for h in heads if (m := re.match(r"(\d+)\.\s", h))]
     unnumbered = [h for h in heads if not re.match(r"\d+\.\s", h)]
@@ -503,7 +671,7 @@ def main(root=None, title=None):
     for page in pages:
         vendorize(page)
     for f in folders:
-        (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS, body=f'<div class="one">{KEY}{overview(f)}</div>'))
+        (f / "decisions.html").write_text(PAGE.format(title=f.name, css=CSS + CMP_CSS + DEC_CSS, body=decisions_page(f)))
     (ROOT / "compare.html").write_text(PAGE.format(title="Compare prototypes", css=CSS + CMP_CSS, body=compare(folders)))
     (ROOT / "index.html").write_text(hub(folders, (ROOT / "link.html").exists(), title or default_title(ROOT)))
     print("built", ", ".join(f.name for f in folders), "+ compare.html + hub")

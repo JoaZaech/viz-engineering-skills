@@ -40,7 +40,7 @@ A designer comes here with one quantitative attribute, alone or split by a categ
 - **Shows well:** Medians and quartiles of many groups compared as aligned positions in little space; skew from an off-centre median.
 - **Breaks when:** The distribution is multimodal (two clusters draw the same box as one) or the groups differ in size (n is not shown) (data-to-viz). On large data the whisker rule flags about 0.7% of a Gaussian sample, so "outliers" grow linearly with n and become a smear (Hofmann et al.).
 - **D3:** Core: `d3.group` by category, `d3.quantile` (R-7 method) for quartiles, `scaleBand` for the group axis. Whiskers end at the furthest datum inside the fence, not at the fence itself.
-- **Instead:** Overlay a jittered strip for small n, or use a violin for large n (both show modality; the violin adds a bandwidth). Letter-value plot above about 10,000 items per group.
+- **Instead:** A strip plot alone for small n, or a violin for large n (both show modality; the violin adds a bandwidth). Letter-value plot above about 10,000 items per group.
 
 ## Violin plot
 
@@ -50,7 +50,7 @@ A designer comes here with one quantitative attribute, alone or split by a categ
 - **Shows well:** Bimodality and skew that a box hides (data-to-viz); many groups side by side, most readable when sorted by median.
 - **Breaks when:** Samples are small (the KDE invents a shape) or group sizes differ and are not labelled. Width is an unaligned, mirrored length, so densities cannot be compared precisely between groups; the estimate smooths past data bounds.
 - **D3:** Core, by hand: KDE per group (see Density plot), then `d3.area().x0(d => -w(d.density)).x1(d => w(d.density)).y(d => y(d.value))` inside a `<g>` translated to the group's band. Decide whether `w` shares one domain across groups (areas comparable) or is normalised per group (shapes comparable).
-- **Instead:** Box plot with jitter for small samples (data-to-viz). Raincloud when raw items must stay visible. Ridgeline when there are many ordered groups.
+- **Instead:** A strip plot alone for small samples. Raincloud when raw items must stay visible. Ridgeline when there are many ordered groups.
 
 ## Strip plot (jitter plot, dot strip plot)
 

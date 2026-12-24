@@ -6,7 +6,7 @@ What **compositions** exist — the ways a prototype arranges one main chart and
 
 Use it **top-down**, in [viz-encoding](../SKILL.md) step 4, once the main chart and its supporting parts are chosen: shortlist archetypes by the task's **purpose** ([§1](#1-by-purpose)) and the persona's **moment of use** ([§2](#2-by-the-personas-moment-of-use)), read each candidate against the **fit check**, and name the one that suits — so the arrangement comes from a layout that works for this persona, not from the same box-in-the-corner every question gets. A composition that matches no archetype is a valid result, kept as your own layout against its nearest neighbours; reaching for the same arrangement across every question, without shortlisting what exists, is the mistake this atlas is here to stop.
 
-Layout is chosen here and recorded in the question's `docs/encoding/q<n>.md` (the **Composition** section's *Layout archetype* line); [viz-prototype](../../viz-prototype/SKILL.md) then *builds* that archetype — its **Build** line below gives the CSS. For the **dashboard** that several linked prototypes make (many questions on one screen, tabs, an editable grid), the page-layout catalog is [§4](#4-scaling-to-a-dashboard) and the selection lives in [views-and-linking §3](../../viz-integrate/references/views-and-linking.md#3-layout) — this atlas does not repeat it.
+Layout is chosen here and recorded in the question's `docs/visualization/encoding/q<n>.md` (the **Composition** section's *Layout archetype* line); [viz-prototype](../../viz-prototype/SKILL.md) then *builds* that archetype — its **Build** line below gives the CSS. For the **dashboard** that several linked prototypes make (many questions on one screen, tabs, an editable grid), the page-layout catalog is [§4](#4-scaling-to-a-dashboard) and the selection lives in [views-and-linking §3](../../viz-integrate/references/views-and-linking.md#3-layout) — this atlas does not repeat it.
 
 A browsable gallery of every archetype, rendered as a mini mock-dashboard and filterable by purpose and moment of use, is [dashboard-atlas.html](dashboard-atlas.html) — open it to see the layouts; read this file to choose and build one.
 
@@ -34,7 +34,7 @@ Each archetype is described by the same lines:
 
 An archetype fits when it passes the **fit check**: its *Suits* matches this persona's moment of use and this task's purpose; no *Breaks-when* condition holds; and the parts the composition named ([viz-encoding](../SKILL.md) step 4) map onto its slots without a leftover part and without an empty slot.
 
-Purposes are named with the terms of §1; moments of use come from the persona's S row in `docs/domain-situation.md`.
+Purposes are named with the terms of §1; moments of use come from the persona's S row in `docs/visualization/domain-situation.md`.
 
 ## 1. By purpose
 
@@ -180,7 +180,7 @@ Each is shown as one main chart plus a supporting chart; a question with more pa
 - **Realizes** — *facet → coordinate* with **linked highlighting (brushing)**: a selection in one lights up the same items in the other (Munzner's "powerful and pervasive" idiom). The two use *different* encodings of shared data — Munzner's *multiform*.
 - **Reading order** — the main chart (rank-1 task) is larger, so it holds the weight and is read first; the companion second; the brush link ties them. Keep their shared colours identical so the eye connects them (Baldonado's *consistency*).
 - **Parts** — one companion chart, through the same mark/channel/fit/persona check as any chart, sharing the main chart's encoding for shared attributes.
-- **Build** — `grid-template-columns:1.6fr 1fr;` (main wider) or stack on a narrow screen. Align a shared axis if they share one; colours from `docs/colors.md` identical across both; make the link a visible perceptual cue, and avoid miscuing (Baldonado's *self-evidence*).
+- **Build** — `grid-template-columns:1.6fr 1fr;` (main wider) or stack on a narrow screen. Align a shared axis if they share one; colours from `docs/visualization/colors.md` identical across both; make the link a visible perceptual cue, and avoid miscuing (Baldonado's *self-evidence*).
 - **Breaks when** — the two share an x and should align vertically (→ stacked strata); or the "companion" is only values (→ readout); or there are many groups of one shape (→ small multiples).
 - **Instead** — [Stacked strata](#stacked-strata), [Focus + readout](#focus--readout), [Small-multiples grid](#small-multiples-grid).
 
