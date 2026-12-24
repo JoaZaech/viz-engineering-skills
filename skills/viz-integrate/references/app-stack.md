@@ -21,7 +21,7 @@ Svelte fits D3 just as well; choose it only when the team already writes Svelte,
 
 Each DOM node has exactly one owner.
 
-**A prototype's charts move unchanged.** Copy `prototypes/kit/` and the question's `src/`, and mount its `PageSpec` in the view with `page(spec, { into, onState })` ([kit README](../../viz-prototype/kit/README.md#in-an-app)): the kit draws the panels, the app's bars hold the controls and legend and drive them with `ui.set`.
+**A prototype's charts move unchanged.** Copy `prototypes/kit/` and the question's `src/`, and mount its `PageSpec` in the view with `page(spec, { into, onState })` ([kit README](../../viz-prototype/kit/README.md#in-an-app)): the kit draws the panels, the app's bars hold the controls and legend and drive them with `ui.set`. A copied kit whose `page` takes no `host` is replaced by the [current one](../../viz-prototype/kit/README.md), and each spec drops its `note`.
 
 **A chart written new for the app: D3 computes, React renders.**
 
@@ -37,10 +37,10 @@ Each DOM node has exactly one owner.
 <dir>/                 # app/<name>/ (viz-integrate)
   src/
     data.ts            # the data seam: the only place rows come from
-    metrics.ts         # every derived attribute, defined once
+    metrics/           # every derived attribute, defined once; a file per prototype
     colors.ts          # docs/visualization/colors.md as constants; charts, chips and legends read it
     selection.ts       # useSelection(): the view, the context and each view's settings, kept in the URL
-    views/             # one component per chosen design, whole
+    views/             # one component per chosen design, whole; plus the board of pinned charts
     App.tsx            # the frame: menu, title row, context control, the current view
     components/ui/     # shadcn
   data/                # the real data file(s)
@@ -49,12 +49,13 @@ Each DOM node has exactly one owner.
 
 - **One context, in the URL.** `useSelection()` reads and writes the search params (view, period, item or category, each view's settings). The context control and the charts write it and every view reads it, so a new view is linked by construction, and any screen is shareable as a link ([views-and-linking §3.3](views-and-linking.md#33-set-the-context)).
 - **One translation.** Where views name a selection differently (a month, a range, a day), one function maps the context to each view's parameter on arrival, rather than each view knowing the others.
-- **Layout.** The menu and title row hold still; the view takes the rest of the window and scrolls within itself when it has more below. On a phone the `Sidebar` becomes a drawer and panels stack; close the drawer when a page is picked (`useSidebar().setOpenMobile(false)`), which it does not do by itself. An [editable layout](views-and-linking.md#35-name-things-and-lay-out) is a React Grid Layout grid with a visible drag grip as the only handle, so a brush inside a chart never moves a panel, and it is saved to `localStorage`, outside the shareable URL.
+- **Layout.** The menu and title row hold still; the view takes the rest of the window and scrolls within itself when it has more below. When the user has [asked for a phone layout](views-and-linking.md#35-name-things-and-lay-out), the `Sidebar` becomes a drawer there; close it when a page is picked (`useSidebar().setOpenMobile(false)`), which it does not do by itself.
+- **The [board](views-and-linking.md#37-the-board).** A view draws itself on the board too: one context tells it which panel to draw alone, another hands `useSelection()` the pinned settings in place of the URL's. A write to a shared attribute on the board goes to one board state, which linked tiles read over their pinned value; other writes are dropped unless they move to a view. A chart that only highlights a pick on its view takes it as its domain on the board. A kit chart does the same with `page(spec, { into, only })`, and takes its pin button through `action`. A pin is `{view, panel, params, x, y, w, h, free}`, kept in `localStorage` and checked as it is read. The board is a React Grid Layout with the panel header as the only drag handle, so a brush inside a chart never moves it.
 - **The data seam.** `data.ts` exports `loadRows(): Promise<Row[]>`. For now it resolves the file bundled at build time (`import raw from '../data/x.csv?raw'`, then `d3.csvParse(raw, d3.autoType)`), so the build needs no server. The build team later swaps its body for a `fetch` without touching a chart ([shipping-patterns §2](shipping-patterns.md#2-the-data-seam)). Views read it through one hook, so loading and error states exist from the start.
 - **One set of UI parts.** KPIs, controls, legend, chip and axes are built once as components, the prototypes' page kit in React, and behave as in [interaction-craft.md](../../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own). A control that changes the whole app sits with the context control; one that changes a single view sits in that view.
-- **Metrics once.** Charts and KPIs import derived attributes from `metrics.ts` and define none inline ([shipping-patterns §3](shipping-patterns.md#3-metrics-as-code)).
+- **Metrics once.** Charts and KPIs import derived attributes from `metrics/` and define none inline ([shipping-patterns §3](shipping-patterns.md#3-metrics-as-code)).
 - **Look.** shadcn's neutral theme is the light neutral page and cards that [views-and-linking §6](views-and-linking.md#6-craft) asks for; strong colour comes only from `colors.ts`. Text is 12px at the smallest: Tailwind `text-xs` and up, and SVG `fontSize` ≥ 12.
 
 ## 4. Build and check
 
-`npm run build` (the `react-ts` template type-checks first) must finish clean. Then open `dist/index.html` from disk in a headless browser (`python <viz-prototype skill folder>/scripts/shot.py file://…/dist/index.html out.png`) and screenshot every view at the designed breakpoint, the opening view at one narrower width, and one selection made on a chart (`--do "click …"`) then carried to another view, and with more than one screen, one drill-across. Then run the faults pass of [views-and-linking §7](views-and-linking.md#7-faults-to-catch). Done when the build is clean, the page opens from disk, and every screenshot passes that pass.
+`npm run build` (the `react-ts` template type-checks first) must finish clean. Then open `dist/index.html` from disk in a headless browser (`python <viz-prototype skill folder>/scripts/shot.py file://…/dist/index.html out.png`) and screenshot every view at the designed size, one selection made on a chart (`--do "click …"`) then carried to another view, the board with two pins (`--session` keeps them between shots), and with more than one screen, one drill-across. Then run the faults pass of [views-and-linking §7](views-and-linking.md#7-faults-to-catch). Done when the build is clean, the page opens from disk, and every screenshot passes that pass.

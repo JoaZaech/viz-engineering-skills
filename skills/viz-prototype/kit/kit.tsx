@@ -1,4 +1,4 @@
-// What every prototype shares: the parts (title, controls, KPIs, legend, tooltip, note), how they react, and the axes.
+// What every prototype shares: the parts (title, controls, KPIs, legend, tooltip), how they react, and the axes.
 // Which parts a page has and how it is laid out is the question's own decision. Usage: README.md.
 // React and shadcn/ui draw everything around the charts; the charts are plain D3 in the panels, and no question imports React.
 import "@fontsource/ibm-plex-sans/latin-400.css";
@@ -34,7 +34,6 @@ export interface PageSpec {
   controls?: Control[];
   legend?: LegendItem[];
   panels: Panel[];             // one per part of the question; with more than two, give a layout
-  note?: Text;               // the source's name; no sentences
   selected?: string;           // the item selected at load, when the page starts on one
   selectionLabel?: (id: string, s: State) => string;
   picked?: string[];           // the items compared at load; ui.pick adds and removes them
@@ -58,7 +57,8 @@ export interface Ui {
 }
 
 /** An app that shows a prototype's charts inside its own frame: it gets the panels alone, drives them with `ui.set` and hears every change. */
-export interface Host { into: HTMLElement; onState?: (s: State) => void }
+// `only` draws one panel alone, with its legend (a pinned chart); `action` adds the app's button to a panel's header.
+export interface Host { into: HTMLElement; onState?: (s: State) => void; only?: string; action?: (panel: string) => ReactNode }
 
 const say = (t: Text, s: State) => (typeof t === "string" ? t : t(s));
 const same = (a: ReadonlySet<string>, b: ReadonlySet<string>) => a.size === b.size && [...a].every((id) => b.has(id));
@@ -76,11 +76,14 @@ export function page(spec: PageSpec, host?: Host): Ui {
   if (!host && new URLSearchParams(location.search).has("thumb")) document.documentElement.classList.add("k-thumb");
 
   const ids = spec.panels.map((p) => p.id);
-  const has = [kpis.length && "kpis", spec.legend?.length && "legend", spec.note && "note"].filter(Boolean) as string[];
+  const has = [kpis.length && "kpis", spec.legend?.length && "legend"].filter(Boolean) as string[];
   const layout = placed(spec.layout ?? { areas: [ids.join(" ")], columns: ids.map(() => "minmax(0, 1fr)").join(" "), rows: "minmax(0, 1fr)" }, ids, has);
   // a host has its own title, controls and legend, so their cells stay empty
   const areas = host ? layout.areas.map((row) => row.trim().split(/\s+/).map((c) => (has.includes(c) ? "." : c)).join(" ")) : layout.areas;
   const inside = [...new Set(layout.areas.join(" ").split(/\s+/))].filter((n) => n !== ".");
+
+  if (host?.only && !ids.includes(host.only)) throw new Error(`kit: no panel "${host.only}"`);
+  const solo = host?.only ? [...(spec.legend?.length ? ["legend"] : []), host.only] : undefined;
 
   const bodies = new Map<string, HTMLElement>();
   let stage: HTMLElement;
@@ -166,13 +169,19 @@ export function page(spec: PageSpec, host?: Host): Ui {
           })}
         </div>
       );
-    if (spec.note) parts.note = <footer key="note" className="k-note" style={{ gridArea: "note" }}>{say(spec.note, state)}</footer>;
 
     const panel = (id: string) => {
       const p = spec.panels.find((o) => o.id === id)!;
+      // the other panels of a pinned chart stay in the page, out of sight: `draw` is written for all of them
+      const away = !!host?.only && id !== host.only;
       return (
-        <Card key={id} className="k-panel" style={{ gridArea: id }}>
-          {p.title && <h2><span>{say(p.title, state)}</span>{p.unit && <span className="k-unit">{say(p.unit, state)}</span>}</h2>}
+        <Card key={id} className={away ? "k-panel k-away" : "k-panel"} style={{ gridArea: away ? undefined : id }}>
+          {(p.title || host?.action) && (
+            <h2>
+              {p.title && <span>{say(p.title, state)}</span>}{p.unit && <span className="k-unit">{say(p.unit, state)}</span>}
+              {host?.action && <span className="k-action">{host.action(id)}</span>}
+            </h2>
+          )}
           <div className="k-frame">
             <div className="k-body" data-panel={id} ref={(el) => { if (el) bodies.set(id, el); }} />
             {unzoom.includes(id) && (
@@ -186,8 +195,8 @@ export function page(spec: PageSpec, host?: Host): Ui {
     // Document order follows the layout, for the narrow screen and for the keyboard.
     const stageEl = (
       <div className="k-stage" ref={(el) => { if (el) stage = el; }}
-        style={{ "--areas": areas.map((a) => `"${a}"`).join(" "), "--columns": layout.columns, "--rows": layout.rows } as React.CSSProperties}>
-        {inside.map((id) => (ids.includes(id) ? panel(id) : host ? null : parts[id]))}
+        style={{ "--areas": (solo ?? areas).map((a) => `"${a}"`).join(" "), "--columns": solo ? "minmax(0, 1fr)" : layout.columns, "--rows": solo ? (solo.length > 1 ? "auto minmax(0, 1fr)" : "minmax(0, 1fr)") : layout.rows } as React.CSSProperties}>
+        {solo ? [parts.legend, ...ids.map(panel)] : inside.map((id) => (ids.includes(id) ? panel(id) : host ? null : parts[id]))}
       </div>
     );
     if (host) return stageEl;
@@ -210,7 +219,6 @@ export function page(spec: PageSpec, host?: Host): Ui {
         {usual("kpis")}
         {usual("legend")}
         {stageEl}
-        {usual("note")}
       </main>
     );
   }

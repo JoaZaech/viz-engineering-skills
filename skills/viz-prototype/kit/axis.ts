@@ -37,10 +37,12 @@ export const svgIn = (box: { el: HTMLElement; width: number; height: number }, l
   d3.select(box.el).selectAll<SVGSVGElement, null>("svg").data([null]).join("svg")
     .attr("width", box.width).attr("height", box.height).attr("role", "group").attr("aria-label", label) as unknown as Svg;
 
+let clips = 0;
 /** A group for the marks, cut off at the plot's edges, so a stretched axis never pushes marks over the labels. */
 export function plot(svg: Svg, name: string, [x0, x1]: [number, number], [y0, y1]: [number, number]) {
-  const panel = svg.node()!.closest<HTMLElement>("[data-panel]")?.dataset.panel; // two panels may use the same name
-  const id = `k-clip-${panel}-${name}`;
+  // clip names are the document's: one per svg, so two panels, or one chart shown twice, never share a cut
+  const node = svg.node() as Element & { kitClip?: number };
+  const id = `k-clip-${(node.kitClip ??= ++clips)}-${name}`;
   svg.selectAll(`#${id}`).data([null]).join("clipPath").attr("id", id).selectAll("rect").data([null]).join("rect")
     .attr("x", x0).attr("y", y0).attr("width", Math.max(0, x1 - x0)).attr("height", Math.max(0, y1 - y0));
   return svg.selectAll<SVGGElement, null>(`g.${name}`).data([null]).join("g").attr("class", name).attr("clip-path", `url(#${id})`);

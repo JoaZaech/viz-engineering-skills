@@ -20,7 +20,7 @@ How to turn the chosen designs into one application, the **workspace**: a frame 
 
 **Questions are design input.** The page shows topic names ("Prices", "Trade") and data. The question text, `Q1` labels and finding sentences stay in the docs: findings change with every context.
 
-**Every element works.** Each thing outside the data changes what is shown or says what is shown. Product, data source and last data date share one quiet line. Undoing belongs to the control that did it, and the address bar shares the screen, so a button appears when the persona's flow names its move.
+**Every element works.** Each thing outside the data changes what is shown or says what is shown. The page carries [names and values only](../../viz-encoding/references/interaction-craft.md), and the source, data date and method go in the docs. Undoing belongs to the control that did it, and the address bar shares the screen, so a button appears when the persona's flow names its move.
 
 **Know the kind**, and record one sentence from the persona's moment of use (**assumed** if the domain doc is silent):
 - **Strategic:** few measures over months or years, coarse grain, targets, little interaction.
@@ -48,7 +48,7 @@ Collect the facts that decide the app, one block per stakeholder (the primary pe
 | Fact | Read from | What it decides |
 |---|---|---|
 | **User story:** trigger, moment, what they read, decision, where next | the flow from SKILL.md step 2 | the opening view, the order of views |
-| **Moment of use:** when, where, which device, how much time | the persona's S row in `domain-situation.md` | the designed breakpoint, text size |
+| **Moment of use:** when, where, which device, how much time | the persona's S row in `domain-situation.md` | the screen designed for, text size |
 | **Day-to-day work, today without it** | the same S row | familiar arrangements and words to keep; whether they arrange panels themselves (§3.5) |
 | **Goal and decision** | the S row and the T rows | which number leads and where the action sits |
 | **Chart literacy** | the S row, or **assumed** | how much a view can carry, how plain its controls are |
@@ -68,7 +68,7 @@ Done when every chosen design has a row and none lost a chart.
 
 The **context** is the selection that means the same in more than one view: usually a period, sometimes an item or category. It is what makes separate views one app.
 
-- **Any view writes it, every view reads it.** A year, month, day or item picked on a chart is still picked in the next view, at the closest grain that view has. On a view that cannot obey it, the context control shows as inactive.
+- **Any view writes it, every view reads it.** A year, month, day or item picked on a chart is still picked in the next view, at the closest grain that view has. A view whose design cannot obey it stays as designed, with the context control shown inactive; redesigning it is a question for the user.
 - **One place shows it**, with its clear control, in the same spot on every view.
 - **Its options come from the data** (the years that are loaded) and its control suits the key's shape: a segmented control or timeline for time, a map or ranked list for places and items.
 - **Links inside a view** (hover, selection, filter, shared zoom) follow [Links between views](../../viz-encoding/references/interaction-craft.md#links-between-views).
@@ -82,9 +82,11 @@ One frame holds still while views change, so the persona learns it once. Above e
 - **App bar:** the view's title, the context and the app's actions. All of them are on every view, greyed where one does not apply, so none appears, moves or vanishes. What comes and goes with a selection (the clear control) is added at the far end, where it pushes nothing.
 - **View bar:** this view's settings on the left, its legend on the right. A design's own toolbar is re-laid into it: the controls are the design's, their place and component are the app's.
 
+Each row sits on a surface like the panels' (fill and edge), so its controls read as part of the application.
+
 One job, one component everywhere: one for picking among a few options, one for a legend, one for clearing a selection.
 
-- **Navigation is a menu of views** (a side bar on a desk screen, a bar below on a phone), in story order under short topic names. Each entry carries its view's headline figure for the current context, and the menu says which context that is, so a selection is seen to reach the other views.
+- **Navigation is a menu of views** (a side bar on a desk screen), in story order under short topic names. Each entry carries its view's headline figure for the current context, and the menu says which context that is, so a selection is seen to reach the other views.
 - **A start page**, when the persona needs a first glance across questions: one entry per view with its figure and a chart read at that size (labelled scale, the context marked). A shape with no scale tells them nothing: show the number alone.
 - **Ways across:** where the flow goes from a mark to another view, that mark offers it, and arrives with the selection.
 
@@ -92,7 +94,7 @@ One job, one component everywhere: one for picking among a few options, one for 
 
 **Name for the work, not the rows.** Menu entries, buttons and titles name topics, actions and kinds of data. Options and dates come from the loaded rows. The test: load another year of data, and every label and control is still true. So a preset named after something found in the data ("the crisis") stays out; an event the domain docs name may title its topic.
 
-**Layout.** Each view fills the frame at the designed breakpoint (about 1440 × 900 for a desk laptop), its lead chart visible without scrolling; a view with more below scrolls within itself. Panels stay where designed. They become draggable and resizable (React Grid Layout, with a visible grip) only when the brief says the persona arranges their own. Derive narrower breakpoints from the designed one.
+**Layout.** Design for one screen, the persona's; a layout for another size, a phone above all, is built only when the user asks for it. Each view fills the frame at that size (about 1440 × 900 for a desk laptop), its lead chart visible without scrolling; a view with more below scrolls within itself. Panels on a view stay where designed; what the persona arranges is the [board](#37-the-board).
 
 ### 3.6 Walk it as the persona
 
@@ -101,11 +103,23 @@ Walk the user story in one session, without reloading, before building and again
 - it opens on a first number with the comparison it is read against;
 - each next question is one menu entry away;
 - a period or item picked in one view holds in the next, and the menu figures follow;
+- on the board, a pick on one chart narrows the others that share it, and a chart taken out of the link keeps its own;
 - every control's name says what it does to someone who has never seen the app;
 - the action or decision the story ends on is in reach;
 - a supporting stakeholder finds their answer on their own screen.
 
 When a step fails, change the plan and walk it again. Record the walk and its result.
+
+### 3.7 The board
+
+Every workspace has a **board**: the persona's own dashboard, a view in the menu made of the charts they pinned. A lone card, panel or alert has none.
+
+- **Each chart pins by itself**, from the same control in every panel header, pressed while that chart with those settings is on the board.
+- **A pin is the live chart**, drawn by the component that draws it on its view, opening with the period and settings it was pinned with.
+- **It reads alone:** its header names the period and the settings that change its figures, and it carries its own legend.
+- **Charts that share an attribute answer each other** (time, item, category). A pick or zoom on one, or in the title row, carries to every other chart that has it, which narrows to that part; the chart picked on keeps its whole course for the next pick. One control clears back to the pins as made. Each chart has a switch that takes it out of the link, for two periods side by side; a chart whose design fixes the attribute stays.
+- **Its other settings are changed on its view**, which one click opens as the pin left it.
+- **The persona arranges it:** drag by the title, resize, remove. A new pin takes half the width, and the board survives a reload.
 
 ## 4. Juxtapose or superimpose
 
@@ -135,12 +149,14 @@ Follow [viz-prototype step 2](../../viz-prototype/SKILL.md#2-build-the-one-combi
 - **Full height.** The stage takes the height left over, so no region sits half empty beside a squeezed one.
 - **Colour is scarce.** Greys for context; strong colour for the series that matter, the selection and alerts.
 - **Words:** panel titles of 2–6 words with the unit, axis labels, direct labels or a compact legend. Event marks ("Nuclear exit") come from the docs or the user.
-- **Trust:** each derived figure has its definition on hover, and matches the prototypes and [metrics as code](shipping-patterns.md#3-metrics-as-code) for the same period.
+- **Trust:** each derived figure has its definition in the docs, and matches the prototypes and [metrics as code](shipping-patterns.md#3-metrics-as-code) for the same period. Compare each headline figure with what the persona's sources publish for that period; explain a gap in the record or raise it with the user.
 
 ## 7. Faults to catch
 
-Screenshot the start page, every view and one selection made on a chart then carried to the next view, at the designed size and one smaller. Look at each as the persona would, then check:
+Screenshot the start page, every view and one selection made on a chart then carried to the next view, at the designed size. Look at each as the persona would, then check:
 
+- **floating:** a control or legend on the bare page, outside every surface;
+- **annotated:** a line naming the source, date or method, or an instruction in a title or unit;
 - **shifting:** stack the top two rows of every view's screenshot: a control that moved, vanished or changed its look for the same job;
 - **isolated:** a selection lost on switching views; a view or menu figure unmoved by the context without saying why;
 - **recut:** a design's chart missing, merged or squeezed below readable size;

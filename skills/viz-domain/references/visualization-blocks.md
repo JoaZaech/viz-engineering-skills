@@ -30,7 +30,7 @@ Each block has a skill. Find the skill you are running, do only that block's wor
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-data-abstract` (data part) | What? | `docs/visualization/data-abstraction.md` | `viz-task-abstract` |
 | [2. Data/task abstraction](#2-datatask-abstraction) | `viz-task-abstract` (task part) | Why? | `docs/visualization/task-abstraction.md` | `viz-encoding` |
 | [3. Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) | `viz-encoding` (both halves as one combination: visual encoding and interaction idiom together) | How is each view drawn, and how do you interact with it? | `docs/visualization/encoding/q<n>.md` per question, `docs/visualization/colors.md` (+ `docs/visualization/shared-encoding.md` for several questions) | `viz-prototype` |
-| [4. Algorithm](#4-algorithm) | `viz-algorithm` | How is it computed, and is it correct? | the model (pure, tested compute functions the view imports); promotes to `app/<name>/src/metrics.ts` | `viz-prototype` builds the view on it |
+| [4. Algorithm](#4-algorithm) | `viz-algorithm` | How is it computed, and is it correct? | the model (pure, tested compute functions the view imports); promotes to `app/<name>/src/metrics/` | `viz-prototype` builds the view on it |
 | [1. Domain situation](#1-domain-situation) (downstream validation) | `viz-integrate` | Where does it live in the product? Does it fit the workflow? | `app/<name>/` (React + D3, built to `dist/index.html`) + `decisions.md` | |
 
 **Across all blocks:** `viz-benchmark` scores a built prototype or app view against the blocks around it and names the earliest one that needs work. It writes `prototypes/<question>/benchmark/` and changes nothing else.
@@ -79,7 +79,7 @@ project/
     <question>/
       src/                     # the prototype's source, split so it scales across iterations
         data.ts                # the data seam: loadRows(), the one place the data file is read
-        model/                 # block 4: pure, tested compute functions over rows (viz-algorithm); promotes to app/<name>/src/metrics.ts
+        model/                 # block 4: pure, tested compute functions over rows (viz-algorithm); promotes to app/<name>/src/metrics/
         charts/ legends/       # the view: one render module per chart or legend, each over the model's output
       index.html               # the combined, interactive prototype, built from src/
       decisions.md             # the record for this question
@@ -183,6 +183,6 @@ This block later links tasks → data → design, so the result is useful, trust
 - Keep idiom design separate from implementation: block 3 decides *what* is drawn and *how* you interact; this block decides *how it is computed*, in code the view merely imports.
 - Some idioms may not be feasible at the algorithm level (an interaction too slow, a mark count too high at this N); if so, revisit [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom) rather than weakening the idiom in the implementation.
 
-**Skill:** `viz-algorithm` · Reference: [algorithm-layer.md](../../viz-algorithm/references/algorithm-layer.md). Its output is the **model**: one module of pure, render-agnostic functions that turn the raw rows into exactly what the view draws, with every non-trivial calculation pinned by a test against a known number. This is the one block whose hand-off is **code, not a `docs/visualization/` spec** — the view (`viz-prototype`) imports the model directly, and it promotes into `viz-integrate`'s `src/metrics.ts` unchanged. It keeps the computation out of the view, so the view can scale across iterations and the math can be verified on its own. At the modest data sizes the other blocks assume, step 4's large-N strategy is skipped and D3/SVG draws directly; the block's work is then purely the clean, verified model.
+**Skill:** `viz-algorithm` · Reference: [algorithm-layer.md](../../viz-algorithm/references/algorithm-layer.md). Its output is the **model**: one module of pure, render-agnostic functions that turn the raw rows into exactly what the view draws, with every non-trivial calculation pinned by a test against a known number. This is the one block whose hand-off is **code, not a `docs/visualization/` spec** — the view (`viz-prototype`) imports the model directly, and it promotes into `viz-integrate`'s `src/metrics/` unchanged. It keeps the computation out of the view, so the view can scale across iterations and the math can be verified on its own. At the modest data sizes the other blocks assume, step 4's large-N strategy is skipped and D3/SVG draws directly; the block's work is then purely the clean, verified model.
 
 **Inside:** [Visual encoding/interaction idiom](#3-visual-encodinginteraction-idiom)

@@ -11,7 +11,7 @@ description: >-
 **The boundary with the blocks around it:**
 - **`viz-encoding` (block 3)** decides the diagram, marks, channels and idioms — *what* the view shows. This block computes the inputs that encoding named; if a calculation turns out infeasible (an idiom that can't run at this N), that is a message back to block 3, not a licence to change the design here.
 - **`viz-prototype`** owns the **view and the project's file architecture** — it imports this model and splits the rendering into modules. This skill owns only the model inside it.
-- **`viz-integrate`** builds this same layer as `app/<name>/src/metrics.ts` — every derived attribute defined once, pinned by a sibling test ([app-stack.md](../viz-integrate/references/app-stack.md)). A prototype's model **promotes** into it rather than being rewritten.
+- **`viz-integrate`** builds this same layer as `app/<name>/src/metrics/` — every derived attribute defined once, pinned by a sibling test ([app-stack.md](../viz-integrate/references/app-stack.md)). A prototype's model **promotes** into it rather than being rewritten.
 
 **Definitions live once.** The derived attributes and their definitions already belong in `docs/visualization/data-abstraction.md` (`viz-data-abstract` writes them, `viz-task-abstract` adds any a task needs). This block **implements** those definitions; it does not restate them. The model's contract is its exported types and its passing tests, not a new spec doc — block 4's hand-off is code, not prose, which is why it is the one block the view consumes directly instead of through `docs/visualization/`.
 
@@ -51,10 +51,10 @@ Record the block-4 design calls as decision rows in the consuming `decisions.md`
 
 Run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check): does the model serve the domain question and real need, is it something the persona's view can read, does it serve the primary task, and — the check this block most owns — does the **data actually support each figure**, at the real counts, with the aggregate's integrity (a share over an empty group, a thin-evidence flag where n is tiny)? A `null`-returning or thin-flagged function is often the honest answer; record it rather than papering over it.
 
-**Promote.** A prototype's model is written so `viz-integrate` adopts it as `src/metrics.ts` unchanged — same functions, same tests. Keep it in the suite's stack and free of view code so the promotion is a move, not a rewrite.
+**Promote.** A prototype's model is written so `viz-integrate` adopts it into `src/metrics/` unchanged — same functions, same tests. Keep it in the suite's stack and free of view code so the promotion is a move, not a rewrite.
 
-Done when the model's design calls are decision rows (assumed ones in Open), the upstream-fit answers are recorded, and the model is in a form `viz-integrate` can adopt as `metrics.ts`.
+Done when the model's design calls are decision rows (assumed ones in Open), the upstream-fit answers are recorded, and the model is in a form `viz-integrate` can adopt into `metrics/`.
 
 ---
 
-**You are here → what to do next.** The question has a verified model the view imports. Next: `viz-prototype` builds (or rebuilds) the view on it, splitting the rendering into modules; or `viz-integrate` adopts it as `src/metrics.ts`. (Print this note only when the user called this skill directly; when `viz-prototype`, `viz-integrate` or `viz-auto` runs it as a step, skip it — the caller decides what comes next.)
+**You are here → what to do next.** The question has a verified model the view imports. Next: `viz-prototype` builds (or rebuilds) the view on it, splitting the rendering into modules; or `viz-integrate` adopts it into `src/metrics/`. (Print this note only when the user called this skill directly; when `viz-prototype`, `viz-integrate` or `viz-auto` runs it as a step, skip it — the caller decides what comes next.)

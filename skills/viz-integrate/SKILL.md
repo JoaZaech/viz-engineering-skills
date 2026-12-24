@@ -15,15 +15,15 @@ This is Munzner's downstream validation: does the design fit the persona's flow,
 ## 1. Study everything
 
 Read, before deciding anything:
-- `docs/visualization/`: domain situation, data abstraction, task abstraction, every `encoding/q<n>.md`, `shared-encoding.md`, `colors.md`;
+- `docs/visualization/` (block docs still in `docs/` [move there](../viz-domain/references/visualization-blocks.md) first): domain situation, data abstraction, task abstraction, every `encoding/q<n>.md`, `shared-encoding.md`, `colors.md`;
 - every `prototypes/<name>/decisions.md` (a settled question's sections 1, 3, 4 and 7 are its **ticket**; section 4 holds the idioms, section 8 the link);
-- `prototypes/link.html`, as evidence of which coordination the user liked. The layout is planned fresh.
+- `prototypes/link.html`, when there is one, as evidence of which coordination the user liked. The layout is planned fresh.
 
 Then **look at every prototype**: screenshot its `index.html` at the persona's screen size, work one of its controls and screenshot again, and read the pictures. The docs say what was decided; only the page shows what it needs in space, what can be selected on it and what it shares with the others.
 
-Each prototype's model (`src/model/`) moves unchanged into `app/<name>/src/metrics.ts` ([metrics as code](references/shipping-patterns.md#3-metrics-as-code)), with its `data.ts` seam. Its charts [move unchanged](references/app-stack.md#2-d3-inside-react); the frame around them is built.
+Each prototype's model (`src/model/`) moves unchanged into `app/<name>/src/metrics/`, one file per prototype ([metrics as code](references/shipping-patterns.md#3-metrics-as-code)), with its `data.ts` seam. Its charts [move unchanged](references/app-stack.md#2-d3-inside-react); the frame around them is built.
 
-Per question take the **chosen design**, the first that exists, marking all but the first **assumed**:
+Per question take the **chosen design**, the first that exists. Any but the first is a question for the interview round below (unattended, **assumed**):
 1. the combination settled in section 7 (Outcome) of its `decisions.md`;
 2. the section-4 combination that matches its main task (section 3) most directly; the persona's moment of use breaks a tie, and the runner-up goes under Open;
 3. none yet: run `viz-prototype` for the question, or build from its `encoding/q<n>.md`.
@@ -83,7 +83,7 @@ One screen is the default. A second screen holds what shares no key with the wor
 
 **Build.** First decide [build vs buy](references/shipping-patterns.md#1-build-vs-buy): when the charts are standard and the value is the data, hand the tool the specs, record that, and stop. Otherwise build `app/<name>/` with shadcn/ui on [app-stack.md](references/app-stack.md); inside an existing app with its own component library, use theirs. If your skills list has no `shadcn` skill, ask the user to run `npx skills add shadcn/ui -g` before you build; unattended, build with the shadcn CLI alone and list the missing skill under Open. An unattended run always builds, and records the buy option as **assumed**. Every chart holds for [any data](../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own): names, values, units and dates only.
 
-Done (a lone card, panel or alert skips the first two) when every chosen design is whole in its view, a selection made in one view still holds in the next, the [walk](references/views-and-linking.md#36-walk-it-as-the-persona) passes, and the [build and check](references/app-stack.md#4-build-and-check) passes.
+Done (a lone card, panel or alert skips the first two) when every chosen design is whole in its view, a selection made in one view still holds in the next, each chart pins to the [board](references/views-and-linking.md#37-the-board), the [walk](references/views-and-linking.md#36-walk-it-as-the-persona) passes, and the [build and check](references/app-stack.md#4-build-and-check) passes.
 
 ## 4. Hand off
 

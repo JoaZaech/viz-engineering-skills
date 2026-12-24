@@ -59,7 +59,6 @@ const ui = page({
   ],
   layout: { areas: ["balance kpis", "balance countries"], columns: "minmax(0, 2fr) minmax(0, 3fr)", rows: "auto minmax(0, 1fr)" },
   selected: "2025",
-  note: "Source: SMARD",
   draw(state, panels) {
     drawBalance(panels.balance, state, ui);
     drawCountries(panels.countries, state, ui);
@@ -81,7 +80,7 @@ export function drawBalance(box: PanelBox, data: Year[], ui: Ui) {
 }
 ```
 
-**Layout.** `areas`, `columns` and `rows` are the CSS grid of the page below the title. Place every panel by its id, and `kpis`, `legend` or `note` by name wherever this question needs them. The KPIs run in a row in a wide cell and in a column in a narrow one. A part the layout doesn't name takes its usual place: KPIs and legend under the title, the note at the bottom. Some shapes:
+**Layout.** `areas`, `columns` and `rows` are the CSS grid of the page below the title. Place every panel by its id, and `kpis` or `legend` by name wherever this question needs them. The KPIs run in a row in a wide cell and in a column in a narrow one. A part the layout doesn't name takes its usual place: KPIs and legend under the title, the note at the bottom. Some shapes:
 
 | Shape | areas | columns / rows |
 |---|---|---|
@@ -109,7 +108,7 @@ On a narrow screen everything stacks in the order of `areas`.
 - **Hover link:** give an item's marks `data-item="<id>"` in each view that should answer a hover, and call `ui.echo(id)` / `ui.echo(null)` on the ones `points` doesn't draw. Which views link is the task's call ([Links between views](../../viz-encoding/references/interaction-craft.md#links-between-views)).
 - **Comparing** (only when the drill's task is compare, [interaction-craft.md](../../viz-encoding/references/interaction-craft.md); an identify drill is `ui.select`): `ui.pick(id)` adds an item to the comparison or takes it out, five at most (a sixth replaces the oldest); `draw` gets the set as `state.picked`, and the page passes `picked` for the ones compared at load. Reset restores them.
 - **Legend:** a click puts an entry's `id` in `state.hidden` or takes it out. Pass what is still shown to the model and recompute. A KPI lists the entries it needs in `series` and shows `–` when one is off.
-- KPI labels and values, panel titles and units, and the note may be functions of the state. Compute every number in the model.
+- KPI labels and values, panel titles and units may be functions of the state. Compute every number in the model.
 - Chart text uses the kit's classes: `tick` on axis text, `value` on emphasised numbers, `gridline` and `zero` on lines. Set no font size in a question.
 - `page` throws on a third control, a fifth KPI, an unknown control, or a layout that leaves a panel out. Change the design, not the kit.
 - `app.html` needs only an empty `<body>` and the script tag. `?thumb` is handled.
@@ -117,3 +116,5 @@ On a narrow screen everything stacks in the order of `areas`.
 ## In an app
 
 An app shows a question's charts unchanged, inside its own frame: export the question's `PageSpec` from its `src/`, and call `page(spec, { into: element, onState })`. The kit then draws the panels alone, with no title, controls or legend. The app's controls call `ui.set({ … })`, `onState` reports what was picked on a chart, and `ui.close()` takes it down when the view goes.
+
+For an app's board, `only: "<panel id>"` draws that one panel with its legend (restore its settings with `ui.set`), and `action: (panel) => node` puts the app's pin button in each panel's header.

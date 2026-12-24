@@ -46,7 +46,7 @@ Each prototype re-implements its derived attributes in its own JavaScript, so "r
 
 - **A SQL view or dbt model** when the data lives in a warehouse: the definition is the view; every chart queries it. dbt also tests it (not null, unique, accepted values).
 - **A semantic layer** (Rill YAML, Cube, dbt's semantic models) when several tools need the same measure with correct roll-ups: you define `measure`, `dimension` and time grains once, and aggregation across day/week/month/year is handled by the layer. That is exactly the "yearly sum must equal the sum of its months" guarantee the view-linking craft otherwise asks you to check by hand (see [views-and-linking.md](views-and-linking.md#5-drill-down-and-linking)).
-- **One shared module** (a `metrics.ts`) when it is a front-end-only app with no warehouse: both the chart and any KPI import `goodRidingDay(row)` and `wetSpells(rows)` from it; nothing redefines them inline.
+- **One shared module** (`metrics/`) when it is a front-end-only app with no warehouse: both the chart and any KPI import `goodRidingDay(row)` and `wetSpells(rows)` from it; nothing redefines them inline.
 
 The block docs already state these definitions in prose (`docs/visualization/data-abstraction.md`). This step makes that prose the executable single source of truth.
 
@@ -70,7 +70,7 @@ Keep one place that owns selection state (`useSelection()` on the default stack)
 - **empty (no rows at all)** — a plain message saying so and, if useful, why (no data yet, out of range);
 - **partial / filtered-to-empty** — the filter returned nothing: say which filter, offer to clear it (this is the "empty chart after a filter" the craft checklist flags);
 - **error** — a failed or timed-out query shows a retry, never a raw stack trace or a blank panel;
-- **stale** — show the "as of" time; if a refresh failed, say the data may be old rather than silently showing yesterday's;
+- **stale** — when a refresh failed, say the data may be old rather than silently showing yesterday's;
 - **access-denied / permissions** — the user may see only their rows, their tenant, or nothing. Enforce this **server-side** (row filters, a semantic layer's access policies), never by hiding marks in the browser; the chart just renders whatever the authorized query returns.
 
 **Scale budget.** Inlined SVG with one node per datum is fine to roughly **10k marks**. Past that it gets slow and the page bloats:

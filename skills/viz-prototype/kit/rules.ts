@@ -36,7 +36,7 @@ export function checked(controls: Control[]): Control[] {
   return [...controls].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 }
 
-/** The page below its title, as CSS grid areas: every chart by its panel id, and `kpis`, `legend` or `note` where the question wants them. */
+/** The page below its title, as CSS grid areas: every chart by its panel id, and `kpis` or `legend` where the question wants them. */
 export interface Layout { areas: string[]; columns: string; rows: string }
 
 export const MAX_KPIS = 4;
