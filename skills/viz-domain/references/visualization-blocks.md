@@ -92,6 +92,15 @@ project/
 
 **Authored vs generated.** `decisions.html`, `compare.html` and `prototypes/index.html` (the hub) are rebuilt by `build.py` from the `decisions.md` files — never hand-edit them. Everything else is authored. A question's whole record (its `src/` prototype and `decisions.md`) sits in its own folder, so it can be reused without the conversation.
 
+### Rebuilding
+
+A request to build again what is already built ("rebuild", "redo", "start over", or a build of q1 when a `q1-*` folder exists) is a **rebuild**, and the old version must not shape the new one. Only a request to continue an unfinished run, or to change the current page (`viz-iterate`), reads it.
+
+- **Keep and read** what is given: the data, `docs/domain-situation.md` (the persona and q1, q2, …), `docs/data-abstraction.md` and `docs/task-abstraction.md`.
+- **Delete without opening**, for each question being rebuilt: `prototypes/q<n>-*/` and `docs/encoding/q<n>.md`. When every question is rebuilt, also `docs/colors.md`, `docs/shared-encoding.md`, everything else in `prototypes/` except `data/`, and `app/<name>/`; otherwise those shared files stay and are read. Find them by name only. Delete only what the suite wrote: an app placed in the user's own codebase stays.
+- **Never fetch an old version** (git history, another branch, a backup or a copy elsewhere) for its style, code or wording. If this session has already read one, build in a fresh subagent that gets only the kept docs.
+- **Say what is deleted** before building: the paths, and that the feedback recorded in them goes too, recoverable only if it was committed.
+
 ## Validating a block
 
 Each block can be validated two ways:
