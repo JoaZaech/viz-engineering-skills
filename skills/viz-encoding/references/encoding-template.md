@@ -90,7 +90,7 @@ Made after everything above, before the decision ([step 6](../SKILL.md#6-present
 
 **Weakness:** <one thing the design shows badly, and which idiom or supporting part covers it>
 
-**Contract check** (multi-question projects): <each shared attribute from docs/shared-encoding.md reads as the contract says here (axis, direction, unit, scale); or View override: `<attribute>` on `<channel>` because `<task reason>`. No other question's encoding is read.>
+**Contract check** (multi-question projects, filled by step 9 after every question is encoded): <each shared attribute from docs/shared-encoding.md reads as the contract says here (axis, direction, unit, scale); or View override: `<attribute>` on `<channel>` because `<task reason>`.>
 
 ## Decisions
 
