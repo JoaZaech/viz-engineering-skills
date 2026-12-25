@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Screenshot a page headlessly, with whatever browser is on the machine.
 
-    python shot.py <url-or-file> <out.png> [--width 1000 --height 620 --wait-ms 600 --scroll --full --click SELECTOR ... --do ACTION ... --session LOG]
+    python shot.py <url-or-file> <out.png> [--width 1000 --height 620 --wait-ms 600 --scroll --full --click SELECTOR ... --do ACTION ... --session LOG --vision KIND]
 
 - <url-or-file>: an http(s)/file URL, or a local path (turned into a file:// URL). No server is needed or started.
 - Browser: env VIZ_BROWSER, then Chrome/Chromium/Brave/Edge at their standard paths, then `which` (see browser.py).
@@ -18,6 +18,8 @@
   Every call starts from a fresh page, so repeat the earlier actions to go one step further, or use --session.
 - --session LOG: use the page across calls. Replays the actions recorded in LOG, does the new --do ones, takes the shot and records
   them, so each call goes on where the last one stopped. No --do: look again. Delete LOG to start over. Needs python playwright.
+- --vision KIND: take the shot as such a reader sees it (Chrome's emulation): deuteranopia, protanopia, tritanopia (colour blindness),
+  achromatopsia (no colour) or blurredVision (what stands out at a squint). Needs python playwright.
 - Prints the console errors and uncaught page errors it saw. Exit codes: 0 shot taken; 1 the page threw an uncaught error (shot still
   saved); 2 no shot could be taken (no browser, bad input, browser failed or timed out). A failed remote font is reported as a note,
   not an error, so an offline run isn't failed for it.
@@ -132,6 +134,8 @@ def shot_playwright(url, out, a, browser):
                 if a.session:
                     page.wait_for_timeout(a.wait_ms)
             page.wait_for_timeout(a.wait_ms)
+            if a.vision:
+                page.context.new_cdp_session(page).send("Emulation.setEmulatedVisionDeficiency", {"type": a.vision})
             page.screenshot(path=out, full_page=a.full)
         finally:
             br.close()
@@ -199,6 +203,8 @@ def main():
     ap.add_argument("--do", action="append", type=parse_action, metavar="ACTION",
                     help='act at viewport pixels before the shot, e.g. "hover 500,300" (repeatable, in order)')
     ap.add_argument("--session", metavar="LOG", help="keep the page's state across calls: replay LOG, then --do, and record them")
+    ap.add_argument("--vision", choices=["deuteranopia", "protanopia", "tritanopia", "achromatopsia", "blurredVision"],
+                    help="emulate how such a reader sees the page")
     a = ap.parse_args()
     log = Path(a.session).expanduser() if a.session else None
     if log and log.exists():
@@ -217,13 +223,15 @@ def main():
         have_pw = False
     if log and not have_pw:
         die("shot.py: --session needs python playwright; see viz-auto/scripts/preflight.py")
+    if a.vision and not have_pw:  # a plain shot would pass for the emulated one
+        die("shot.py: --vision needs python playwright; see viz-auto/scripts/preflight.py")
     if not have_pw and not browser:
         die("shot.py: no browser found and python playwright is not installed here. Set VIZ_BROWSER to a Chrome/Chromium/Brave/Edge "
                  "executable, or use an interpreter with playwright (see viz-auto/scripts/preflight.py).")
     try:
         errors, notes = shot_playwright(url, out, a, browser) if have_pw else shot_cli(url, out, a, browser)
     except Exception as e:  # noqa: BLE001 - report any driver failure as "no shot"
-        if have_pw and browser and not log:
+        if have_pw and browser and not log and not a.vision:
             print(f"shot.py: playwright failed ({str(e).splitlines()[0]}); trying the browser directly", file=sys.stderr)
             try:
                 errors, notes = shot_cli(url, out, a, browser)

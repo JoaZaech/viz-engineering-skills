@@ -94,7 +94,7 @@ On a narrow screen everything stacks in the order of `areas`.
 
 **Axes.** `ui.axis` draws ticks, gridlines and the grip, handles the gestures and returns the current D3 scale; draw every mark with that scale.
 - `base` is the full range, from the data that is shown. `zero: true` for bars and areas. `time: true` takes milliseconds and names years, months or days.
-- An axis rescales only with `zoom: true`, set where the task needs a closer look ([interaction-craft.md](../../viz-encoding/references/interaction-craft.md#scales)). A rescaled chart shows **Reset zoom** in its corner; scroll on the axis zooms out, double-click resets.
+- An axis rescales only with `zoom: true`, set where the task needs a closer look ([interaction-craft.md](../../viz-encoding/references/interaction-craft.md#scales)). A rescaled chart shows a reset-zoom icon button in its corner; scroll on the axis zooms out, double-click resets.
 - Axes with the same `id` are one scale, also across panels. When one chart draws an id twice, give each a `key`.
 - Leave about 50 px left and 30 px below the plot for the tick labels, and 32 px beyond the end of a bottom axis for its grip.
 - Changing a control or the legend sends the value axes back to fitting the data; a zoomed stretch of time stays.

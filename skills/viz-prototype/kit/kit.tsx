@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-sans/latin-600.css";
 import "./kit.css";
 import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
@@ -185,7 +186,7 @@ export function page(spec: PageSpec, host?: Host): Ui {
           <div className="k-frame">
             <div className="k-body" data-panel={id} ref={(el) => { if (el) bodies.set(id, el); }} />
             {unzoom.includes(id) && (
-              <Button variant="outline" size="xs" className="k-unzoom" onClick={() => resetZoom(id)}>Reset zoom</Button>
+              <Button variant="outline" size="icon-xs" className="k-unzoom" aria-label="Reset zoom" title="Reset zoom" onClick={() => resetZoom(id)}><RotateCcw /></Button>
             )}
           </div>
         </Card>

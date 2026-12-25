@@ -6,7 +6,7 @@ description: >-
 
 # Integrate
 
-Turn the chosen charts into one application, the **workspace**: each design stays whole in its own **view**, and the views share a **context** (what the persona has selected) so that moving between them feels like one tool. It is built for the persona's work, so it still reads true when the rows change. What production needs beyond that (live data, states, action, deployment, a success metric) is specified for the team's build.
+Turn the chosen charts into one application, the **workspace**: each design stays whole in its own **view**, and the views share a **context** (what the persona has selected) so that moving between them feels like one tool. It is built for the persona's work and for [data that grows](references/views-and-linking.md#38-data-that-grows): the rows in hand are a snapshot, so the controls, wording and layout around the charts stay generic, read true and keep their size when more arrive. What production needs beyond that (live data, states, action, deployment, a success metric) is specified for the team's build.
 
 This is Munzner's downstream validation: does the design fit the persona's flow, get used and change a decision ([visualization-blocks.md](../viz-domain/references/visualization-blocks.md)).
 
@@ -81,9 +81,9 @@ A design keeps its charts, their arrangement, its marks, channels, colours and t
 
 One screen is the default. A second screen holds what shares no key with the workspace or is met at a different moment; a drill-across carries the context there, and each attribute keeps its colour, mark and scale. Record each screen's surface, why it fits, and what it constrains. A chart with no nameable surface goes to `viz-iterate`.
 
-**Build.** First decide [build vs buy](references/shipping-patterns.md#1-build-vs-buy): when the charts are standard and the value is the data, hand the tool the specs, record that, and stop. Otherwise build `app/<name>/` with shadcn/ui on [app-stack.md](references/app-stack.md); inside an existing app with its own component library, use theirs. If your skills list has no `shadcn` skill, ask the user to run `npx skills add shadcn/ui -g` before you build; unattended, build with the shadcn CLI alone and list the missing skill under Open. An unattended run always builds, and records the buy option as **assumed**. Every chart holds for [any data](../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own): names, values, units and dates only.
+**Build.** First decide [build vs buy](references/shipping-patterns.md#1-build-vs-buy): when the charts are standard and the value is the data, hand the tool the specs, record that, and stop. Otherwise build `app/<name>/` with shadcn/ui on [app-stack.md](references/app-stack.md); inside an existing app with its own component library, use theirs. If your skills list has no `shadcn` skill, ask the user to run `npx skills add shadcn/ui -g` before you build; unattended, build with the shadcn CLI alone and list the missing skill under Open. An unattended run always builds, and records the buy option as **assumed**. Every chart holds for [any data](../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own): names, values, units and dates only. As soon as the first view draws, give the app its [theme](references/theme.md), chosen from the colours in `colors.md`.
 
-Done (a lone card, panel or alert skips the first two) when every chosen design is whole in its view, a selection made in one view still holds in the next, each chart pins to the [board](references/views-and-linking.md#37-the-board), the [walk](references/views-and-linking.md#36-walk-it-as-the-persona) passes, and the [build and check](references/app-stack.md#4-build-and-check) passes.
+Done (a lone card, panel or alert skips the first two) when every chosen design is whole in its view, a selection made in one view still holds in the next, each chart pins to the [board](references/views-and-linking.md#37-the-board), the [theme](references/theme.md) is picked and recorded, the [walk](references/views-and-linking.md#36-walk-it-as-the-persona) passes, and the [build and check](references/app-stack.md#4-build-and-check) passes.
 
 ## 4. Hand off
 
@@ -107,7 +107,7 @@ Done when every section of the template is filled or marked none, Outcome says w
 
 **Unattended** (`viz-auto` runs you): run the upstream-fit check below; the conductor's hand-back stands in for the reaction.
 
-**Attended:** walk the user through the flow: the opening numbers, each view, why each chart is there, what a selection carries to the next view, then from the spec the live data, states, action and usage event. Ask: does each view answer within five seconds; could anything go unmissed; is it where they would look, at the right size; does the spec fit how the team builds? Revise and ask again until they accept placement and spec.
+**Attended:** walk the user through the flow: the opening numbers, the theme beside its runners-up, each view, why each chart is there, what a selection carries to the next view, then from the spec the live data, states, action and usage event. Ask: does each view answer within five seconds; could anything go unmissed; is it where they would look, at the right size; does the spec fit how the team builds? Revise and ask again until they accept placement and spec.
 
 In real use, an unopened view, exports to answer elsewhere or a flat metric point to the question or the data: send them to `viz-iterate` rather than adding a chart.
 

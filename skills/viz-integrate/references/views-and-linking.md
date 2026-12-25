@@ -6,7 +6,7 @@ How to turn the chosen designs into one application, the **workspace**: a frame 
 
 1. [Principles](#1-principles)
 2. [The answer path](#2-the-answer-path)
-3. [The workspace](#3-the-workspace): views, context, navigation, naming, layout, walk
+3. [The workspace](#3-the-workspace): views, context, navigation, naming, layout, walk, board, data that grows
 4. [Juxtapose or superimpose](#4-juxtapose-or-superimpose)
 5. [Drill-down and linking](#5-drill-down-and-linking)
 6. [Craft](#6-craft)
@@ -70,7 +70,7 @@ The **context** is the selection that means the same in more than one view: usua
 
 - **Any view writes it, every view reads it.** A year, month, day or item picked on a chart is still picked in the next view, at the closest grain that view has. A view whose design cannot obey it stays as designed, with the context control shown inactive; redesigning it is a question for the user.
 - **One place shows it**, with its clear control, in the same spot on every view.
-- **Its options come from the data** (the years that are loaded) and its control suits the key's shape: a segmented control or timeline for time, a map or ranked list for places and items.
+- **Its options come from the data** (the years that are loaded) and its control suits the key's shape and [holds when the values multiply](#38-data-that-grows): a stepper, range picker or timeline for time, a combobox, map or ranked list for places and items.
 - **Links inside a view** (hover, selection, filter, shared zoom) follow [Links between views](../../viz-encoding/references/interaction-craft.md#links-between-views).
 - **A view's own settings stay in the view** (a threshold, an interval, a legend).
 - **One state in the address:** view, context and settings, so Back works and a link restores the screen.
@@ -84,7 +84,7 @@ One frame holds still while views change, so the persona learns it once. Above e
 
 Each row sits on a surface like the panels' (fill and edge), so its controls read as part of the application.
 
-One job, one component everywhere: one for picking among a few options, one for a legend, one for clearing a selection.
+One job, one component everywhere: one for picking among a few options, one for a legend, one for clearing a selection. Actions are [icons first](../../viz-encoding/references/interaction-craft.md#buttons-that-act-are-icons-first), one icon per action.
 
 - **Navigation is a menu of views** (a side bar on a desk screen), in story order under short topic names. Each entry carries its view's headline figure for the current context, and the menu says which context that is, so a selection is seen to reach the other views.
 - **A start page**, when the persona needs a first glance across questions: one entry per view with its figure and a chart read at that size (labelled scale, the context marked). A shape with no scale tells them nothing: show the number alone.
@@ -92,7 +92,7 @@ One job, one component everywhere: one for picking among a few options, one for 
 
 ### 3.5 Name things and lay out
 
-**Name for the work, not the rows.** Menu entries, buttons and titles name topics, actions and kinds of data. Options and dates come from the loaded rows. The test: load another year of data, and every label and control is still true. So a preset named after something found in the data ("the crisis") stays out; an event the domain docs name may title its topic.
+**Name for the work, not the rows.** Menu entries, buttons and titles name topics, actions and kinds of data. Options and dates come from the loaded rows. The test: load another year of data, and every label and control is still true. So a preset named after something found in the data ("the crisis") stays out; an event the domain docs name may title its topic. Word controls by their job and relative to what is loaded: `Period`, `Compare with`, `Previous period`, `Latest`, never `2024 vs 2025`, `All five years` or `Both regions`.
 
 **Layout.** Design for one screen, the persona's; a layout for another size, a phone above all, is built only when the user asks for it. Each view fills the frame at that size (about 1440 × 900 for a desk laptop), its lead chart visible without scrolling; a view with more below scrolls within itself. Panels on a view stay where designed; what the persona arranges is the [board](#37-the-board).
 
@@ -120,6 +120,37 @@ Every workspace has a **board**: the persona's own dashboard, a view in the menu
 - **Charts that share an attribute answer each other** (time, item, category). A pick or zoom on one, or in the title row, carries to every other chart that has it, which narrows to that part; the chart picked on keeps its whole course for the next pick. One control clears back to the pins as made. Each chart has a switch that takes it out of the link, for two periods side by side; a chart whose design fixes the attribute stays.
 - **Its other settings are changed on its view**, which one click opens as the pin left it.
 - **The persona arranges it:** drag by the title, resize, remove. A new pin takes half the width, and the board survives a reload.
+
+### 3.8 Data that grows
+
+Treat the loaded rows as today's snapshot of data that keeps arriving: more periods, items, categories and measures, and larger values, even when the file in hand never changes. This holds for **every component that changes or describes what a chart shows**, whether or not it is listed below: new rows change its contents, never its design. Five years as five buttons looks tidy today and is a broken toolbar at fifteen.
+
+Ask three things of each component:
+- **Size:** does it take the same room with ten times the values?
+- **Words:** is its label still true? It names the job ([§3.5](#35-name-things-and-lay-out)).
+- **Source:** are its options, range and default read from the rows?
+
+**Pickers** (context, view settings, filters, comparison). A **closed** set is fixed by its meaning (`Month · Quarter · Year`, `Share · Amount`): segmented for up to five, a dropdown beyond. An **open** set is read from the rows (years, months, sites, products): its control takes the same room for 3 values as for 300, however few there are today. For open sets this replaces the count rule of [Controls](../../viz-encoding/references/interaction-craft.md#controls).
+
+| What is picked from an open set | Control |
+|---|---|
+| one period | a stepper `‹ 2025 ›` whose value opens the list |
+| a stretch of time | a from–to range picker, or a brush on a timeline; presets only relative (`Latest`, `Last 12 months`, `All`) |
+| one item or category | a searchable combobox |
+| several of them | the same with checkboxes, summed up as `3 selected`, with one clear control |
+
+**Everything else around the charts:**
+
+| Component | As the data grows |
+|---|---|
+| legend, tabs, selection chips, headline figures, table columns, small multiples, series on one chart | each has a limit and a stated way past it: the largest few and `Other`, a scrolling or searchable list, pages |
+| sliders and draggable limits | bounds and step come from the rows; a threshold the question names stays |
+| interval switch | offers the levels the rows can fill; the default turns coarser as the span grows ([§5](#5-drill-down-and-linking)) |
+| comparison | any loaded periods or items; by default the latest against the previous, over the same stretch while the latest is incomplete |
+| titles, figures, tooltips, axes, navigation entries, board headers | period and names are filled in from the rows; number formats step up (`k`, `M`); long names truncate, in full on hover |
+| saved state: the address and board pins | `Latest` is saved as latest and moves forward, a picked period stays, a value no longer in the rows falls back to the default |
+
+Where a prototype's model or spec lists years or names in code, the app derives them from the rows instead, the one change to what moved over.
 
 ## 4. Juxtapose or superimpose
 
@@ -160,8 +191,9 @@ Screenshot the start page, every view and one selection made on a chart then car
 - **shifting:** stack the top two rows of every view's screenshot: a control that moved, vanished or changed its look for the same job;
 - **isolated:** a selection lost on switching views; a view or menu figure unmoved by the context without saying why;
 - **recut:** a design's chart missing, merged or squeezed below readable size;
-- **overfit:** a label, preset or button that another year of data would falsify;
+- **overfit:** a component that more data would falsify, resize or leave stale ([three questions](#38-data-that-grows)), such as one button per year;
 - **idle:** a banner, button or control that neither changes nor names anything;
+- **unthemed:** shadcn's default colours, or a UI colour that reads as a data colour ([theme](theme.md));
 - **ugly:** heavy borders, faint text, hundreds of slivers, an unreadable thumbnail, a wash over everything, a wide empty region;
 - **wrong:** totals that differ between granularities, averaged shares, a period compared with itself, a period that only greys out when zoom was due;
 - **broken:** clipped or overlapping labels and marks (domains come from the rows shown), empty charts after a filter, page scroll at the designed size, a drag that moves a panel instead of brushing.
