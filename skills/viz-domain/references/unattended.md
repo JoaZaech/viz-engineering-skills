@@ -8,7 +8,7 @@ Every ask, confirm and wait step, and every "done when the user has confirmed", 
 
 - Write each question's file as you finish it: the recommendation as decisions, judgement calls as assumptions, what the user would decide as O rows. It is a draft until confirmed.
 - With subagents, give each question a fresh one, briefed with its question number and the shared paths only.
-- A fresh subagent runs the step 6 test, given only the question, persona row, task and this question's file: it writes the answer sentence itself, removes what no clause uses, and returns the design to step 1 with the clause named when removal can't fix a gap or the complexity.
+- A fresh subagent runs the step 6 test, given only the question, persona row, task, the data file and a copy of this question's file without its answer sentence: it writes the answer sentence itself, removes what no clause uses, and returns the design to step 1 with the clause named when removal can't fix a gap or the complexity.
 
 ## viz-prototype
 

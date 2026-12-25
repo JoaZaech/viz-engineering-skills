@@ -103,7 +103,7 @@ prototypes/<q>/benchmark/
 - `users`: one per persona that ran, under its id, with a key for every item (a claim item needs the id in `claims` too). `actions` is what its session log holds at the end. `stuck` is its dead ends, `[]` for none. Reported, never scored. The persona's verdicts go in `judges`.
 - `steps`: how many actions each reader needed for the answer, 0 when the untouched page gave it. Not scored, but reported: an answer everyone gets after three hidden clicks is not a good sign.
 - `found`: did the reader name this gesture from the untouched page, before trying anything? A guess counts, a wrong idea of what it does doesn't.
-- `craft`: one entry per judged statement of SKILL.md step 4, `where` being `start` or a gesture's id. Two judges each. `found` and `craft` are needed when the run has a probe.
+- `craft`: one entry per judged statement of [judging.md](judging.md#judge-the-rest), `where` being `start` or a gesture's id. Two judges each. `found` and `craft` are needed when the run has a probe.
 
 ## gestures.json
 

@@ -4,7 +4,7 @@ The record for one question's prototype, `prototypes/<question>/decisions.md`, s
 
 Start it with `# Prototype decisions: Q<n>: <question>`.
 
-Number every decision (P1, P2, …) as a table row `| P<n> | decision | why | instead of | source |` (no `|` inside a cell). The user judges the design by these rows, so each argues its choice. Layout and build rules that come from the skill itself are not decisions; leave them out.
+Sections 1–5 each hold at least one decision row, since `compare.html` shows only the rows. Number every decision (P1, P2, …) as a table row `| P<n> | decision | why | instead of | source |` (no `|` inside a cell). The user judges the design by these rows, so each argues its choice. Layout and build rules that come from the skill itself are not decisions; leave them out.
 
 - **decision**: what the reader of the page sees or can do, naming the attribute or view.
 - **why**: one `<Principle>: <what it lets this persona read or do with this data>.` sentence for every principle the choice rests on. The names: **Effectiveness**, **Expressiveness**, **Stevens**, **Weber**, **Pop-out**, **Separability**, **Gestalt proximity / similarity / enclosure / continuity / connection / closure**, **Eyes over memory**, **Linked views**, **Superimpose**, **Overview**, **Details on demand**, **Semantic zoom**, **Integrity** (a number means what it looks like), **Task** (it serves the action on the target). The reason names this question's data, marks or task; a sentence that would fit any chart is still missing its reason. Where the choice reads worse than the alternative, end with `Cost: <what gets harder>`.

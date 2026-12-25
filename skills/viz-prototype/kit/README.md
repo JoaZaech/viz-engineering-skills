@@ -125,6 +125,7 @@ On a narrow screen everything stacks in the order of `areas`.
 - **A limit on the plot:** give the limit control `onPlot: true` and call `ui.limit(svg, { scale, side, cross })` after the marks; the reader drags the line there, or uses the arrow keys.
 - **Hover link:** give an item's marks `data-item="<id>"` in each view that should answer a hover, and call `ui.echo(id)` / `ui.echo(null)` on the ones `points` doesn't draw. Which views link is the task's call ([Links between views](../../viz-encoding/references/interaction-craft.md#links-between-views)).
 - **Comparing** (only when the drill's task is compare, [interaction-craft.md](../../viz-encoding/references/interaction-craft.md); an identify drill is `ui.select`): `ui.pick(id)` adds an item to the comparison or takes it out, five at most (a sixth replaces the oldest); `draw` gets the set as `state.picked`, and the page passes `picked` for the ones compared at load. Reset restores them.
+- **More categories than colours:** `page` throws past six legend entries, so a category the data can grow (shops, products) is grouped in the model: the five largest and `Other`.
 - **Legend:** a click puts an entry's `id` in `state.hidden` or takes it out. Pass what is still shown to the model and recompute. A KPI lists the entries it needs in `series` and shows `–` when one is off.
 - KPI labels and values, panel titles and units may be functions of the state. Compute every number in the model.
 - A colour ramp is `d3.scaleSequential` or `scaleDiverging`: `build.py` takes a `scaleLinear` for a position scale and asks for its axis.
@@ -134,6 +135,6 @@ On a narrow screen everything stacks in the order of `areas`.
 
 ## In an app
 
-An app shows a question's charts unchanged, inside its own frame: export the question's `PageSpec` from its `src/`, and call `page(spec, { into: element, onState })`. The kit then draws the panels alone, with no title, controls or legend. The app's controls call `ui.set({ … })`, `onState` reports what was picked on a chart, and `ui.close()` takes it down when the view goes.
+An app shows a question's charts unchanged, inside its own frame: export `mount(rows, host)` from its `src/view.ts`, which builds the `PageSpec` and calls `page(spec, host)` with `host = { into: element, onState }`. The kit then draws the panels alone, with no title, unit, controls or legend: the app's title row shows the spec's `title` and `unit`. The app's controls call `ui.set({ … })`, `onState` reports what was picked on a chart, and `ui.close()` takes it down when the view goes.
 
 For an app's board, `only: "<panel id>"` draws that one panel with its legend (restore its settings with `ui.set`), and `action: (panel) => node` puts the app's pin button in each panel's header.

@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz-prototype/scri
 from browser import find_browser  # noqa: E402
 from shot import act, parse_action, to_url  # noqa: E402
 
-RULES = 6  # raise it when a check here or a judged statement in SKILL.md step 4 changes: score.py compares only equal rules
+RULES = 6  # raise it when a check here or a judged statement in references/judging.md changes: score.py compares only equal rules
 MIN_FONT = 11                                     # viz-prototype's floor
 CONTRAST, CONTRAST_LARGE, MARK_CONTRAST = 4.5, 3.0, 3.0   # WCAG 1.4.3, 1.4.11
 MIN_TARGET = 24                                   # WCAG 2.5.8

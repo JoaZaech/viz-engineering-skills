@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 **Outcome:** from a dataset and whatever the user said, an application in `app/<name>/` that answers the domain questions owning a primary task, opening from disk on the real data, with a shipping spec, plus its record: block docs, and a prototype folder and benchmark report per such question.
 
-**Unattended mode.** Every judgement call is recorded **assumed**, in the row type "If the user can't answer now" in [interview.md](../viz-domain/references/interview.md) names for that file; that section replaces every ask, confirm and wait step in every skill you run. Existing block docs stand. Asked to build what is already built, this is a [rebuild](../viz-domain/references/visualization-blocks.md#rebuilding): move the old build to `.previous/<YYYY-MM-DD-HHMM>/` without asking or opening it, and report that folder. Only a request to continue an unfinished run uses `prototypes/` and `app/`, running what is missing from the first block with no doc.
+**Unattended.** Every skill you run follows [unattended.md](../viz-domain/references/unattended.md), and every judgement call is recorded **assumed**. Existing block docs stand. Asked to build what is already built, this is a [rebuild](../viz-domain/references/visualization-blocks.md#rebuilding): move the old build to `.previous/<YYYY-MM-DD-HHMM>/` without asking or opening it, and report that folder. Only a request to continue an unfinished run uses `prototypes/` and `app/`, running what is missing from the first block with no doc.
 
 **You are the conductor, and you stay thin.** Each stage is a **fresh subagent** that reads only the files on disk. Brief it with the goal, the stage's `SKILL.md` path (follow in full, unattended), the project root, the docs and data to read, exactly which paths it may write, and what to send back (files written, **assumed** count, what it could not do). The docs are the whole hand-off: a doc the next stage can't act on is fixed in the doc, not patched in the brief. Check each stage's "Done when" yourself (open the files, look at the screenshots) before the next. Independent stages run in parallel. Without an Agent tool, or when a launch fails, run the stage inline and say so in the hand-back.
 
@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 ## 1. Run the blocks
 
-One subagent per block, in order: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding`. Between blocks, check the next can use the doc: a specific persona, questions with real needs, every primary task naming action and target. `viz-prototype`'s first gate does not fire for you.
+One subagent per block, in order: `viz-domain` → `viz-data-abstract` → `viz-task-abstract` → `viz-encoding`. Between blocks, check the next can use the doc: a specific persona, questions with real needs, every primary task naming action and target.
 
 After `viz-task-abstract`, while no design exists, **freeze the benchmark test**: run [viz-benchmark](../viz-benchmark/SKILL.md) step 2 for each question that owns a primary task, launching its subagents yourself, into `prototypes/q<n>-<slug>/benchmark/` (this slug names the prototype folder).
 
@@ -43,7 +43,7 @@ Two or more questions only: one subagent runs `viz-prototype` step 6 (`prototype
 
 ## 5. Integrate
 
-One subagent runs `viz-integrate` unattended, steps 1–5 and step 6's upstream-fit check.
+One subagent runs `viz-integrate`, steps 1–5 and step 6's upstream-fit check.
 
 Then check it yourself: `npm run build` clean, `dist/index.html` opened from disk, every view and one selection carried between views screenshotted and looked at, numbers compared with the prototype data. Done when that passes and `application.md` has every section filled, shipping spec and **assumed** calls in Open.
 
@@ -56,7 +56,7 @@ Run `viz-benchmark` steps 1 and 3–5 on each prototype yourself, one at a time.
 Open the hub and the app (`open` on macOS, `xdg-open` on Linux), then tell the user, in order:
 1. absolute paths of `app/<name>/dist/index.html` and `prototypes/index.html`, and of the `.previous/` folder if a build was moved;
 2. per question, the prototype in one line, its weakest benchmark score and what lost the points; then each domain question the app does not answer (it owns no primary task);
-3. closing questions by [interview.md](../viz-domain/references/interview.md): at most three, the **assumed** calls most likely wrong that would change a block (persona, a definition, primary tasks, a combination), worded so "yes" accepts. When the user said not to ask, none: the number of assumptions and the one most consequential guess;
+3. closing questions by [interview.md](../viz-domain/references/interview.md): the **assumed** calls most likely wrong that would change a block (persona, a definition, primary tasks, a combination). When the user said not to ask, none: the number of assumptions and the one most consequential guess;
 4. what is left for them: live data, the wired action, deploying, and what preflight degraded;
 5. next: react to the prototypes, then run `viz-iterate`.
 

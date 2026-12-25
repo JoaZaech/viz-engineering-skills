@@ -56,7 +56,9 @@ The skills were also [benchmarked](benchmark/TEST_REPORT.md): ten setups, includ
 Where it still falls short:
 
 - Expect to review. A first build looks more like the first picture than the second.
-- The newest rules have not been tried on a fresh build.
+- One end-to-end dashboard run (three coffee shops) was done before 1.0 and its findings fixed; the fixed version has not had a second run.
+- `viz-auto`, `viz-iterate` and the `viz-benchmark` scoring have not been run since the skills were trimmed for 1.0.
+- The hook matches English and a few German chart words; a request in other words loads `viz` only once the agent opens chart code, or if it picks the skill itself.
 - The rules reflect one reviewer and a few public datasets.
 - Its checks by fresh readers need an agent that can start subagents, and axis labels can collide in very narrow columns.
 
@@ -75,6 +77,12 @@ As a Claude Code plugin:
 /plugin install viz-engineering-skills@viz-engineering-skills
 ```
 
+A skill's description alone is often not enough: in our tests an agent mostly drew or restyled a chart without loading any of them. The Claude Code plugin therefore includes a small [hook](hooks/viz_hint.py) that says to load `viz` when your prompt names a chart or the agent opens chart code. With any other install, put this line in your `AGENTS.md` or `CLAUDE.md` (not tested):
+
+```
+Before writing, changing or advising on any chart or dashboard, load the viz skill.
+```
+
 Then add shadcn's official skill, which `viz-prototype` and `viz-integrate` use for the controls around the charts (it is a separate project, so the commands above do not bring it):
 
 ```bash
@@ -85,10 +93,11 @@ Install all of the skills: they link to each other's reference files. For claude
 
 ## The skills
 
-Ask in plain words and the agent picks the skill, or call one by name, such as `/viz-prototype`. `viz-auto` and `viz-benchmark` run only when you call them by name.
+Ask in plain words and the agent picks the skill, or call one by name, such as `/viz-prototype`. `viz` is the front door: it sends a chart request to the right one. `viz-auto` and `viz-benchmark` run only when you call them by name.
 
 | Skill | You might say | What it does |
 |---|---|---|
+| [`viz`](skills/viz) | "Make this chart readable" | Routes any chart request and holds the rules for a quick fix |
 | [`viz-auto`](skills/viz-auto) | `/viz-auto data.csv` | Runs everything unattended and lists what it assumed |
 | [`viz-domain`](skills/viz-domain) | "Who is this chart for?" | The user, their questions and the need behind each |
 | [`viz-data-abstract`](skills/viz-data-abstract) | "What kind of data is this?" | Attribute types, keys and derived data |

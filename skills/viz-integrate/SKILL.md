@@ -1,10 +1,8 @@
 ---
 name: viz-integrate
 description: >-
-  Combine finished prototypes or chosen charts into one dashboard or app for the persona, placed where they work, with a shipping spec. Use after viz-prototype, when an app reads as unrelated tabs, to put a chart in their product, or to decide build vs buy (Metabase, Evidence, Rill). Not for exploring chart options (viz-prototype) or unattended end-to-end runs (viz-auto).
+  Integrate charts into one dashboard or app, with a shipping spec. Use to combine prototypes, to put a chart in the user's product, when an app reads as unrelated tabs, or to decide build vs buy (Metabase, Evidence, Rill).
 ---
-
-# Integrate
 
 Turn the chosen charts into one **workspace**: each design stays whole in its own **view**, and the views share a **context** (what the persona has selected). The rows in hand are a snapshot: everything around the charts holds for [data that grows](references/views-and-linking.md#38-data-that-grows).
 
@@ -14,7 +12,7 @@ Running unattended (under `viz-auto`, or handed over): also follow [unattended.m
 
 ## 1. Study everything
 
-Read `docs/visualization/` (block docs still in `docs/` [move there](../viz-domain/references/visualization-blocks.md#files-on-disk) first), every `prototypes/<name>/decisions.md` (sections 1, 3, 4, 7 are a settled question's **ticket**; 8 the link) and `prototypes/link.html` if present (which coordination the user liked; plan the layout fresh). Then **look at every prototype**: screenshot its `index.html` at the persona's screen size, work one control, screenshot again and read the pictures for the space it needs, what can be selected and what it shares.
+Read `docs/visualization/` (block docs still in `docs/` [move there](../viz-domain/references/visualization-blocks.md#files-on-disk) first), every `prototypes/<name>/decisions.md` (sections 1, 3, 4, 7 are a settled question's **ticket**; 8 the link) and `prototypes/link.html` if present (which coordination the user liked; plan the layout fresh). Then **look at every prototype**: screenshot its `index.html` at the persona's screen size, work one control, screenshot again, and read the pictures for the space it needs, what can be selected and what it shares.
 
 Each prototype's `src/model/` moves into `app/<name>/src/metrics/` with its `data.ts` seam; a definition two models share is merged into one, with its tests, and both import it. Its charts [move unchanged](references/app-stack.md#2-d3-inside-react).
 
@@ -31,9 +29,9 @@ Done when every chosen design is seen and noted (what it shows, what can be sele
 
 ### Research what the persona works in
 
-Name **their tools** (opened on a workday, starting with the data's source), **their product** (article, report, handover; find a published example) and **the neighbours** (other applications in their job on this subject). Search the web, open three to five that cover all three, **screenshot and look**, working one control so the screen holds real content. Note the tools' frame (navigation, controls above a chart, picking time or items, comparing) and how the product states a figure (unit, comparison, date, source) and what has to leave the app. Search terms stay generic: no names, project text or user data. Skip and name a site that blocks automated browsers or needs terms or cookies accepted. Without network, say so and mark the conventions **assumed**.
+Name **their tools** (opened on a workday, starting with the data's source), **their product** (article, report, handover; find a published example) and **the neighbours** (other applications in their job on this subject). Search the web, open three to five that cover all three, **screenshot and look**, working one control so the screen holds real content. Note the tools' frame (navigation, controls above a chart, picking time or items, comparing), how the product states a figure (unit, comparison, date, source) and what has to leave the app. Search terms stay generic: no names, project text or user data. Skip and name a site that blocks automated browsers or needs terms or cookies accepted. Without network, say so and mark the conventions **assumed**.
 
-Done when the record lists what was looked at and each convention taken or rejected, with its reason.
+Done when the record lists what was looked at and each convention taken or rejected, with its reason. A site where no control could be worked was not looked at; with fewer than two, mark the conventions **assumed**.
 
 ## 2. Trace the flow
 
@@ -57,21 +55,21 @@ A design keeps its charts, arrangement, marks, channels, colours and the idioms 
 - **Report** (static, self-explaining): the reader will never open the app.
 - **Alert** (the deviation and its recent shape): a value crossing a line should interrupt them.
 
-One screen is the default. A second holds what shares no key with the workspace or is met at a different moment; a drill-across carries the context, and each attribute keeps its colour, mark and scale. Record each screen's surface, why it fits and what it constrains. A chart with no nameable surface goes to `viz-iterate`.
+One screen is the default; asked for a dashboard, open on an overview of every question (the [start page](references/views-and-linking.md#34-the-frame-and-navigation)). A second holds what shares no key with the workspace or is met at a different moment; a drill-across carries the context, and each attribute keeps its colour, mark and scale. Record each screen's surface, why it fits and what it constrains. A chart with no nameable surface goes to `viz-iterate`.
 
-**Board.** Only when the persona needs to collect charts (keep a chosen set from several views side by side, as their own dashboard or report), read [board.md](references/board.md) before planning it. Record yes or no, with the reason.
+**Board.** When the persona needs to collect charts (keep a chosen set from several views side by side, as their own dashboard or report), read [board.md](references/board.md) before planning it. Record yes or no, with the reason.
 
-**Build.** First [build vs buy](references/shipping-patterns.md#1-build-vs-buy): when the charts are standard and the value is the data, hand the tool the specs, record that, and stop. Otherwise build `app/<name>/` with shadcn/ui on [app-stack.md](references/app-stack.md); inside an existing app with its own component library, use theirs. If your skills list has no `shadcn` skill, ask the user to run `npx skills add shadcn/ui -g` first. Every chart holds for [any data](../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own): names, values, units and dates only. As soon as the first view draws, give the app its [theme](references/theme.md), chosen from `colors.md`.
+**Build.** First [build vs buy](references/shipping-patterns.md#1-build-vs-buy): when the charts are standard and the value is the data, hand the tool the specs, record that, and stop. Otherwise build `app/<name>/` with shadcn/ui on [app-stack.md](references/app-stack.md); inside an existing app with its own component library, use theirs. If your skills list has no `shadcn` skill, ask the user to run `npx skills add shadcn/ui -g` first. Every chart holds for [any data](../viz-encoding/references/interaction-craft.md#what-pages-share-and-what-is-their-own) (read that section before you build). As soon as the first view draws, give the app its [theme](references/theme.md), chosen from `colors.md`.
 
-Done when every chosen design is whole in its view and a selection made in one view still holds in the next (a lone card, panel or alert skips these two), the board works if there is one, the theme is picked and recorded, and the [walk](references/views-and-linking.md#36-walk-it-as-the-persona) and [build and check](references/app-stack.md#4-build-and-check) pass.
+Done when every chosen design is whole in its view and a selection made in one view still holds in the next, a shared filter or legend choice counting where no chart selects a mark (a lone card, panel or alert skips these two), the board works if there is one, the theme is picked and recorded, and the [walk](references/views-and-linking.md#36-walk-it-as-the-persona) and [build and check](references/app-stack.md#4-build-and-check) pass.
 
 ## 4. Hand off
 
-What production needs beyond the snapshot is specified for the team's build. Write that shipping spec as decision rows in the record, one per bullet, each on its section of [shipping-patterns.md](references/shipping-patterns.md):
+Write the shipping spec for the team's build as decision rows in the record, one per bullet, each on its section of [shipping-patterns.md](references/shipping-patterns.md):
 - **Build vs buy** (§1), with its reason.
 - **Live data** (§2): props and row shape stay, `src/data.ts` changes.
 - **Metrics once** (§3).
-- **Components**: on the default stack they are the hand-off; on another framework, port each chart (§4).
+- **Components** (§4): on the default stack they are the hand-off; on another framework, port each chart.
 - **States and scale** (§5): the states the prototypes lack, and a row budget per chart.
 - **Action** (§6): the one critical-path action end to end; one taken outside the software is named and needs no button.
 - **Deploy and instrument** (§7): where the persona reaches it, usage events, and the **one success metric** that shows a decision changed.
@@ -84,10 +82,10 @@ Done when every template section is filled or marked none, Outcome says what was
 
 ## 6. Let the user react
 
-Run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check) on the placed views into section 8 (Open); a failure belongs to that outer block: re-open it with `viz-iterate`.
+Run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check) on the placed views into section 8 (Open); a failure belongs to that outer block: reopen it with `viz-iterate`.
 
 Walk the user through the flow (opening numbers, theme beside its runners-up, each view and why each chart is there, what a selection carries, then live data, states, action, usage event). Ask: does each view answer within five seconds; could anything go unmissed; is it where they would look, at the right size; does the spec fit how the team builds? Revise until they accept placement and spec.
 
 In real use, an unopened view, exports to answer elsewhere or a flat metric point to the question or the data: `viz-iterate`, not another chart.
 
-Called directly by the user, end with: the workspace is in `app/<name>/`, its spec in the record; hand both to your build, put it in front of the persona, watch the success metric.
+Called directly, end with: the workspace is in `app/<name>/`, its spec in the record; hand both to your build, put it in front of the persona, watch the success metric.

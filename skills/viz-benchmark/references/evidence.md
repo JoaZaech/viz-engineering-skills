@@ -1,5 +1,16 @@
 # Why the benchmark works this way
 
+## What each level measures
+
+| Level | The threat | What is measured here | Kind |
+|---|---|---|---|
+| Domain situation | wrong problem | needs quoted from the persona's row that the page meets | judged |
+| Data/task abstraction | showing them the wrong thing | test items whose answer the page shows at all | measured |
+| Encoding/idiom | the way it is shown doesn't work | **read correctly**: of the shown items, how many readers get right | measured |
+| | | **labels and layout**, **interaction**, **motion**: checks on the live page, in every state | measured, partly judged |
+| Algorithm | the computation is wrong or too slow | **correct**: every model function against a second implementation, and printed values against the raw data | measured |
+| | | **speed, memory, scaling**: draw time, memory held, memory piling up, and the same again on 10x and 100x the data | measured |
+
 ## Munzner: each level has its own threat and its own test
 
 From the nested model (Munzner 2009; *Visualization Analysis and Design*, ch. 4). **Immediate** validation is possible as soon as the decision is made; **downstream** validation needs the inner levels built.

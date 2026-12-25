@@ -1,16 +1,12 @@
 ---
 name: viz-domain
 description: >-
-  Who a visualization is for and what it should answer: interview the user about target users, their goal, their domain questions with the real need behind each, and the data, before anything is designed (Munzner's domain situation, block 1). Use at the start of a visualization project.
+  Domain situation for a visualization: interview the user on who it is for and what it should answer. Use at the start of a visualization project, or when the audience or question is unclear or wrong.
 ---
 
-Establish the **domain situation** in the users' own terms.
+Establish the **domain situation** (block 1) in the users' own terms, in `docs/visualization/domain-situation.md`, from [domain-situation-template.md](references/domain-situation-template.md).
 
-Output: `docs/visualization/domain-situation.md`, from [domain-situation-template.md](references/domain-situation-template.md).
-
-## The domain test
-
-Ask only what passes: _could the user answer this without knowing anything about visualization?_ Everything else is **deferred** (abstract types and tasks, charts, layout, interaction, tooling, deadline): one line under Deferred, then back to the domain. A chart request ("a bar chart of sales by region") gets the question behind it ("what do you want to find out?").
+**The domain test.** Ask only what the user could answer without knowing anything about visualization. Everything else (abstract types and tasks, charts, layout, interaction, tooling, deadline) is **deferred**: one line under Deferred, then back to the domain. A chart request ("a bar chart of sales by region") gets the question behind it ("what do you want to find out?").
 
 ## 1. Ground
 
@@ -45,6 +41,4 @@ Fill the template. Figures about the data follow the [figures rule](references/v
 
 Done when every stakeholder has a persona, every question a real need and a source, and every answer is a D or O row.
 
-Finish with the primary persona in a sentence, the question story, and which questions lack data.
-
-**Called directly by the user,** end with "You are here → next: **`viz-data-abstract`** to type the data (`/clear` first if you like: the doc carries everything), or say 'keep going'."
+Finish with the primary persona in a sentence, the question story, and which questions lack data. Called directly, end by naming `viz-data-abstract`.

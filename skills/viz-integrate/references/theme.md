@@ -17,7 +17,7 @@ Each is a full set of shadcn CSS variables, from a shadcn base colour or your ow
 
 ## 3. Try each on the real charts
 
-Set the variables in one place. With a copied kit: the `:root` project values of its `kit.css`, which charts and shadcn variables both read, plus the `--sidebar-*` variables the kit leaves unset; delete the second `:root` that `shadcn init` wrote. Without a kit: the CSS file `npx shadcn@latest info` names. Edit values by hand, since `shadcn apply` also overwrites fonts and components.
+Set the variables in one place. With a copied kit: the `:root` project values of its `kit.css`, which charts and shadcn variables both read, plus the `--sidebar-*` variables the kit leaves unset; in the CSS file `shadcn init` wrote, delete its `:root` block and keep its `@theme` block, which maps the sidebar colours (both `:root` blocks of `kit.css` stay). Without a kit: the CSS file `npx shadcn@latest info` names. Edit values by hand, since `shadcn apply` also overwrites fonts and components.
 
 Screenshot the busiest view, and one with a selection, under each theme (`python <viz-prototype skill folder>/scripts/shot.py <page> <out.png> --vision <kind>` shows it as another reader sees it).
 

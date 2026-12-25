@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/viz_hint.py\" viz-engineering-skills:viz" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Read|Edit|Write", "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/viz_hint.py\" viz-engineering-skills:viz" }] }
+    ]
+  }
+}

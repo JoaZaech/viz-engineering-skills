@@ -99,6 +99,7 @@ h2 .k-unit { margin-left: 8px; }
 .k-body text.value { font-weight: 600; fill: var(--head); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .k-body .picked { fill: var(--strong); fill-opacity: .08; }
 .k-body circle.echo { stroke: var(--strong); stroke-width: 2.5; r: 7px; }
+.k-body path.echo { stroke-width: 4px; }
 .k-body g.echo > rect { fill: var(--strong); fill-opacity: .07; }
 .k-body .gridline { stroke: var(--grid); }
 .k-body .zero { stroke: var(--strong); }

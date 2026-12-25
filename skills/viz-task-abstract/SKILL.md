@@ -1,12 +1,12 @@
 ---
 name: viz-task-abstract
 description: >-
-  What do users need to do with the data? Task abstraction (Munzner's "Why?"): each domain question as action + target + data, ranked into 2-3 primary tasks. Use when asked why they need a visualization or which tasks a chart must support, or as the task half of block 2, after viz-data-abstract.
+  Task abstraction: turn each domain question into action + target + data and rank the primary tasks. Use after viz-data-abstract, or when asked what a chart must let its users do.
 ---
 
-Translate each domain question into **abstract tasks**: an *action* on a *target* in named *data*, so a design can be chosen and judged against it. Charts, marks and colours wait for `viz-encoding`.
+**Block 2**, the task half ("Why?"): translate each domain question into **abstract tasks**, an *action* on a *target* in named *data*, so a design can be chosen and judged against it. Charts, marks and colours wait for `viz-encoding`.
 
-It needs `docs/visualization/domain-situation.md` (`viz-domain`) and `docs/visualization/data-abstraction.md` (`viz-data-abstract`); if either is missing, run that skill first.
+It needs `docs/visualization/domain-situation.md` (`viz-domain`) and `data-abstraction.md` (`viz-data-abstract`); run that skill first for a missing one.
 
 Vocabulary: [task-types.md](references/task-types.md). Output: [task-abstraction-template.md](references/task-abstraction-template.md).
 
@@ -29,18 +29,16 @@ Done when every question has at least one abstract task, a real-need check and a
 
 Rank tasks by how much the users' decision depends on them, then by frequency, and propose 2 or 3 as **primary**, differing in action or target. A task the data can only partly answer is not primary unless the user says so.
 
-Interview the user as [interview.md](../viz-domain/references/interview.md) describes on: the primaries, each real-need revision, ambiguous words, and partly answerable tasks. Read each primary back in the user's domain words ("so you want to find the stations that run empty most often, then see at what hour").
+Interview the user as in [interview.md](../viz-domain/references/interview.md) on the primaries, each real-need revision, ambiguous words and partly answerable tasks. Read each primary back in the user's domain words ("so you want to find the stations that run empty most often, then see at what hour").
 
 Done when the primaries and every doubt are confirmed or recorded assumed.
 
 ## 4. Consistency check
 
-Go through the checklist in section 4 of the template, fixing the tasks or the data card until every box holds or carries a stated exception. Fix the card in place, only by adding (a derived attribute a task needs, marked assumed if unconfirmed); changing or removing what it says is left to `viz-iterate`.
+Go through the checklist in section 4 of the template, fixing the tasks or the data card until every box holds or carries a stated exception. The card is only added to here (a derived attribute a task needs, marked assumed if unconfirmed); changing or removing what it says is `viz-iterate`'s.
 
 ## 5. Write
 
-Fill every section of the template into `docs/visualization/task-abstraction.md`. Run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check) and record it in the doc's **Upstream-fit** section.
+Fill every section of the template into `docs/visualization/task-abstraction.md`. Run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check) and record it in **Upstream-fit**. Reread the doc per [the cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check).
 
-Finish with one line per primary task, what the real-need checks changed, and any question the data cannot answer. Assumptions and closing questions follow "If the user can't answer now" in [interview.md](../viz-domain/references/interview.md): at most three questions, none if the user said not to ask.
-
-Reread the doc as [the cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check) says. Only if the user called this skill directly, name the next step, `viz-encoding`.
+Finish with one line per primary task, what the real-need checks changed, and any question the data cannot answer. Called directly, end by naming `viz-encoding`.
