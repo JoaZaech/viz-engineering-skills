@@ -84,7 +84,7 @@ One frame holds still while views change, so the persona learns it once. Above e
 
 Each row sits on a surface like the panels' (fill and edge), so its controls read as part of the application.
 
-One job, one component everywhere: one for picking among a few options, one for a legend, one for clearing a selection. Actions are [icons first](../../viz-encoding/references/interaction-craft.md#buttons-that-act-are-icons-first), one icon per action.
+One job, one component everywhere: one for picking among a few options, one for a legend, one for clearing a selection. [Every control is an icon first](../../viz-encoding/references/interaction-craft.md#every-control-is-an-icon-first), one icon per thing.
 
 - **Navigation is a menu of views** (a side bar on a desk screen), in story order under short topic names. Each entry carries its view's headline figure for the current context, and the menu says which context that is, so a selection is seen to reach the other views.
 - **A start page**, when the persona needs a first glance across questions: one entry per view with its figure and a chart read at that size (labelled scale, the context marked). A shape with no scale tells them nothing: show the number alone.

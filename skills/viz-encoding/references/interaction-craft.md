@@ -89,7 +89,7 @@ When there are KPIs:
 
 **Every quantitative position or length has an axis**: ticks, gridlines and a zero line where the marks grow from zero. Value labels on marks come on top of it.
 
-**An axis rescales only where the task needs a closer look** than the default gives: marks too dense to tell apart, or a long series where one stretch matters. Never bars, histograms or any length from zero, which rescaling cuts off; never a chart whose items already read, such as a short ranked list. Where it is offered the gestures are always the same: drag or scroll on the axis, double-click to go back, Reset for all. A small grip marks it, and a rescaled chart shows a reset-zoom [icon button](#buttons-that-act-are-icons-first) on itself: a way back the reader can see.
+**An axis rescales only where the task needs a closer look** than the default gives: marks too dense to tell apart, or a long series where one stretch matters. Never bars, histograms or any length from zero, which rescaling cuts off; never a chart whose items already read, such as a short ranked list. Where it is offered the gestures are always the same: drag or scroll on the axis, double-click to go back, Reset for all. A small grip marks it, and a rescaled chart shows a reset-zoom [icon button](#every-control-is-an-icon-first) on itself: a way back the reader can see.
 
 - **Time zooms** to the stretch the reader drags over.
 - Whether a zoom carries over to another chart is a [link between views](#links-between-views) like any other.
@@ -136,13 +136,14 @@ Then apply:
 - **Immediate and stable.** Each change redraws at once (the feedback times of [step 5](../SKILL.md#5-idioms--what-the-persona-manipulates)); the layout, axes and control positions stay put.
 - **Keyboard and focus**: every control and every clickable mark reachable by keyboard, with a visible focus ring; more than about 20 clickable marks share one tab stop and are walked with the arrow keys.
 
-### Buttons that act are icons first
+### Every control is an icon first
 
-A button that does something (zoom in or out, reset zoom, pin, open, unlink, remove, download) is an **icon**: it takes little room beside the chart and leaves the eye on the data. It becomes a **word** when no icon says it plainly: a reader new to the page could not tell from the picture alone what a press does, or two actions would share one icon. Values and choices (`Month`, `2025`, a name) stay text, since they are information.
+This covers **every control**, wherever it sits (chart corner, panel header, toolbar, app bar, board, table, menu) and whatever it does: a button, toggle, switch, stepper arrow, picker trigger, link-style action such as Reset, and the name in front of a control (a calendar for Period). Each starts as an **icon**: it takes little room beside the chart and leaves the eye on the data. It is in **words** only when an icon can't say it:
 
-- Every icon button has a tooltip and an `aria-label` with the words it replaced, and is at least 24 px square.
-- One action has one icon everywhere, from the project's icon set (`lucide` with shadcn).
-- A button that is on (a pinned chart) shows it by fill or shape, as well as any change of colour.
+- it shows a value (`Month`, `2025`, a name, a figure), which is information;
+- no icon says it plainly: a reader new to the page could not tell from the picture alone, without hovering, what it is or does. Try another icon first; two different things never share one.
+
+Every icon has a tooltip and an `aria-label` with the words it stands for, and a clickable one is at least 24 px square. One thing has one icon everywhere, from the project's icon set (`lucide` with shadcn). A control that is on (a pinned chart) shows it by fill or shape, as well as any change of colour.
 
 ## Done when (checkable)
 
@@ -159,7 +160,7 @@ Look at the default-state screenshot for five seconds as the persona would, then
 - every quantitative chart has an axis, and one that rescales does so for a task reason, with Reset to bring it back;
 - every legend entry switches off, and the numbers that remain are recomputed;
 - every control is one of the four, comes from the kit, answers a need in the question, and there are at most two;
-- every [button that acts](#buttons-that-act-are-icons-first) is an icon a first-time reader understands, or a word because no icon would be; each icon is named on hover and to a screen reader;
+- every [control is an icon](#every-control-is-an-icon-first) a first-time reader understands, or words because it shows a value or no icon would be plain; each icon is named on hover and to a screen reader;
 - anything deeper the task needs is reachable by a drill that does what the task's query needs (nothing more), by a gesture the reader would try (click, brush) or a control labelled for it.
 
 ## Where the rules come from

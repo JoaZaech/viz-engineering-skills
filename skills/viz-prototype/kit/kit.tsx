@@ -6,7 +6,7 @@ import "@fontsource/ibm-plex-sans/latin-600.css";
 import "./kit.css";
 import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { RotateCcw } from "lucide-react";
+import { Calendar, RotateCcw, Undo2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
@@ -104,7 +104,7 @@ export function page(spec: PageSpec, host?: Host): Ui {
       );
     return (
       <div key={c.id} className="k-control">
-        <span className="k-name">{LABELS[c.id]}</span>
+        <span className="k-name" title={LABELS[c.id]}>{c.id === "period" ? <Calendar size={16} /> : LABELS[c.id]}</span>
         {widgetFor(c) === "select" ? (
           <Select value={state[c.id]} onValueChange={(v) => change(c.id, v)}>
             <SelectTrigger size="sm" aria-label={LABELS[c.id]} className="bg-card"><SelectValue /></SelectTrigger>
@@ -213,7 +213,7 @@ export function page(spec: PageSpec, host?: Host): Ui {
             {chosenName !== null && (
               <Button variant="secondary" size="sm" aria-label={`Clear selection: ${chosenName}`} onClick={() => set({ selected: start.selected })}>{chosenName} ×</Button>
             )}
-            <Button variant="link" size="sm" className={resting ? "invisible" : ""} onClick={() => { ranges.clear(); set({ ...start }); }}>Reset</Button>
+            <Button variant="ghost" size="icon-sm" className={resting ? "invisible" : ""} aria-label="Reset" title="Reset" onClick={() => { ranges.clear(); set({ ...start }); }}><Undo2 /></Button>
             {controls.filter((c) => !(c.id === "limit" && c.onPlot)).map(widget)}
           </div>
         </header>
