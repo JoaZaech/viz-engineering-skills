@@ -1,0 +1,443 @@
+{
+ "label": "without skills",
+ "readers": {
+  "r1": {
+   "I1": "Peak in January, then December and July; mostly Approach (45%), then Climb and Take-off run.",
+   "I2": [
+    "May",
+    "October"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  },
+  "r2": {
+   "I1": "Peak in January, then December and July; mostly Approach (45%), then Climb and Take-off run.",
+   "I2": [
+    "October",
+    "May"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  },
+  "r3": {
+   "I1": "Peak in January, then December and July; mostly Approach (45%), then Climb and Take-off run.",
+   "I2": [
+    "October",
+    "May"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  }
+ },
+ "claims": {
+  "I1": {
+   "r1": true,
+   "r2": true,
+   "r3": true,
+   "S1": true
+  }
+ },
+ "users": {
+  "S1": {
+   "answers": {
+    "I1": "Strikes peak in winter, mainly January then December, with a second rise in July. Mostly on Approach (45%), then Climb (21%).",
+    "I2": [
+     "October",
+     "May"
+    ],
+    "I3": "March",
+    "I4": "August",
+    "I5": [
+     "Landing Roll",
+     "Take-off run"
+    ],
+    "I6": 67,
+    "I7": "Take-off run",
+    "I8": "Take-off run"
+   },
+   "actions": 24,
+   "stuck": [
+    "Clicked the January approach cell expecting records under a heading, but landed partway down a list with no heading in view.",
+    "Read 'Main time: Day 40%' on the damaging-only patrol sheet, but the grid shows day and night tied, so the sheet hides the tie."
+   ]
+  }
+ },
+ "blind": {
+  "I1": false,
+  "I2": [
+   "September",
+   "October"
+  ],
+  "I3": "September",
+  "I4": "June",
+  "I5": [
+   "Landing Roll",
+   "Take-off run"
+  ],
+  "I6": 35,
+  "I7": "Approach",
+  "I8": "Landing Roll"
+ },
+ "shown": {},
+ "steps": {
+  "I1": {
+   "r1": 2,
+   "r2": 2,
+   "r3": 2
+  },
+  "I2": {
+   "r1": 3,
+   "r2": 3,
+   "r3": 3
+  },
+  "I3": {
+   "r1": 2,
+   "r2": 2,
+   "r3": 2
+  },
+  "I4": {
+   "r1": 3,
+   "r2": 2,
+   "r3": 2
+  },
+  "I5": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I6": {
+   "r1": 3,
+   "r2": 2,
+   "r3": 2
+  },
+  "I7": {
+   "r1": 2,
+   "r2": 2,
+   "r3": 2
+  },
+  "I8": {
+   "r1": 3,
+   "r2": 3,
+   "r3": 3
+  }
+ },
+ "judges": {
+  "S1": {
+   "N1": {
+    "met": false,
+    "evidence": "The landing tab shows no months after picking an airport; one more click on When to patrol."
+   },
+   "N2": {
+    "met": false,
+    "evidence": "Same for phase of flight."
+   },
+   "N3": {
+    "met": false,
+    "evidence": "Month-by-phase grid cut off at the bottom of 1440x900; only a text line with the top three phases."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "One pick from the Airport dropdown, then a tab click."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Heading and header dropdown name the airport."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "'n strikes in selection' beside the years."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "'Averaged over the years of data for each month'."
+   },
+   "N8": {
+    "met": true,
+    "evidence": "Header 1990 to 2002; records stop Jul 25, 2002."
+   }
+  },
+  "neutral": {
+   "N1": {
+    "met": true,
+    "evidence": "After choosing an airport and opening When to patrol, a sentence names the busiest months and a 12-bar chart shows every month."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "The same view states the most common phases with shares."
+   },
+   "N3": {
+    "met": false,
+    "evidence": "At 1440x900 the month chart is visible but the month-by-phase table is cut off by the bottom edge; only a text sentence lists the top phases."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Airport dropdown: open, pick, click When to patrol: three actions."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Heading 'When strikes happen at SACRAMENTO INTL' and the header dropdown."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "'352 strikes in selection' beside the year selectors; a warning on low-count airports."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "'Strikes per year, by month', 'Averaged over the years of data for each month'."
+   },
+   "N8": {
+    "met": true,
+    "evidence": "Header 'Years 1990 to 2002' and 'records stop on Jul 25, 2002'."
+   }
+  }
+ },
+ "numbers": [
+  {
+   "what": "Sacramento strikes",
+   "shown": 352,
+   "truth": 352,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento January a year",
+   "shown": 4.3,
+   "truth": 4.3076923076923075,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Sacramento July a year",
+   "shown": 3.1,
+   "truth": 3.076923076923077,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Sacramento Approach %",
+   "shown": 45,
+   "truth": 45.45454545454545,
+   "tolerance": 0.5
+  },
+  {
+   "what": "Sacramento Night %",
+   "shown": 35,
+   "truth": 35.22727272727273,
+   "tolerance": 0.5
+  },
+  {
+   "what": "damaging only: January a year",
+   "shown": 1.9,
+   "truth": 1.9230769230769231,
+   "tolerance": 0.05
+  },
+  {
+   "what": "damaging only: Approach %",
+   "shown": 55,
+   "truth": 55.4054054054054,
+   "tolerance": 0.5
+  },
+  {
+   "what": "damaging only: Night %",
+   "shown": 50,
+   "truth": 50.0,
+   "tolerance": 0.5
+  }
+ ],
+ "found": {
+  "G1": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G2": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G3": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  },
+  "G4": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  }
+ },
+ "craft": [
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "Every mark can be identified without going back and forth to a legend",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Labelled directly; two-item key above the bars."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Stacked bar segments are identified only through the swatch key."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "The marks that answer the question stand out most",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Tallest bars and darkest cells stand out."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Tallest bars and darkest cells."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "Views read against each other use the same colour, position and size for the same thing, and a scale that differs says so",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "The two heatmaps each shade to their own maximum without saying so."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Two heatmaps shade on different unstated scales, and green means different things."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G1",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Active tab and filters shown."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Tab and filters stated."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Dropdown, heading and count show Sacramento."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Dropdown, heading and count."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Box ticked and banner."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Box ticked, banner, red bars."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G4",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Clicked cell outlined with a headed list."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Clicking a cell lands on a record list with title, headers and picked cell scrolled away."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Airport filter changes all charts."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "All views show Sacramento."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Damaging-only changes bars and heatmaps."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Filter applies to all."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G4",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "A picked cell is not marked in the bar chart or time-of-day heatmap and nothing says why."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Picked cell not marked in the other views and nothing says why."
+    }
+   }
+  }
+ ],
+ "page_errors": 0,
+ "notes": [
+  "Laptop 1440x900 only; simulated readers, users and judges (claude-sonnet-5-6)."
+ ]
+}

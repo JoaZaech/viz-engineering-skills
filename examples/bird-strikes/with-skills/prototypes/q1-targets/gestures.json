@@ -1,0 +1,8 @@
+{
+  "viewport": [1440, 900],
+  "gestures": [
+    { "id": "G1", "name": "open the remainder row", "keeps_items": true, "do": ["click 100,576"], "undo": ["click 100,576"] },
+    { "id": "G2", "name": "hover a named animal", "keeps_items": true, "do": ["hover 300,176"], "undo": ["hover 1,1"] },
+    { "id": "G3", "name": "hover an unidentified row", "keeps_items": true, "do": ["hover 600,670"], "undo": ["hover 1,1"] }
+  ]
+}

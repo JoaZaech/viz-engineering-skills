@@ -23,7 +23,7 @@ Screenshot the busiest view, and one with a selection, under each theme (`python
 
 ## 4. Pick and check
 
-Pick the quietest theme that passes, looking at its screenshots plain and under each `--vision` kind:
+Pick the quietest theme that passes. Check the quietest draft first, plain and under each `--vision` kind, and the next only if it fails:
 
 - `blurredVision`: a data mark stands out first, never a control or surface;
 - `deuteranopia`, `protanopia`, `tritanopia`: every UI colour stays apart from the data hues and grey context marks;

@@ -1,0 +1,64 @@
+{
+ "viewport": [
+  1440,
+  900
+ ],
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "sort by damaging share",
+   "keeps_items": true,
+   "do": [
+    "click 835,505"
+   ],
+   "undo": [
+    "click 633,505"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "include species with no damage",
+   "keeps_items": true,
+   "do": [
+    "click 177,480"
+   ],
+   "undo": [
+    "click 177,480"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "open one species",
+   "keeps_items": false,
+   "do": [
+    "click 221,535"
+   ],
+   "undo": [
+    "scroll 700,500 -5000",
+    "click 221,535"
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "pick one airport",
+   "keeps_items": true,
+   "do": [
+    "type 368,64 SACRAMENTO INTL"
+   ],
+   "undo": [
+    "type 368,64 All airports"
+   ]
+  },
+  {
+   "id": "G5",
+   "name": "hover a share bar",
+   "keeps_items": false,
+   "do": [
+    "hover 788,535"
+   ],
+   "undo": [
+    "hover 60,400"
+   ]
+  }
+ ]
+}

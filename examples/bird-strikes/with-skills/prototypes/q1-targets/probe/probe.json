@@ -1,0 +1,439 @@
+{
+ "rules": 6,
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "open the remainder row"
+  },
+  {
+   "id": "G2",
+   "name": "hover a named animal"
+  },
+  {
+   "id": "G3",
+   "name": "hover an unidentified row"
+  }
+ ],
+ "checks": [
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "fits a 1024 px window",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "start",
+   "check": "drawn within 2000 ms",
+   "ok": true,
+   "detail": "85 ms"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "holds at most 100 MB",
+   "ok": true,
+   "detail": "4 MB"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "at most 10000 marks",
+   "ok": true,
+   "detail": "41 marks"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open the remainder row",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open the remainder row",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open the remainder row",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open the remainder row",
+   "check": "no label is cut off",
+   "ok": false,
+   "detail": "88: \"0\" by 863 px; \"100\" by 863 px; \"200\" by 863 px; \"300\" by 863 px; \"400\" by 863 px; \"500\" by 863 px"
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open the remainder row",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open the remainder row",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G1 open the remainder row",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "5 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open the remainder row",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open the remainder row",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open the remainder row",
+   "check": "target is at least 24 px",
+   "ok": true,
+   "detail": "1348x40 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open the remainder row",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G1 open the remainder row",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.2 MB and 0 elements"
+  },
+  {
+   "part": "Motion",
+   "where": "G1 open the remainder row",
+   "check": "marks travel instead of jumping",
+   "ok": true,
+   "detail": "16 marks changed place or shape, 16 of them in visible steps"
+  },
+  {
+   "part": "Motion",
+   "where": "G1 open the remainder row",
+   "check": "done within 2000 ms",
+   "ok": true,
+   "detail": "365 ms"
+  },
+  {
+   "part": "Motion",
+   "where": "G1 open the remainder row",
+   "check": "no stutter",
+   "ok": true,
+   "detail": "longest frame 17 ms"
+  },
+  {
+   "part": "Motion",
+   "where": "G1 open the remainder row",
+   "check": "stops when the system asks for reduced motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 hover a named animal",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 hover a named animal",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 hover a named animal",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 hover a named animal",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 hover a named animal",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 hover a named animal",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G2 hover a named animal",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 hover a named animal",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 hover a named animal",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G2 hover a named animal",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 hover an unidentified row",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 hover an unidentified row",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 hover an unidentified row",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 hover an unidentified row",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 hover an unidentified row",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 hover an unidentified row",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G3 hover an unidentified row",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 hover an unidentified row",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 hover an unidentified row",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G3 hover an unidentified row",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  }
+ ],
+ "strings": [
+  "Damaging strikes by animal, 1990–2002",
+  "strikes",
+  "0",
+  "100",
+  "200",
+  "300",
+  "400",
+  "500",
+  "Named animals",
+  "334",
+  "Canada goose",
+  "106",
+  "190",
+  "56%",
+  "Rock pigeon",
+  "43",
+  "232",
+  "19%",
+  "Red-tailed hawk",
+  "28",
+  "28%",
+  "European starling",
+  "21",
+  "319",
+  "7%",
+  "White-tailed deer",
+  "20",
+  "34",
+  "59%",
+  "Herring gull",
+  "19",
+  "52",
+  "37%",
+  "Mallard",
+  "18",
+  "63",
+  "29%",
+  "Ring-billed gull",
+  "17",
+  "87",
+  "20%",
+  "Turkey vulture",
+  "15",
+  "33",
+  "45%",
+  "Mourning dove",
+  "14",
+  "217",
+  "6%",
+  "23 other animals",
+  "Unidentified",
+  "727",
+  "Unidentified medium bird",
+  "428",
+  "3,372",
+  "13%",
+  "Unidentified large bird",
+  "178",
+  "436",
+  "41%",
+  "Unidentified small bird",
+  "117",
+  "3,572",
+  "3%",
+  "Unidentified bird or bat",
+  "4",
+  "629",
+  "1%",
+  "Animal",
+  "Damaging strikes",
+  "All strikes",
+  "Damaging share"
+ ],
+ "leads": [
+  "start: 5 line(s) in rgb(227, 221, 216) have 1.3:1 contrast; below 3:1 only gridlines and context should be"
+ ],
+ "page_errors": [],
+ "raw": {
+  "G1": {
+   "mutated": true,
+   "lag": 5,
+   "near": 0,
+   "motion": {
+    "moved": 16,
+    "animated": 16,
+    "gone": 0,
+    "born": 46,
+    "ms": 365,
+    "gap": 17
+   }
+  },
+  "G2": {
+   "mutated": true,
+   "lag": 1,
+   "near": 16,
+   "motion": null
+  },
+  "G3": {
+   "mutated": true,
+   "lag": 1,
+   "near": 16,
+   "motion": null
+  }
+ }
+}

@@ -41,4 +41,4 @@ Go through the checklist in section 4 of the template, fixing the tasks or the d
 
 Fill every section of the template into `docs/visualization/task-abstraction.md`. Run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check) and record it in **Upstream-fit**. Reread the doc per [the cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check).
 
-Finish with one line per primary task, what the real-need checks changed, and any question the data cannot answer. Called directly, end by naming `viz-encoding`.
+Finish with one line per primary task, what the real-need checks changed, and any question the data cannot answer. Called directly, end by naming `viz-encoding`, [after `/clear`](../viz-domain/references/visualization-blocks.md#a-fresh-conversation-per-stage).

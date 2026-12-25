@@ -41,4 +41,4 @@ Fill the template. Figures about the data follow the [figures rule](references/v
 
 Done when every stakeholder has a persona, every question a real need and a source, and every answer is a D or O row.
 
-Finish with the primary persona in a sentence, the question story, and which questions lack data. Called directly, end by naming `viz-data-abstract`.
+Finish with the primary persona in a sentence, the question story, and which questions lack data. Called directly, end by naming `viz-data-abstract`, [after `/clear`](references/visualization-blocks.md#a-fresh-conversation-per-stage).

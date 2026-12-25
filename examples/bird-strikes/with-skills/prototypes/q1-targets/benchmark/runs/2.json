@@ -1,0 +1,583 @@
+{
+ "label": "with skills",
+ "readers": {
+  "r1": {
+   "I1": "Canada goose is the named animal to target (106 damaging, 56% of 190), then rock pigeon and red-tailed hawk; frequent strikers rarely damage; most damaging strikes are unidentified (727).",
+   "I2": [
+    "Canada goose",
+    "Rock pigeon"
+   ],
+   "I3": [
+    "White-tailed deer",
+    "Canada goose",
+    "Turkey vulture"
+   ],
+   "I4": [
+    "American robin",
+    "American kestrel",
+    "Killdeer",
+    "Pacific golden-plover"
+   ],
+   "I5": 727,
+   "I6": 178,
+   "I7": 28,
+   "I8": 34
+  },
+  "r2": {
+   "I1": "Canada goose is the named animal to target (106 damaging, 56% of 190), then rock pigeon and red-tailed hawk; frequent strikers rarely damage; most damaging strikes are unidentified (727).",
+   "I2": [
+    "Canada goose",
+    "Rock pigeon"
+   ],
+   "I3": [
+    "White-tailed deer",
+    "Canada goose",
+    "Turkey vulture"
+   ],
+   "I4": [
+    "American robin",
+    "American kestrel",
+    "Killdeer",
+    "Pacific golden-plover"
+   ],
+   "I5": 727,
+   "I6": 178,
+   "I7": 28,
+   "I8": 34
+  },
+  "r3": {
+   "I1": "Canada goose is the named animal to target (106 damaging, 56% of 190), then rock pigeon and red-tailed hawk; frequent strikers rarely damage; most damaging strikes are unidentified (727).",
+   "I2": [
+    "Canada goose",
+    "Rock pigeon"
+   ],
+   "I3": [
+    "White-tailed deer",
+    "Canada goose",
+    "Turkey vulture"
+   ],
+   "I4": [
+    "American robin",
+    "American kestrel",
+    "Killdeer",
+    "Pacific golden-plover"
+   ],
+   "I5": 727,
+   "I6": 178,
+   "I7": 28,
+   "I8": 34
+  }
+ },
+ "claims": {
+  "I1": {
+   "r1": true,
+   "r2": true,
+   "r3": true,
+   "S1": true
+  }
+ },
+ "users": {
+  "S1": {
+   "answers": {
+    "I1": "Canada goose causes by far the most damaging strikes among named species (106), then rock pigeon (43) and red-tailed hawk (28). Being hit often is not doing damage. Most damaging strikes name no species (727 against 334).",
+    "I2": [
+     "Canada goose",
+     "Rock pigeon"
+    ],
+    "I3": [
+     "White-tailed deer",
+     "Canada goose",
+     "Turkey vulture"
+    ],
+    "I4": [
+     "American kestrel",
+     "Killdeer",
+     "American robin",
+     "Pacific golden-plover"
+    ],
+    "I5": 727,
+    "I6": 178,
+    "I7": 28,
+    "I8": 34
+   },
+   "actions": 10,
+   "stuck": [
+    "Saw DFW in the top-right dropdown and expected DFW's animals, but the chart showed all 50 airports until the DFW button below the title was also clicked."
+   ]
+  }
+ },
+ "blind": {
+  "I1": true,
+  "I2": [
+   "Canada goose",
+   "White-tailed deer"
+  ],
+  "I3": [
+   "White-tailed deer",
+   "Canada goose",
+   "Turkey vulture"
+  ],
+  "I4": [
+   "American kestrel",
+   "Horned lark",
+   "Barn swallow"
+  ],
+  "I5": 500,
+  "I6": 110,
+  "I7": 40,
+  "I8": 100
+ },
+ "shown": {},
+ "steps": {
+  "I1": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I2": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I3": {
+   "r1": 3,
+   "r2": 3,
+   "r3": 3
+  },
+  "I4": {
+   "r1": 3,
+   "r2": 3,
+   "r3": 3
+  },
+  "I5": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I6": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I7": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I8": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  }
+ },
+ "judges": {
+  "S1": {
+   "N1": {
+    "met": true,
+    "evidence": "Bars ordered by damaging strikes with a Damaging share column."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Rows show damaging, all strikes, share."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "Top 10 visible on load; dropdown read Dallas at the same time, confusing at first."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Named 334 and Unidentified 727 on one screen."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Unidentified split by size."
+   },
+   "N6": {
+    "met": false,
+    "evidence": "No definition on either view or on hover."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "No sideways scrolling."
+   }
+  },
+  "neutral": {
+   "N1": {
+    "met": true,
+    "evidence": "Initial view ranks named animals by damaging-strike count with a Damaging share column."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Each row shows damaging strikes, All strikes and Damaging share."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "Without any action, top 10 damage-causing animals; sidebar names Canada goose 106."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Initial view: Named animals 334 and Unidentified 727 on the same screen."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Unidentified split into medium 428, large 178, small 117, bird or bat 4."
+   },
+   "N6": {
+    "met": false,
+    "evidence": "No definition in the view or on hover; only a bar tooltip splitting Minor, Substantial, Level not stated."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "Name, damage figure, all strikes and share on one row, no sideways scrolling."
+   }
+  }
+ },
+ "numbers": [
+  {
+   "what": "named damaging",
+   "shown": 334,
+   "truth": 334,
+   "tolerance": 0
+  },
+  {
+   "what": "unidentified damaging",
+   "shown": 727,
+   "truth": 727,
+   "tolerance": 0
+  },
+  {
+   "what": "Canada goose damaging",
+   "shown": 106,
+   "truth": 106,
+   "tolerance": 0
+  },
+  {
+   "what": "Canada goose damaging share %",
+   "shown": 56,
+   "truth": 55.78947368421053,
+   "tolerance": 0.5
+  },
+  {
+   "what": "Dallas, after the toggle: Rock pigeon damaging",
+   "shown": 10,
+   "truth": 10,
+   "tolerance": 0
+  },
+  {
+   "what": "Dallas, after: unidentified damaging",
+   "shown": 49,
+   "truth": 49,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after picking it: named damaging",
+   "shown": 7,
+   "truth": 7,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: unidentified medium share %",
+   "shown": 21,
+   "truth": 21.08108108108108,
+   "tolerance": 0.5
+  }
+ ],
+ "found": {
+  "G1": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G2": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G3": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G4": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  }
+ },
+ "craft": [
+  {
+   "part": "Layout",
+   "where": "start",
+   "ask": "Every mark can be identified without going back and forth to a legend",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Every bar has its name and value; blue and grey under Named and Unidentified headings."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Every bar has name and value; group headings."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "ask": "The marks that answer the question stand out most",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "The grey Unidentified bars dominate the blue named-animal bars that name what to target."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Grey unidentified bars are far longer and heavier than the named ones."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "ask": "Views read against each other use the same colour, position and size for the same thing, and a scale that differs says so",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Both groups share one axis and row layout."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Fixed columns against one labelled axis."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G3",
+   "ask": "Hover text and readouts don't cover the marks being compared",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Tooltip in empty plot space, covers no bar or value."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Tooltip hides no bar or value."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G1",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Toggle stays highlighted and chevron points up."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Toggle filled, chevron up."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Dallas button filled, card names it, axis changes."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Button filled, sidebar names airport, axis rescales."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G4",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Sacramento shown in dropdown, button and both cards."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Dropdown, button and cards read Sacramento."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Dallas filter shows in chart and card."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Scope shows in chart and card."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G4",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Chart and both cards switch to Sacramento."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "All update, each labelled."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Named bars and gridlines hold position in every frame."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Gridlines and bars stay put while rows fade in."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "By 73 ms the Unidentified block has vanished and new rows fade into its place."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "The Unidentified block vanishes by the first frame."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Existing rows stay; only the others fade in."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Named rows hold still; only new ones fade in."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "At 76 ms the axis reads 0-35 but the bar labelled 10 reaches about 6."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Axis jumps to 0-35 while bars lag."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "At 76 ms two Unidentified rows are printed on top of each other."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "At 76 ms two rows are printed on top of each other."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "The same named rows slide and resize."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Surviving rows keep names and slide."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G4",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "At 79 ms new ticks cross the rows and the bar labelled 21 reaches about 18."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "New axis in place while bars lag."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G4",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "Mallard overlaps other rows mid-transition."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Rows overlap mid-transition."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G4",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Rows keep names while moving to new rank."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Rows stay tied to animals."
+    }
+   }
+  }
+ ],
+ "page_errors": 0,
+ "notes": [
+  "Laptop 1440x900 only; simulated readers, users and judges (claude-sonnet-5-6)."
+ ]
+}

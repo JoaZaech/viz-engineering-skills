@@ -1,0 +1,2 @@
+/* The tooltip that flags an airport has to stand above the open selector. */
+.k-tip { z-index: 60; }

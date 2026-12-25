@@ -188,4 +188,4 @@ Screenshot the start page, every view and one selection made on a chart then car
 - **wrong:** totals that differ between granularities, averaged shares, a period compared with itself, a period that only greys out when zoom was due;
 - **broken:** clipped or overlapping labels and marks (domains come from the rows shown), empty charts after a filter, page scroll at the designed size, a drag that moves a panel instead of brushing.
 
-Done when a full pass over fresh screenshots finds none.
+Done when every one of these screenshots, taken since the last change that could affect it, shows none ([looking](../../viz-prototype/references/build-craft.md#looking)).

@@ -1,0 +1,686 @@
+{
+ "rules": 6,
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "open When to patrol"
+  },
+  {
+   "id": "G2",
+   "name": "pick an airport"
+  },
+  {
+   "id": "G3",
+   "name": "damaging strikes only"
+  },
+  {
+   "id": "G4",
+   "name": "open a month by phase cell"
+  }
+ ],
+ "checks": [
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "only names and values, no sentences",
+   "ok": false,
+   "detail": "11: \"Which animals cause damage at all 50 airports\"; \"of 10,000 reported strikes (11%) caused damage. Most damagin\"; \"(106 of 190),\"; \"(43 of 232),\"; \"(28 of 100).\"; \"Damage-prone here (clearly above the 11% average): Canada go\""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "fits a 1024 px window",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "start",
+   "check": "drawn within 2000 ms",
+   "ok": true,
+   "detail": "28 ms"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "holds at most 100 MB",
+   "ok": true,
+   "detail": "2 MB"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "at most 10000 marks",
+   "ok": true,
+   "detail": "0 marks"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open When to patrol",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open When to patrol",
+   "check": "only names and values, no sentences",
+   "ok": false,
+   "detail": "9: \"(113 a year; above that year's monthly average in 12 of 12 f\"; \"(111 a year; above that year's monthly average in 12 of 12 f\"; \"(104 a year; above that year's monthly average in 12 of 12 f\"; \"16%. Time of day: Day 56%, Night 34%, Dusk 6%.\"; \"Averaged over the years of data for each month (records stop\"; \"Total strikes in the selected years. Click a cell to see wha\""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open When to patrol",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open When to patrol",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open When to patrol",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open When to patrol",
+   "check": "text stands out from its background",
+   "ok": false,
+   "detail": "10: \"381\" 2.5:1; \"530\" 3.6:1; \"389\" 2.5:1; \"519\" 3.5:1; \"563\" 3:1; \"579\" 3.1:1"
+  },
+  {
+   "part": "Speed",
+   "where": "G1 open When to patrol",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "29 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open When to patrol",
+   "check": "controls stay where they were",
+   "ok": false,
+   "detail": "2 moved"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open When to patrol",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open When to patrol",
+   "check": "target is at least 24 px",
+   "ok": true,
+   "detail": "123x37 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open When to patrol",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G1 open When to patrol",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 pick an airport",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "only names and values, no sentences",
+   "ok": false,
+   "detail": "9: \"(4.3 a year; above that year's monthly average in 9 of 12 fu\"; \"(3.3 a year; above that year's monthly average in 7 of 12 fu\"; \"(3.1 a year; above that year's monthly average in 8 of 12 fu\"; \"18%. Time of day: Day 54%, Night 35%, Dusk 6%.\"; \"Averaged over the years of data for each month (records stop\"; \"Total strikes in the selected years. Click a cell to see wha\""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "text stands out from its background",
+   "ok": false,
+   "detail": "7: \"16\" 2.8:1; \"14\" 2.4:1; \"17\" 3:1; \"18\" 2.6:1; \"24\" 3.7:1; \"17\" 2.5:1"
+  },
+  {
+   "part": "Speed",
+   "where": "G2 pick an airport",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "10 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 pick an airport",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 pick an airport",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G2 pick an airport",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 damaging strikes only",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 damaging strikes only",
+   "check": "only names and values, no sentences",
+   "ok": false,
+   "detail": "10: \"(1.9 a year; above that year's monthly average in 10 of 12 f\"; \"(1.2 a year; above that year's monthly average in 8 of 12 fu\"; \"(0.8 a year; above that year's monthly average in 7 of 12 fu\"; \"4%. Time of day: Night 50%, Day 32%, Dusk 9%.\"; \"Treat differences of a few strikes between cells as chance. \"; \"Averaged over the years of data for each month (records stop\""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 damaging strikes only",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 damaging strikes only",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 damaging strikes only",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 damaging strikes only",
+   "check": "text stands out from its background",
+   "ok": false,
+   "detail": "1: \"8\" 2.5:1"
+  },
+  {
+   "part": "Speed",
+   "where": "G3 damaging strikes only",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "3 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 damaging strikes only",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 damaging strikes only",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 damaging strikes only",
+   "check": "target is at least 24 px",
+   "ok": false,
+   "detail": "13x13 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 damaging strikes only",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G3 damaging strikes only",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 open a month by phase cell",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 open a month by phase cell",
+   "check": "only names and values, no sentences",
+   "ok": false,
+   "detail": "10: \"(4.3 a year; above that year's monthly average in 9 of 12 fu\"; \"(3.3 a year; above that year's monthly average in 7 of 12 fu\"; \"(3.1 a year; above that year's monthly average in 8 of 12 fu\"; \"18%. Time of day: Day 54%, Night 35%, Dusk 6%.\"; \"Averaged over the years of data for each month (records stop\"; \"Total strikes in the selected years. Click a cell to see wha\""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 open a month by phase cell",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 open a month by phase cell",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 open a month by phase cell",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 open a month by phase cell",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G4 open a month by phase cell",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "9 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 open a month by phase cell",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 open a month by phase cell",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 open a month by phase cell",
+   "check": "target is at least 24 px",
+   "ok": true,
+   "detail": "34x31 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 open a month by phase cell",
+   "check": "reachable by keyboard",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G4 open a month by phase cell",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x",
+   "check": "drawn within 2000 ms",
+   "ok": true,
+   "detail": "81 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x",
+   "check": "holds at most 100 MB",
+   "ok": true,
+   "detail": "12 MB"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x",
+   "check": "at most 10000 marks",
+   "ok": true,
+   "detail": "0 marks"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G1 open When to patrol",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "168 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G2 pick an airport",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "20 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G3 damaging strikes only",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "8 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G4 open a month by phase cell",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "19 ms"
+  }
+ ],
+ "strings": [
+  "Wildlife strike planner",
+  "Airport",
+  "Years",
+  "to",
+  "10,000 strikes in selection",
+  "What to target",
+  "When to patrol",
+  "Compare airports",
+  "About the data",
+  "Which animals cause damage at all 50 airports",
+  "1,061",
+  "of 10,000 reported strikes (11%) caused damage. Most damaging strikes by identified species:",
+  "Canada goose",
+  "(106 of 190),",
+  "Rock pigeon",
+  "(43 of 232),",
+  "Red-tailed hawk",
+  "(28 of 100).",
+  "Damage-prone here (clearly above the 11% average): Canada goose, Rock pigeon, Red-tailed hawk, White-tailed deer, Herring gull, Mallard, Ring-billed gull, Turkey vulture, Great blue heron.",
+  "69% of damaging strikes (727 of 1,061) have no species identified.",
+  "The ranking below covers only the rest. Size is recorded for all of them, see the table underneath.",
+  "Identified species",
+  "Click a species for where and when it strikes. Click a column heading to sort. The bar shows the damage share (dark mark), its 95% range (pale line) and the all-strike average (grey tick); a long pale line means too few records to trust the number.",
+  "Include species with no damaging strikes",
+  "Species",
+  "Size",
+  "Strikes",
+  "Damaging",
+  "% damaging",
+  "Substantial",
+  "Reported cost",
+  "Verdict",
+  "Large",
+  "190",
+  "106",
+  "56%",
+  "40",
+  "$15.4M",
+  "Damage-prone",
+  "Small",
+  "232",
+  "43",
+  "19%",
+  "23",
+  "$3.3M",
+  "Medium",
+  "100",
+  "28",
+  "28%",
+  "9",
+  "$2.3M",
+  "European starling",
+  "319",
+  "21",
+  "7%",
+  "$913k",
+  "Rarely damages",
+  "White-tailed deer",
+  "34",
+  "20",
+  "59%",
+  "4",
+  "$151k",
+  "Herring gull",
+  "52",
+  "19",
+  "37%",
+  "16",
+  "$1.4M",
+  "Mallard",
+  "63",
+  "18",
+  "29%",
+  "6",
+  "$438k",
+  "Ring-billed gull",
+  "87",
+  "17",
+  "20%",
+  "8",
+  "$100k",
+  "Turkey vulture",
+  "33",
+  "15",
+  "45%",
+  "5",
+  "$330k",
+  "Mourning dove",
+  "217",
+  "14",
+  "6%",
+  "$272k",
+  "American crow",
+  "41",
+  "15%",
+  "2",
+  "$248",
+  "Not clear",
+  "Great blue heron",
+  "25",
+  "24%",
+  "1",
+  "$24k",
+  "Laughing gull",
+  "29",
+  "3",
+  "10%",
+  "–",
+  "Cattle egret",
+  "$101k",
+  "American kestrel",
+  "83",
+  "2%",
+  "$250k",
+  "American robin",
+  "62",
+  "3%",
+  "0",
+  "$36k",
+  "Barn owl",
+  "47",
+  "4%",
+  "$95k",
+  "Coyote",
+  "26",
+  "8%",
+  "Zebra dove",
+  "Medium/Small",
+  "Killdeer",
+  "64",
+  "$1k",
+  "Barn swallow",
+  "38",
+  "Eastern meadowlark",
+  "30",
+  "Western meadowlark",
+  "5%",
+  "$37k",
+  "Short-eared owl",
+  "11%",
+  "Unidentified strikes",
+  "8,009 strikes (80%) with no species.",
+  "Recorded as",
+  "Unknown bird - medium",
+  "3,372",
+  "428",
+  "13%",
+  "$4.2M",
+  "Unknown bird - large",
+  "436",
+  "178",
+  "41%",
+  "$10.4M",
+  "Unknown bird - small",
+  "3,572",
+  "117",
+  "$607k",
+  "Unknown bird or bat",
+  "629",
+  "1%",
+  "$219k",
+  "By size, all strikes",
+  "Identified and unidentified together.",
+  "744",
+  "327",
+  "44%",
+  "4,346",
+  "521",
+  "12%",
+  "4,910",
+  "213"
+ ],
+ "leads": [],
+ "page_errors": [],
+ "raw": {
+  "G1": {
+   "mutated": true,
+   "lag": 29,
+   "near": 0,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 0,
+    "born": 0,
+    "ms": 29,
+    "gap": 0
+   }
+  },
+  "G2": {
+   "mutated": true,
+   "lag": 10,
+   "near": 94,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 0,
+    "born": 0,
+    "ms": 0,
+    "gap": 0
+   }
+  },
+  "G3": {
+   "mutated": true,
+   "lag": 3,
+   "near": 0,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 0,
+    "born": 0,
+    "ms": 3,
+    "gap": 0
+   }
+  },
+  "G4": {
+   "mutated": true,
+   "lag": 9,
+   "near": 0,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 0,
+    "born": 0,
+    "ms": 9,
+    "gap": 0
+   }
+  }
+ }
+}

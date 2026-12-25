@@ -70,7 +70,7 @@ Done when each prototype is built, `build.py` runs without error, and the hub an
 
 **Frame it before they look**, a short line each: who it is for (persona and moment of use), their question, and the task behind it including what the drill is for. Say it again with every revised chart. Open the hub (`prototypes/index.html`, or give its absolute path) and let them react **in chat**; its Decisions view lists the open calls first.
 
-**Then stop.** When the user wants any change (chart, idiom, colour, layout, or a wrong persona, question or definition upstream), name **`viz-iterate`** as the next step. The one thing you fix here is a build or rendering fault you catch before showing.
+**Then stop.** When the user wants any change (chart, idiom, colour, layout, or a wrong persona, question or definition upstream), name **`viz-iterate`** as the next step, [after `/clear`](../viz-domain/references/visualization-blocks.md#a-fresh-conversation-per-stage), with the change stated again. The one thing you fix here is a build or rendering fault you catch before showing.
 
 ## 5. Record the outcome
 

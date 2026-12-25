@@ -1,0 +1,831 @@
+{
+ "rules": 6,
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "select October on its column"
+  },
+  {
+   "id": "G2",
+   "name": "select October on its table header"
+  },
+  {
+   "id": "G3",
+   "name": "change airport to Denver"
+  },
+  {
+   "id": "G4",
+   "name": "hover the October column"
+  },
+  {
+   "id": "G5",
+   "name": "hover a year cell"
+  },
+  {
+   "id": "G6",
+   "name": "hover the Approach row"
+  },
+  {
+   "id": "G7",
+   "name": "clear the month with its chip"
+  }
+ ],
+ "checks": [
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "fits a 1024 px window",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "start",
+   "check": "drawn within 2000 ms",
+   "ok": true,
+   "detail": "82 ms"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "holds at most 100 MB",
+   "ok": true,
+   "detail": "6 MB"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "at most 10000 marks",
+   "ok": true,
+   "detail": "238 marks"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 select October on its column",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 select October on its column",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 select October on its column",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 select October on its column",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 select October on its column",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 select October on its column",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G1 select October on its column",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "13 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 select October on its column",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 select October on its column",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 select October on its column",
+   "check": "target is at least 24 px",
+   "ok": true,
+   "detail": "65x285 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 select October on its column",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G1 select October on its column",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.3 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 select October on its table header",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 select October on its table header",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 select October on its table header",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 select October on its table header",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 select October on its table header",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 select October on its table header",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G2 select October on its table header",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "14 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 select October on its table header",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 select October on its table header",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 select October on its table header",
+   "check": "target is at least 24 px",
+   "ok": true,
+   "detail": "65x24 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 select October on its table header",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G2 select October on its table header",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.3 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 change airport to Denver",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 change airport to Denver",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 change airport to Denver",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 change airport to Denver",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 change airport to Denver",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 change airport to Denver",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G3 change airport to Denver",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "22 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 change airport to Denver",
+   "check": "controls stay where they were",
+   "ok": false,
+   "detail": "2 moved"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 change airport to Denver",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 change airport to Denver",
+   "check": "target is at least 24 px",
+   "ok": false,
+   "detail": "187x20 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 change airport to Denver",
+   "check": "reachable by keyboard",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G3 change airport to Denver",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.5 MB and 0 elements"
+  },
+  {
+   "part": "Motion",
+   "where": "G3 change airport to Denver",
+   "check": "done within 2000 ms",
+   "ok": true,
+   "detail": "381 ms"
+  },
+  {
+   "part": "Motion",
+   "where": "G3 change airport to Denver",
+   "check": "no stutter",
+   "ok": true,
+   "detail": "longest frame 18 ms"
+  },
+  {
+   "part": "Motion",
+   "where": "G3 change airport to Denver",
+   "check": "stops when the system asks for reduced motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 hover the October column",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover the October column",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover the October column",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover the October column",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover the October column",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover the October column",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G4 hover the October column",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 hover the October column",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 hover the October column",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G4 hover the October column",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G5 hover a year cell",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a year cell",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a year cell",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a year cell",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a year cell",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a year cell",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G5 hover a year cell",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G5 hover a year cell",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G5 hover a year cell",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G5 hover a year cell",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G6 hover the Approach row",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G6 hover the Approach row",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G6 hover the Approach row",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G6 hover the Approach row",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G6 hover the Approach row",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G6 hover the Approach row",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G6 hover the Approach row",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G6 hover the Approach row",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G6 hover the Approach row",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G6 hover the Approach row",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.0 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G7 clear the month with its chip",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G7 clear the month with its chip",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G7 clear the month with its chip",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G7 clear the month with its chip",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G7 clear the month with its chip",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G7 clear the month with its chip",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G7 clear the month with its chip",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "13 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G7 clear the month with its chip",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G7 clear the month with its chip",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G7 clear the month with its chip",
+   "check": "target is at least 24 px",
+   "ok": true,
+   "detail": "79x28 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G7 clear the month with its chip",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G7 clear the month with its chip",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.3 MB and 0 elements"
+  }
+ ],
+ "strings": [
+  "Strikes by month and phase",
+  "Show",
+  "DALLAS/FORT WORTH INTL ARPT (908)",
+  "Strikes per year by month",
+  "0",
+  "2",
+  "4",
+  "6",
+  "8",
+  "10",
+  "12",
+  "2.3",
+  "2.5",
+  "4.2",
+  "4.4",
+  "8.3",
+  "5.8",
+  "6.2",
+  "8.1",
+  "10.1",
+  "10.4",
+  "6.7",
+  "4.0",
+  "Share of strikes by phase",
+  "0%",
+  "20%",
+  "40%",
+  "60%",
+  "Share",
+  "Strikes",
+  "Parked",
+  "Taxi",
+  "<1%",
+  "3",
+  "Take-off run",
+  "13%",
+  "121",
+  "Climb",
+  "21%",
+  "187",
+  "Descent",
+  "4%",
+  "39",
+  "Approach",
+  "42%",
+  "377",
+  "Landing Roll",
+  "181",
+  "Strikes by month and year",
+  "1990",
+  "1991",
+  "1992",
+  "1993",
+  "1994",
+  "1995",
+  "1996",
+  "1997",
+  "1998",
+  "1999",
+  "2000",
+  "2001",
+  "2002",
+  "Jan",
+  "1",
+  "Feb",
+  "7",
+  "Mar",
+  "5",
+  "Apr",
+  "May",
+  "20",
+  "15",
+  "9",
+  "Jun",
+  "11",
+  "13",
+  "Jul",
+  "21",
+  "Aug",
+  "19",
+  "Sep",
+  "14",
+  "22",
+  "Oct",
+  "17",
+  "Nov",
+  "Dec"
+ ],
+ "leads": [
+  "start: 13 line(s) in rgb(227, 221, 216) have 1.3:1 contrast; below 3:1 only gridlines and context should be",
+  "G1 select October on its column: 7 line(s) in rgb(255, 255, 255) have 1:1 contrast; below 3:1 only gridlines and context should be"
+ ],
+ "page_errors": [],
+ "raw": {
+  "G1": {
+   "mutated": true,
+   "lag": 13,
+   "near": 0,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 0,
+    "born": 16,
+    "ms": 13,
+    "gap": 14
+   }
+  },
+  "G2": {
+   "mutated": true,
+   "lag": 14,
+   "near": 0,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 0,
+    "born": 16,
+    "ms": 14,
+    "gap": 14
+   }
+  },
+  "G3": {
+   "mutated": true,
+   "lag": 22,
+   "near": 20,
+   "motion": {
+    "moved": 107,
+    "animated": 107,
+    "gone": 69,
+    "born": 3,
+    "ms": 381,
+    "gap": 18
+   }
+  },
+  "G4": {
+   "mutated": true,
+   "lag": 1,
+   "near": 0,
+   "motion": null
+  },
+  "G5": {
+   "mutated": true,
+   "lag": 1,
+   "near": 0,
+   "motion": null
+  },
+  "G6": {
+   "mutated": true,
+   "lag": 1,
+   "near": 16,
+   "motion": null
+  },
+  "G7": {
+   "mutated": true,
+   "lag": 13,
+   "near": 60,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 16,
+    "born": 0,
+    "ms": 13,
+    "gap": 13
+   }
+  }
+ }
+}

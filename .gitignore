@@ -2,6 +2,6 @@
 __pycache__/
 *.pyc
 prototypes/
-!examples/*/prototypes/
+!examples/**/prototypes/
 viz-prototype-workspace/
 node_modules/

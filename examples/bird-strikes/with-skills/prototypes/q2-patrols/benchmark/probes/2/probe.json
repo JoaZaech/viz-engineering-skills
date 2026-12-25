@@ -1,0 +1,688 @@
+{
+ "rules": 6,
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "open Patrols"
+  },
+  {
+   "id": "G2",
+   "name": "pick an airport"
+  },
+  {
+   "id": "G3",
+   "name": "select October"
+  },
+  {
+   "id": "G4",
+   "name": "hover a year cell"
+  },
+  {
+   "id": "G5",
+   "name": "hover a phase bar"
+  }
+ ],
+ "checks": [
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "check": "fits a 1024 px window",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "start",
+   "check": "drawn within 2000 ms",
+   "ok": true,
+   "detail": "91 ms"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "holds at most 100 MB",
+   "ok": true,
+   "detail": "6 MB"
+  },
+  {
+   "part": "Memory",
+   "where": "start",
+   "check": "at most 10000 marks",
+   "ok": true,
+   "detail": "58 marks"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open Patrols",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open Patrols",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open Patrols",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open Patrols",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open Patrols",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G1 open Patrols",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G1 open Patrols",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "4 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open Patrols",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open Patrols",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open Patrols",
+   "check": "target is at least 24 px",
+   "ok": false,
+   "detail": "191x20 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G1 open Patrols",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G1 open Patrols",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.6 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 pick an airport",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G2 pick an airport",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G2 pick an airport",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "5 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 pick an airport",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G2 pick an airport",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G2 pick an airport",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.8 MB and 0 elements"
+  },
+  {
+   "part": "Motion",
+   "where": "G2 pick an airport",
+   "check": "done within 2000 ms",
+   "ok": true,
+   "detail": "399 ms"
+  },
+  {
+   "part": "Motion",
+   "where": "G2 pick an airport",
+   "check": "no stutter",
+   "ok": true,
+   "detail": "longest frame 18 ms"
+  },
+  {
+   "part": "Motion",
+   "where": "G2 pick an airport",
+   "check": "stops when the system asks for reduced motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 select October",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 select October",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 select October",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 select October",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 select October",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G3 select October",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G3 select October",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "24 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 select October",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 select October",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 select October",
+   "check": "target is at least 24 px",
+   "ok": true,
+   "detail": "54x285 px"
+  },
+  {
+   "part": "Interaction",
+   "where": "G3 select October",
+   "check": "reachable by keyboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G3 select October",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.4 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 hover a year cell",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover a year cell",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover a year cell",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover a year cell",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover a year cell",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G4 hover a year cell",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G4 hover a year cell",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 hover a year cell",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G4 hover a year cell",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G4 hover a year cell",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.6 MB and 0 elements"
+  },
+  {
+   "part": "Interaction",
+   "where": "G5 hover a phase bar",
+   "check": "the page responds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a phase bar",
+   "check": "only names and values, no sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a phase bar",
+   "check": "no labels overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a phase bar",
+   "check": "no label is cut off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a phase bar",
+   "check": "text is at least 11 px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Layout",
+   "where": "G5 hover a phase bar",
+   "check": "text stands out from its background",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "G5 hover a phase bar",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Interaction",
+   "where": "G5 hover a phase bar",
+   "check": "controls stay where they were",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Interaction",
+   "where": "G5 hover a phase bar",
+   "check": "can be undone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Memory",
+   "where": "G5 hover a phase bar",
+   "check": "repeating it piles nothing up",
+   "ok": true,
+   "detail": "ten rounds add 0.6 MB and 0 elements"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x",
+   "check": "drawn within 2000 ms",
+   "ok": true,
+   "detail": "293 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x",
+   "check": "holds at most 100 MB",
+   "ok": true,
+   "detail": "28 MB"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x",
+   "check": "at most 10000 marks",
+   "ok": true,
+   "detail": "58 marks"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G1 open Patrols",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "9 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G2 pick an airport",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "5 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G3 select October",
+   "check": "feedback within 1000 ms",
+   "ok": true,
+   "detail": "60 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G4 hover a year cell",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  },
+  {
+   "part": "Scaling",
+   "where": "10x G5 hover a phase bar",
+   "check": "feedback within 100 ms",
+   "ok": true,
+   "detail": "1 ms"
+  }
+ ],
+ "strings": [
+  "Wildlife strikes",
+  "Targets",
+  "Canada goose",
+  "106 damaging",
+  "All 50 airports",
+  "Patrols",
+  "Oct",
+  "10.4 a year",
+  "Approach",
+  "42% of strikes",
+  "DALLAS/FORT WORTH INTL ARPT",
+  "Damaging strikes by animal, 1990–2002",
+  "strikes",
+  "DALLAS/FORT WORTH INTL ARPT (908)",
+  "0",
+  "100",
+  "200",
+  "300",
+  "400",
+  "500",
+  "Named animals",
+  "334",
+  "106",
+  "190",
+  "56%",
+  "Rock pigeon",
+  "43",
+  "232",
+  "19%",
+  "Red-tailed hawk",
+  "28",
+  "28%",
+  "European starling",
+  "21",
+  "319",
+  "7%",
+  "White-tailed deer",
+  "20",
+  "34",
+  "59%",
+  "Herring gull",
+  "19",
+  "52",
+  "37%",
+  "Mallard",
+  "18",
+  "63",
+  "29%",
+  "Ring-billed gull",
+  "17",
+  "87",
+  "20%",
+  "Turkey vulture",
+  "15",
+  "33",
+  "45%",
+  "Mourning dove",
+  "14",
+  "217",
+  "6%",
+  "23 other animals",
+  "Unidentified",
+  "727",
+  "Unidentified medium bird",
+  "428",
+  "3,372",
+  "13%",
+  "Unidentified large bird",
+  "178",
+  "436",
+  "41%",
+  "Unidentified small bird",
+  "117",
+  "3,572",
+  "3%",
+  "Unidentified bird or bat",
+  "4",
+  "629",
+  "1%",
+  "Animal",
+  "Damaging strikes",
+  "All strikes",
+  "Damaging share"
+ ],
+ "leads": [
+  "start: 5 line(s) in rgb(227, 221, 216) have 1.3:1 contrast; below 3:1 only gridlines and context should be",
+  "G3 select October: 7 line(s) in rgb(255, 255, 255) have 1:1 contrast; below 3:1 only gridlines and context should be"
+ ],
+ "page_errors": [],
+ "raw": {
+  "G1": {
+   "mutated": true,
+   "lag": 4,
+   "near": 0,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 39,
+    "born": 228,
+    "ms": 45,
+    "gap": 18
+   }
+  },
+  "G2": {
+   "mutated": true,
+   "lag": 5,
+   "near": 27,
+   "motion": {
+    "moved": 18,
+    "animated": 18,
+    "gone": 7,
+    "born": 3,
+    "ms": 399,
+    "gap": 18
+   }
+  },
+  "G3": {
+   "mutated": true,
+   "lag": 24,
+   "near": 0,
+   "motion": {
+    "moved": 0,
+    "animated": 0,
+    "gone": 0,
+    "born": 18,
+    "ms": 24,
+    "gap": 15
+   }
+  },
+  "G4": {
+   "mutated": true,
+   "lag": 1,
+   "near": 0,
+   "motion": null
+  },
+  "G5": {
+   "mutated": true,
+   "lag": 1,
+   "near": 16,
+   "motion": null
+  }
+ }
+}

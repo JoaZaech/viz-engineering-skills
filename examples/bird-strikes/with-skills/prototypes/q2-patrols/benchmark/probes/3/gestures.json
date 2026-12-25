@@ -1,0 +1,86 @@
+{
+ "viewport": [
+  1440,
+  900
+ ],
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "open Patrols",
+   "keeps_items": false,
+   "do": [
+    "click 61,173"
+   ],
+   "undo": [
+    "click 61,93"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "pick an airport",
+   "keeps_items": false,
+   "do": [
+    "click 61,173",
+    "click 1245,39",
+    "type 1213,80 SACRAMENTO"
+   ],
+   "undo": [
+    "click 1245,39",
+    "type 1213,80 DALLAS",
+    "click 61,93"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "select October",
+   "keeps_items": true,
+   "do": [
+    "click 61,173",
+    "click 818,250"
+   ],
+   "undo": [
+    "click 818,250",
+    "click 61,93"
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "hover a year cell",
+   "keeps_items": false,
+   "do": [
+    "click 61,173",
+    "hover 330,529"
+   ],
+   "undo": [
+    "hover 60,400",
+    "click 61,93"
+   ]
+  },
+  {
+   "id": "G5",
+   "name": "hover a phase bar",
+   "keeps_items": false,
+   "do": [
+    "click 61,173",
+    "hover 1100,617"
+   ],
+   "undo": [
+    "hover 60,400",
+    "click 61,93"
+   ]
+  },
+  {
+   "id": "G6",
+   "name": "filter by phase",
+   "keeps_items": true,
+   "do": [
+    "click 61,173",
+    "click 1100,617"
+   ],
+   "undo": [
+    "click 1100,617",
+    "click 61,93"
+   ]
+  }
+ ]
+}

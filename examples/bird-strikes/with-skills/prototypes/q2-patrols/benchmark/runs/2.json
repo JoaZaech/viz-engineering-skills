@@ -1,0 +1,539 @@
+{
+ "label": "with skills",
+ "readers": {
+  "r1": {
+   "I1": "Peak in January, then December and July; mostly Approach (45%), then Climb.",
+   "I2": [
+    "October",
+    "May"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  },
+  "r2": {
+   "I1": "Peak in January, then December and July; mostly Approach (45%), then Climb.",
+   "I2": [
+    "May",
+    "October"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  },
+  "r3": {
+   "I1": "Peak in January, then December and July; mostly Approach (45%), then Climb.",
+   "I2": [
+    "October",
+    "May"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  }
+ },
+ "claims": {
+  "I1": {
+   "r1": true,
+   "r2": true,
+   "r3": true,
+   "S1": true
+  }
+ },
+ "users": {
+  "S1": {
+   "answers": {
+    "I1": "At Sacramento, strikes peak in winter (January 4.3 a year, December 3.3), with a second rise in summer (July 3.1, August 2.7). Mostly on Approach (45%), then Climb (21%).",
+    "I2": [
+     "May",
+     "October"
+    ],
+    "I3": "March",
+    "I4": "August",
+    "I5": [
+     "Landing Roll",
+     "Take-off run"
+    ],
+    "I6": 67,
+    "I7": "Take-off run",
+    "I8": "Take-off run"
+   },
+   "actions": 18,
+   "stuck": [
+    "Saw DFW in the picker and expected DFW's animals, but Targets showed all 50 airports until the DFW button was pressed.",
+    "Clicked the Approach row expecting the month charts to show approach strikes, but only a tooltip appeared.",
+    "Opened Targets with May selected hoping for May's animals, but the list covered 1990-2002 with no month filter."
+   ]
+  }
+ },
+ "blind": {
+  "I1": false,
+  "I2": [
+   "September",
+   "October"
+  ],
+  "I3": "September",
+  "I4": "June",
+  "I5": [
+   "Landing Roll",
+   "Take-off run"
+  ],
+  "I6": 35,
+  "I7": "Approach",
+  "I8": "Landing Roll"
+ },
+ "shown": {},
+ "steps": {
+  "I1": {
+   "r1": 3,
+   "r2": 3,
+   "r3": 2
+  },
+  "I2": {
+   "r1": 2,
+   "r2": 1,
+   "r3": 1
+  },
+  "I3": {
+   "r1": 2,
+   "r2": 1,
+   "r3": 1
+  },
+  "I4": {
+   "r1": 2,
+   "r2": 1,
+   "r3": 1
+  },
+  "I5": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I6": {
+   "r1": 2,
+   "r2": 1,
+   "r3": 1
+  },
+  "I7": {
+   "r1": 2,
+   "r2": 1,
+   "r3": 1
+  },
+  "I8": {
+   "r1": 3,
+   "r2": 2,
+   "r3": 2
+  }
+ },
+ "judges": {
+  "S1": {
+   "N1": {
+    "met": true,
+    "evidence": "Month chart redrawn with a value on every bar; sidebar names the top month only."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Phase panel shows share and count for every phase."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "Month bars, month-by-year grid and phase panel on one screen."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Each of 7 airports chosen in one action; not all 50 tried."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Picker and sidebar name the airport."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "Picker shows the total in brackets, unlabelled; phase panel shows counts."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "'Strikes per year by month'."
+   },
+   "N8": {
+    "met": true,
+    "evidence": "Targets title says 1990-2002; Patrols states no period beyond the grid's year rows."
+   }
+  },
+  "neutral": {
+   "N1": {
+    "met": true,
+    "evidence": "Patrols view month chart shows all 12 months with a value on each bar; the sidebar names the peak month."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Phase panel shows each phase with bar, share and count; sidebar reads the leading phase."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "Month chart, month-by-year grid and phase panel on screen together at 1440x900 with no scrolling."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Airport selector: open, type, Enter shows Chicago Midway."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Selector and sidebar name the airport."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "The selector shows the count in brackets and the phase panel lists strikes per phase; the bracketed number is not labelled."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "Chart titled Strikes per year by month."
+   },
+   "N8": {
+    "met": true,
+    "evidence": "Targets view headed 1990-2002; the Patrols view has no period in headings but its grid rows run 1990 to 2002."
+   }
+  }
+ },
+ "numbers": [
+  {
+   "what": "Dallas October a year",
+   "shown": 10.4,
+   "truth": 10.416666666666666,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Dallas Approach %",
+   "shown": 42,
+   "truth": 41.519823788546255,
+   "tolerance": 0.5
+  },
+  {
+   "what": "Sacramento, after picking it: January a year",
+   "shown": 4.3,
+   "truth": 4.3076923076923075,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Sacramento, after: July a year",
+   "shown": 3.1,
+   "truth": 3.076923076923077,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Sacramento, after: Approach %",
+   "shown": 45,
+   "truth": 45.45454545454545,
+   "tolerance": 0.5
+  },
+  {
+   "what": "Sacramento, after: Take-off run strikes",
+   "shown": 63,
+   "truth": 63,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: January 2002 cell",
+   "shown": 12,
+   "truth": 12,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: August 1998 cell",
+   "shown": 11,
+   "truth": 11,
+   "tolerance": 0
+  }
+ ],
+ "found": {
+  "G1": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G2": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G3": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  },
+  "G4": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  },
+  "G5": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  }
+ },
+ "craft": [
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "Every mark can be identified without going back and forth to a legend",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Months, years and phases labelled directly."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "The month bar chart has no month labels; bars are identified from the heatmap headers below."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "The marks that answer the question stand out most",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Selected October stands out in all three."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Peak month and top phase share the slate of everything else."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "Views read against each other use the same colour, position and size for the same thing, and a scale that differs says so",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Month columns line up; October same colour; measures stated."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Month bars align with heatmap columns, same hue, measures stated."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G4",
+   "ask": "Hover text and readouts don't cover the marks being compared",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "The January 1991 tooltip covers 1990 cells and part of the headers."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "The January 1991 tooltip covers 1990 cells and headers."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G5",
+   "ask": "Hover text and readouts don't cover the marks being compared",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Approach tooltip covers only the numbers it repeats."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "The Approach tooltip hides that row's printed figures."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G1",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Patrols card highlighted; title and dropdown show state."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Card highlighted, title and dropdown."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "October chip and highlight."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Dropdown and card read Sacramento, axis rescales."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Dropdown and card show Sacramento."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "October chip, bar, column and share columns."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "October marked in all three charts."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "All three follow Sacramento; Targets card labelled All 50."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "All charts show Sacramento; Targets card says All 50 airports."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "October marked in all three."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Before and after match their axes."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Straight swap, marks match axes."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "View switches in one step."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Straight switch."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "One view replaces the other."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "One view replaces the other."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "At 80 and 160 ms the y ticks are bunched, so bar heights disagree with labels."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "At 80-160 ms axis ticks are bunched."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Each month bar stays in its slot."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Bars change height in their own columns."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Bars change height only because the data changed."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Changes only because data changed."
+    }
+   }
+  }
+ ],
+ "page_errors": 0,
+ "notes": [
+  "Laptop 1440x900 only; simulated readers, users and judges (claude-sonnet-5-6)."
+ ]
+}

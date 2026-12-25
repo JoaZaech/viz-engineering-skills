@@ -14,7 +14,7 @@ Brief each as a peer with:
 - the shared choices and the shared-encoding contract;
 - [step 2](../SKILL.md#2-build-the-one-combined-prototype) to follow, starting with **read the blocks first**. The docs are the source of truth, so it reads them itself.
 
-A subagent writes only inside its `prototypes/<folder>/`, never `docs/visualization/`, the kit, the hub or `compare.html`. If subagents can't be launched, build each question in turn yourself. When all have finished, check each folder against step 2 on screenshots, run `build.py` once, and tell the user which subagent built which question.
+A subagent writes only inside its `prototypes/<folder>/`, never `docs/visualization/`, the kit, the hub or `compare.html`. If subagents can't be launched, build each question in turn yourself. When all have finished, check each folder against step 2 on its probe output and default screenshot, run `build.py` once, and tell the user which subagent built which question.
 
 ## Link the prototypes
 

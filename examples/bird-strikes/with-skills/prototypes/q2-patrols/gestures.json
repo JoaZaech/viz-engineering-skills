@@ -1,0 +1,12 @@
+{
+  "viewport": [1440, 900],
+  "gestures": [
+    {"id": "G1", "name": "select October on its column", "keeps_items": true, "do": ["click 706,300"], "undo": ["click 706,300"]},
+    {"id": "G2", "name": "select October on its table header", "keeps_items": true, "do": ["click 706,473"], "undo": ["click 706,473"]},
+    {"id": "G3", "name": "change airport to Denver", "keeps_items": false, "do": ["click 1307,40", "click 1150,68"], "undo": ["click 1091,40"]},
+    {"id": "G4", "name": "hover the October column", "keeps_items": true, "do": ["hover 706,300"], "undo": ["hover 5,5"]},
+    {"id": "G5", "name": "hover a year cell", "keeps_items": true, "do": ["hover 706,711"], "undo": ["hover 5,5"]},
+    {"id": "G6", "name": "hover the Approach row", "keeps_items": true, "do": ["hover 1100,620"], "undo": ["hover 5,5"]},
+    {"id": "G7", "name": "clear the month with its chip", "keeps_items": true, "do": ["click 706,300", "click 953,41"], "undo": ["hover 5,5"]}
+  ]
+}

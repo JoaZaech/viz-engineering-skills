@@ -43,6 +43,12 @@ There are two ways to run it.
 
 Either way, what it learned is in `docs/visualization/` and each design choice is in `decisions.md`. `viz-auto` scores its own prototypes with `viz-benchmark`; working step by step, you ask for it.
 
+## With and without the skills
+
+One request, about wildlife strikes on aircraft, built twice by the same model: once with no skills, once with `/viz-auto`. With the skills, the patrol-planning view met all 8 of the user's needs instead of 5 and readers needed fewer actions. It cost about $15 and 50 minutes instead of $0.70 and 3 minutes, and the app without skills has more features. One run each, judged by simulated users.
+
+[Screenshots, scores, costs and both apps](examples/bird-strikes/README.md)
+
 ## How these rules were made
 
 The method comes from Munzner's book. Many of the rules came from one person looking at screenshots and saying what was wrong. A complaint became a rule only as far as its reason reaches. For example:
@@ -57,7 +63,9 @@ Where it still falls short:
 
 - Expect to review. A first build looks more like the first picture than the second.
 - One end-to-end dashboard run (three coffee shops) was done before 1.0 and its findings fixed; the fixed version has not had a second run.
-- `viz-auto`, `viz-iterate` and the `viz-benchmark` scoring have not been run since the skills were trimmed for 1.0.
+- `viz-auto`, `viz-iterate` and the `viz-benchmark` scoring have had one run since the skills were trimmed for 1.0, [on the bird-strikes data](examples/bird-strikes/README.md).
+- The rules added in 1.1 to take fewer screenshots and to `/clear` between stages have not had a full run, and their savings are not measured.
+- `viz-lite` pages load D3 from a CDN, so they need a network connection.
 - The hook matches English and a few German chart words; a request in other words loads `viz` only once the agent opens chart code, or if it picks the skill itself.
 - The rules reflect one reviewer and a few public datasets.
 - Its checks by fresh readers need an agent that can start subagents, and axis labels can collide in very narrow columns.
@@ -89,15 +97,16 @@ Then add shadcn's official skill, which `viz-prototype` and `viz-integrate` use 
 npx skills add shadcn/ui -g
 ```
 
-Install all of the skills: they link to each other's reference files. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills. Delete the `disable-model-invocation` line from `viz-auto` and `viz-benchmark` first: claude.ai's skill validator may reject it.
+Install all of the skills: they link to each other's reference files. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills. Delete the `disable-model-invocation` line from `viz-lite`, `viz-auto` and `viz-benchmark` first: claude.ai's skill validator may reject it.
 
 ## The skills
 
-Ask in plain words and the agent picks the skill, or call one by name, such as `/viz-prototype`. `viz` is the front door: it sends a chart request to the right one. `viz-auto` and `viz-benchmark` run only when you call them by name.
+Ask in plain words and the agent picks the skill, or call one by name, such as `/viz-prototype`. `viz` is the front door: it sends a chart request to the right one. `viz-lite`, `viz-auto` and `viz-benchmark` run only when you call them by name.
 
 | Skill | You might say | What it does |
 |---|---|---|
 | [`viz`](skills/viz) | "Make this chart readable" | Routes any chart request and holds the rules for a quick fix |
+| [`viz-lite`](skills/viz-lite) | `/viz-lite data.csv` | The same steps in a few lines each, ending in three D3 sketches to react to and pivot on |
 | [`viz-auto`](skills/viz-auto) | `/viz-auto data.csv` | Runs everything unattended and lists what it assumed |
 | [`viz-domain`](skills/viz-domain) | "Who is this chart for?" | The user, their questions and the need behind each |
 | [`viz-data-abstract`](skills/viz-data-abstract) | "What kind of data is this?" | Attribute types, keys and derived data |

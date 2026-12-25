@@ -1,0 +1,385 @@
+{
+ "checks": [
+  {
+   "part": "Algorithm",
+   "where": "span",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "span",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "span",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "span",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "span",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "span",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.2 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "span",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "2.5 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "span",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "2.5 ms at 10x, 22.5 ms at 100x: order 1.0"
+  },
+  {
+   "part": "Algorithm",
+   "where": "months",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "months",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "months",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "months",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "months",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "months",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.4 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "months",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "2.7 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "months",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "2.7 ms at 10x, 36.5 ms at 100x: order 1.1"
+  },
+  {
+   "part": "Algorithm",
+   "where": "cells",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "cells",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "cells",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "cells",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "cells",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "cells",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.4 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "cells",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "3.1 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "cells",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "3.1 ms at 10x, 30.3 ms at 100x: order 1.0"
+  },
+  {
+   "part": "Algorithm",
+   "where": "phases",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "phases",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "phases",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "phases",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "phases",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "phases",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.7 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "phases",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "12.1 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "phases",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "12.1 ms at 10x, 148.9 ms at 100x: order 1.1"
+  },
+  {
+   "part": "Algorithm",
+   "where": "shareMax",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "shareMax",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "shareMax",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "shareMax",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "shareMax",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "shareMax",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "3.4 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "shareMax",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "47.0 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "shareMax",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "47.0 ms at 10x, 842.7 ms at 100x: order 1.3"
+  },
+  {
+   "part": "Algorithm",
+   "where": "peaks",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "peaks",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "peaks",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "peaks",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "peaks",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "peaks",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.5 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "peaks",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "10.7 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "peaks",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "10.7 ms at 10x, 94.7 ms at 100x: order 0.9"
+  }
+ ],
+ "leads": [],
+ "measured": {
+  "span": {
+   "rows": 10000,
+   "ms": 0.2211250000000291,
+   "grown": 2.4583329999998114,
+   "more": 22.493750000000546,
+   "order": 0.9614211529538835
+  },
+  "months": {
+   "rows": 10000,
+   "ms": 0.35629100000005565,
+   "grown": 2.654125000000022,
+   "more": 36.52404100000058,
+   "order": 1.1386574488650123
+  },
+  "cells": {
+   "rows": 10000,
+   "ms": 0.3792090000006283,
+   "grown": 3.131999999999607,
+   "more": 30.27729199999885,
+   "order": 0.9852952758949668
+  },
+  "phases": {
+   "rows": 10000,
+   "ms": 0.6697920000005979,
+   "grown": 12.066749999998137,
+   "more": 148.87020800000028,
+   "order": 1.091217480087155
+  },
+  "shareMax": {
+   "rows": 10000,
+   "ms": 3.4338749999988067,
+   "grown": 47.0479579999992,
+   "more": 842.7306250000001,
+   "order": 1.2531479978598192
+  },
+  "peaks": {
+   "rows": 10000,
+   "ms": 0.4932909999988624,
+   "grown": 10.72179199999664,
+   "more": 94.67016599999624,
+   "order": 0.945945760864512
+  }
+ }
+}

@@ -1,0 +1,485 @@
+{
+ "label": "without skills",
+ "readers": {
+  "r1": {
+   "I1": "Canada goose is the first target (106 of 190 damaging, 56%), then Rock pigeon and Red-tailed hawk; frequent strikers such as starlings rarely damage; 69% of damaging strikes name no species.",
+   "I2": [
+    "Canada goose",
+    "Rock pigeon"
+   ],
+   "I3": [
+    "White-tailed deer",
+    "Canada goose",
+    "Turkey vulture"
+   ],
+   "I4": [
+    "American kestrel",
+    "Pacific golden-plover",
+    "Killdeer",
+    "American robin"
+   ],
+   "I5": 727,
+   "I6": 178,
+   "I7": 28,
+   "I8": 34
+  },
+  "r2": {
+   "I1": "Canada goose is the first target (106 of 190 damaging, 56%), then Rock pigeon and Red-tailed hawk; frequent strikers such as starlings rarely damage; 69% of damaging strikes name no species.",
+   "I2": [
+    "Canada goose",
+    "Rock pigeon"
+   ],
+   "I3": [
+    "White-tailed deer",
+    "Canada goose",
+    "Turkey vulture"
+   ],
+   "I4": [
+    "American kestrel",
+    "Pacific golden-plover",
+    "Killdeer",
+    "American robin"
+   ],
+   "I5": 727,
+   "I6": 178,
+   "I7": 28,
+   "I8": 34
+  },
+  "r3": {
+   "I1": "Canada goose is the first target (106 of 190 damaging, 56%), then Rock pigeon and Red-tailed hawk; frequent strikers such as starlings rarely damage; 69% of damaging strikes name no species.",
+   "I2": [
+    "Canada goose",
+    "Rock pigeon"
+   ],
+   "I3": [
+    "White-tailed deer",
+    "Canada goose",
+    "Turkey vulture"
+   ],
+   "I4": [
+    "American kestrel",
+    "Pacific golden-plover",
+    "Killdeer",
+    "American robin"
+   ],
+   "I5": 727,
+   "I6": 178,
+   "I7": 28,
+   "I8": 34
+  }
+ },
+ "claims": {
+  "I1": {
+   "r1": true,
+   "r2": true,
+   "r3": true,
+   "S1": true
+  }
+ },
+ "users": {
+  "S1": {
+   "answers": {
+    "I1": "Canada goose is the main damage-causing animal (106 of 190), then Rock pigeon (43 of 232) and Red-tailed hawk (28 of 100). 69% of damaging strikes have no species, and large animals do damage far more often (44%) than medium (12%) or small (4%).",
+    "I2": [
+     "Canada goose",
+     "Rock pigeon"
+    ],
+    "I3": [
+     "White-tailed deer",
+     "Canada goose",
+     "Turkey vulture"
+    ],
+    "I4": [
+     "American robin",
+     "American kestrel",
+     "Killdeer",
+     "Pacific golden-plover"
+    ],
+    "I5": 727,
+    "I6": 178,
+    "I7": 28,
+    "I8": 34
+   },
+   "actions": 17,
+   "stuck": [
+    "Ticked Damaging strikes only and expected the whole view to say so, but the month grids were still captioned Total strikes and the legend still showed no damage.",
+    "Read Damage-prone here as a comparison with the airport's own rate, but it compares with the all-airport average.",
+    "Looked to Reported cost to weigh severity, but only two species had a figure at this airport."
+   ]
+  }
+ },
+ "blind": {
+  "I1": true,
+  "I2": [
+   "Canada goose",
+   "White-tailed deer"
+  ],
+  "I3": [
+   "White-tailed deer",
+   "Canada goose",
+   "Turkey vulture"
+  ],
+  "I4": [
+   "American kestrel",
+   "Horned lark",
+   "Barn swallow"
+  ],
+  "I5": 500,
+  "I6": 110,
+  "I7": 40,
+  "I8": 100
+ },
+ "shown": {},
+ "steps": {
+  "I1": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I2": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I3": {
+   "r1": 1,
+   "r2": 2,
+   "r3": 1
+  },
+  "I4": {
+   "r1": 4,
+   "r2": 4,
+   "r3": 4
+  },
+  "I5": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I6": {
+   "r1": 5,
+   "r2": 5,
+   "r3": 5
+  },
+  "I7": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  },
+  "I8": {
+   "r1": 0,
+   "r2": 0,
+   "r3": 0
+  }
+ },
+ "judges": {
+  "S1": {
+   "N1": {
+    "met": true,
+    "evidence": "Table sorted by Damaging on load; % damaging heading reorders by share."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Rows show Strikes, Damaging, % damaging with a 95% range."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "Top summary names the leading three on load."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Banner: 69% of damaging strikes have no species."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Unidentified strikes table by size, below the species table, reached by scrolling."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "About the data tab defines damaging (one click); not on the target tab."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "All columns fit at 1440 px."
+   }
+  },
+  "neutral": {
+   "N1": {
+    "met": true,
+    "evidence": "On load the species table is sorted by Damaging count (Canada goose 106, Rock pigeon 43, Red-tailed hawk 28); clicking '% damaging' reorders by share."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Each row shows Strikes, Damaging and % damaging, with a 95% range and a verdict."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "Without any action the summary names Canada goose, Rock pigeon and Red-tailed hawk, and the table lists them in that order."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "On load a highlighted box says 69% of damaging strikes (727 of 1,061) have no species identified."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "After scrolling, the Unidentified strikes table splits them into medium 428, large 178, small 117, bird or bat 4."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "The About the data tab (one click) defines damaging; the main tab does not."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "At 1440x900 name and damage columns fit with no sideways scrolling."
+   }
+  }
+ },
+ "numbers": [
+  {
+   "what": "damaging strikes",
+   "shown": 1061,
+   "truth": 1061,
+   "tolerance": 0
+  },
+  {
+   "what": "unidentified damaging strikes",
+   "shown": 727,
+   "truth": 727,
+   "tolerance": 0
+  },
+  {
+   "what": "Canada goose % damaging",
+   "shown": 56,
+   "truth": 55.78947368421053,
+   "tolerance": 0.5
+  },
+  {
+   "what": "Canada goose reported cost, $M",
+   "shown": 15.4,
+   "truth": 15.389869,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Sacramento, after picking it: damaging",
+   "shown": 74,
+   "truth": 74,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: strikes",
+   "shown": 352,
+   "truth": 352,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: unidentified damaging",
+   "shown": 67,
+   "truth": 67,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: Mallard damaging",
+   "shown": 4,
+   "truth": 4,
+   "tolerance": 0
+  }
+ ],
+ "found": {
+  "G1": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G2": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G3": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G4": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G5": {
+   "r1": false,
+   "r2": true,
+   "r3": true
+  }
+ },
+ "craft": [
+  {
+   "part": "Layout",
+   "where": "start",
+   "ask": "Every mark can be identified without going back and forth to a legend",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "The bar column's mark, line and tick are explained only in a paragraph above the table, which scrolls away."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Mark, range line and average tick are decoded from a prose key above the table."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "ask": "The marks that answer the question stand out most",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Table sorted by bold Damaging counts; Damage-prone pills."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Bold counts, share marks and Damage-prone pills stand out, though the share marks are small."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "start",
+   "ask": "Views read against each other use the same colour, position and size for the same thing, and a scale that differs says so",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "The % damaging tracks start at different x positions by row, so equal values do not line up."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Bar tracks shift by about 10px with the label width, so equal values sit at different positions."
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G5",
+   "ask": "Hover text and readouts don't cover the marks being compared",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Hover only tints the row."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Hover only tints the row."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G1",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Heading underlined, rows reordered."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Heading underlined, rows reordered."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Box visibly ticked."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Box ticked."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Detail panel names the picked species."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Detail panel headed with the species."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G4",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Dropdown, heading and count show Sacramento."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Dropdown, heading and count."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Checkbox sits inside the table's card."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Checkbox inside its table's card."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Detail panel plus marked row."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Named panel and tinted row."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G4",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": "Filter updates all tables."
+    },
+    "craft": {
+     "met": true,
+     "evidence": "Airport choice carries into all tables."
+    }
+   }
+  }
+ ],
+ "page_errors": 0,
+ "notes": [
+  "Laptop 1440x900 only; simulated readers, users and judges (claude-sonnet-5-6)."
+ ]
+}

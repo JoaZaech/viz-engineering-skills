@@ -29,9 +29,9 @@ Done when the block docs, one `encoding/q<n>.md` per such question, `colors.md` 
 
 Set up what they share yourself: the Vite project and page kit in `prototypes/kit/` ([kit/README.md](../viz-prototype/kit/README.md)), and `prototypes/shared.ts` with the contract's variables, control options and common ranges. Then `viz-prototype` step 2, one subagent per `prototypes/q<n>-<slug>/`, all at once. Each writes its own folder only, and `benchmark/` stays closed to it.
 
-Then `npm run build` in `prototypes/` (Vite), then `python <viz-prototype skill folder>/scripts/build.py prototypes` once. Screenshot each prototype in the four states of [build-craft.md](../viz-prototype/references/build-craft.md) ("Check before you show it") and compare the default states **side by side**: a shared variable has the same name, unit, colour and kind of axis, and each layout follows its own question. Run the five-second test on each; send a subagent back with the specific fault (a missing clause filled, an overloaded page cut).
+Then `npm run build` in `prototypes/` (Vite), then `python <viz-prototype skill folder>/scripts/build.py prototypes` once. Rerun each prototype's probe and open a gesture's screenshot only for a failed check ([looking](../viz-prototype/references/build-craft.md#looking)). Compare the default states **side by side**: a shared variable has the same name, unit, colour and kind of axis, and each layout follows its own question. Run the five-second test on each; send a subagent back with the specific fault (a missing clause filled, an overloaded page cut).
 
-Done when every prototype passed the five-second test in screenshots you saw, its model tests pass when you run them, and both builds ran without a warning.
+Done when every prototype passed the five-second test, you have seen its default state, its model tests pass when you run them, and both builds ran without a warning.
 
 ## 3. Sign off in the user's place
 
@@ -45,7 +45,7 @@ Two or more questions only: one subagent runs `viz-prototype` step 6 (`prototype
 
 One subagent runs `viz-integrate`, steps 1–5 and step 6's upstream-fit check.
 
-Then check it yourself: `npm run build` clean, `dist/index.html` opened from disk, every view and one selection carried between views screenshotted and looked at, numbers compared with the prototype data. Done when that passes and `application.md` has every section filled, shipping spec and **assumed** calls in Open.
+Then check it yourself: `npm run build` clean, `dist/index.html` opened from disk, the start page and one selection carried between views screenshotted and looked at (the other views were the integrating subagent's), numbers compared with the prototype data. Done when that passes and `application.md` has every section filled, shipping spec and **assumed** calls in Open.
 
 ## 6. Benchmark
 

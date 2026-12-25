@@ -82,6 +82,10 @@ A request to build again what is already built ("rebuild", "redo", "start over",
 - **Nothing is deleted without asking.** Name the paths you will replace and ask; on yes, move them, unopened, to `.previous/<YYYY-MM-DD-HHMM>/` at the project root, where they are never deleted or opened. Unattended: move without asking and report the folder.
 - **Never fetch an old version** (`.previous/`, git history, another branch, a copy elsewhere) for its style, code or wording. If this session has already read one, build in a fresh subagent that gets only the kept docs.
 
+## A fresh conversation per stage
+
+Every request re-reads the whole conversation, and the files on disk already are the hand-off. So when you name the next skill to the user, have them run `/clear` first. Before you say so, write into the docs whatever they told you that the next stage needs and no doc holds yet.
+
 ## Checks on a block
 
 ### The upstream-fit check

@@ -1,0 +1,196 @@
+{
+ "checks": [
+  {
+   "part": "Algorithm",
+   "where": "animals",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "animals",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "animals",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "animals",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "animals",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "animals",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.6 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "animals",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "6.4 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "animals",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "6.4 ms at 10x, 81.1 ms at 100x: order 1.1"
+  },
+  {
+   "part": "Algorithm",
+   "where": "ranking",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "ranking",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "ranking",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "ranking",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "ranking",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "ranking",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.7 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "ranking",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "17.3 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "ranking",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "17.3 ms at 10x, 93.0 ms at 100x: order 0.7"
+  },
+  {
+   "part": "Algorithm",
+   "where": "topTarget",
+   "check": "right on real rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "topTarget",
+   "check": "right on shuffled rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "topTarget",
+   "check": "right on every other rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "topTarget",
+   "check": "right on one rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Algorithm",
+   "where": "topTarget",
+   "check": "right on no rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "Speed",
+   "where": "topTarget",
+   "check": "recomputes within 100 ms",
+   "ok": true,
+   "detail": "0.8 ms for 10000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "topTarget",
+   "check": "recomputes within 100 ms at 10x the rows",
+   "ok": true,
+   "detail": "10.5 ms for 100000 rows"
+  },
+  {
+   "part": "Scaling",
+   "where": "topTarget",
+   "check": "time grows no faster than about the rows",
+   "ok": true,
+   "detail": "10.5 ms at 10x, 121.4 ms at 100x: order 1.1"
+  }
+ ],
+ "leads": [],
+ "measured": {
+  "animals": {
+   "rows": 10000,
+   "ms": 0.6198329999999714,
+   "grown": 6.38799999999992,
+   "more": 81.09000000000015,
+   "order": 1.1036023929519487
+  },
+  "ranking": {
+   "rows": 10000,
+   "ms": 0.7394999999996799,
+   "grown": 17.31224999999995,
+   "more": 92.99720800000068,
+   "order": 0.7301163952213177
+  },
+  "topTarget": {
+   "rows": 10000,
+   "ms": 0.8480420000014419,
+   "grown": 10.50958399999945,
+   "more": 121.36720799999966,
+   "order": 1.0625158355736843
+  }
+ }
+}

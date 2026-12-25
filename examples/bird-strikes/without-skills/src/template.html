@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildlife strike planner</title>
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--ink:#1c2420;--mute:#5d6862;--line:#dde2de;--accent:#1f6f5c;--dmg:#b4481f;--soft:#eaf1ee;--warn:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1{font-size:19px;margin:0;padding:12px 0 6px}
+h2{font-size:16px;margin:0 0 4px}
+h3{font-size:14px;margin:14px 0 6px}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:4px 0 8px}
+select,button,input{font:inherit;color:inherit}
+select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);max-width:100%}
+label{color:var(--mute)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:7px 14px;cursor:pointer;color:var(--mute)}
+nav button.on{color:var(--ink);border-color:var(--accent);font-weight:600}
+main.wrap{padding-top:16px;padding-bottom:60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.sub{color:var(--mute);margin:0 0 10px}
+.lead{font-size:15px;margin:0}
+.lead+.lead{margin-top:6px}
+.warn{background:var(--warn);border-radius:6px;padding:8px 10px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.grid2>.card{margin-bottom:0;min-width:0}
+.grid2{margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px}
+th[data-sort]{cursor:pointer}
+th.sorted{color:var(--ink);text-decoration:underline}
+td.l,th.l{text-align:left}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--soft)}
+tr.sel{background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+.tag{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px}
+.tag.hi{background:#f6dfd4;color:#8a3413}
+.tag.lo{background:#e3ece8;color:#345b4d}
+.tag.mid{background:#eee;color:#555}
+.rate{display:inline-block;position:relative;width:110px;height:11px;background:#eef0ee;vertical-align:middle;margin-right:6px}
+.rate i{position:absolute;top:4px;height:3px;background:#e2a58d}
+.rate b{position:absolute;top:0;width:3px;height:11px;background:var(--dmg)}
+.rate s{position:absolute;top:-2px;width:1px;height:15px;background:#888}
+.heat td,.heat th{text-align:center;padding:5px 3px;border:1px solid var(--card);min-width:34px}
+.heat td.l,.heat th.l{text-align:left;padding-right:8px}
+.heat td[data-cell]{cursor:pointer}
+.heat td.pick{outline:2px solid var(--ink);outline-offset:-2px}
+.heat .tot{color:var(--mute);border-left:2px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:160px;margin-top:18px}
+.bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;min-width:0}
+.bars .v{font-size:11px;color:var(--mute)}
+.bars .a{background:#8fb8aa}
+.bars .d{background:var(--dmg)}
+.bars .x{font-size:11px;padding-top:3px}
+.bars.small{height:100px}
+.hbar{display:grid;grid-template-columns:110px 1fr 130px;gap:8px;align-items:center;margin:3px 0}
+.hbar .t{background:#eef0ee;height:12px;display:flex}
+.hbar .t span{display:block;height:12px}
+.key{font-size:12px;color:var(--mute)}
+.key i{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer}
+ul{margin:6px 0;padding-left:20px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+@media print{header{position:static}nav,.filters,.btn{display:none}.card{break-inside:avoid;border:0;padding:0}body{background:#fff;font-size:11px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Wildlife strike planner</h1>
+  <div class="filters">
+    <label>Airport <select id="airport"></select></label>
+    <label>Years <select id="y0"></select> to <select id="y1"></select></label>
+    <span class="key" id="count"></span>
+  </div>
+  <nav id="tabs">
+    <button data-tab="target">What to target</button>
+    <button data-tab="patrol">When to patrol</button>
+    <button data-tab="airports">Compare airports</button>
+    <button data-tab="about">About the data</button>
+  </nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<noscript>This app needs JavaScript.</noscript>
+<script>
+"use strict";
+const D = /*__DATA__*/null;
+
+/* ---------- records ---------- */
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PHASES = ["Parked","Taxi","Take-off run","Climb","Descent","Approach","Landing Roll"];
+const TIMES = ["Dawn","Day","Dusk","Night"];
+const SIZES = ["Large","Medium","Small"];
+const R = [];
+for (let i = 0; i < D.n; i++) {
+  const c = D.col, g = k => D.dict[k][c[k][i]], date = c.date[i];
+  R.push({date, y: Math.floor(date / 10000), m: Math.floor(date / 100) % 100 - 1,
+    airport: g("airport"), species: g("species"), damage: g("damage"), phase: g("phase"), time: g("time"),
+    size: g("size"), aircraft: g("aircraft"), operator: g("operator"), cost: c.cost[i],
+    dmg: g("damage") !== "None", unk: g("species").startsWith("Unknown")});
+}
+const YMIN = Math.min(...R.map(r => r.y)), YMAX = Math.max(...R.map(r => r.y));
+const LAST = Math.max(...R.map(r => r.date));
+const LAST_Y = Math.floor(LAST / 10000), LAST_M = Math.floor(LAST / 100) % 100 - 1, LAST_D = LAST % 100;
+const AIRPORTS = D.dict.airport;
+const SPECIES = D.dict.species.filter(s => !s.startsWith("Unknown"));
+const FIRST_YEAR = {};
+R.forEach(r => FIRST_YEAR[r.airport] = Math.min(FIRST_YEAR[r.airport] || 9999, r.y));
+const BASE = R.filter(r => r.dmg).length / R.length;   // share of all strikes that damaged
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = n => n.toLocaleString("en-US");
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+const money = v => !v ? "–" : v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? "$" + Math.round(v / 1e3) + "k" : "$" + v;
+const fix = v => v === 0 ? "0" : v >= 10 ? v.toFixed(0) : v.toFixed(1);
+function tally(rows, key) { const t = new Map(); for (const r of rows) { const k = key(r); t.set(k, (t.get(k) || 0) + 1); } return [...t].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))); }
+function wilson(k, n) { // 95% interval for a share
+  if (!n) return [0, 1];
+  const z = 1.96, p = k / n, d = 1 + z * z / n, c = p + z * z / (2 * n), h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
+  return [Math.max(0, (c - h) / d), Math.min(1, (c + h) / d)];
+}
+
+/* ---------- state ---------- */
+const S = {tab: "target", airport: "", y0: YMIN, y1: YMAX, sort: "damaging", dir: -1, allSpecies: false, species: "",
+  who: "", dmgOnly: false, cell: null, asort: "damaging", adir: -1};
+const inYears = r => r.y >= S.y0 && r.y <= S.y1;
+const scoped = () => R.filter(r => inYears(r) && (!S.airport || r.airport === S.airport));
+const where = () => S.airport ? esc(S.airport) : "all " + AIRPORTS.length + " airports";
+
+/* Years of data behind each calendar month, so Aug–Dec (no 2002 records) compare fairly. */
+function exposure(airport) {
+  const start = Math.max(S.y0, airport ? FIRST_YEAR[airport] : YMIN);
+  return MONTHS.map((_, m) => {
+    let e = 0;
+    for (let y = start; y <= S.y1; y++) e += y < LAST_Y || m < LAST_M ? 1 : m === LAST_M ? LAST_D / 31 : 0;
+    return e;
+  });
+}
+
+/* ---------- species stats ---------- */
+function speciesStats(rows) {
+  const t = new Map();
+  for (const r of rows) {
+    let s = t.get(r.species);
+    if (!s) t.set(r.species, s = {species: r.species, strikes: 0, damaging: 0, substantial: 0, cost: 0, sizes: new Set(), unk: r.unk});
+    s.strikes++; s.sizes.add(r.size); s.cost += r.cost;
+    if (r.dmg) s.damaging++;
+    if (r.damage === "Substantial") s.substantial++;
+  }
+  for (const s of t.values()) {
+    s.rate = s.damaging / s.strikes;
+    [s.lo, s.hi] = wilson(s.damaging, s.strikes);
+    s.size = SIZES.filter(z => s.sizes.has(z)).join("/");
+    s.tier = s.damaging >= 5 && s.lo > BASE ? 2 : s.hi < BASE ? 0 : 1;
+  }
+  return [...t.values()];
+}
+const TIER = [["lo", "Rarely damages"], ["mid", "Not clear"], ["hi", "Damage-prone"]];
+const tag = t => `<span class="tag ${TIER[t][0]}">${TIER[t][1]}</span>`;
+const rateBar = s => `<span class="rate" title="95% range ${Math.round(s.lo*100)}–${Math.round(s.hi*100)}%"><i style="left:${s.lo*100}%;width:${(s.hi-s.lo)*100}%"></i><s style="left:${BASE*100}%"></s><b style="left:calc(${s.rate*100}% - 1px)"></b></span>${pct(s.damaging, s.strikes)}`;
+
+function monthBars(rows, airport, small) {
+  const e = exposure(airport);
+  const v = MONTHS.map((_, m) => { const x = rows.filter(r => r.m === m), d = x.filter(r => r.dmg).length;
+    return {all: e[m] ? x.length / e[m] : 0, d: e[m] ? d / e[m] : 0, n: x.length, nd: d}; });
+  const max = Math.max(...v.map(x => x.all), 1e-9);
+  return `<div class="bars${small ? " small" : ""}">` + v.map((x, m) =>
+    `<div title="${MONTHS[m]}: ${x.n} strikes, ${x.nd} damaging, over ${e[m].toFixed(1)} years"><span class="v">${fix(x.all)}</span><span class="a" style="height:${80*(x.all-x.d)/max}%"></span><span class="d" style="height:${80*x.d/max}%"></span><span class="x">${MONTHS[m]}</span></div>`).join("") + "</div>";
+}
+const KEY = `<span class="key"><i style="background:#8fb8aa"></i>no damage<i style="background:#b4481f"></i>damaging</span>`;
+
+function hbars(rows, field, order) {
+  const max = Math.max(...order.map(k => rows.filter(r => r[field] === k).length), 1);
+  return order.map(k => { const x = rows.filter(r => r[field] === k), d = x.filter(r => r.dmg).length;
+    return `<div class="hbar"><span>${k}</span><span class="t"><span style="width:${100*(x.length-d)/max}%;background:#8fb8aa"></span><span style="width:${100*d/max}%;background:#b4481f"></span></span><span class="key">${x.length} (${d} damaging)</span></div>`; }).join("");
+}
+
+/* ---------- What to target ---------- */
+function viewTarget() {
+  const rows = scoped();
+  if (!rows.length) return `<div class="card">No strikes recorded for this selection.</div>`;
+  const stats = speciesStats(rows), known = stats.filter(s => !s.unk), dmg = rows.filter(r => r.dmg).length;
+  const unkDmg = rows.filter(r => r.dmg && r.unk).length, unk = rows.filter(r => r.unk).length;
+  const fleet = new Map(speciesStats(R.filter(inYears)).map(s => [s.species, s]));
+  const top = [...known].sort((a, b) => b.damaging - a.damaging || b.cost - a.cost).filter(s => s.damaging).slice(0, 3);
+  const prone = known.filter(s => s.tier === 2).sort((a, b) => b.damaging - a.damaging);
+
+  const cols = [["species","Species","l"],["size","Size","l"],["strikes","Strikes"],["damaging","Damaging"],["rate","% damaging"],
+    ...(S.airport ? [["fleet","All airports % (n)"]] : []), ["substantial","Substantial"],["cost","Reported cost"],["tier","Verdict","l"]];
+  const val = s => S.sort === "fleet" ? fleet.get(s.species).rate : s[S.sort];
+  const list = known.filter(s => S.allSpecies || s.damaging).sort((a, b) => {
+    const x = val(a), y = val(b);
+    return (typeof x === "string" ? x.localeCompare(y) : x - y) * S.dir || b.damaging - a.damaging || b.strikes - a.strikes; });
+  if (S.species && !known.some(s => s.species === S.species)) S.species = "";
+
+  let h = `<div class="card"><h2>Which animals cause damage at ${where()}</h2>
+    <p class="lead"><b>${num(dmg)}</b> of ${num(rows.length)} reported strikes (${pct(dmg, rows.length)}) caused damage.
+    ${top.length ? "Most damaging strikes by identified species: " + top.map(s => `<b>${esc(s.species)}</b> (${s.damaging} of ${s.strikes})`).join(", ") + "." : "No damaging strike has an identified species."}</p>
+    <p class="lead">${prone.length ? "Damage-prone here (clearly above the " + Math.round(BASE*100) + "% average): " + prone.map(s => esc(s.species)).join(", ") + "." : "No species has enough records here to call it damage-prone; check the all-airports figures."}</p>
+    ${dmg ? `<div class="warn"><b>${pct(unkDmg, dmg)} of damaging strikes (${num(unkDmg)} of ${num(dmg)}) have no species identified.</b> The ranking below covers only the rest. Size is recorded for all of them, see the table underneath.</div>` : ""}</div>`;
+
+  h += `<div class="card"><h2>Identified species</h2>
+    <p class="sub">Click a species for where and when it strikes. Click a column heading to sort. The bar shows the damage share (dark mark), its 95% range (pale line) and the all-strike average (grey tick); a long pale line means too few records to trust the number.</p>
+    <label><input type="checkbox" id="allSpecies" ${S.allSpecies ? "checked" : ""}> Include species with no damaging strikes</label>
+    <div class="scroll"><table><thead><tr>${cols.map(c => `<th class="${c[2] || ""} ${S.sort === c[0] ? "sorted" : ""}" data-sort="${c[0]}">${c[1]}</th>`).join("")}</tr></thead><tbody>
+    ${list.map(s => { const f = fleet.get(s.species); return `<tr class="click ${S.species === s.species ? "sel" : ""}" data-species="${esc(s.species)}">
+      <td class="l">${esc(s.species)}</td><td class="l">${s.size}</td><td>${s.strikes}</td><td><b>${s.damaging}</b></td><td>${rateBar(s)}</td>
+      ${S.airport ? `<td>${pct(f.damaging, f.strikes)} (${f.strikes})</td>` : ""}<td>${s.substantial}</td><td>${money(s.cost)}</td><td class="l">${tag(s.tier)}</td></tr>`; }).join("")
+      || `<tr><td class="l" colspan="${cols.length}">None.</td></tr>`}
+    </tbody></table></div></div>`;
+
+  if (S.species) {
+    const x = rows.filter(r => r.species === S.species);
+    h += `<div class="card" id="detail"><h2>${esc(S.species)} at ${where()}</h2>
+      <p class="sub">${x.length} strikes, ${x.filter(r => r.dmg).length} damaging.
+      <button class="btn" id="toPatrol">Plan patrols for this species →</button></p>
+      <h3>Strikes per year, by month ${KEY}</h3>${monthBars(x, S.airport, true)}
+      <div class="grid2" style="margin:8px 0 0"><div><h3>Phase of flight</h3>${hbars(x, "phase", PHASES)}</div><div><h3>Time of day</h3>${hbars(x, "time", TIMES)}</div></div>
+      ${S.airport ? "" : "<h3>Airports with the most damaging strikes by this species</h3>" + (tally(x.filter(r => r.dmg), r => r.airport).slice(0, 8).map(([a, n]) => `${esc(a)} (${n})`).join(" · ") || "None.")}</div>`;
+  }
+
+  const unkRows = stats.filter(s => s.unk).sort((a, b) => b.damaging - a.damaging);
+  h += `<div class="grid2"><div class="card"><h2>Unidentified strikes</h2><p class="sub">${num(unk)} strikes (${pct(unk, rows.length)}) with no species.</p>
+    <div class="scroll"><table><thead><tr><th class="l">Recorded as</th><th>Strikes</th><th>Damaging</th><th>% damaging</th><th>Reported cost</th></tr></thead><tbody>
+    ${unkRows.map(s => `<tr><td class="l">${esc(s.species)}</td><td>${num(s.strikes)}</td><td>${s.damaging}</td><td>${pct(s.damaging, s.strikes)}</td><td>${money(s.cost)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><h2>By size, all strikes</h2><p class="sub">Identified and unidentified together.</p>
+    <div class="scroll"><table><thead><tr><th class="l">Size</th><th>Strikes</th><th>Damaging</th><th>% damaging</th></tr></thead><tbody>
+    ${SIZES.map(z => { const x = rows.filter(r => r.size === z), d = x.filter(r => r.dmg).length; return `<tr><td class="l">${z}</td><td>${num(x.length)}</td><td>${d}</td><td>${pct(d, x.length)}</td></tr>`; }).join("")}</tbody></table></div></div></div>`;
+  return h;
+}
+
+/* ---------- When to patrol ---------- */
+function patrolRows() {
+  return scoped().filter(r => (!S.dmgOnly || r.dmg) && (!S.who ||
+    (S.who.startsWith("size:") ? r.size === S.who.slice(5) : S.who === "prone" ? PRONE.has(r.species) : r.species === S.who)));
+}
+const PRONE = new Set(speciesStats(R).filter(s => !s.unk && s.tier === 2).map(s => s.species));
+
+function heat(rows, field, order, title, sub) {
+  const g = order.map(k => MONTHS.map((_, m) => rows.filter(r => r.m === m && r[field] === k)));
+  const max = Math.max(1, ...g.flat().map(x => x.length));
+  return `<div class="card"><h2>${title}</h2><p class="sub">${sub}</p><div class="scroll"><table class="heat"><thead><tr><th class="l"></th>${MONTHS.map(m => `<th>${m}</th>`).join("")}<th class="tot">All</th></tr></thead><tbody>` +
+    order.map((k, i) => `<tr><td class="l">${k}</td>` + g[i].map((x, m) => {
+      const a = x.length / max, on = S.cell && S.cell.field === field && S.cell.key === k && S.cell.m === m;
+      return `<td data-cell="${field}|${k}|${m}" class="${on ? "pick" : ""}" style="background:rgba(31,111,92,${x.length ? .08 + .92*a : 0});color:${a > .5 ? "#fff" : "inherit"}" title="${k}, ${MONTHS[m]}: ${x.length} strikes, ${x.filter(r => r.dmg).length} damaging">${x.length || "·"}</td>`;
+    }).join("") + `<td class="tot">${rows.filter(r => r[field] === k).length}</td></tr>`).join("") + "</tbody></table></div></div>";
+}
+
+function monthPlan(rows) {
+  const e = exposure(S.airport), rate = MONTHS.map((_, m) => e[m] ? rows.filter(r => r.m === m).length / e[m] : 0);
+  const covered = rate.filter((_, m) => e[m]), mean = covered.reduce((a, b) => a + b, 0) / (covered.length || 1);
+  const start = Math.max(S.y0, S.airport ? FIRST_YEAR[S.airport] : YMIN), years = [];
+  for (let y = start; y <= Math.min(S.y1, LAST_Y - 1); y++) years.push(y);       // complete years only
+  const byYear = years.map(y => MONTHS.map((_, m) => rows.filter(r => r.y === y && r.m === m).length));
+  const months = MONTHS.map((name, m) => {
+    const x = rows.filter(r => r.m === m);
+    const above = byYear.filter(c => c[m] > c.reduce((a, b) => a + b, 0) / 12).length;
+    const top = f => { const t = tally(x, f)[0]; return t ? `${t[0]} ${pct(t[1], x.length)}` : "–"; };
+    return {name, m, n: x.length, rate: rate[m], covered: e[m] > 0, above, years: years.length, dmg: x.filter(r => r.dmg).length,
+      level: !e[m] ? "–" : rate[m] >= 1.25 * mean && mean ? "High" : rate[m] <= .75 * mean ? "Low" : "Average",
+      phase: top(r => r.phase), time: top(r => r.time), unk: pct(x.filter(r => r.unk).length, x.length),
+      species: tally(x.filter(r => !r.unk), r => r.species).slice(0, 3)};
+  });
+  return {months, mean, years, byYear};
+}
+
+function viewPatrol() {
+  const rows = patrolRows();
+  const opts = [["", "All wildlife"], ["prone", "Damage-prone species"], ...SIZES.map(z => ["size:" + z, z + " animals (incl. unidentified)"]),
+    ...tally(scoped().filter(r => !r.unk), r => r.species).map(([s, n]) => [s, `${s} (${n})`])];
+  if (S.who && !opts.some(o => o[0] === S.who)) opts.push([S.who, S.who + " (0)"]);
+  let h = `<div class="card"><h2>When strikes happen at ${where()}</h2>
+    <div class="filters"><label>Show <select id="who">${opts.map(([v, t]) => `<option value="${esc(v)}" ${v === S.who ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+    <label><input type="checkbox" id="dmgOnly" ${S.dmgOnly ? "checked" : ""}> Damaging strikes only</label></div>`;
+  if (!rows.length) return h + `<p>No strikes recorded for this selection.</p></div>`;
+
+  const P = monthPlan(rows);
+  const ranked = P.months.filter(x => x.covered && x.level === "High").sort((a, b) => b.rate - a.rate);
+  const phase = tally(rows, r => r.phase), time = tally(rows, r => r.time);
+  h += `<p class="lead">${ranked.length ? "Busiest months: " + ranked.map(x => `<b>${x.name}</b> (${fix(x.rate)} a year${x.years > 1 ? `; above that year's monthly average in ${x.above} of ${x.years} full years` : ""})`).join(", ") + "." : "No month stands out: none is 25% or more above the monthly average."}</p>
+    <p class="lead">Most common phases: ${phase.slice(0, 3).map(([k, n]) => `<b>${k}</b> ${pct(n, rows.length)}`).join(", ")}. Time of day: ${time.slice(0, 3).map(([k, n]) => `${k} ${pct(n, rows.length)}`).join(", ")}.</p>
+    ${rows.length < 100 ? `<div class="warn"><b>Only ${rows.length} strikes match.</b> Treat differences of a few strikes between cells as chance. Widen the filters, or use this as a rough guide.</div>` : ""}</div>`;
+
+  h += `<div class="card"><h2>Strikes per year, by month</h2><p class="sub">Averaged over the years of data for each month (records stop on ${MONTHS[LAST_M]} ${LAST_D}, ${LAST_Y}). ${KEY}</p>${monthBars(rows, S.airport)}</div>`;
+
+  h += `<div class="grid2">${heat(rows, "phase", PHASES, "Month × phase of flight", "Total strikes in the selected years. Click a cell to see what was struck.")}
+    ${heat(rows, "time", TIMES, "Month × time of day", "Total strikes. Day is far longer than dawn or dusk, so compare per hour with that in mind.")}</div>`;
+
+  if (S.cell) {
+    const x = rows.filter(r => r.m === S.cell.m && r[S.cell.field] === S.cell.key).sort((a, b) => b.dmg - a.dmg || b.date - a.date);
+    h += `<div class="card" id="detail"><h2>${esc(S.cell.key)} in ${MONTHS[S.cell.m]}: ${x.length} strikes, ${x.filter(r => r.dmg).length} damaging</h2>
+      <p>${tally(x, r => r.species).slice(0, 10).map(([s, n]) => `${esc(s)} (${n})`).join(" · ")}</p>
+      <div class="scroll"><table><thead><tr><th class="l">Date</th>${S.airport ? "" : `<th class="l">Airport</th>`}<th class="l">Species</th><th class="l">Damage</th><th class="l">Phase</th><th class="l">Time</th><th class="l">Aircraft</th><th class="l">Operator</th><th>Cost</th></tr></thead><tbody>
+      ${x.slice(0, 50).map(r => { const d = String(r.date); return `<tr><td class="l">${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}</td>${S.airport ? "" : `<td class="l">${esc(r.airport)}</td>`}<td class="l">${esc(r.species)}</td><td class="l">${esc(r.damage)}</td><td class="l">${r.phase}</td><td class="l">${r.time}</td><td class="l">${esc(r.aircraft)}</td><td class="l">${esc(r.operator)}</td><td>${money(r.cost)}</td></tr>`; }).join("")}
+      </tbody></table></div>${x.length > 50 ? `<p class="key">Showing 50 of ${x.length}, damaging first.</p>` : ""}</div>`;
+  }
+
+  h += `<div class="card"><h2>Month-by-month patrol sheet</h2>
+    <p class="sub">High or Low means at least 25% above or below the monthly average of ${fix(P.mean)} strikes a year. "Years above" counts full years in which that month beat that year's monthly average: a high count means the peak recurs, a low one means a few unusual years.</p>
+    <button class="btn" id="csv">Download as CSV</button> <button class="btn" onclick="window.print()">Print this page</button>
+    <div class="scroll"><table><thead><tr><th class="l">Month</th><th class="l">Level</th><th>Per year</th><th>Years above</th><th>Damaging (total)</th><th class="l">Main phase</th><th class="l">Main time</th><th class="l">Top identified species (strikes)</th><th>Unidentified</th></tr></thead><tbody>
+    ${P.months.map(x => `<tr><td class="l">${x.name}</td><td class="l"><span class="tag ${x.level === "High" ? "hi" : x.level === "Low" ? "lo" : "mid"}">${x.level}</span></td><td>${fix(x.rate)}</td><td>${x.years ? x.above + "/" + x.years : "–"}</td><td>${x.dmg}</td><td class="l">${x.phase}</td><td class="l">${x.time}</td><td class="l">${x.species.map(([s, n]) => `${esc(s)} (${n})`).join(", ") || "–"}</td><td>${x.unk}</td></tr>`).join("")}
+    </tbody></table></div></div>`;
+
+  if (P.years.length > 1) {
+    const max = Math.max(1, ...P.byYear.flat());
+    h += `<div class="card"><h2>Year by year</h2><p class="sub">Does the pattern repeat? Full years only${S.y1 >= LAST_Y ? `; ${LAST_Y} is partial and left out` : ""}.</p><div class="scroll"><table class="heat"><thead><tr><th class="l"></th>${MONTHS.map(m => `<th>${m}</th>`).join("")}<th class="tot">All</th></tr></thead><tbody>
+      ${P.years.map((y, i) => `<tr><td class="l">${y}</td>${P.byYear[i].map(n => `<td style="background:rgba(31,111,92,${n ? .08 + .92*n/max : 0});color:${n/max > .5 ? "#fff" : "inherit"}">${n || "·"}</td>`).join("")}<td class="tot">${P.byYear[i].reduce((a, b) => a + b, 0)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  }
+  return h;
+}
+
+function downloadCsv() {
+  const P = monthPlan(patrolRows()), q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const head = ["Airport","Years","Filter","Month","Level","Strikes per year","Years above average","Full years","Damaging strikes","Main phase","Main time","Top identified species","Unidentified"];
+  const filter = (S.who || "All wildlife") + (S.dmgOnly ? ", damaging only" : "");
+  const lines = [head, ...P.months.map(x => [S.airport || "All airports", S.y0 + "-" + S.y1, filter, x.name, x.level, x.rate.toFixed(2), x.above, x.years, x.dmg, x.phase, x.time, x.species.map(([s, n]) => `${s} (${n})`).join("; "), x.unk])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.map(l => l.map(q).join(",")).join("\r\n")], {type: "text/csv"}));
+  a.download = "patrol-sheet-" + (S.airport || "all-airports").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv";
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- Compare airports ---------- */
+function viewAirports() {
+  const all = R.filter(inYears), by = new Map(AIRPORTS.map(a => [a, []]));
+  all.forEach(r => by.get(r.airport).push(r));
+  const list = [...by].filter(([, x]) => x.length).map(([airport, x]) => {
+    const d = x.filter(r => r.dmg), e = exposure(airport);
+    const months = MONTHS.map((name, m) => [name, e[m] ? x.filter(r => r.m === m).length / e[m] : 0]).sort((a, b) => b[1] - a[1]);
+    const sp = tally(d.filter(r => !r.unk), r => r.species)[0];
+    return {airport, strikes: x.length, damaging: d.length, rate: d.length / x.length, large: d.filter(r => r.size === "Large").length,
+      idd: x.filter(r => !r.unk).length / x.length, top: sp ? `${sp[0]} (${sp[1]})` : "–", peak: months.slice(0, 3).filter(m => m[1]).map(m => m[0]).join(", ")};
+  }).sort((a, b) => { const x = a[S.asort], y = b[S.asort]; return (typeof x === "string" ? x.localeCompare(y) : x - y) * S.adir || b.strikes - a.strikes; });
+  const cols = [["airport","Airport","l"],["strikes","Strikes"],["damaging","Damaging"],["rate","% damaging"],["large","Damaging, large animal"],["idd","% identified"],["top","Top damaging species","l"],["peak","3 busiest months","l"]];
+  return `<div class="card"><h2>All airports, ${S.y0}–${S.y1}</h2><p class="sub">Click a row to open its patrol view. These are report counts, not risk per flight: busier airports and more diligent reporters show more strikes.</p>
+    <div class="scroll"><table><thead><tr>${cols.map(c => `<th class="${c[2] || ""} ${S.asort === c[0] ? "sorted" : ""}" data-asort="${c[0]}">${c[1]}</th>`).join("")}</tr></thead><tbody>
+    ${list.map(a => `<tr class="click ${S.airport === a.airport ? "sel" : ""}" data-airport="${esc(a.airport)}"><td class="l">${esc(a.airport)}</td><td>${a.strikes}</td><td><b>${a.damaging}</b></td><td>${Math.round(a.rate*100)}%</td><td>${a.large}</td><td>${Math.round(a.idd*100)}%</td><td class="l">${esc(a.top)}</td><td class="l">${a.peak}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+
+/* ---------- About ---------- */
+function viewAbout() {
+  const d = R.filter(r => r.dmg), mil = R.filter(r => r.operator === "MILITARY"), civ = R.filter(r => r.operator !== "MILITARY");
+  const dates = s => `${String(s).slice(0,4)}-${String(s).slice(4,6)}-${String(s).slice(6)}`;
+  return `<div class="card"><h2>What the figures can and cannot tell you</h2><ul>
+    <li><b>${num(R.length)} reports</b>, ${dates(Math.min(...R.map(r => r.date)))} to ${dates(LAST)}, ${AIRPORTS.length} airports. This is historical: wildlife populations, habitat and airport practice may have changed since, so check against current logs.</li>
+    <li><b>Reports, not risk.</b> The file has no flight counts, so it cannot say which airport, month or phase is riskiest per flight. A quiet month may just have less traffic.</li>
+    <li><b>Damaging</b> means the damage field is anything other than "None": Minor, Medium, Substantial, plus ${R.filter(r => r.damage === "B" || r.damage === "C").length} records coded "B" or "C", which the file does not define.</li>
+    <li><b>Cost is very incomplete.</b> Only ${num(d.filter(r => r.cost).length)} of ${num(d.length)} damaging strikes have a cost, and ${R.filter(r => !r.dmg && r.cost).length} strikes with no damage do. Read "reported cost" as a floor; a few large claims dominate it.</li>
+    <li><b>Reporting differs.</b> ${pct(mil.filter(r => r.dmg).length, mil.length)} of military reports show damage against ${pct(civ.filter(r => r.dmg).length, civ.length)} of others. This may reflect more complete reporting of harmless strikes, so be careful comparing air bases with civil airports.</li>
+    <li><b>Phase is not location.</b> There is no altitude or distance field. Take-off run, landing roll, taxi and parked are on the airfield; climb and approach can be on or well outside it; descent is usually outside patrol reach.</li>
+    <li><b>Verdicts.</b> "Damage-prone" means at least 5 damaging strikes and a 95% (Wilson) range wholly above the ${(BASE*100).toFixed(1)}% average. "Rarely damages" means the range is wholly below it. Everything else is "Not clear". Species chosen by the "Damage-prone species" filter are judged on all airports and years: ${[...PRONE].map(esc).join(", ")}.</li>
+    <li>Identical rows are kept as separate strikes, since two birds can be struck alike on one day.</li></ul></div>`;
+}
+
+/* ---------- rendering and events ---------- */
+const VIEWS = {target: viewTarget, patrol: viewPatrol, airports: viewAirports, about: viewAbout};
+function render() {
+  $("airport").value = S.airport; $("y0").value = S.y0; $("y1").value = S.y1;
+  $("count").textContent = num(scoped().length) + " strikes in selection";
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === S.tab));
+  $("main").innerHTML = VIEWS[S.tab]();
+}
+$("airport").innerHTML = `<option value="">All airports</option>` + AIRPORTS.map(a => `<option>${esc(a)}</option>`).join("");
+for (let y = YMIN; y <= YMAX; y++) for (const id of ["y0", "y1"]) $(id).add(new Option(y, y));
+$("airport").onchange = e => { S.airport = e.target.value; S.cell = null; render(); };
+$("y0").onchange = e => { S.y0 = +e.target.value; S.y1 = Math.max(S.y1, S.y0); S.cell = null; render(); };
+$("y1").onchange = e => { S.y1 = +e.target.value; S.y0 = Math.min(S.y0, S.y1); S.cell = null; render(); };
+$("tabs").onclick = e => { const t = e.target.dataset.tab; if (t) { S.tab = t; render(); window.scrollTo(0, 0); } };
+$("main").addEventListener("change", e => {
+  if (e.target.id === "allSpecies") S.allSpecies = e.target.checked;
+  else if (e.target.id === "who") { S.who = e.target.value; S.cell = null; }
+  else if (e.target.id === "dmgOnly") { S.dmgOnly = e.target.checked; S.cell = null; }
+  else return;
+  render();
+});
+function reveal() { const d = $("detail"); if (d) d.scrollIntoView({behavior: "smooth", block: "nearest"}); }
+$("main").addEventListener("click", e => {
+  const t = e.target.closest("[data-sort],[data-asort],[data-species],[data-airport],[data-cell],#toPatrol,#csv");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.sort) { S.dir = S.sort === d.sort ? -S.dir : (d.sort === "species" || d.sort === "size" ? 1 : -1); S.sort = d.sort; render(); }
+  else if (d.asort) { S.adir = S.asort === d.asort ? -S.adir : (["airport","top","peak"].includes(d.asort) ? 1 : -1); S.asort = d.asort; render(); }
+  else if (d.species) { S.species = S.species === d.species ? "" : d.species; render(); reveal(); }
+  else if (d.airport) { S.airport = d.airport; S.tab = "patrol"; S.cell = null; render(); window.scrollTo(0, 0); }
+  else if (d.cell) { const [field, key, m] = d.cell.split("|"); S.cell = {field, key, m: +m}; render(); reveal(); }
+  else if (t.id === "toPatrol") { S.who = S.species; S.tab = "patrol"; S.cell = null; render(); window.scrollTo(0, 0); }
+  else if (t.id === "csv") downloadCsv();
+});
+render();
+</script>
+</body>
+</html>

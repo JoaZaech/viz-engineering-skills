@@ -1,0 +1,58 @@
+{
+ "viewport": [
+  1440,
+  900
+ ],
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "open the other animals",
+   "keeps_items": true,
+   "do": [
+    "click 319,574"
+   ],
+   "undo": [
+    "click 319,321"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "limit to the chosen airport",
+   "keeps_items": true,
+   "do": [
+    "click 1245,39",
+    "type 1213,80 DALLAS"
+   ],
+   "undo": [
+    "click 1245,39",
+    "type 1213,80 All 50"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "hover a row",
+   "keeps_items": false,
+   "do": [
+    "hover 515,214"
+   ],
+   "undo": [
+    "hover 60,400"
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "pick an airport",
+   "keeps_items": true,
+   "do": [
+    "click 1245,39",
+    "type 1213,80 SACRAMENTO"
+   ],
+   "undo": [
+    "click 1245,39",
+    "type 1213,80 DALLAS",
+    "click 1245,39",
+    "type 1213,80 All 50"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "viewport": [
+  1440,
+  900
+ ],
+ "gestures": [
+  {
+   "id": "G1",
+   "name": "open When to patrol",
+   "keeps_items": false,
+   "do": [
+    "click 338,104"
+   ],
+   "undo": [
+    "click 210,104"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "pick an airport",
+   "keeps_items": false,
+   "do": [
+    "click 338,104",
+    "type 368,64 SACRAMENTO INTL"
+   ],
+   "undo": [
+    "type 368,64 All airports",
+    "click 210,104"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "damaging strikes only",
+   "keeps_items": true,
+   "do": [
+    "click 338,104",
+    "type 368,64 SACRAMENTO INTL",
+    "click 486,202"
+   ],
+   "undo": [
+    "click 486,202",
+    "type 368,64 All airports",
+    "click 210,104"
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "open a month by phase cell",
+   "keeps_items": false,
+   "do": [
+    "click 338,104",
+    "type 368,64 SACRAMENTO INTL",
+    "click 275,877"
+   ],
+   "undo": [
+    "scroll 700,500 -5000",
+    "click 275,877",
+    "type 368,64 All airports",
+    "click 210,104"
+   ]
+  }
+ ]
+}

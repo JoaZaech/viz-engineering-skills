@@ -1,0 +1,21 @@
+/* The two cards side by side, Q1 before Q2 as the questions' story runs; stacked where there is no room for both. */
+.link-cards { flex: 1; min-height: 0; display: grid; gap: 12px; grid-template-columns: 540px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.link-card { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.link-box { flex: 1; min-height: 0; }
+/* Q1's card is its title row and its one panel: the outline goes round both, not round the panel alone. */
+.link-targets { background: var(--surface); border-radius: 8px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--head) 10%, transparent); }
+.link-targets .k-panel { box-shadow: none; }
+.link-targets > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 12px 18px 0; }
+.link-targets > header h2 { margin: 0; }
+/* Q2's columns are narrower here than on its own page: the phase bars need their four number columns. */
+.link-patrols .k-stage { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+
+/* Narrower than this, the phase names run into their numbers. */
+@media (max-width: 1419px) {
+  .k-page.link { height: auto; }
+  .link-cards { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .link-box { flex: none; height: 640px; }
+}
+@media (max-width: 800px) {
+  .link-patrols .link-box { height: auto; }
+}

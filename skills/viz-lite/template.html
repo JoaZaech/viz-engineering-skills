@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketches</title>
+<style>
+  :root { --bg: #f7f6f3; --surface: #fff; --head: #222; --text: #555; --faint: #6b6b6b; --grid: #e3ddd8; --strong: #333; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+         display: flex; flex-direction: column; gap: 12px; padding: 18px 28px 12px; min-height: 620px; }
+  h2 { margin: 0 0 8px; font-size: 14px; color: var(--head); }
+  h2 button { border: 0; padding: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-align: left; cursor: zoom-in; }
+  select { align-self: flex-start; max-width: 100%; margin-bottom: 8px; font: inherit; }
+  main { flex: 1; min-height: 0; display: grid; gap: 12px; grid-auto-rows: minmax(320px, 1fr); }
+  section { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 12px 18px 8px; background: var(--surface); border-radius: 8px; }
+  .plot { position: relative; flex: 1; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; overflow: visible; fill: #4c6a92; }  /* marks inherit it unless they set a fill */
+  svg text { font-size: 12px; fill: var(--text); }
+  .tick text { fill: var(--faint); }
+  #tip { position: fixed; pointer-events: none; white-space: pre; padding: 4px 9px; border-radius: 4px; background: var(--surface);
+         color: var(--head); box-shadow: 0 1px 6px rgb(0 0 0 / .28); }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr !important; } }
+</style>
+
+<main></main>
+<div id="tip" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script>
+const SKETCHES = {}, PICKED = {};
+// width: 2 gives a sketch twice the room of its neighbours
+const sketch = (n, title, draw, width = 1) => (SKETCHES[n] = { title, draw, width });
+
+// A fresh svg filling the panel, with an inner group inside the margins.
+function frame(node, m = { top: 8, right: 16, bottom: 36, left: 48 }) {
+  const W = node.clientWidth, H = node.clientHeight;
+  const g = d3.select(node).append("svg").attr("width", W).attr("height", H).append("g").attr("transform", `translate(${m.left},${m.top})`);
+  return { g, w: W - m.left - m.right, h: H - m.top - m.bottom };
+}
+// Hover text for marks; textContent, so data strings are never read as HTML.
+function tip(marks, text) {
+  const t = document.getElementById("tip");
+  marks.on("mousemove", (e, d) => {
+    t.hidden = false; t.textContent = text(d);
+    t.style.left = Math.min(e.clientX + 12, innerWidth - t.offsetWidth - 4) + "px";
+    t.style.top = e.clientY + 12 + "px";
+  }).on("mouseleave", () => (t.hidden = true));
+}
+
+// A dropdown above the plot; sketches using the same name share the choice. Call it before frame().
+function pick(node, name, options) {
+  if (!options.includes(PICKED[name])) PICKED[name] = options[0];
+  if (!document.querySelector(`select[aria-label="${CSS.escape(name)}"]`)) {  // one per name, on the first that asks
+    const s = d3.select(node.parentNode).insert("select", () => node).attr("aria-label", name)
+      .on("change", e => { PICKED[name] = options[e.target.selectedIndex]; render(); });
+    s.selectAll("option").data(options).join("option").text(d => d).property("selected", d => d === PICKED[name]);
+  }
+  return PICKED[name];
+}
+</script>
+<!-- the only file to write: SHOW and the sketch(...) blocks -->
+<script src="sketches.js"></script>
+<script>
+let solo = null;
+function render() {
+  const ids = solo ? [solo] : SHOW;
+  const cols = solo ? 1 : Math.min(3, d3.sum(ids, n => SKETCHES[n].width));
+  const main = d3.select("main").html("").style("grid-template-columns", `repeat(${cols}, minmax(0, 1fr))`);
+  document.getElementById("tip").hidden = true;
+  const panels = ids.map(n => {
+    const s = main.append("section").attr("id", "s" + n).style("grid-column", `span ${Math.min(SKETCHES[n].width, cols)}`);
+    s.append("h2").append("button").text(`${n}. ${SKETCHES[n].title}`).on("click", () => { solo = solo ? null : n; render(); });
+    return [n, s.append("div").attr("class", "plot").node()];
+  });
+  // drawn after all panels exist, so sizes are final; one broken sketch leaves the others standing
+  for (const [n, node] of panels) {
+    try { SKETCHES[n].draw(node); } catch (e) { node.textContent = e.message; console.error(e); }
+  }
+}
+render();
+addEventListener("resize", render);
+</script>
+</html>

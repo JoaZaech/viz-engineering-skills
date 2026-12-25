@@ -1,0 +1,618 @@
+{
+ "label": "with skills, after one fix round",
+ "readers": {
+  "r1": {
+   "I1": "Peak in January (4.3 a year), then December and July; mostly Approach (45%), then Climb.",
+   "I2": [
+    "October",
+    "May"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  },
+  "r2": {
+   "I1": "Peak in January (4.3 a year), then December and July; mostly Approach (45%), then Climb.",
+   "I2": [
+    "October",
+    "May"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  },
+  "r3": {
+   "I1": "Peak in January (4.3 a year), then December and July; mostly Approach (45%), then Climb.",
+   "I2": [
+    "October",
+    "May"
+   ],
+   "I3": "March",
+   "I4": "August",
+   "I5": [
+    "Landing Roll",
+    "Take-off run"
+   ],
+   "I6": 67,
+   "I7": "Take-off run",
+   "I8": "Take-off run"
+  }
+ },
+ "claims": {
+  "I1": {
+   "r1": true,
+   "r2": true,
+   "r3": true,
+   "S1": true
+  }
+ },
+ "users": {
+  "S1": {
+   "answers": {
+    "I1": "Mostly in winter (January peaks at 4.3 a year, then December), with a second rise in July and August, and mostly on Approach (45%), then Climb.",
+    "I2": [
+     "May",
+     "October"
+    ],
+    "I3": "March",
+    "I4": "August",
+    "I5": [
+     "Landing Roll",
+     "Take-off run"
+    ],
+    "I6": 67,
+    "I7": "Take-off run",
+    "I8": "Take-off run"
+   },
+   "actions": 19,
+   "stuck": [
+    "Switched to Targets after picking September in Patrols, expecting that month's animals at DFW, got all 50 airports and all months.",
+    "Typed the airport name with its count as the picker shows it and got 'No airport matches' until typing only 'Dallas'."
+   ]
+  }
+ },
+ "blind": {
+  "I1": false,
+  "I2": [
+   "September",
+   "October"
+  ],
+  "I3": "September",
+  "I4": "June",
+  "I5": [
+   "Landing Roll",
+   "Take-off run"
+  ],
+  "I6": 35,
+  "I7": "Approach",
+  "I8": "Landing Roll"
+ },
+ "shown": {},
+ "steps": {
+  "I1": {
+   "r1": 2,
+   "r2": 3,
+   "r3": 3
+  },
+  "I2": {
+   "r1": 3,
+   "r2": 5,
+   "r3": 4
+  },
+  "I3": {
+   "r1": 4,
+   "r2": 7,
+   "r3": 5
+  },
+  "I4": {
+   "r1": 5,
+   "r2": 9,
+   "r3": 6
+  },
+  "I5": {
+   "r1": 5,
+   "r2": 9,
+   "r3": 6
+  },
+  "I6": {
+   "r1": 6,
+   "r2": 11,
+   "r3": 7
+  },
+  "I7": {
+   "r1": 7,
+   "r2": 13,
+   "r3": 8
+  },
+  "I8": {
+   "r1": 9,
+   "r2": 16,
+   "r3": 10
+  }
+ },
+ "judges": {
+  "S1": {
+   "N1": {
+    "met": true,
+    "evidence": "Month chart redraws with the peak month dark."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Phase shares with the largest dark."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "One screen, no scrolling."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Searchable picker."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Airport in picker and sidebar."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "Count beside airport name and per phase."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "'Strikes per year by month'."
+   },
+   "N8": {
+    "met": true,
+    "evidence": "Targets heading says 1990-2002; Patrols heading does not."
+   }
+  },
+  "neutral": {
+   "N1": {
+    "met": true,
+    "evidence": "Month chart darkens the peak month once an airport is picked."
+   },
+   "N2": {
+    "met": true,
+    "evidence": "Phase panel darkens the largest phase."
+   },
+   "N3": {
+    "met": true,
+    "evidence": "Months, month-by-year grid and phases on one screen."
+   },
+   "N4": {
+    "met": true,
+    "evidence": "Searchable dropdown; open, type or scroll, pick."
+   },
+   "N5": {
+    "met": true,
+    "evidence": "Airport named in the picker and sidebar."
+   },
+   "N6": {
+    "met": true,
+    "evidence": "Total beside the airport name; per-phase counts."
+   },
+   "N7": {
+    "met": true,
+    "evidence": "Title 'Strikes per year by month'."
+   },
+   "N8": {
+    "met": true,
+    "evidence": "Period in the Targets heading; year rows 1990-2002 in Patrols."
+   }
+  }
+ },
+ "numbers": [
+  {
+   "what": "Dallas October a year",
+   "shown": 10.4,
+   "truth": 10.416666666666666,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Dallas Approach %",
+   "shown": 42,
+   "truth": 41.519823788546255,
+   "tolerance": 0.5
+  },
+  {
+   "what": "Sacramento, after picking it: January a year",
+   "shown": 4.3,
+   "truth": 4.3076923076923075,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Sacramento, after: July a year",
+   "shown": 3.1,
+   "truth": 3.076923076923077,
+   "tolerance": 0.05
+  },
+  {
+   "what": "Sacramento, after: Approach %",
+   "shown": 45,
+   "truth": 45.45454545454545,
+   "tolerance": 0.5
+  },
+  {
+   "what": "Sacramento, after: Take-off run strikes",
+   "shown": 63,
+   "truth": 63,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: January 2002 cell",
+   "shown": 12,
+   "truth": 12,
+   "tolerance": 0
+  },
+  {
+   "what": "Sacramento, after: August 1998 cell",
+   "shown": 11,
+   "truth": 11,
+   "tolerance": 0
+  }
+ ],
+ "found": {
+  "G1": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G2": {
+   "r1": true,
+   "r2": true,
+   "r3": true
+  },
+  "G3": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  },
+  "G4": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  },
+  "G5": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  },
+  "G6": {
+   "r1": false,
+   "r2": false,
+   "r3": false
+  }
+ },
+ "craft": [
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "Every mark can be identified without going back and forth to a legend",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "The marks that answer the question stand out most",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G2",
+   "ask": "Views read against each other use the same colour, position and size for the same thing, and a scale that differs says so",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G4",
+   "ask": "Hover text and readouts don't cover the marks being compared",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Layout",
+   "where": "G5",
+   "ask": "Hover text and readouts don't cover the marks being compared",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G1",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G2",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "Targets stays at All 50 airports after a Patrols airport pick, with no reason given."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Targets stays at All 50 airports after a Patrols airport pick, with no explanation."
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G3",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G1",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G2",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G6",
+   "ask": "The page shows what is now selected or filtered (for a zoom or pan, the changed axis is enough)",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Interaction",
+   "where": "G6",
+   "ask": "What is picked, filtered or zoomed in one view shows in every other view of the same items, or it is plain why not",
+   "judges": {
+    "neutral": {
+     "met": false,
+     "evidence": "Targets ignores the phase filter with no note."
+    },
+    "craft": {
+     "met": false,
+     "evidence": "Targets ignores the phase filter with nothing explaining it."
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G6",
+   "ask": "In every frame the marks agree with the axis they are read against",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G6",
+   "ask": "Every item can be followed; none is covered on the way",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  },
+  {
+   "part": "Motion",
+   "where": "G6",
+   "ask": "What moves is the same item, and it moves because its data or order changed",
+   "judges": {
+    "neutral": {
+     "met": true,
+     "evidence": ""
+    },
+    "craft": {
+     "met": true,
+     "evidence": ""
+    }
+   }
+  }
+ ],
+ "page_errors": 0,
+ "notes": [
+  "Laptop 1440x900 only; simulated readers, users and judges (claude-sonnet-5-6)."
+ ]
+}

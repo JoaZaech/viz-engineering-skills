@@ -59,4 +59,4 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 
 Run the [upstream-fit check](../viz-domain/references/visualization-blocks.md#the-upstream-fit-check) and record it in **Upstream-fit**; a failure belongs to the outer block: reopen it with `viz-iterate`.
 
-Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the assumptions. Called directly, also run the [cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check) with `viz-task-abstract` as the next block, and end by naming it.
+Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the assumptions. Called directly, also run the [cold-read check](../viz-domain/references/visualization-blocks.md#the-cold-read-check) with `viz-task-abstract` as the next block, and end by naming it, [after `/clear`](../viz-domain/references/visualization-blocks.md#a-fresh-conversation-per-stage).
