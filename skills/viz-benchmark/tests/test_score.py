@@ -91,6 +91,13 @@ item = {"id": "X", "kind": "set", "truth": ["A", "B"]}
 close(s.credit(item, ["b ", "a"]), 1); close(s.credit(item, ["a", "b", "c", "d"]), 2 / 3); close(s.credit(item, []), 0)
 close(s.credit({"id": "X", "kind": "number", "truth": 0.3, "tolerance": 0.1}, 0.4), 1)
 
+MODEL = [check("Algorithm", "monthly", "right on real rows", False), check("Speed", "monthly", "recomputes within 100 ms", True), check("Scaling", "monthly", "at 10x", False)]
+r = s.score(TEST, RUN, {**PROBE, "checks": PROBE["checks"] + [check("Memory", "start", "holds at most 100 MB", False)]}, MODEL)
+close(r["levels"]["Algorithm"], 0.5)   # one page number right, one model value wrong
+close(r["levels"]["Speed"], 1); close(r["levels"]["Scaling"], 0); close(r["levels"]["Memory"], 0)
+close(r["levels"]["Interaction"], 2 / 3)   # the new rows leave the judged ones alone
+assert sorted(k for k, _, t in r["lost"] if k in ("Algorithm", "Scaling", "Memory")) == ["Algorithm", "Memory", "Scaling"]
+
 with tempfile.TemporaryDirectory() as d:
     d = Path(d); (d / "runs").mkdir()
     assert s.main(d) == 2                                  # no test.json
@@ -105,7 +112,8 @@ with tempfile.TemporaryDirectory() as d:
     (d / "probes/10").mkdir(parents=True); (d / "probes/10/probe.json").write_text(json.dumps(PROBE))
     assert s.main(d) == 0
     md = (d / "report.md").read_text()
-    assert "Layout, interaction and motion are left out" in md      # run 2 has no probe
+    assert "Some rows are left out" in md      # run 2 has no probe
+    assert "model was not benched" in md
     worse = copy.deepcopy(RUN); worse["numbers"][0]["shown"] = 9
     (d / "runs/11.json").write_text(json.dumps(worse)); (d / "probes/11").mkdir()
     (d / "probes/11/probe.json").write_text(json.dumps(PROBE))
@@ -114,6 +122,10 @@ with tempfile.TemporaryDirectory() as d:
     assert "**New faults** (1)" in new and "page says 9" in new and "left out" not in new
     (d / "probes/11/probe.json").write_text(json.dumps({**PROBE, "rules": 2}))
     assert s.main(d) == 0 and "| other rules |" in (d / "report.md").read_text()
+    (d / "probes/11/model.json").write_text(json.dumps({"checks": MODEL}))
+    assert s.main(d) == 0
+    benched = (d / "report.md").read_text()
+    assert "model was not benched" not in benched and "| Algorithm: scaling | n/a | n/a | other rules | 0 (1) |" in benched
     assert "a lead" in md and "| 0 | 1.5 |" not in md and "| 90 | 1.7 |" not in md and " | 1.7 |" in md
     assert "**Weakest: Encoding: labels and layout, 50.**" in md  # motion has 50 too, but on two checks only
     assert "| Idiom: motion | n/a | n/a | 50 (2) |" in md and "| Domain: needs met | 0 (1) |" in md

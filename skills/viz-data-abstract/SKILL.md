@@ -27,7 +27,7 @@ Never read the dataset into context. Write a small Python script (pandas or the 
 - missing values: every encoding (empty, `NA`, `null`, `-99`, `0`, `"unknown"`) and its count per attribute
 - implausible or impossible values: negatives where impossible, end before start, coordinates out of range, outliers
 - inconsistent units or number formats: decimal comma vs point, mixed date formats, mixed units in one attribute
-- labels against measurements: a categorical label that describes a measured attribute (a weather label next to precipitation, a status next to a count) is cross-tabulated with it, so contradictions show (days labelled "rain" with 0 mm)
+- labels against measurements: a categorical label that describes a measured attribute (a status next to a count, a grade next to a score) is cross-tabulated with it, so contradictions show (stations marked "empty" with bikes docked)
 - drift over time: counts per category and value ranges per year or period; a sudden jump usually means the recording method changed, not the world, and a label that drifts can't be compared across periods
 - hierarchies, 1:1 code/label pairs, constant attributes
 - links, positions, grids, when the dataset type has them
@@ -46,7 +46,7 @@ Interview the user on the doubts as described in [interview.md](../viz-domain/re
 - **Keep, derive, drop**: which attributes the questions need, which derived attributes they need (formula and raw inputs), and one reason for each dropped attribute. Every derived count or sum gets its **base** (raw, per base or share), and every aggregate a question reads gets its **aggregate check** against the item-level rows, run with the profile script ([data-types.md §8](references/data-types.md#8-from-raw-to-visualized-data)). A base the question leaves ambiguous ("busiest station": most trips, or most trips per dock?) is asked, with a recommendation.
 - **Data issues**: for each finding, the handling: filter, impute, flag, or keep and show.
 
-Done when every attribute and issue is **clear**, **confirmed** by the user (attended), or recorded **assumed** with a best guess (unattended, or deferred by the user). No doubts: skip this step.
+Done when every attribute and issue is **clear**, **confirmed** by the user, or recorded **assumed** with a best guess. No doubts: skip this step.
 
 ## 4. Write
 
@@ -57,7 +57,7 @@ Fill [data-abstraction-template.md](references/data-abstraction-template.md) int
 - Every derived attribute in **Derived attributes** has its Base and its Aggregate check filled (`—` where it is not a count, sum or aggregate).
 - Every dropped attribute appears in **Dropped attributes** with its attribute type and one reason. Kept plus dropped equals all raw attributes, and every raw attribute has a type: dropping is a decision about the questions, and a later question may need it back.
 - **Data issues** has a row for each check, even when nothing was found, plus a row for any other finding.
-- Answers the user gave or confirmed, and settled facts from a confirmed doc, go into **Decisions** (D1, D2, …); a guess goes into **Assumptions** (O1, O2, …, with the best guess used) only for an unattended run or a question the user deferred; attended, ask it, as defined in [interview.md](../viz-domain/references/interview.md). Cite them in the attribute's confidence (`confirmed (D1)`, `assumed (O1)`).
+- Answers the user gave or confirmed, and settled facts from a confirmed doc, go into **Decisions** (D1, D2, …); a guess goes into **Assumptions** (O1, O2, …, with the best guess used) only when the user can't or won't answer; otherwise ask it, as defined in [interview.md](../viz-domain/references/interview.md). Cite them in the attribute's confidence (`confirmed (D1)`, `assumed (O1)`).
 
 Finish with the visualized dataset type, the attribute count per type, the issues and their handling, and the assumptions.
 

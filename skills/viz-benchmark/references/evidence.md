@@ -9,7 +9,7 @@ From the nested model (Munzner 2009; *Visualization Analysis and Design*, ch. 4)
 | Domain situation | wrong problem: the users don't have it | observe and interview target users | adoption rates | checks the page against the needs the domain doc recorded. Whether those needs are real stays open |
 | Data/task abstraction | wrong abstraction: showing them the wrong thing | (none) | target users try it on their own work; field study | checks that each task's answer is on the page at all |
 | Encoding/idiom | the way it is shown doesn't work | justify against perceptual principles (done in `viz-encoding`) | lab study with time and errors; discussing or measuring result images | readers do the tasks by operating the page; errors are counted |
-| Algorithm | too slow, or incorrect | complexity analysis | time and memory; result images | recomputes the printed numbers |
+| Algorithm | too slow, or incorrect | complexity analysis | time and memory; result images | compares the model with a second implementation; measures time, memory and their growth |
 
 Two consequences she draws:
 
@@ -57,6 +57,18 @@ Munzner puts visual encoding and interaction on one level: both can fail at "the
 | Reduced motion | respected | WCAG 2.2, 2.3.3 (AAA) |
 
 Animation helps between two states. For comparing many, side by side beats it ("eyes beat memory", Munzner ch. 6), so no motion is no fault, and a view without moving marks simply has no motion score.
+
+## Speed, memory, scaling
+
+| Check | Limit | Basis |
+|---|---|---|
+| Recompute one model function; feedback to hover or drag | 100 ms | the feedback limit above |
+| Page drawn | 2 s | a budget of this suite |
+| Memory held after drawing; added by ten repeats of a gesture | 100 MB; 5 MB and no new elements | budgets of this suite |
+| Marks on the page | 10,000 | `viz-prototype`'s SVG budget |
+| Growth of compute time from 10x to 100x the rows | order 1.3 or less (linear is 1, quadratic 2); not judged under 5 ms | n log n stays under it |
+
+These are defaults: the user sets their own in `test.json` (`budgets`), and each check's name carries the limit it was judged by. Raise `RULES` in `probe.py` when you change a default.
 
 ## Sources
 

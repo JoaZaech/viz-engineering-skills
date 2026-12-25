@@ -22,7 +22,7 @@ Underneath all five: perception is **relative**, not absolute ([Weber's law](per
 4. [Effectiveness checklist](#4-effectiveness-checklist): apply to every encoding
 5. [Rules of thumb](#5-rules-of-thumb): Munzner's ch. 6 defaults, each broken only with a written justification
 
-> **Read this PNG with your Read tool as you use this file.** The tables and text below transcribe its content, but open the figure too: the separability continuum it shows is easy to misread from words alone.
+> The text below transcribes the figure; open it only if the text leaves you unsure.
 
 Visual summary:
 - [example_seperability.png](../assets/example_seperability.png): channel pairs from fully separable to major interference
@@ -41,7 +41,7 @@ Typical questions per channel:
 |---|---|---|
 | **Position** | Can viewers see small positional differences? | Very many steps; best channel for fine differences |
 | **Length** | Can viewers see a small difference between two bars? | Many steps if aligned to a common baseline |
-| **Color hue** | Can viewers tell red from orange? | On small separated marks (points, lines, bars), 6–12 hues **counting the background, the greys and the highlight**, so about 6–8 are left for categories. Contiguous regions (map regions, stacked areas, heatmap cells) carry more, since neighbours are compared directly |
+| **Color hue** | Can viewers tell red from orange? | On small separated marks (points, lines, bars), 6–12 hues **counting the background, the greys and the highlight**; this suite caps categorical colours at 6. Contiguous regions (map regions, stacked areas, heatmap cells) carry more, since neighbours are compared directly |
 | **Color luminance / saturation** | Can viewers tell neighbouring shades apart? | Depends on mark size. Small separated marks: 2 steps safe, 3–4 at most. Contiguous regions: many, about 7 classes on a map and about 10 levels in a heatmap. Use **one** of the two channels: they are not separable from each other, or from transparency |
 | **Size (area)** | Can viewers see differences in circle size? | Few steps; differences are also underestimated ([Stevens](perceptual-principles.md#2-stevens-power-law)) |
 | **Shape** | Can viewers tell the symbols apart? | A handful of clearly different symbols |

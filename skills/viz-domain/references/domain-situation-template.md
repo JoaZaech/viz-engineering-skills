@@ -39,7 +39,7 @@ One persona per S row: a specific person who stands for that stakeholder, not a 
 
 ## 4. Questions to answer
 
-At least 5, in the users' words, in story order: the answer to one leads to the next.
+The user's own, plus proposed ones (Source: assumed) only where they serve the same decision, up to five in total; in the users' words, in story order: the answer to one leads to the next.
 
 | # | Question | Real need | Source | Data |
 |---|---|---|---|---|

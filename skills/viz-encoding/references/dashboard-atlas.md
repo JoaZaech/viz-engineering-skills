@@ -1,14 +1,14 @@
 # Dashboard Atlas
 
-What **compositions** exist — the ways a prototype arranges one main chart and its supporting parts on the page — and for each the purpose and persona it suits, the Munzner idiom it realizes, the reading order it sets, how to build it, when it breaks and what to use instead. This is the composition-level sibling of the [chart atlas](chart-atlas.md): that one names the charts that exist, this one names the *layouts* that exist, so a composition comes from an archetype that works rather than from the same reflex every time (a main chart with one box top-right, whatever the question).
+The **layouts** that exist for one main chart and its supporting parts (the composition-level sibling of the [chart atlas](chart-atlas.md)), used in [viz-encoding](../SKILL.md) step 4 and recorded on the question file's *Layout archetype* line. Each names the [handling-complexity.md](handling-complexity.md) idiom it realizes. A composition matching no archetype is valid as your own layout against its nearest neighbours.
 
-**This is a block-3 "How?" decision, downstream of what and why.** Layout is not a production afterthought: in Munzner's model the arrangement of views is part of the *facet* idiom, chosen with the encoding, not after it. So an archetype is picked from the task's **action + target** ([task-types.md](../../viz-task-abstract/references/task-types.md)) and its **data shape** ([data-types.md](../../viz-data-abstract/references/data-types.md)), the same inputs that chose the chart, and each archetype below names the facet or reduce idiom it realizes in [handling-complexity.md](handling-complexity.md), so the two files share one vocabulary rather than inventing parallel ones.
+| You are | Read |
+|---|---|
+| choosing (viz-encoding step 4) | How to choose, Reading an entry, §1, §2, and only your candidates' entries in §3 |
+| building one question (viz-prototype) | your archetype's entry in §3 |
+| putting several questions on one screen | §4 |
 
-Use it **top-down**, in [viz-encoding](../SKILL.md) step 4, once the main chart and its supporting parts are chosen: shortlist archetypes by the task's **purpose** ([§1](#1-by-purpose)) and the persona's **moment of use** ([§2](#2-by-the-personas-moment-of-use)), read each candidate against the **fit check**, and name the one that suits — so the arrangement comes from a layout that works for this persona, not from the same box-in-the-corner every question gets. A composition that matches no archetype is a valid result, kept as your own layout against its nearest neighbours; reaching for the same arrangement across every question, without shortlisting what exists, is the mistake this atlas is here to stop.
-
-Layout is chosen here and recorded in the question's `docs/visualization/encoding/q<n>.md` (the **Composition** section's *Layout archetype* line); [viz-prototype](../../viz-prototype/SKILL.md) then *builds* that archetype — its **Build** line below gives the CSS. For the **dashboard** that several linked prototypes make (many questions in one workspace), the page-layout catalog is [§4](#4-scaling-to-a-dashboard) and the selection lives in [views-and-linking §3](../../viz-integrate/references/views-and-linking.md#3-the-workspace) — this atlas does not repeat it.
-
-A browsable gallery of every archetype, rendered as a mini mock-dashboard and filterable by purpose and moment of use, is [dashboard-atlas.html](dashboard-atlas.html) — open it to see the layouts; read this file to choose and build one.
+[dashboard-atlas.html](dashboard-atlas.html) is the same set as a gallery for a human to browse.
 
 ## How to choose
 

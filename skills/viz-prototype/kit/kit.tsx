@@ -17,7 +17,7 @@ import { drawAxis, type AxisSpec, type Scale, type Svg } from "./axis";
 export { plot, svgIn } from "./axis";
 export { points } from "./points";
 import { places, travel } from "./motion";
-import { LABELS, MAX_KPIS, checked, placed, toggled, widgetFor, chosen, type Control, type ControlId, type Domain, type Layout } from "./rules";
+import { LABELS, MAX_KPIS, MAX_SERIES, checked, placed, toggled, widgetFor, chosen, type Control, type ControlId, type Domain, type Layout } from "./rules";
 
 export interface State { period: string; interval: string; show: string; limit: number; selected: string | null; picked: ReadonlySet<string>; hidden: ReadonlySet<string> }
 /** Text that may depend on the state, such as a panel title that names the selected year. */
@@ -68,6 +68,7 @@ export function page(spec: PageSpec, host?: Host): Ui {
   const controls = checked(spec.controls ?? []);
   const kpis = spec.kpis ?? [];
   if (kpis.length > MAX_KPIS) throw new Error(`kit: ${kpis.length} KPIs, at most ${MAX_KPIS}. Cut one.`);
+  if ((spec.legend?.length ?? 0) > MAX_SERIES) throw new Error(`kit: ${spec.legend!.length} legend entries, at most ${MAX_SERIES}. Group or cut.`);
   const axes = new Map<SVGGElement, string>(); // the axes of this draw, and the scale each shows // drawn in this round
   const ranges = new Map<string, { domain: Domain; zero: boolean }>(); // axes the reader has rescaled
   if (new Set(spec.legend?.map((l) => l.id)).size !== (spec.legend?.length ?? 0)) throw new Error("kit: two legend entries share an id");

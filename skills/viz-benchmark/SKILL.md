@@ -1,7 +1,7 @@
 ---
 name: viz-benchmark
-description: >-
-  Benchmark a built visualization against its own domain situation, persona and task abstraction, and give numbers: one 0-100 score per level of Munzner's nested model, plus what lost the points and which block to fix. Builds a test from the docs (questions with answers computed from the raw data, needs quoted from the persona), has fresh readers answer it and persona users work their own goals by operating the page like computer use (look, click, hover, type, look again), and probes the live page for label placement, interaction (response, undo, discoverability, linked views and shared scales) and motion (transitions filmed and timed). Use when the user asks how good a chart or prototype is, how well it fits the persona, question or task, wants it scored, evaluated, validated or tested, wants its labels, interactions or animations checked, wants two versions compared, or wants to know whether a viz-iterate change helped. Not for changing the design (viz-iterate).
+description: Score a built visualization 0-100 at each level of Munzner's nested model and say which block to fix.
+disable-model-invocation: true
 ---
 
 **The outcome:** a score per nested-model level for one question's prototype, each traceable to an item someone can check, and the earliest block that needs work.
@@ -14,7 +14,8 @@ Each level can fail in its own way, so each gets its own test ([evidence.md](ref
 | Data/task abstraction | showing them the wrong thing | test items whose answer the page shows at all | measured |
 | Encoding/idiom | the way it is shown doesn't work | **read correctly**: of the shown items, how many readers get right | measured |
 | | | **labels and layout**, **interaction**, **motion**: checks on the live page, in every state | measured, partly judged |
-| Algorithm | the computation is wrong | printed and drawn values that match a recomputation from the raw data | measured |
+| Algorithm | the computation is wrong or too slow | **correct**: every model function against a second implementation, and printed values against the raw data | measured |
+| | | **speed, memory, scaling**: draw time, memory held, memory piling up, and the same again on 10x and 100x the data | measured |
 
 **Three rules keep the numbers honest.** They exist because a model asked to "be Maria and rate this chart" gives a flattering number that says nothing:
 
@@ -32,7 +33,16 @@ If `prototypes/<q>/benchmark/test.json` exists, **reuse it unchanged** and go to
 
 A rerun keeps as much as it can: the same test and blind answers, the same gestures (same ids, new coordinates; one whose control has gone stays in, since its loss is a finding) and the same page values where the page still shows them. If `score.py` marks an earlier run "other rules", the checks have changed since: probe its saved page again into its own folder and have it judged again, or the comparison shows the change in the rules.
 
-Done when the question, the page, and new test or rerun are settled.
+**Ask what is good and what is bad before anything runs.** When `test.json` has no `budgets`, ask the user (in one go), offering the defaults:
+
+- **speed**: page drawn (`draw_ms` 2000), hover and drag answered (`hover_ms` 100), click answered (`click_ms` 1000), one calculation (`compute_ms` 100);
+- **memory** one open page may hold (`memory_mb` 100), on which device;
+- **data growth** to test (`data_factor` 10: more years, more stations, finer steps; 1 leaves scaling out);
+- **scope**: which questions, and whether to run readers and judges (about eight subagents a question) or only the machine checks of step 4.
+
+Save the limits as `"budgets": {…}` in `test.json`; `probe.py`, `bench.mjs` and the report read them there, and later runs keep them. When the user asked you to run without them, keep the defaults and say in the hand-back that nobody chose them.
+
+Done when the question, the page, new test or rerun, the limits and the scope are settled.
 
 ## 2. Write the test
 
@@ -81,15 +91,23 @@ Then do two things yourself:
 
 Done when every reader and user has an answer or `null` for every item, and every need has its verdicts.
 
-## 4. Probe the live page
+## 4. Probe the live page and bench the model
 
 A picture can't show a delay, a jump or a control nobody finds, so measure the page while it is used.
 
 **List the gestures** in `probes/<n>/gestures.json` ([format](references/formats.md#gesturesjson)): every idiom the question's `docs/visualization/encoding/q<n>.md` promises (now is the time to open it) and every one the page announces, usually 3 to 6. With more than one view or panel, that includes every link between them that `q<n>.md` or `docs/visualization/shared-encoding.md` promises (shared hover, selection, filter, zoom), started from two different views where both can start it. A still shows one state, so give combined states their own gesture: where a click keeps a selection, keep it and then point at something else; in a first run, also replay each dead end a persona user hit in a promised idiom. A promised gesture that does nothing is a finding, so list it too. Then run
 
-`python <this skill folder>/scripts/probe.py <page> prototypes/<q>/benchmark/probes/<n>/gestures.json prototypes/<q>/benchmark/probes/<n>`
+`python <this skill folder>/scripts/probe.py <page> prototypes/<q>/benchmark/probes/<n>/gestures.json prototypes/<q>/benchmark/probes/<n> prototypes/<q>/benchmark/probes/<n>/10x.html`
+
+The last argument is **the same page built on the grown data** (`data_factor`, 10 by default); without it nothing shows how drawing scales. Copy the project to a temporary folder, grow the data file the way it would really grow (more years, more stations; never duplicate keys the chart joins on), build, and copy the page to `probes/<n>/10x.html`. Keep that name, so runs compare. A page you can't rebuild gets none: say so.
 
 For the start and for the state after each gesture it checks labels (overlap, cut off, size, contrast). For each gesture: does the page respond, how fast, do the controls stay put, can it be undone, is the target big enough and reachable by keyboard. When marks move: do the same items travel or jump, how long, does it stutter, does it respect reduced motion. **Look at the PNG before you trust a failure you can see** (overlap, cut-off, no response, jump); a wrong coordinate looks like a dead control. Fix the gesture file and rerun, never the result.
+
+**Bench the model**, when the page is built on a model module (`src/model/`, or an app's `src/metrics/`). Write `benchmark/model.ts` ([format](references/formats.md#modelts)): the real rows and every exported function the page calls. A fresh subagent writes `benchmark/reference.ts`, the same results computed its own way: give it the data file, the two abstraction docs and each function's name, types and definition, never `src/model/`. Then, from the project folder:
+
+`node <this skill folder>/scripts/bench.mjs <q>/benchmark/model.ts <q>/benchmark/probes/<n>/model.json`
+
+Every function is compared on the real rows, shuffled, halved, one and none, then timed at 1x, at the grown size and at ten times that. Look at each mismatch before you report it: where the docs allow both readings, the definition is at fault, so fix `reference.ts`, rerun and say so. Without a model module there is nothing to bench: the report says so, and `viz-prototype` is the next step.
 
 **Have the rest judged.** Two fresh judges, neutral and craft, answer met / not met with evidence from the PNGs, once per place it applies to. They also get step 3's command, for what a still picture can't settle:
 
@@ -109,7 +127,7 @@ A two-frame film is a jump: the probe has already scored it, so there is nothing
 
 Write their verdicts into `craft`, and into `found` which gestures each reader had named before trying anything.
 
-Done when the probe ran, its failures are confirmed by eye, and `benchmark/runs/<n>.json` is complete.
+Done when the probe ran, the model was benched or there is none, visible failures are confirmed by eye, and `benchmark/runs/<n>.json` is complete.
 
 ## 5. Score and report
 
@@ -119,6 +137,7 @@ Run `python <this skill folder>/scripts/score.py prototypes/<q>/benchmark`. It w
 - **The headline is the weakest row** that rests on at least three checks, not an average: an outer mistake makes the inner levels irrelevant, and an average would hide it.
 - **Compare runs only beyond the noise.** The report prints it for the encoding score (one question's worth, or the spread between readers); in the other rows a single check more or less is no trend.
 - **100 is not proof.** It means this test found nothing. **n/a** means too little evidence; never report it as a pass.
+- **Times are this machine's.** A result close to its budget can flip between runs: rerun before you call it a change.
 - **Leads** are measured but not scored, such as a faint line that may be a gridline. Decide each by eye.
 
 Look at each lost point before you report it. A question two readers understood differently is a bad item: fix the item, rerun it for all readers, and say so.

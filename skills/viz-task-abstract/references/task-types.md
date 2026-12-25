@@ -4,6 +4,8 @@ The vocabulary for answering **"Why?"** (task abstraction), from Munzner, *Visua
 
 ## Contents
 
+Every run: §2–§4. §6 for a chart request or a model to copy; §7 when Munzner's terms are too coarse.
+
 1. [Why abstract tasks](#1-why-abstract-tasks): what an abstraction is for, and what makes one good
 2. [Actions](#2-actions): analyze, search, query, with examples
 3. [Targets](#3-targets): what the user looks for in the data
@@ -18,14 +20,12 @@ The bike-sharing examples come from one scenario: stations in Heilbronn (Hbf, Ma
 
 ## 1. Why abstract tasks
 
-A domain question uses domain words, so every project looks different. An abstract task (verbs become **actions**, nouns become **targets**, and the sentence describes the user's goal) makes questions comparable: two questions from different domains with the same abstract task can be served by the same idiom, and two questions from the same domain with different tasks need different idioms.
+A domain question uses domain words; an abstract task makes questions comparable. The same abstract task in two domains can be served by the same idiom; different tasks in one domain need different idioms.
 
-The vocabulary is a **starting point, not a checklist**. Its purpose is to make questions comparable and to structure design thinking, not to fill in every field. A good abstraction is:
+The vocabulary is a **starting point, not a checklist**. A good abstraction is:
 - **precise**: one reading only; the data it needs is named with attribute names;
 - **shared with the domain expert**: they recognise their question in it (read it back to them in plain words);
 - **testable**: you can say what a viewer would have to read off a chart to complete it, so a design can be judged against it.
-
-Which vocabulary it uses is secondary.
 
 ## 2. Actions
 
@@ -105,7 +105,7 @@ These tasks lead to a station × hour heatmap of net flow (rows ordered to revea
 ### Used-car listings
 
 Question: "Which cars are a **good deal** for their age?" Real need: the buyer wants a shortlist to call.
-- Marked: **are** a good deal (task: judge) · _cars_ (data: listings) · _good deal_ (target) · _age_ (data: `year`).
+- Sorted: task verb: judge · data: listings, `year` · target: good deal.
 - Abstract task: **discover + outliers + `price` relative to `year` within each `model`**, search *locate*, query *compare*.
 - Missing data: needs the derived attribute *expected price per model and year*. The listings contain no condition data, so "good deal" can only mean "cheap for model and age"; record that limit.
 
@@ -120,4 +120,6 @@ Munzner's terms are general. Where they are too coarse for the data, borrow from
 - **Graph tasks** (Lee et al. 2006): adjacency, accessibility, common connection, …
 - **Spatio-temporal tasks** (Andrienko & Andrienko 2006)
 - **Multi-dimensional design space of tasks** (Schulz et al. 2013)
-- Domain-specific taxonomies extend these where general terms are too coarse.
+- Domain-specific taxonomies
+
+If nothing fits, describe the task in plain words rather than forcing a label.

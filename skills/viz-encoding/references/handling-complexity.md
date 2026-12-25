@@ -1,10 +1,8 @@
 # Handling Complexity
 
-The full space of idioms for answering **"How?"** — Munzner's design-space diagram (below). The first family, **Encode** (which marks, which channels), is the encoding steps of this skill ([marks-channels.md](marks-channels.md)); this file — the reference for the idiom decision of [viz-encoding](../SKILL.md) (step 5) — maps the other four, the interaction and multiple-view idioms you reach for when one still image can't carry a task. They are not alternatives to a good encoding but additions to it, and a single design often uses several at once.
+The interaction and multiple-view idioms of Munzner's "How?", for the idiom decision of [viz-encoding](../SKILL.md) (step 5), used when one still image can't carry a task (Encode itself is [marks-channels.md](marks-channels.md)). They add to a good encoding, never replace it. Read only the sections for the levers you need. [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md) build them.
 
-All of these belong to the **same block 3** as visual encoding: Munzner's "How?" pairs *visual encoding* with *interaction idiom*, so faceting into multiple views and linking them are block-3 idiom decisions, not production concerns. `viz-encoding` decides the encoding and these idioms TOGETHER, as one combination (step 5): the encoding must work as a view and the idioms it needs are chosen with it, then written to the question's `docs/visualization/encoding/q<n>.md`. The decision is made there; the suite **builds it out later**, once finished charts exist, in [viz-prototype](../../viz-prototype/SKILL.md) and [viz-integrate](../../viz-integrate/SKILL.md). Read this file when a task won't fit one chart and you need to know which lever to pull.
-
-> **Read the three PNGs below with your Read tool as you use this file.** The text transcribes each idiom family, but open the figures too: the small sketches of each idiom are easy to misread from words alone.
+> The text transcribes the three figures; open one only if the text leaves you unsure.
 
 ![Munzner's "How?" design space: Encode, Manipulate, Facet, Reduce, and Map/Derive](../assets/handling-complexity.png)
 
@@ -28,7 +26,7 @@ Deriving is part of the data abstraction, so a new attribute belongs in `docs/vi
 
 Keep one view and **change it over time** in response to the user.
 
-- **Change** the encoding, the ordering, or the alignment (re-sort bars by value, switch a scale to log).
+- **Change** the encoding, the ordering, or the alignment (show another measure, align bars to a different baseline).
 - **Select** items to mark them for later, or to drive linked views.
 - **Navigate** by reducing what's shown:
   - *Item reduction* — **zoom**, **pan** (slide the viewport), **constrain** (lock navigation to the data, so you can't scroll off into empty space). There are two zooms, and the mark count picks which: **geometric zoom** enlarges the same marks (use it while they still fit the pixels); **semantic zoom** changes the *representation* at each level because the raw marks would overplot — far shows a derived aggregate, close shows the items (a cluster expands into its points, a country into its cities, a year into its months). The time-granularity drill-down in [views-and-linking §5](../../viz-integrate/references/views-and-linking.md#5-drill-down-and-linking) **is** semantic zoom on time: Year → Month → Day changes the marks, not just their size. Reach for semantic zoom whenever geometric zoom would just magnify an overplotted blur.

@@ -16,6 +16,7 @@ REPO = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"!?\[(?:[^\]\\]|\\.)*\]\(\s*(<[^>]*>|[^)\s]*)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*\)")
 FENCE = re.compile(r"^\s*(```|~~~)")
 _cache = {}
+GENERATED = {"domain-situation.md", "data-abstraction.md", "task-abstraction.md", "colors.md", "shared-encoding.md", "application.md", "encoding"}
 
 
 def slug(text):
@@ -67,6 +68,9 @@ def check(path):
                 continue
             target, _, frag = t.partition("#")
             dest = path if not target else (path.parent / unquote(target)).resolve()
+            # a template's links to sibling docs resolve from the written doc, not from the template
+            if not dest.exists() and path.name.endswith("-template.md") and target.rstrip("/").split("/")[-1] in GENERATED:
+                continue
             if not dest.exists():
                 bad.append((n, f"broken link: {t} (no such {'folder' if target.endswith('/') else 'file'}: {target})"))
             elif frag and dest.is_file() and dest.suffix.lower() == ".md" and unquote(frag).lower() not in anchors(dest):

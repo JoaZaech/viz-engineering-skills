@@ -66,7 +66,7 @@ Findings from the profiling checklist. Every check gets a row, even if nothing w
 | I3 | Missing values: encoding and count | <encoded as empty / NA / -99 / 0; n per attribute> | <…> | <reason> |
 | I4 | Inconsistent units or number formats | <e.g. decimal comma vs point; m and km mixed; mixed date formats / none> | <…> | <reason> |
 | I5 | Orphan links / unmatched joins | <n ids without match / none / n.a.> | <…> | <reason> |
-| I6 | Labels vs measurements, and drift over time | <e.g. 44 days labelled "rain" with 0 mm, all before 2013-04; label counts per year jump from 5 to 52 / none> | <…> | <reason> |
+| I6 | Labels vs measurements, and drift over time | <e.g. 44 rows marked "empty" with bikes docked, all before 2024-04; label counts per year jump from 5 to 52 / none> | <…> | <reason> |
 
 ## 7. Decisions
 

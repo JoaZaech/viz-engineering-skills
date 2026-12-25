@@ -177,6 +177,21 @@ def test_kit_use_is_checked():
     shutil.rmtree(root.parent)
 
 
+def test_axis_wanted_only_for_a_position_scale():
+    root = tmp() / "proj"
+    proto = make_project(root)
+    head = 'import { page } from "../../kit/kit";\n'
+    for folder, code in (("q1-alpha", "const x = d3.scaleBand(), y = d3.scaleBand(), c = d3.scaleSequential(d3.interpolateBlues);"),
+                         ("q2-beta", "const y = d3.scaleLinear();")):
+        (proto / folder / "src").mkdir()
+        (proto / folder / "src" / "main.ts").write_text(head + code)
+    rc, out = run([proto])
+    assert rc == 0, out
+    assert "q1-alpha: no axis" not in out, out
+    assert "q2-beta: no axis (ui.axis)" in out, out
+    shutil.rmtree(root.parent)
+
+
 def test_vendor_without_markdown():
     root = tmp() / "proj"
     proto = make_project(root)

@@ -40,6 +40,7 @@ export function checked(controls: Control[]): Control[] {
 export interface Layout { areas: string[]; columns: string; rows: string }
 
 export const MAX_KPIS = 4;
+export const MAX_SERIES = 6; // colours that mean something
 
 /** The layout, once it places every panel, nothing unknown, and each part as a rectangle. */
 export function placed(layout: Layout, panels: string[], parts: string[] = []): Layout {

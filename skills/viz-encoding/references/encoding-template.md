@@ -66,7 +66,7 @@ Shortlist and widening: target <…> → <families>; data <…> → <families>; 
 
 Made after everything above, before the decision ([step 6](../SKILL.md#6-present-the-combination-and-decide)). The attribute table and the charts considered keep the reasoning; Composition, Idioms and Decision state only what is left. The page shows only what this section leaves.
 
-**Answer sentence:** <what the persona says after reading the page, with the numbers>
+**Answer sentence:** <what the persona says after reading the page, with the numbers; every figure and every always/every/only claim from a script run this session>
 
 | Part of the question | Evidence: chart, mark, what it is compared with | Figure read from: axis, hover, value label, or KPI because no mark can carry it |
 |---|---|---|

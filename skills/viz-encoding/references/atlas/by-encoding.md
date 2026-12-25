@@ -2,6 +2,8 @@
 
 The reverse lookup: from an encoding (a mark and a channel per attribute, the output of `viz-encoding` step 3) to the charts that already use it. One row per chart with a full entry in a family file; a chart that sits in two families has one row naming both. The rarer variants at the end of each family file are not indexed: reach them through the family lookups in [chart-atlas.md](../chart-atlas.md) or by grep.
 
+Don't read this file whole: grep the rows for your main value's channel (`grep '^| position (common)' by-encoding.md`), then pick your mark.
+
 Rows are sorted by the channel that carries the **main value** (the quantitative attribute the chart is read for), in the order of the effectiveness ranking in [marks-channels.md](../marks-channels.md#4-channel-effectiveness-ranking); after the ranked channels come the main values with no rank there (count of marks, motion, written text) and charts with no main value (structure only).
 
 Every cell uses one fixed vocabulary, so a grep finds every chart that uses a channel:

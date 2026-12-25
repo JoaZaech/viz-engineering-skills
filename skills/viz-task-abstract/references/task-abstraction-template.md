@@ -14,8 +14,6 @@ One block per domain question. A task the domain doc implies but no question ask
 
 **Real need:** <what the user will do with the answer>
 
-**Marked:** <question and real need with task verbs in **bold** and nouns in _italics_>
-
 **Sorted:** task verbs: <…> · delivery verbs (dropped): <… / none> · data: `<attribute>`, … · targets: <…>
 
 **Abstract task(s):**
@@ -45,11 +43,11 @@ One block per domain question. A task the domain doc implies but no question ask
 - [ ] Every attribute in a primary task appears on the data card, as raw or derived attribute.
 - [ ] Every derived attribute is needed by at least one task.
 - [ ] Every attribute kept on the card is used by at least one task, or the card says why it is kept.
-- [ ] Every data issue that affects a primary task has a stated handling.
-- [ ] Every compared count or sum has the base the task means (raw / per base / share), and every aggregate read passed the aggregate check. Spread or bin to show: <attribute: what / none>
+- [ ] Every data issue that affects a primary task has a stated handling (e.g. missing values in an attribute it compares).
+- [ ] Every compared count or sum has the base the task means (groups of different size or exposure are read per base or as a share, not raw), and every aggregate read passed the [aggregate check](../../viz-data-abstract/references/data-types.md#8-from-raw-to-visualized-data). Spread or bin to show, also named in the task's data: <attribute: what / none>
 - [ ] No task contains an output verb or a chart type.
-- [ ] Each primary task can be answered with the data. Partly answerable: <which part cannot / none>
-- [ ] The visualized dataset type fits the primary tasks.
+- [ ] Each primary task can be answered with the data. Partly answerable: <which part cannot; primary only if the user said so / none>
+- [ ] The visualized dataset type fits the primary tasks (paths or neighbours need a network, even if the file is a table).
 
 <one line per exception: which item, why it is accepted>
 

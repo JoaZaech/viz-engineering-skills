@@ -39,7 +39,7 @@ There are two ways to run it.
 
 **Human in the loop.** Run the skills one at a time, or start with `viz-prototype`, which runs the missing steps with you. The agent asks short numbered questions, each with a recommended answer, so you only correct what is wrong. When you review, say what is wrong in plain words: it finds the earliest step that caused it and rebuilds from there.
 
-**Autonomous (AFK).** Ask for `viz-auto` and leave it. It runs every step without asking and comes back with an app and the list of what it assumed. You review at the end, and `viz-iterate` changes what you disagree with.
+**Autonomous (AFK).** Type `/viz-auto` and leave it. It runs every step without asking and comes back with an app and the list of what it assumed. You review at the end, and `viz-iterate` changes what you disagree with.
 
 Either way, what it learned is in `docs/visualization/` and each design choice is in `decisions.md`. `viz-auto` scores its own prototypes with `viz-benchmark`; working step by step, you ask for it.
 
@@ -58,7 +58,7 @@ Where it still falls short:
 - Expect to review. A first build looks more like the first picture than the second.
 - The newest rules have not been tried on a fresh build.
 - The rules reflect one reviewer and a few public datasets.
-- It asks for five questions even if you have one, its checks by fresh readers need an agent that can start subagents, and axis labels can collide in very narrow columns.
+- Its checks by fresh readers need an agent that can start subagents, and axis labels can collide in very narrow columns.
 
 ## Install
 
@@ -81,15 +81,15 @@ Then add shadcn's official skill, which `viz-prototype` and `viz-integrate` use 
 npx skills add shadcn/ui -g
 ```
 
-Install all of the skills: they link to each other's reference files. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills.
+Install all of the skills: they link to each other's reference files. For claude.ai or the desktop app, zip each `skills/` folder and upload under Settings → Capabilities → Skills. Delete the `disable-model-invocation` line from `viz-auto` and `viz-benchmark` first: claude.ai's skill validator may reject it.
 
 ## The skills
 
-Ask in plain words and the agent picks the skill, or call one by name, such as `/viz-prototype`.
+Ask in plain words and the agent picks the skill, or call one by name, such as `/viz-prototype`. `viz-auto` and `viz-benchmark` run only when you call them by name.
 
 | Skill | You might say | What it does |
 |---|---|---|
-| [`viz-auto`](skills/viz-auto) | "Build the dashboard, don't ask me" | Runs everything unattended and lists what it assumed |
+| [`viz-auto`](skills/viz-auto) | `/viz-auto data.csv` | Runs everything unattended and lists what it assumed |
 | [`viz-domain`](skills/viz-domain) | "Who is this chart for?" | The user, their questions and the need behind each |
 | [`viz-data-abstract`](skills/viz-data-abstract) | "What kind of data is this?" | Attribute types, keys and derived data |
 | [`viz-task-abstract`](skills/viz-task-abstract) | "What do they need to do with it?" | Each question as action, target and data |
@@ -97,7 +97,7 @@ Ask in plain words and the agent picks the skill, or call one by name, such as `
 | [`viz-prototype`](skills/viz-prototype) | "Build me a page for Q2" | One interactive page per question, running any missing step first |
 | [`viz-iterate`](skills/viz-iterate) | "The right chart is confusing" | Fixes the earliest step behind your feedback |
 | [`viz-integrate`](skills/viz-integrate) | "Combine Q1 and Q2 and ship it" | One app where a shared selection drives every view, in React and D3 or your framework, with a spec |
-| [`viz-benchmark`](skills/viz-benchmark) | "How good is this page?" | Scores it 0 to 100 at each level of the model and compares versions |
+| [`viz-benchmark`](skills/viz-benchmark) | `/viz-benchmark q1` | Scores it 0 to 100 at each level of the model and compares versions |
 
 ## Requirements
 

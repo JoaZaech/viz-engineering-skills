@@ -4,15 +4,15 @@ The parts, axes and interactions every prototype in a project shares. **Each que
 
 The kit is React with [shadcn/ui](https://ui.shadcn.com/) around the charts: controls, legend, chip, buttons and panel cards. A question writes D3 into the panels and nothing else, so its charts carry to any app.
 
-**Set up once per project, before any question is built:** copy the `.ts` and `.tsx` files and `kit.css` to `prototypes/kit/` and `components.json` to `prototypes/`, then put the values of `docs/visualization/colors.md` into the first `:root` block of `prototypes/kit/kit.css`. In `prototypes/`:
+**Set up once per project, before any question is built.** Everything Vite needs lives in `prototypes/` (`package.json`, `vite.config.ts`, `tsconfig.json`, `node_modules/`); throwaway helpers go in a temporary folder. If your skills list has no `shadcn` skill, ask the user to run `npx skills add shadcn/ui -g` first; running [unattended](../../viz-domain/references/unattended.md#a-missing-shadcn-skill), use the CLI alone. Copy the `.ts` and `.tsx` files and `kit.css` to `prototypes/kit/` and `components.json` to `prototypes/`, then put the values of `docs/visualization/colors.md` into the first `:root` block of `prototypes/kit/kit.css`. In `prototypes/`:
 
 ```bash
 npm i d3@7 react react-dom radix-ui class-variance-authority lucide-react @fontsource/ibm-plex-sans   # the CLI below does not install what its components import
-npm i -D typescript vite vite-plugin-singlefile @vitejs/plugin-react tailwindcss @tailwindcss/vite tw-animate-css shadcn @types/d3 @types/react @types/react-dom @types/node
+npm i -D typescript vitest vite vite-plugin-singlefile @vitejs/plugin-react tailwindcss @tailwindcss/vite tw-animate-css shadcn @types/d3 @types/react @types/react-dom @types/node
 npx shadcn@latest add button card checkbox select slider toggle-group --yes   # after tsconfig.json exists; writes kit/ui/
 ```
 
-`tsconfig.json` needs `"jsx": "react-jsx"`, `"paths": { "@/*": ["./*"] }`, `"node"` in `types` and `"kit"` in `include`. `vite.config.ts` builds one question's page at a time:
+`tsconfig.json` needs `"jsx": "react-jsx"`, `"paths": { "@/*": ["./*"] }`, `"node"` and `"vite/client"` in `types` and `"kit"` in `include`. `prototypes/vite.config.ts` builds one question's page at a time:
 
 ```ts
 import tailwindcss from "@tailwindcss/vite";
@@ -26,7 +26,25 @@ export default {
 };
 ```
 
-The `build` script runs, for each folder: `Q=<folder> vite build && mv <folder>/dist/<folder>/app.html <folder>/index.html && rm -r <folder>/dist`.
+`package.json` gets `"type": "module"` and these scripts:
+
+```json
+"scripts": {
+  "dev": "vite",
+  "test": "vitest run",
+  "build": "for f in q*-*/; do f=${f%/}; Q=$f vite build && mv $f/dist/$f/app.html $f/index.html && rm -r $f/dist || exit 1; done"
+}
+```
+
+**Each question's Vite entry is `<folder>/app.html`, which you write;** `<folder>/index.html` is what the build makes of it. On the dev server (`Q=<folder> npm run dev`) open `/<folder>/app.html`.
+
+```html
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The question?</title></head>
+<body><script type="module" src="./src/main.ts"></script></body>
+</html>
+```
 
 Then write `prototypes/shared.ts` from `docs/visualization/shared-encoding.md` and `docs/visualization/colors.md`, and add it to `include`:
 
@@ -94,14 +112,14 @@ On a narrow screen everything stacks in the order of `areas`.
 
 **Axes.** `ui.axis` draws ticks, gridlines and the grip, handles the gestures and returns the current D3 scale; draw every mark with that scale.
 - `base` is the full range, from the data that is shown. `zero: true` for bars and areas. `time: true` takes milliseconds and names years, months or days.
-- An axis rescales only with `zoom: true`, set where the task needs a closer look ([interaction-craft.md](../../viz-encoding/references/interaction-craft.md#scales)). A rescaled chart shows a reset-zoom icon button in its corner; scroll on the axis zooms out, double-click resets.
+- An axis rescales only with `zoom: true`, set where the task needs a closer look ([interaction-craft.md](../../viz-encoding/references/interaction-craft.md#scales)). A rescaled chart shows a reset-zoom icon button in its corner; dragging along the tick labels zooms to that stretch (an axis from zero stretches instead), scrolling zooms in and out, double-click and Reset go back.
 - Axes with the same `id` are one scale, also across panels. When one chart draws an id twice, give each a `key`.
 - Leave about 50 px left and 30 px below the plot for the tick labels, and 32 px beyond the end of a bottom axis for its grip.
 - Changing a control or the legend sends the value axes back to fitting the data; a zoomed stretch of time stays.
 
 **Drawing.**
 - `draw` runs on load, on resize and on every change of state. Join by the item's id (`.data(rows, (d) => d.id)`) instead of clearing: keyboard focus survives, and after a click the kit lets each mark travel to its new place. A join by index would move one item's mark to another's.
-- `ui.tip([["Country", "TWh"], ["France", "20.8"]], event)` on `pointermove`, `ui.tip(null)` on `pointerleave`; a breakdown is `ui.tip([["Year", "Good days", "Share"], ["2012", "8 of 8", "100%"]], event)`. A page with only hover needs nothing else.
+- `ui.tip([["Country", "TWh"], ["France", "20.8"]], event)` on `pointermove`, `ui.tip(null)` on `pointerleave`; a breakdown is `ui.tip([["Station", "Empty days", "Share"], ["Hafen", "8", "40%"]], event)`. A page with only hover needs nothing else.
 - `points(marks, { items, id, at, text, plot }, state.selected, ui)` gives a scatter or strip of small dots its nearest-dot hover, click and arrow keys.
 - `ui.select(id)` on click; `draw` gets it as `state.selected`. A page that starts on an item passes `selected`: a second click, the chip or Esc goes back to it.
 - **A limit on the plot:** give the limit control `onPlot: true` and call `ui.limit(svg, { scale, side, cross })` after the marks; the reader drags the line there, or uses the arrow keys.
@@ -109,9 +127,10 @@ On a narrow screen everything stacks in the order of `areas`.
 - **Comparing** (only when the drill's task is compare, [interaction-craft.md](../../viz-encoding/references/interaction-craft.md); an identify drill is `ui.select`): `ui.pick(id)` adds an item to the comparison or takes it out, five at most (a sixth replaces the oldest); `draw` gets the set as `state.picked`, and the page passes `picked` for the ones compared at load. Reset restores them.
 - **Legend:** a click puts an entry's `id` in `state.hidden` or takes it out. Pass what is still shown to the model and recompute. A KPI lists the entries it needs in `series` and shows `–` when one is off.
 - KPI labels and values, panel titles and units may be functions of the state. Compute every number in the model.
+- A colour ramp is `d3.scaleSequential` or `scaleDiverging`: `build.py` takes a `scaleLinear` for a position scale and asks for its axis.
 - Chart text uses the kit's classes: `tick` on axis text, `value` on emphasised numbers, `gridline` and `zero` on lines. Set no font size in a question.
-- `page` throws on a third control, a fifth KPI, an unknown control, or a layout that leaves a panel out. Change the design, not the kit.
-- `app.html` needs only an empty `<body>` and the script tag. `?thumb` is handled.
+- `page` throws on a third control, a fifth KPI, a seventh legend entry, an unknown control, or a layout that leaves a panel out. Change the design, not the kit.
+- `?thumb` in the URL (the hub's thumbnails) is handled by the kit.
 
 ## In an app
 

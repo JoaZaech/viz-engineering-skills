@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Measure labels, interactions and motion on the live page. Needs python playwright.
+"""Measure labels, interactions, motion, speed and memory on the live page. Needs python playwright.
 
-    python probe.py <page.html> <gestures.json> <out_dir>
+    python probe.py <page.html> <gestures.json> <out_dir> [<page built on more data.html> ...]
 
 gestures.json (example: ../references/formats.md): {"viewport": [w, h], "gestures": [{"id", "name", "keeps_items", "do": [...], "undo": [...]}]}
 with the actions of viz-prototype's `shot.py --do`. For each gesture, on a fresh page, it records what changed, how fast, how the marks
-moved and whether "undo" brings the start back. It writes out_dir/probe.json (checks for score.py, unscored leads, every string on the start page),
+moved and whether "undo" brings the start back. It also times the first draw, reads the memory held and repeats each gesture to
+see whether it piles up; a page built on more data gets the same draw, memory and feedback checks as "Scaling". It writes out_dir/probe.json (checks for score.py, unscored leads, every string on the start page),
 one <state>.png per state, and <id>-film.png (frames from before to after) for each gesture that moves marks.
 Limits: HTML and SVG only (a canvas is one picture to it); timings are this machine's; motion is what follows a click or the release of a
 drag, since during a drag or scroll the view should follow the hand. Exit 0: written; 2: could not run.
 """
-import base64, json, sys
+import base64, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "viz-prototype/scripts"))
 from browser import find_browser  # noqa: E402
 from shot import act, parse_action, to_url  # noqa: E402
 
-RULES = 4  # raise it when a check here or a judged statement in SKILL.md step 4 changes: score.py compares only equal rules
+RULES = 6  # raise it when a check here or a judged statement in SKILL.md step 4 changes: score.py compares only equal rules
 MIN_FONT = 11                                     # viz-prototype's floor
 CONTRAST, CONTRAST_LARGE, MARK_CONTRAST = 4.5, 3.0, 3.0   # WCAG 1.4.3, 1.4.11
 MIN_TARGET = 24                                   # WCAG 2.5.8
@@ -26,6 +27,12 @@ RESPOND = {"hover": 100, "drag": 100, "scroll": 100, "click": 1000, "doubleclick
 FRAME = 17                                        # a response is only seen at the next frame
 MAX_MOTION, MAX_GAP = 2000, 100                   # longest tested animation (Heer & Robertson 2007); a visible stutter
 WATCH, QUIET = 2600, 500                          # ms observed after a gesture: at most, and without any change
+BUDGETS = {"draw_ms": 2000, "memory_mb": 100}     # defaults; the user's own are in test.json's "budgets", with hover_ms and click_ms
+MAX_LEAK = 5                                      # MB over ten repeats
+MAX_MARKS = 10000                                 # viz-prototype's SVG budget
+MARKS = "document.querySelectorAll('svg path, svg line, svg polyline, svg rect, svg circle').length"
+# when the page last changed while it was first drawn
+DRAWN = "window.__drawn = 0; new MutationObserver(() => { const t = performance.now(); if (t < 10000) window.__drawn = t; }).observe(document, {subtree: true, childList: true, attributes: true, characterData: true});"
 
 JS = r"""
 (() => {
@@ -60,7 +67,7 @@ JS = r"""
       cut = Math.max(cut, -r.left - scrollX, -r.top - scrollY);
       const p = panel(e);
       out.push({full: t.data.trim().replace(/\s+/g, ' '), text: t.data.trim().replace(/\s+/g, ' ').slice(0, 60), box: box(r), px: parseFloat(s.fontSize) * (m ? Math.hypot(m.b, m.d) : 1),
-        bold: +s.fontWeight >= 700, color: svg ? s.fill : s.color, alpha: alpha(e) * (svg ? +s.fillOpacity : 1), cut: Math.round(cut), panel: p ? id(p) : 0}); }
+        bold: +s.fontWeight >= 700, color: svg ? s.fill : s.color, alpha: alpha(e) * (svg ? +s.fillOpacity : 1), cut: Math.round(cut), panel: p ? id(p) : 0, off: !!e.closest(':disabled, [aria-disabled="true"]')}); }
     return out; };
 
   P.marks = () => { const seen = {};
@@ -75,7 +82,7 @@ JS = r"""
       m.set(id(e), {b: box(r), d: s ? (e.getAttribute('d') || '') : '', mark: s && visible(e) && r.width + r.height > 3,
         ctl: /^(BUTTON|INPUT|SELECT|LABEL)$/.test(e.tagName) || e.getAttribute('role') === 'button'}); } return m; };
   // one string per visible element: equal lists mean the page looks the same
-  P.print = () => elements().filter(visible).map(e => { const s = getComputedStyle(e), leaf = !e.children.length;
+  P.print = () => elements().filter(e => visible(e) && !(e.tagName === 'rect' && !(e.getBoundingClientRect().width && e.getBoundingClientRect().height))).map(e => { const s = getComputedStyle(e), leaf = !e.children.length;
       return [e.tagName, box(e.getBoundingClientRect()).map(Math.round), e.getAttribute('d') || '', leaf ? e.textContent : '', leaf ? s.fill + s.color + s.stroke + s.opacity : ''].join('|'); }).sort().join('\n');
 
   P.target = (x, y) => { const e = document.elementFromPoint(x, y); if (!e) return null;
@@ -130,6 +137,16 @@ async ([png, texts, marks]) => {
 """
 
 
+# whether two screenshots look different: rendering noise of a grey level or two is not a change
+CHANGED = r"""
+async ([a, b]) => {
+  const read = async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height;
+    const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
+  const [x, y] = [await read(a), await read(b)];
+  return x.length !== y.length || x.some((v, i) => Math.abs(v - y[i]) > 8); }
+"""
+
+
 class Bad(Exception):
     pass
 
@@ -150,26 +167,31 @@ def overlaps(texts):
 
 
 def prose(text):
-    """A sentence, a question or a chain joined by middle dots: the page carries names and values only."""
+    """A sentence, a question, a joined chain or an "8 of 10": the page carries names and values only."""
     words = len([w for w in text.split() if any(ch.isalpha() for ch in w)])
-    return "?" in text or " · " in text or words > MAX_WORDS or (words >= 4 and text.endswith("."))
+    return "?" in text or " · " in text or " | " in text or bool(re.search(r"\d of \d", text)) or words > MAX_WORDS or (words >= 4 and text.endswith("."))
 
 
 class Probe:
     def __init__(self, browser, url, viewport, out):
         self.browser, self.url, self.out = browser, url, out
+        test = out.parent.parent / "test.json"  # out is <benchmark>/probes/<n>
+        mine = json.loads(test.read_text(encoding="utf-8")).get("budgets", {}) if test.exists() else {}
+        self.max = {**BUDGETS, **mine}
+        self.respond = {k: mine.get("hover_ms" if v == 100 else "click_ms", v) for k, v in RESPOND.items()}
         self.size = {"width": viewport[0], "height": viewport[1]}
         self.blank = browser.new_page()
         self.checks, self.leads, self.errors, self.strings = [], [], [], []
         self.known, self.normal = set(), {}  # faults and label opacity at the start: a gesture's state answers only for what it adds
 
-    def open(self, reduced=False, clock=False):
+    def open(self, reduced=False, clock=False, url=None):
         ctx = self.browser.new_context(viewport=self.size, reduced_motion="reduce" if reduced else "no-preference")
+        ctx.add_init_script(DRAWN)
         page = ctx.new_page()
         page.on("pageerror", lambda e: self.errors.append(str(e).splitlines()[0]))
         if clock:
             page.clock.install()
-        page.goto(self.url, wait_until="load", timeout=30000)
+        page.goto(url or self.url, wait_until="load", timeout=30000)
         page.evaluate("Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 5000))])")
         page.evaluate(JS)
         self.settle(page)  # entry animations
@@ -192,7 +214,7 @@ class Probe:
             self.strings = list(dict.fromkeys(t["full"] for t in texts))
         dimmed = {t["text"] for t in texts if t["alpha"] < self.normal.get(t["text"], 0)}  # faded by the gesture, on purpose
         faint = [f"\"{t['text']}\" {c}:1" for t, c in zip(inside, tc)
-                 if c is not None and t["text"] not in dimmed and c < (CONTRAST_LARGE if t["px"] >= 24 or (t["bold"] and t["px"] >= 18.66) else CONTRAST)]
+                 if c is not None and not t["off"] and t["text"] not in dimmed and c < (CONTRAST_LARGE if t["px"] >= 24 or (t["bold"] and t["px"] >= 18.66) else CONTRAST)]
         cut = [f"\"{t['text']}\" by {t['cut']} px" for t in texts if t["cut"] > 0.3 * t["px"]]  # less than that is empty line height
         small = [f"\"{t['text']}\" {t['px']:.1f} px" for t in texts if t["px"] < MIN_FONT - 0.05 and any(ch.isalnum() for ch in t["text"])]  # an icon glyph is not reading text
         wordy = [f"\"{t['text']}\"" for t in texts if prose(t["full"])]
@@ -207,6 +229,65 @@ class Probe:
                     continue
                 self.known.add(key)
                 self.leads.append(f"{where}: {m['n']} line(s) in {m['color']} have {c}:1 contrast; below {MARK_CONTRAST:g}:1 only gridlines and context should be")
+
+    def heap(self, page):
+        """MB of JavaScript memory still held after a garbage collection."""
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("HeapProfiler.collectGarbage")
+        used = cdp.send("Runtime.getHeapUsage")["usedSize"]
+        cdp.detach()
+        return used / 1e6
+
+    def size_up(self, where, url=None):
+        """Draw time, memory and marks of a freshly opened page; for a page built on more data all three count as scaling."""
+        page = self.open(url=url)
+        ms = page.evaluate("Math.max(window.__drawn, performance.getEntriesByType('navigation')[0].loadEventEnd)")
+        mb, marks = self.heap(page), page.evaluate(MARKS)
+        page.context.close()
+        self.check("Scaling" if url else "Speed", where, f"drawn within {self.max['draw_ms']} ms", ms <= self.max["draw_ms"], f"{ms:.0f} ms")
+        self.check("Scaling" if url else "Memory", where, f"holds at most {self.max['memory_mb']} MB", mb <= self.max["memory_mb"], f"{mb:.0f} MB")
+        self.check("Scaling" if url else "Memory", where, f"at most {MAX_MARKS} marks", marks <= MAX_MARKS, f"{marks} marks")
+
+    def repeat(self, where, cycle):
+        """Ten more rounds of a gesture should leave no more behind than two did."""
+        page = self.open()
+        def rounds(n):
+            for _ in range(n):
+                self.play(page, cycle)
+                page.wait_for_timeout(100)
+            self.settle(page)
+            return self.heap(page), page.evaluate("document.querySelectorAll('*').length")
+        (mb, els), (mb2, els2) = rounds(2), rounds(10)
+        page.context.close()
+        self.check("Memory", where, "repeating it piles nothing up", mb2 - mb <= MAX_LEAK and els2 <= els, f"ten rounds add {mb2 - mb:.1f} MB and {els2 - els} elements")
+
+    def grown(self, url, where, gestures):
+        """The same gestures on a page built on more data: does it still answer in time?"""
+        self.size_up(where, url)
+        for g in gestures:
+            do = [parse_action(a) for a in g["do"]]
+            last, nums = do[-1]
+            page = self.open(url=url)
+            self.play(page, do[:-1])
+            armed = self.armed(page, last, nums)
+            page.evaluate("__probe.watch()")
+            self.play(page, do[-1:])
+            self.settle(page, True)
+            lag = page.evaluate("([x, y]) => __probe.result(x, y)", nums[:2])["lag"]
+            responds = self.looks_changed(armed, page.screenshot())
+            page.context.close()
+            self.check("Scaling", f"{where} {g['id']} {g['name']}", f"feedback within {self.respond[last]} ms", responds and lag <= self.respond[last] + FRAME,
+                       f"{lag} ms" if responds else "no response: see whether the gesture still hits its target")
+
+    def looks_changed(self, a, b):
+        return self.blank.evaluate(CHANGED, [base64.b64encode(x).decode() for x in (a, b)])
+
+    def armed(self, page, name, nums):
+        """The picture to compare with: the pointer already on the target, so hover styling alone is no response to a click."""
+        if name != "hover":
+            page.mouse.move(nums[0], nums[1], steps=5)
+            self.settle(page)
+        return page.screenshot()
 
     def play(self, page, actions):
         for name, nums in actions:
@@ -227,18 +308,18 @@ class Probe:
         self.play(page, do[:-1])
         target = page.evaluate("([x, y]) => __probe.target(x, y)", nums[:2])
         controls = page.evaluate("Object.fromEntries([...__probe.snap()].filter(([, v]) => v.ctl && v.b[2] > v.b[0]).map(([k, v]) => [k, v.b]))")
-        armed = page.screenshot()
+        armed = self.armed(page, last, nums)
         page.evaluate("__probe.watch()")
         self.play(page, do[-1:])
         self.settle(page, True)
         r = page.evaluate("([x, y]) => __probe.result(x, y)", nums[-2:] if last == "drag" else nums[:2])
         moved_controls = page.evaluate("""old => { const now = __probe.snap(); return Object.entries(old).filter(([k, b]) => { const n = now.get(+k); return n && n.b.some((v, i) => Math.abs(v - b[i]) > 2); }).length; }""", controls)
-        responds = page.screenshot() != armed  # a DOM write nobody can see is no response
+        responds = self.looks_changed(armed, page.screenshot())  # a DOM write nobody can see is no response
         self.check("Interaction", where, "the page responds", responds)
         self.layout(page, where, g["id"])
         if responds:
             lag = r["lag"]
-            self.check("Interaction", where, f"feedback within {RESPOND[last]} ms", lag <= RESPOND[last] + FRAME, f"{lag} ms" if r["mutated"] else "style change only, not timed")
+            self.check("Speed", where, f"feedback within {self.respond[last]} ms", lag <= self.respond[last] + FRAME, f"{lag} ms" if r["mutated"] else "style change only, not timed")
             self.check("Interaction", where, "controls stay where they were", not moved_controls, f"{moved_controls} moved" if moved_controls else "")
             if undo:
                 self.play(page, undo)
@@ -256,6 +337,8 @@ class Probe:
             self.check("Interaction", where, f"target is at least {MIN_TARGET} px", min(target["w"], target["h"]) >= MIN_TARGET, f"{target['w']}x{target['h']} px")
             self.check("Interaction", where, "reachable by keyboard", target["focusable"])
         page.context.close()
+        if responds:
+            self.repeat(where, do + undo)
         if r["motion"]:
             self.motion(g, where, do, r["motion"])
         return r
@@ -300,7 +383,7 @@ class Probe:
         sheet.close()
 
 
-def main(page, gestures, out):
+def main(page, gestures, out, *grown):
     try:
         from playwright.sync_api import sync_playwright, Error as PWError
     except ImportError:
@@ -324,7 +407,12 @@ def main(page, gestures, out):
             over = max([t["box"][2] for t in start.evaluate("__probe.texts()")] + [start.evaluate("document.documentElement.scrollWidth")]) - width
             p.check("Layout", "start", f"fits a {NARROW} px window", over <= 1, f"{over:.0f} px too wide" if over > 1 else "")
             start.context.close()
+            p.size_up("start")
             raw = {g["id"]: p.gesture(g) for g in spec["gestures"]}
+            dead = {c["where"] for c in p.checks if c["check"] == "the page responds" and not c["ok"]}
+            alive = [g for g in spec["gestures"] if f"{g['id']} {g['name']}" not in dead]  # a dead one is already a fault
+            for bigger in grown:
+                p.grown(to_url(bigger), Path(bigger).stem, alive)
             browser.close()
     except (OSError, ValueError, KeyError, Bad, PWError) as e:
         print(f"probe.py: {'missing field ' if isinstance(e, KeyError) else ''}{str(e).splitlines()[0]}", file=sys.stderr)
@@ -340,6 +428,6 @@ def main(page, gestures, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) < 4:
         sys.exit(__doc__)
     sys.exit(main(*sys.argv[1:]))

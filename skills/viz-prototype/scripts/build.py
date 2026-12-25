@@ -503,7 +503,7 @@ def compare(folders):
                + "".join(f'<span class="chip" title="{html_attr(principle_why(c))}">{c}</span>' for c in chips) + "</div>")
         out.append(f'<div class="row">{lab}{thumb}<div>{decision_list(block(secs, "4."))}</div></div>')
     out += ["</section>",
-            '<section class="blk"><h2>4 · Algorithm / build</h2><p class="sub">Library, layout and rendering choices.</p>',
+            '<section class="blk"><h2>4 · Build</h2><p class="sub">Library, layout and rendering choices.</p>',
             cells(lambda s: counts_bar(block(s, "5.")) + decision_list(block(s, "5."))), "</section>",
             # scale each thumbnail iframe to its card width
             '<script>function fit(){document.querySelectorAll(".fr").forEach(d=>d.firstChild.style.transform=`scale(${d.clientWidth/1440})`)}'
@@ -629,6 +629,8 @@ def check_decisions(f):
 
 
 KIT_IMPORT = re.compile(r"""from\s*["'][./]+/kit/kit(?:\.tsx?)?["']""")
+# a scale that places marks on a number line; band, point, ordinal and sequential scales need no axis
+POSITION_SCALE = re.compile(r"\bscale(?:Linear|Time|Utc|Log|Sqrt|Pow)\b")
 OWN_CHROME = [
     ("control", re.compile(r"""<(?:button|select|input|fieldset)\b|(?:createElement|append|insert|join)\(\s*["'](?:xhtml:)?(?:button|select|input|fieldset)["']""")),
     ("heading", re.compile(r"""<h[1-6]\b|(?:createElement|append|insert|join)\(\s*["'](?:xhtml:)?h[1-6]["']""")),
@@ -647,7 +649,7 @@ def check_kit(f):
     texts = {p: p.read_text() for p in files}
     if not any(KIT_IMPORT.search(t) for t in texts.values()):
         print(f"{f.name}: does not use the page kit (import {{ page }} from \"../../kit/kit\")")
-    elif not any(".axis(" in t for t in texts.values()):
+    elif any(POSITION_SCALE.search(t) for t in texts.values()) and not any(".axis(" in t for t in texts.values()):
         print(f"{f.name}: no axis (ui.axis); a quantitative chart needs one")
     for p, t in texts.items():
         own = [name for name, rx in OWN_CHROME if rx.search(t)]

@@ -1,6 +1,6 @@
 # Chart Atlas
 
-What charts exist, and for each the data it takes, the task it serves, its marks and channels, what it shows well, when it breaks and how to build it in D3. Use it **top-down first, then bottom-up**: in `viz-encoding` step 1 you shortlist candidate charts from this index by the task's **target** (§1) and its **data shape** (§2), so the design comes from charts that exist; steps 2 to 3 then derive a mark and a channel per attribute to adapt the best candidate, and the atlas confirms the match, says where it breaks and how to build it, and widens the search for alternatives. An encoding that matches no chart is a valid result, kept as your own design against its nearest neighbours; reshaping it into the nearest chart by reflex is a loss, but inventing one without first shortlisting what exists is the more common mistake.
+What charts exist, and for each the data it takes, the task it serves, its marks and channels, what it shows well, when it breaks and how to build it in D3. Read this index, then only the entries you need.
 
 ## Entry points
 
@@ -14,7 +14,7 @@ What charts exist, and for each the data it takes, the task it serves, its marks
 
 ## Reading an entry
 
-Each family file describes its charts by the same seven lines: **Data** (with the derivation from a flat table), **Task**, **Mark and channels**, **Shows well**, **Breaks when**, **D3** (core functions, or the module's name) and **Instead**; rarer variants close the file as table rows. [flow](atlas/flow.md), [hierarchy](atlas/hierarchy.md) and [networks](atlas/networks.md) open with the code that derives links, a tree or a node list from a flat table; [spatial](atlas/spatial.md) opens with where map geometry comes from.
+An entry is one `## <Chart>` section: `grep -n "^## " atlas/<family>.md` gives the line ranges; read your candidates' ranges, not the family file. Each entry has the same seven lines: **Data** (with the derivation from a flat table), **Task**, **Mark and channels**, **Shows well**, **Breaks when**, **D3** (core functions, or the module's name) and **Instead**; rarer variants close the file as table rows. [flow](atlas/flow.md), [hierarchy](atlas/hierarchy.md) and [networks](atlas/networks.md) open with the code that derives links, a tree or a node list from a flat table; [spatial](atlas/spatial.md) opens with where map geometry comes from.
 
 A chart a lookup returns fits the task when it passes the **fit check** — three tests against the full entry:
 - **Data**: the task's attributes, their types and their counts satisfy it, directly or through the derivation it gives.
@@ -96,4 +96,4 @@ Count derived shapes too: the row says what to look for on the data card, and th
 | [tables-values](atlas/tables-values.md) | table, heat table, table with in-cell bars, KPI card, sparkline, gauge, progress bar and progress ring; 11 more as table rows |
 | [domain-conceptual](atlas/domain-conceptual.md) | the charts of finance, statistics and ML, quality control, science, biology and medicine, project management; UML, ER, architecture, business and thinking diagrams |
 
-The atlas is a memory aid for ideating: it names the chart types and how they fit data and tasks. It carries no links and sends you nowhere; when an entry leaves you unsure, use your own knowledge or look it up yourself.
+The atlas is a memory aid: when an entry leaves you unsure, use your own knowledge or look it up.

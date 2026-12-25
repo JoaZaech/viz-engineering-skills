@@ -3,20 +3,23 @@
 
     python score.py prototypes/<q>/benchmark
 
-Reads test.json, runs/<n>.json and, when there is one, probes/<n>/probe.json (formats and formulas: ../references/formats.md). Exit 0: report written; 2: bad or incomplete input.
+Reads test.json, runs/<n>.json and, when they exist, probes/<n>/probe.json and model.json (formats and formulas: ../references/formats.md). Exit 0: report written; 2: bad or incomplete input.
 """
 import json, sys
 from pathlib import Path
 
-LEVELS = ("Domain", "Abstraction", "Encoding", "Layout", "Interaction", "Motion", "Algorithm")
+LEVELS = ("Domain", "Abstraction", "Encoding", "Layout", "Interaction", "Motion", "Algorithm", "Speed", "Memory", "Scaling")
 LABEL = {"Domain": "Domain: needs met", "Abstraction": "Abstraction: answers shown", "Encoding": "Encoding: read correctly", "Layout": "Encoding: labels and layout",
-         "Interaction": "Idiom: interaction", "Motion": "Idiom: motion", "Algorithm": "Algorithm: numbers right"}
+         "Interaction": "Idiom: interaction", "Motion": "Idiom: motion", "Algorithm": "Algorithm: numbers right",
+         "Speed": "Algorithm: speed", "Memory": "Algorithm: memory", "Scaling": "Algorithm: scaling"}
 FIX = {"Domain": "viz-domain, or viz-encoding if the need is recorded but the design ignores it", "Abstraction": "viz-task-abstract, or viz-encoding if the task is right but the design left it out",
        "Encoding": "viz-encoding", "Layout": "viz-prototype, or viz-encoding for a wrong label or channel choice",
-       "Interaction": "viz-encoding if the idiom is wrong, viz-prototype if only its build is", "Motion": "viz-prototype", "Algorithm": "viz-algorithm"}
+       "Interaction": "viz-encoding if the idiom is wrong, viz-prototype if only its build is", "Motion": "viz-prototype", "Algorithm": "viz-prototype",
+       "Speed": "viz-prototype", "Memory": "viz-prototype", "Scaling": "viz-prototype: aggregate, precompute or change the renderer"}
 
 
 PROBED = ("Layout", "Interaction", "Motion")
+TIMED = ("Speed", "Memory", "Scaling")  # pass/fail checks from probe.py and bench.mjs, as is "Algorithm"
 MIN_CHECKS = 3    # a row resting on fewer can't be the headline
 MIN_EVIDENCE = 3  # questions' worth of unguessable answers; below that an encoding score would rest on luck
 
@@ -65,7 +68,7 @@ def credit(item, answer, claim=None):
 
 def craft(run, probe):
     """Scores and lost points for Layout, Interaction and Motion: probe checks, judged checks and which gestures readers noticed."""
-    rows = [(c["part"], c["where"], c["check"], c["ok"], c["detail"]) for c in probe["checks"]]
+    rows = [(c["part"], c["where"], c["check"], c["ok"], c["detail"]) for c in probe["checks"] if c["part"] in PROBED]
     names = {g["id"]: f"{g['id']} {g['name']}" for g in probe["gestures"]}
     for c in run["craft"]:
         if len(c["judges"]) < 2:
@@ -99,7 +102,7 @@ def craft(run, probe):
     return levels, lost, {part: sum(1 for r in rows if r[0] == part) for part in PROBED}
 
 
-def score(test, run, probe=None):
+def score(test, run, probe=None, model=None, model_leads=()):
     readers = run["readers"]
     if not readers:
         raise BadInput("no readers")
@@ -162,20 +165,26 @@ def score(test, run, probe=None):
 
     checks = [(c, near(c["shown"], c["truth"], c["tolerance"])) for c in run["numbers"]]
     lost += [("Algorithm", c["what"], f"{c['what']}: page says {c['shown']}, data says {c['truth']}") for c, ok in checks if not ok]
+    timed = [c for c in [*(probe or {}).get("checks", []), *(model or [])] if c["part"] not in PROBED]
+    lost += [(c["part"], f"{c['where']} {c['check']}", f"{c['where']}: {c['check']}. {c['detail']}") for c in timed if not c["ok"]]
+    right = [float(ok) for _, ok in checks] + [float(c["ok"]) for c in timed if c["part"] == "Algorithm"]
     primary = next((p["id"] for p in test["personas"] if p.get("primary")), None)
     if primary is None:
         raise BadInput("no persona is marked primary")
     levels = {"Domain": domain[primary], "Abstraction": mean(mean(v) for v in tasks.values()),
-              "Encoding": mean(per_reader), "Algorithm": mean(float(ok) for _, ok in checks)}
+              "Encoding": mean(per_reader), "Algorithm": mean(right)}
     levels |= {"Layout": None, "Interaction": None, "Motion": None}
-    basis = {"Domain": sum(n["persona"] == primary for n in test["needs"]), "Abstraction": len(shown), "Encoding": round(evidence, 1), "Algorithm": len(checks)}
+    basis = {"Domain": sum(n["persona"] == primary for n in test["needs"]), "Abstraction": len(shown), "Encoding": round(evidence, 1), "Algorithm": len(right)}
+    for part in TIMED:
+        oks = [float(c["ok"]) for c in timed if c["part"] == part]
+        levels[part], basis[part] = mean(oks), len(oks)
     if probe:
         extra, more, counts = craft(run, probe)
         basis |= counts
         levels |= extra
         lost += more
     noise = max(1 / evidence, max(per_reader) - min(per_reader)) if per_reader else None
-    return {"levels": levels, "domain": domain, "noise": noise, "credits": credits, "basis": basis, "rules": probe.get("rules") if probe else None, "probed": bool(probe), "shown": shown, "weight": weight, "evidence": evidence,
+    return {"levels": levels, "domain": domain, "noise": noise, "credits": credits, "basis": basis, "rules": probe.get("rules") if probe else None, "probed": bool(probe), "benched": bool(model), "model_leads": list(model_leads), "shown": shown, "weight": weight, "evidence": evidence,
             "lost": sorted(lost, key=lambda x: LEVELS.index(x[0])), "split": split, "users": users}
 
 
@@ -199,7 +208,9 @@ def cell(text):
 def since(previous, last):
     """What changed since the run before: the answer to 'did it get better?'"""
     name, _, old = previous
-    skip = PROBED if old.get("old_rules") or old["probed"] != last["probed"] else ()
+    skip = PROBED + TIMED if old.get("old_rules") or old["probed"] != last["probed"] else ()
+    if old["benched"] != last["benched"]:
+        skip += ("Algorithm",) + TIMED
     was, now = ({(k, key): t for k, key, t in s["lost"] if k not in skip} for s in (old, last))
     out = ["", f"## Since run {name}", ""]
     for title, items in (("New faults", [t for k, t in now.items() if k not in was]), ("Gone: fixed, or no longer reachable", [t for k, t in was.items() if k not in now]),
@@ -208,7 +219,7 @@ def since(previous, last):
             out += [f"**{title}** ({len(items)})", ""] + [f"- {t}" for t in items] + [""]
     if len(out) == 3:
         out += ["Nothing changed.", ""]
-    return out + (["Layout, interaction and motion are left out: the two runs can't be compared there."] if skip else [])
+    return out + (["Some rows are left out: " + ", ".join(LABEL[k] for k in LEVELS if k in skip) + ". The two runs can't be compared there."] if skip else [])
 
 
 def report(test, runs, probe=None):
@@ -224,7 +235,7 @@ def report(test, runs, probe=None):
     out = [f"# Benchmark: {test['question']}", "", "Generated by score.py; don't edit. Scores run from 0 to 100.", "",
            f"**Weakest: {' and '.join(LABEL[k] for k in weakest)}, {pts(low)}.**" if low < 1 else "**This test found no fault.** That is not proof that real users succeed.", "",
            "| What | " + " | ".join(cell(f"Run {n}: {r.get('label', '')}") for n, r, _ in runs) + " |", "|---|" + "---|" * len(runs)]
-    out += [f"| {LABEL[k]} | " + " | ".join("other rules" if s.get("old_rules") and k in PROBED else pts(s["levels"][k]) + (f" ({s['basis'][k]:g})" if s["levels"][k] is not None else "") for _, _, s in runs) + " |" for k in LEVELS]
+    out += [f"| {LABEL[k]} | " + " | ".join("other rules" if s.get("old_rules") and k in PROBED + TIMED else pts(s["levels"][k]) + (f" ({s['basis'][k]:g})" if s["levels"][k] is not None else "") for _, _, s in runs) + " |" for k in LEVELS]
     out.append("| Noise in the encoding score, ± | " + " | ".join(pts(s["noise"]) for _, _, s in runs) + " |")
     out += ["", f"In brackets: how many checks the score rests on. A row with fewer than {MIN_CHECKS} is never the headline."]
     if any(s.get("old_rules") for _, _, s in runs):
@@ -233,6 +244,10 @@ def report(test, runs, probe=None):
         out += since(runs[-2], last)
     if last["levels"]["Encoding"] is None:
         out += ["", f"**No encoding score:** the questions a blind reader couldn't guess add up to {last['evidence']:.1f}, and it takes {MIN_EVIDENCE}."]
+    if not last["benched"]:
+        out += ["", "**The model was not benched in the last run**, so correctness rests on the page's printed numbers and the functions' speed and scaling are untested."]
+    if test.get("budgets"):
+        out += ["", "Limits set for this test: " + ", ".join(f"{k} {v:g}" for k, v in test["budgets"].items()) + "."]
     own = sum(1 for n in test["needs"] if any(p.get("primary") and p["id"] == n["persona"] for p in test["personas"]))
     out += ["", f"One need is worth {100 / own:.1f} points of the domain score."]
     out += ["", f"Test status: {test['status']}. Domain is judged, the rest is measured with simulated readers and on the live page; the judged checks in layout, interaction and motion need two judges to agree."
@@ -257,8 +272,9 @@ def report(test, runs, probe=None):
     stuck = [f"- {p['name']}: {s}" for p in test["personas"] for s in last["users"].get(p["id"], {}).get("stuck", [])]
     if stuck:
         out += ["", "## What the personas ran into", "", "Dead ends while using the page. Not scored:", ""] + stuck
-    if probe and probe["leads"]:
-        out += ["", "## Leads", "", "Measured but not scored, because a number alone can't tell whether it is a fault:", ""] + [f"- {x}" for x in probe["leads"]]
+    leads = (probe["leads"] if probe else []) + last["model_leads"]
+    if leads:
+        out += ["", "## Leads", "", "Measured but not scored, because a number alone can't tell whether it is a fault:", ""] + [f"- {x}" for x in leads]
     if last["split"]:
         out += ["", "Where the persona and the neutral judge disagreed (counted as not met):", ""] + [f"- {s}" for s in last["split"]]
     notes = list(run.get("notes", []))
@@ -279,10 +295,15 @@ def main(folder):
             raise BadInput("no runs/*.json")
         runs = []
         for current in files:
+            stem = current.stem
             run = json.loads(current.read_text(encoding="utf-8"))
-            current = folder / "probes" / current.stem / "probe.json"
-            probe = json.loads(current.read_text(encoding="utf-8")) if current.exists() else None
-            runs.append((current.parent.name, run, score(test, run, probe)))
+            found = {}
+            for name in ("probe", "model"):
+                current = folder / "probes" / stem / f"{name}.json"
+                found[name] = json.loads(current.read_text(encoding="utf-8")) if current.exists() else None
+            probe = found["probe"]
+            model = found["model"] or {}
+            runs.append((stem, run, score(test, run, probe, model.get("checks"), model.get("leads", ()))))
     except (OSError, ValueError, KeyError, BadInput) as e:
         what = f"missing field {e}" if isinstance(e, KeyError) else e
         print(f"score.py: {current}: {what}", file=sys.stderr)
